@@ -77,7 +77,8 @@ export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
             <div className="text-center max-w-xs flex flex-col items-center">
               <p className="font-display text-2xl text-ink">A new room every few days</p>
               <p className="text-sm text-ink-2 mt-3 leading-relaxed">
-                Keep the site handy to see each new room first, or follow{" "}
+                <a href="#newsletter" className="text-ink underline underline-offset-4">Get each one by email</a>, keep the
+                site handy, or follow{" "}
                 <a href="https://pinterest.com/dailydecorinspo_" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4">
                   @dailydecorinspo_
                 </a>{" "}

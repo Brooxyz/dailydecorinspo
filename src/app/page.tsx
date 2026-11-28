@@ -52,13 +52,13 @@ export default function HomePage() {
       {/* Returning visitors: what was added since they last came */}
       <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
 
+      {/* New rooms by email, right under the hero so it is easy to find */}
+      <EmailSignup />
+
       {/* Rooms */}
       <div id="rooms" className="scroll-mt-20">
         <RoomsExplorer initialRooms={[...rooms].reverse()} />
       </div>
-
-      {/* New rooms by email (hidden until the Kit form ID is set) */}
-      <EmailSignup />
 
       {/* Shop by piece: roundup pages built from every room */}
       <section id="shop-by-piece" className="max-w-6xl mx-auto px-4 pb-8 scroll-mt-20">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import newsletter from "@/data/newsletter.json";
 
 /** "Get each new room by email" box. Posts straight to the Kit form (double opt-in, unsubscribe in every
@@ -8,6 +8,7 @@ import newsletter from "@/data/newsletter.json";
  *  this site only, never straight to Amazon. */
 export function EmailSignup({ compact = false }: { compact?: boolean }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const inputId = useId();
   if (!newsletter.formId) return null;
   const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
 
@@ -26,7 +27,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <section className={compact ? "" : "max-w-6xl mx-auto px-4 pb-16"} aria-label="New rooms by email">
+    <section id={compact ? undefined : "newsletter"} className={compact ? "" : "max-w-6xl mx-auto px-4 pb-12 scroll-mt-24"} aria-label="New rooms by email">
       <div className="rounded-2xl bg-surface-2 border border-line p-6 sm:p-8 grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center">
         <div>
           <p className="font-display text-2xl sm:text-3xl text-ink leading-tight">Get each new room by email</p>
@@ -40,9 +41,9 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
           </p>
         ) : (
           <form action={action} method="post" onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3">
-            <label htmlFor="ddi-email" className="sr-only">Email address</label>
+            <label htmlFor={inputId} className="sr-only">Email address</label>
             <input
-              id="ddi-email"
+              id={inputId}
               type="email"
               name="email_address"
               required
