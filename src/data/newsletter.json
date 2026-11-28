@@ -1,5 +1,5 @@
 {
   "_note": "Kit (kit.com) free plan. Paste the public form ID from Kit > Grow > Landing Pages & Forms > your form > Embed (the number in data-uid's form URL, e.g. app.kit.com/forms/1234567/subscriptions). Empty = the signup box stays hidden.",
   "provider": "kit",
-  "formId": ""
+  "formId": "10255876"
 }
