@@ -92,17 +92,17 @@ function Header() {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-canvas/85 border-b border-line">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <a href="/" className="flex items-baseline gap-2 group" aria-label="Daily Decor Inspo home">
-          <span className="font-display text-xl sm:text-2xl font-semibold text-ink tracking-tight">
+          <span className="font-display text-xl sm:text-2xl font-semibold text-ink tracking-tight whitespace-nowrap">
             Daily Decor Inspo
           </span>
-          <span className="hidden sm:inline text-sm text-muted">shop the room</span>
+          <span className="hidden xl:inline text-sm text-muted whitespace-nowrap">shop the room</span>
         </a>
 
         <nav className="flex items-center gap-3 sm:gap-5">
-          <a href="/#rooms" className="hidden sm:inline text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/#rooms" className="hidden lg:inline whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             Rooms
           </a>
-          <a href="/#shop-by-piece" className="hidden sm:inline text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/#shop-by-piece" className="hidden lg:inline whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             Shop by piece
           </a>
           <a href="/#newsletter" className="text-sm font-medium text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5" aria-label="Get new rooms by email">
@@ -110,7 +110,7 @@ function Header() {
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M3 7l9 6 9-6" />
             </svg>
-            <span className="hidden md:inline">New rooms by email</span>
+            <span className="hidden xl:inline whitespace-nowrap">New rooms by email</span>
           </a>
           <SavedLink />
           <a
@@ -120,9 +120,10 @@ function Header() {
             className="text-sm font-medium text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
           >
             <PinterestIcon />
-            <span className="hidden sm:inline">Pinterest</span>
+            <span className="hidden lg:inline">Pinterest</span>
           </a>
           <ThemeToggle />
+          <KeepHandy variant="header" />
         </nav>
       </div>
     </header>

@@ -6,7 +6,7 @@ type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{
 
 /** "Keep it handy": installs the site to the home screen where the browser allows it (Chrome, Edge,
  *  Android), otherwise shows the right one-line instruction (iPhone share sheet, or Ctrl/Cmd+D). */
-export function KeepHandy({ className = "" }: { className?: string }) {
+export function KeepHandy({ className = "", variant = "button" }: { className?: string; variant?: "button" | "header" }) {
   const [install, setInstall] = useState<InstallEvent | null>(null);
   const [hint, setHint] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -47,6 +47,35 @@ export function KeepHandy({ className = "" }: { className?: string }) {
     timer.current = setTimeout(() => setHint(null), 7000);
   };
 
+  const icon = (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 3h12v18l-6-4-6 4z" />
+    </svg>
+  );
+  const label = install ? "Add to home screen" : "Keep it handy";
+
+  if (variant === "header") {
+    // Compact pill for the site header (icon only on small phones), hint drops below it
+    return (
+      <div className={`relative ${className}`}>
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={label}
+          className="inline-flex items-center gap-1.5 h-9 px-2.5 md:px-3.5 rounded-full whitespace-nowrap border border-line bg-surface text-ink text-sm font-semibold hover:border-muted transition-colors"
+        >
+          {icon}
+          <span className="hidden md:inline">Add to home screen</span>
+        </button>
+        {hint && (
+          <span role="status" className="hero-tag absolute right-0 top-full mt-2 w-64 text-xs text-ink-2 bg-surface border border-line rounded-lg px-3 py-2 shadow-lg z-50">
+            {hint}
+          </span>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className={`relative inline-flex flex-col items-start gap-2 ${className}`}>
       <button
@@ -54,10 +83,8 @@ export function KeepHandy({ className = "" }: { className?: string }) {
         onClick={onClick}
         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-line bg-surface text-ink text-sm font-semibold hover:border-muted transition-colors"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 3h12v18l-6-4-6 4z" />
-        </svg>
-        {install ? "Add to your home screen" : "Keep it handy"}
+        {icon}
+        {label}
       </button>
       {hint && (
         <span role="status" className="hero-tag text-xs text-ink-2 bg-surface-2 border border-line rounded-lg px-3 py-2">
