@@ -125,7 +125,8 @@ async function main() {
       title: clip(`${room.title} Ideas (Shop the Exact Items)`, 100),
       description: `${room.subtitle}. Save this ${(cat.label || 'room').toLowerCase()} idea and tap for the exact links to all ${room.products.length} pieces (${room.totalPrice}).\n\n${tags}\n\n${DISCLOSURE}` });
 
-    for (const p of amazon) {
+    // Single-product pins are off (2026-11-28): room images get the clicks; set PRODUCT_PINS=1 to make them again
+    for (const p of process.env.PRODUCT_PINS ? amazon : []) {
       const f = `room-${num}-p${p.number}.jpg`;
       await productPin(room, p, path.join(OUT, f));
       manifest.push({ ...base, id: `r${num}-p${p.number}`, type: 'product', image: `/images/pins/extra/${f}`,
@@ -134,7 +135,7 @@ async function main() {
         title: clip(`${p.name} | ${p.priceRange} Amazon Find`, 100),
         description: clip(`${p.description}. As seen in our ${room.title}: ${roomUrl}`, 330) + `\n\n${tags}\n\n${DISCLOSURE}` });
     }
-    console.log(`room ${num}: ${2 + amazon.length - (amazon.length >= 4 ? 0 : 1)} extra pins`);
+    console.log(`room ${num}: ${manifest.filter(m => m.room === i + 1).length} extra pins`);
   }
   for (const m of manifest) {
     if (!m.description.includes(DISCLOSURE) || m.description.length > 500) throw new Error(`bad description ${m.id} (${m.description.length})`);
