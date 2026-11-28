@@ -1442,6 +1442,119 @@
           "rating": 4.5
         }
       ]
+    },
+    {
+      "id": "cozy-neutral-christmas-corner-18",
+      "slug": "cozy-neutral-christmas-corner-18",
+      "title": "Cozy Neutral Christmas Living Room Corner",
+      "subtitle": "A slim pre-lit tree, a sherpa chair & warm candlelight for a calm, budget-friendly holiday corner",
+      "category": "living-room",
+      "tags": ["christmas living room", "neutral christmas decor", "cozy christmas corner", "holiday decor ideas", "amazon finds"],
+      "roomImage": "/images/rooms/room-18.jpg",
+      "createdAt": "2026-11-28",
+      "totalPrice": "$397-439",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 17, "y": 48},
+          "name": "SHareconn 6 ft Pre-Lit Slim Pencil Christmas Tree",
+          "description": "Slim pre-lit pencil tree with warm white lights that fits a small corner",
+          "image": "/images/products/room-18/tree.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0F4KFNK9N?tag=dailydecorins-20",
+          "priceRange": "$57-63",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 14, "y": 76},
+          "name": "Chunky Cable Knit Christmas Tree Skirt, 48\" (Cream)",
+          "description": "Thick cream cable-knit skirt with a braided border",
+          "image": "/images/products/room-18/tree-skirt.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0H1PQQDSM?tag=dailydecorins-20",
+          "priceRange": "$19-21",
+          "rating": 4.4
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 57, "y": 67},
+          "name": "Yaheetech Sherpa Barrel Accent Chair (Ivory)",
+          "description": "Small ivory sherpa barrel chair with dark wood legs",
+          "image": "/images/products/room-18/chair.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09HND5WF1?tag=dailydecorins-20",
+          "priceRange": "$102-113",
+          "rating": 4.3
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 82, "y": 62},
+          "name": "Chenille Plaid Christmas Throw Blanket, 50x60 (Red & Green Stewart)",
+          "description": "Soft chenille throw in a classic red, cream and green plaid",
+          "image": "/images/products/room-18/throw.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CDKXVK32?tag=dailydecorins-20",
+          "priceRange": "$28-31",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 70, "y": 56},
+          "name": "Christmas Tree Textured Pillow Covers 18x18, Set of 2 (Beige)",
+          "description": "Cream pillow covers with raised tufted tree pattern",
+          "image": "/images/products/room-18/pillows.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DB7YPY9W?tag=dailydecorins-20",
+          "priceRange": "$10-11",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 50, "y": 81},
+          "name": "Flameless Ivory LED Pillar Candles with Remote, Set of 9",
+          "description": "Realistic flickering ivory pillar candles in nine heights",
+          "image": "/images/products/room-18/candles.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07D266SGW?tag=dailydecorins-20",
+          "priceRange": "$28-31",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 41, "y": 74},
+          "name": "Rustic Wood Candle Lantern, Large",
+          "description": "Arched wood lantern with a glass hurricane and metal ring",
+          "image": "/images/products/room-18/lantern.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CFPYX5VP?tag=dailydecorins-20",
+          "priceRange": "$25-28",
+          "rating": 4.5
+        },
+        {
+          "number": 8,
+          "hotspot": {"x": 22, "y": 27},
+          "name": "Natural Wood Bead Garland, 12 ft",
+          "description": "Natural wooden bead garland to drape on the tree",
+          "image": "/images/products/room-18/garland.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09CL9DM28?tag=dailydecorins-20",
+          "priceRange": "$16-18",
+          "rating": 4.7
+        },
+        {
+          "number": 9,
+          "hotspot": {"x": 78, "y": 86},
+          "name": "FRELISH Hand-Woven Round Jute Rug, 6 ft (Natural)",
+          "description": "Hand-woven natural jute rug that grounds the corner",
+          "image": "/images/products/room-18/rug.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07MCMMXK1?tag=dailydecorins-20",
+          "priceRange": "$93-102",
+          "rating": 4.3
+        },
+        {
+          "number": 10,
+          "hotspot": {"x": 36, "y": 55},
+          "name": "White & Gold Christmas Ball Ornaments, 21 ct",
+          "description": "Shatterproof white, champagne and gold ornament set",
+          "image": "/images/products/room-18/ornaments.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C6M8TN1Y?tag=dailydecorins-20",
+          "priceRange": "$19-21",
+          "rating": 4.6
+        }
+      ]
     }
   ]
 }
