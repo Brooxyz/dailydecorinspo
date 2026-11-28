@@ -90,41 +90,47 @@ export default function RootLayout({
 function Header() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-canvas/85 border-b border-line">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-        <a href="/" className="flex items-baseline gap-2 group" aria-label="Daily Decor Inspo home">
-          <span className="font-display text-xl sm:text-2xl font-semibold text-ink tracking-tight whitespace-nowrap">
+      {/* Full-width bar: brand + main links on the left, tools on the far right */}
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-10">
+        <a href="/" className="shrink-0" aria-label="Daily Decor Inspo home">
+          <span className="font-display text-lg sm:text-2xl font-semibold text-ink tracking-tight whitespace-nowrap">
             Daily Decor Inspo
           </span>
-          <span className="hidden xl:inline text-sm text-muted whitespace-nowrap">shop the room</span>
         </a>
 
-        <nav className="flex items-center gap-3 sm:gap-5">
-          <a href="/#rooms" className="hidden lg:inline whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+          <a href="/#rooms" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             Rooms
           </a>
-          <a href="/#shop-by-piece" className="hidden lg:inline whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/#shop-by-piece" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             Shop by piece
           </a>
-          <a href="/#newsletter" className="text-sm font-medium text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5" aria-label="Get new rooms by email">
+          <a href="/#newsletter" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+            New rooms by email
+          </a>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-3 sm:gap-5">
+          <a href="/#newsletter" className="lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M3 7l9 6 9-6" />
             </svg>
-            <span className="hidden xl:inline whitespace-nowrap">New rooms by email</span>
           </a>
           <SavedLink />
           <a
             href="https://pinterest.com/dailydecorinspo_"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5"
+            aria-label="Daily Decor Inspo on Pinterest"
+            className="hidden sm:block text-ink-2 hover:text-ink transition-colors"
           >
             <PinterestIcon />
-            <span className="hidden lg:inline">Pinterest</span>
           </a>
           <ThemeToggle />
+          <span className="hidden md:block w-px h-6 bg-line" aria-hidden="true" />
           <KeepHandy variant="header" />
-        </nav>
+        </div>
       </div>
     </header>
   );
