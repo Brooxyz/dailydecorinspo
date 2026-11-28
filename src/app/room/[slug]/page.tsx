@@ -1,5 +1,6 @@
 import { RoomHotspots } from "@/components/RoomHotspots";
 import { SaveButton } from "@/components/SaveButton";
+import { EmailSignup } from "@/components/EmailSignup";
 import roomsData from "@/data/rooms.json";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { notFound } from "next/navigation";
@@ -180,6 +181,8 @@ export default async function RoomPage({
           </p>
         </div>
       </section>
+
+      <EmailSignup />
     </>
   );
 }

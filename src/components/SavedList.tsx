@@ -4,6 +4,7 @@ import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { KeepHandy } from "@/components/KeepHandy";
+import { EmailSignup } from "@/components/EmailSignup";
 import { useSaved } from "@/lib/visitor";
 
 const rooms = roomsData.rooms;
@@ -68,6 +69,7 @@ export function SavedList() {
         </p>
         <KeepHandy />
       </div>
+      <EmailSignup compact />
     </div>
   );
 }

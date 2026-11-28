@@ -95,7 +95,21 @@ export default function PrivacyPage() {
         {/* Section 4 */}
         <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-ink">
-            4. Contact Us
+            4. Email Updates & Saved Items
+          </h2>
+          <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+            If you sign up for new-room emails, your email address is stored by our email provider, Kit
+            (kit.com), and used only to tell you when a new room is published. You confirm your address before
+            anything is sent, every email has an unsubscribe link, and we never sell or share the list. The
+            rooms and pieces you save with the heart button, and the rooms you have already seen, are kept only
+            in your own browser (local storage) and are never sent to us.
+          </p>
+        </section>
+
+        {/* Section 5 */}
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-semibold text-ink">
+            5. Contact Us
           </h2>
           <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
             For any privacy-related questions, requests, or inquiries regarding

@@ -2,6 +2,7 @@ import roomsData from "@/data/rooms.json";
 import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
 import { NewSinceVisit } from "@/components/NewSinceVisit";
+import { EmailSignup } from "@/components/EmailSignup";
 import { findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
 
@@ -55,6 +56,9 @@ export default function HomePage() {
       <div id="rooms" className="scroll-mt-20">
         <RoomsExplorer initialRooms={[...rooms].reverse()} />
       </div>
+
+      {/* New rooms by email (hidden until the Kit form ID is set) */}
+      <EmailSignup />
 
       {/* Shop by piece: roundup pages built from every room */}
       <section id="shop-by-piece" className="max-w-6xl mx-auto px-4 pb-8 scroll-mt-20">
