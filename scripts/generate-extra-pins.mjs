@@ -112,7 +112,9 @@ async function main() {
     const base = { room: i + 1, board: cat.board, keywords: cat.keywords || '' };
     const roomLink = c => `${roomUrl}?utm_source=pinterest&utm_medium=social&utm_campaign=room-${num}&utm_content=${c}`;
 
-    if (amazon.length >= 4) {
+    // Collage pins are off (2026-11-28): a grid of packshots without the room reads as random products on
+    // Pinterest, and Pin B already shows the products under the room photo. COLLAGE_PINS=1 brings them back.
+    if (process.env.COLLAGE_PINS && amazon.length >= 4) {
       const f = `room-${num}-collage.jpg`;
       await collagePin(room, num, amazon, path.join(OUT, f));
       manifest.push({ ...base, id: `r${num}-collage`, type: 'collage', image: `/images/pins/extra/${f}`, link: roomLink('collage'),
