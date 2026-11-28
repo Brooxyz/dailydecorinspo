@@ -106,5 +106,32 @@
     "tags": "#vanitysetup #makeupvanity #glamvanity #vanitygoals #amazonfinds #beautycorner",
     "keywords": "makeup vanity ideas, vanity setup, glam vanity, bedroom vanity, amazon finds",
     "pinHashtags": "#amazonfinds #vanitysetup #makeupvanity #glamvanity #vanitygoals #beautycorner #budgetdecor"
+  },
+  "home-bar": {
+    "label": "Home Bar",
+    "tab": "Home Bars",
+    "board": "Home Bar Cart Ideas",
+    "feedTitle": "Home Bar Cart Ideas",
+    "tags": "#barcart #homebar #barcartdecor #cocktailhour #amazonfinds #newyearseve",
+    "keywords": "home bar ideas, bar cart decor, bar cart styling, home bar setup, amazon finds",
+    "pinHashtags": "#amazonfinds #barcart #homebar #barcartdecor #cocktailhour #newyearseve #budgetdecor"
+  },
+  "laundry-room": {
+    "label": "Laundry Room",
+    "tab": "Laundry Rooms",
+    "board": "Laundry Room Ideas",
+    "feedTitle": "Laundry Room Ideas",
+    "tags": "#laundryroom #laundryroomideas #laundryorganization #homeorganization #amazonfinds #smallspaces",
+    "keywords": "laundry room ideas, laundry room organization, small laundry room, laundry room decor, amazon finds",
+    "pinHashtags": "#amazonfinds #laundryroom #laundryroomideas #laundryorganization #homeorganization #smallspaces #budgetdecor"
+  },
+  "dorm-room": {
+    "label": "Dorm Room",
+    "tab": "Dorm Rooms",
+    "board": "Dorm Room Ideas",
+    "feedTitle": "Dorm Room Ideas",
+    "tags": "#dormroom #dormdecor #collegedorm #dormroomideas #amazonfinds #dormessentials",
+    "keywords": "dorm room ideas, college dorm decor, dorm essentials, dorm room inspiration, amazon finds",
+    "pinHashtags": "#amazonfinds #dormroom #dormdecor #collegedorm #dormroomideas #dormessentials #budgetdecor"
   }
 }

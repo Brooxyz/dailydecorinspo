@@ -1555,6 +1555,335 @@
           "rating": 4.6
         }
       ]
+    },
+    {
+      "id": "festive-gold-home-bar-cart-19",
+      "slug": "festive-gold-home-bar-cart-19",
+      "title": "Festive Gold Home Bar Cart Corner",
+      "subtitle": "A mirrored gold bar cart, ribbed coupes & a hammered ice bucket for an easy New Year's Eve setup",
+      "category": "home-bar",
+      "tags": ["home bar ideas", "bar cart decor", "new years eve party", "bar cart styling", "amazon finds"],
+      "roomImage": "/images/rooms/room-19.jpg",
+      "createdAt": "2026-11-28",
+      "totalPrice": "$340-375",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 82.5, "y": 66.5},
+          "name": "VASAGLE 2-Tier Gold Bar Cart with Mirrored Shelves",
+          "description": "Gold metal bar cart with mirrored shelves, wine holder and glass rack",
+          "image": "/images/products/room-19/bar-cart.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B094VL5VHZ?tag=dailydecorins-20",
+          "priceRange": "$67-74",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 55.5, "y": 50},
+          "name": "Ribbed Coupe Cocktail Glasses, Set of 4 (10 oz)",
+          "description": "Vintage-style ribbed coupes for martinis and champagne",
+          "image": "/images/products/room-19/coupes.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0F48HS3LR?tag=dailydecorins-20",
+          "priceRange": "$30-33",
+          "rating": 4.6
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 43.4, "y": 50.6},
+          "name": "Whiskey Decanter Set with 4 Glasses",
+          "description": "Cut-glass decanter with four rocks glasses",
+          "image": "/images/products/room-19/decanter.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07YJN8DHX?tag=dailydecorins-20",
+          "priceRange": "$40-44",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 70, "y": 49.5},
+          "name": "Hammered Gold Insulated Ice Bucket with Lid, 3 L",
+          "description": "Double-wall gold ice bucket with a hammered finish and tongs",
+          "image": "/images/products/room-19/ice-bucket.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DG1HSPZD?tag=dailydecorins-20",
+          "priceRange": "$31-34",
+          "rating": 4.5
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 52, "y": 79},
+          "name": "Mixology Gold Cocktail Shaker Set with Wood Stand",
+          "description": "Gold bartender kit with shaker, jigger and tools on a dark wood stand",
+          "image": "/images/products/room-19/shaker-set.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07P9RPJQQ?tag=dailydecorins-20",
+          "priceRange": "$36-40",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 36, "y": 59},
+          "name": "Round Gold Mirrored Tray",
+          "description": "Round mirrored tray with an ornate gold rim for bottles and glasses",
+          "image": "/images/products/room-19/tray.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CPDPJYRW?tag=dailydecorins-20",
+          "priceRange": "$17-19",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 65, "y": 58.5},
+          "name": "White Marble Look Coasters with Gold Holder, Set of 6",
+          "description": "Absorbent white marble-look coasters in a gold stand",
+          "image": "/images/products/room-19/coasters.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B091PYL8BV?tag=dailydecorins-20",
+          "priceRange": "$13-14",
+          "rating": 4.6
+        },
+        {
+          "number": 8,
+          "hotspot": {"x": 14.2, "y": 55.4},
+          "name": "Faux Olive Tree, 3 ft",
+          "description": "Lifelike 3 ft faux olive tree in a white pot",
+          "image": "/images/products/room-19/olive-tree.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0G3TRT26J?tag=dailydecorins-20",
+          "priceRange": "$40-44",
+          "rating": 4.4
+        },
+        {
+          "number": 9,
+          "hotspot": {"x": 49, "y": 26},
+          "name": "Gold Round Wall Mirror, 24 inch",
+          "description": "Thin gold metal frame round mirror that opens up the wall",
+          "image": "/images/products/room-19/mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CKMKM4PL?tag=dailydecorins-20",
+          "priceRange": "$36-40",
+          "rating": 4.7
+        },
+        {
+          "number": 10,
+          "hotspot": {"x": 89.6, "y": 26.1},
+          "name": "Mkono Wall-Mounted Wine Rack with Glass Holder, Set of 2 (White & Gold)",
+          "description": "White and gold floating shelves with stemware holders",
+          "image": "/images/products/room-19/wall-rack.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08QVR5YNR?tag=dailydecorins-20",
+          "priceRange": "$30-33",
+          "rating": 4.7
+        }
+      ]
+    },
+    {
+      "id": "bright-organized-laundry-room-20",
+      "slug": "bright-organized-laundry-room-20",
+      "title": "Bright & Organized Laundry Room",
+      "subtitle": "Glass dispensers, a rolling hamper & a fold-down drying rack for a small laundry room that stays tidy",
+      "category": "laundry-room",
+      "tags": ["laundry room ideas", "laundry room organization", "small laundry room", "laundry room decor", "amazon finds"],
+      "roomImage": "/images/rooms/room-20.jpg",
+      "createdAt": "2026-11-28",
+      "totalPrice": "$320-353",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 50.7, "y": 34.5},
+          "name": "BAYKA Rustic Brown Floating Shelves, Set of 2",
+          "description": "Sturdy rustic brown wood shelves with black brackets",
+          "image": "/images/products/room-20/shelves.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DZWXJ9VZ?tag=dailydecorins-20",
+          "priceRange": "$38-42",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 37.5, "y": 41.5},
+          "name": "Glass Laundry Detergent Dispensers with Labels, 64 oz (2 Pcs)",
+          "description": "Two glass pump jugs labeled for detergent and softener",
+          "image": "/images/products/room-20/dispensers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BW3R6134?tag=dailydecorins-20",
+          "priceRange": "$27-30",
+          "rating": 4.6
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 65.4, "y": 40.7},
+          "name": "Glass Laundry Pod Jars with Bamboo Lids, Set of 2",
+          "description": "Airtight glass jars with bamboo lids for pods and scent beads",
+          "image": "/images/products/room-20/jars.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CFQXKJ5N?tag=dailydecorins-20",
+          "priceRange": "$20-22",
+          "rating": 4.8
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 16.5, "y": 78.3},
+          "name": "SONGMICS Rolling 3-Section Laundry Hamper with Lid (Natural)",
+          "description": "Woven natural hamper on wheels with three removable bags",
+          "image": "/images/products/room-20/hamper.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BR5BBF8B?tag=dailydecorins-20",
+          "priceRange": "$57-63",
+          "rating": 4.5
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 49.5, "y": 83.9},
+          "name": "Washable Non-Slip Laundry Room Runner Rug, 2x6 (Beige)",
+          "description": "Flat-woven beige runner that stays put and goes in the wash",
+          "image": "/images/products/room-20/runner.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D1DRN7YL?tag=dailydecorins-20",
+          "priceRange": "$26-29",
+          "rating": 4.4
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 10.6, "y": 43.5},
+          "name": "Wall-Mounted Collapsible Drying Rack, 40 in (White)",
+          "description": "Fold-flat white wall drying rack with steel rods",
+          "image": "/images/products/room-20/drying-rack.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CJ6F72JT?tag=dailydecorins-20",
+          "priceRange": "$50-55",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 82, "y": 64.9},
+          "name": "Slim Rolling Storage Cart, 7.1 in (White)",
+          "description": "Skinny white cart that slides between washer and wall",
+          "image": "/images/products/room-20/cart.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D12P57GC?tag=dailydecorins-20",
+          "priceRange": "$29-32",
+          "rating": 4.6
+        },
+        {
+          "number": 8,
+          "hotspot": {"x": 51, "y": 23.7},
+          "name": "Fold Wash Dry 3D Wood Wall Decor, Set of 3",
+          "description": "Black-framed white signs with raised wood lettering",
+          "image": "/images/products/room-20/wall-art.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DQS6HJG4?tag=dailydecorins-20",
+          "priceRange": "$37-41",
+          "rating": 4.7
+        },
+        {
+          "number": 9,
+          "hotspot": {"x": 86.7, "y": 85.4},
+          "name": "INDRESSME XXL Woven Cotton Rope Basket (White & Brown)",
+          "description": "Large soft rope basket for towels and clean laundry",
+          "image": "/images/products/room-20/basket.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B085HFHW42?tag=dailydecorins-20",
+          "priceRange": "$19-20",
+          "rating": 4.8
+        },
+        {
+          "number": 10,
+          "hotspot": {"x": 90.8, "y": 29.9},
+          "name": "OROPY Industrial Pipe Clothes Rod, 38.4 in (Black)",
+          "description": "Black pipe hanging bar for air-drying shirts",
+          "image": "/images/products/room-20/rod.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07H79VSDQ?tag=dailydecorins-20",
+          "priceRange": "$17-19",
+          "rating": 4.5
+        }
+      ]
+    },
+    {
+      "id": "sage-cozy-dorm-room-21",
+      "slug": "sage-cozy-dorm-room-21",
+      "title": "Sage & Cozy Dorm Room",
+      "subtitle": "A sage twin XL bedding set, a reading pillow & photo string lights that make a dorm feel like home",
+      "category": "dorm-room",
+      "tags": ["dorm room ideas", "college dorm decor", "dorm room essentials", "sage green dorm", "amazon finds"],
+      "roomImage": "/images/rooms/room-21.jpg",
+      "createdAt": "2026-11-28",
+      "totalPrice": "$202-224",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 53, "y": 61.7},
+          "name": "Twin XL Comforter Set with Sheets, 5 Piece (Sage)",
+          "description": "Soft sage bed-in-a-bag with comforter, sheets and shams",
+          "image": "/images/products/room-21/comforter.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07QTVYGJ3?tag=dailydecorins-20",
+          "priceRange": "$32-36",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 49.5, "y": 48.7},
+          "name": "Sasttie Reading Pillow with Arms (Dark Grey)",
+          "description": "Plush backrest pillow with arms for studying in bed",
+          "image": "/images/products/room-21/reading-pillow.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CXY131X1?tag=dailydecorins-20",
+          "priceRange": "$26-28",
+          "rating": 4.4
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 29.5, "y": 26.1},
+          "name": "Photo Clip String Lights, 17 ft (Warm White)",
+          "description": "Warm white fairy lights with clips for photos and notes",
+          "image": "/images/products/room-21/string-lights.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07MQ5D79Q?tag=dailydecorins-20",
+          "priceRange": "$8-10",
+          "rating": 4.4
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 89.6, "y": 45.9},
+          "name": "Over-the-Door Full Length Mirror, 47x14 (Black)",
+          "description": "Black-framed full-length mirror that hangs on any door",
+          "image": "/images/products/room-21/door-mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B8C1279V?tag=dailydecorins-20",
+          "priceRange": "$40-44",
+          "rating": 4.5
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 75.5, "y": 85.4},
+          "name": "OLANLY Round Fluffy Shag Rug, 4 ft (Ivory)",
+          "description": "Soft ivory shag circle that warms up a cold dorm floor",
+          "image": "/images/products/room-21/rug.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D1YCK29S?tag=dailydecorins-20",
+          "priceRange": "$20-22",
+          "rating": 4.4
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 6.5, "y": 51.4},
+          "name": "LED Desk Lamp with USB Charging Ports (Black)",
+          "description": "Dimmable desk lamp with outlets and USB ports in the base",
+          "image": "/images/products/room-21/desk-lamp.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09HBHQ7KG?tag=dailydecorins-20",
+          "priceRange": "$21-23",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 40, "y": 82.3},
+          "name": "Fabric Storage Bins with Lids, Set of 6 (Beige)",
+          "description": "Lidded beige cubes with leather handles for under-bed storage",
+          "image": "/images/products/room-21/bins.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FKH9LY3F?tag=dailydecorins-20",
+          "priceRange": "$26-29",
+          "rating": 4.5
+        },
+        {
+          "number": 8,
+          "hotspot": {"x": 74.9, "y": 58.5},
+          "name": "BedShelfie Clip-On Bedside Shelf (Black)",
+          "description": "Clip-on shelf with a cable catch for a phone, glasses and a drink",
+          "image": "/images/products/room-21/bedside-shelf.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09XLWZ1T1?tag=dailydecorins-20",
+          "priceRange": "$20-22",
+          "rating": 4.5
+        },
+        {
+          "number": 9,
+          "hotspot": {"x": 22.4, "y": 51.4},
+          "name": "MIULEE Chenille Throw Pillow Covers 18x18, Set of 2 (Sage Green)",
+          "description": "Soft textured sage pillow covers that tie the bedding together",
+          "image": "/images/products/room-21/pillows.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C1YFF81V?tag=dailydecorins-20",
+          "priceRange": "$9-10",
+          "rating": 4.6
+        }
+      ]
     }
   ]
 }
