@@ -73,6 +73,33 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
   );
 }
 
+export type Preset = { label: string; detail: string; active: boolean; apply: () => void };
+
+/** One-tap common sizes (typical US homes), so people do not have to measure or type first */
+export function Presets({ items, title = "Common sizes" }: { items: Preset[]; title?: string }) {
+  return (
+    <div className="mt-5">
+      <p className="text-sm text-muted">{title}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {items.map((p) => (
+          <button
+            key={p.label}
+            type="button"
+            aria-pressed={p.active}
+            onClick={p.apply}
+            className={`text-left rounded-xl border px-3 py-2 text-sm transition-colors ${
+              p.active ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:border-muted hover:text-ink"
+            }`}
+          >
+            <span className="block font-semibold">{p.label}</span>
+            <span className="block text-xs text-muted">{p.detail}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function CalcCard({ title, children, units }: { title: string; children: ReactNode; units?: Units }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">

@@ -5,6 +5,8 @@ import { NewSinceVisit } from "@/components/NewSinceVisit";
 import { EmailSignup } from "@/components/EmailSignup";
 import { findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
+import { GUIDES } from "@/lib/guides";
+import { ROUNDUPS } from "@/lib/roundups";
 
 export default function HomePage() {
   const rooms = roomsData.rooms;
@@ -44,6 +46,19 @@ export default function HomePage() {
               Shop by piece
             </a>
           </div>
+          <a
+            href="/guides/"
+            className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
+              <path d="M3 17L17 3l4 4L7 21z" />
+              <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+            </svg>
+            <span>
+              <span className="block font-semibold text-ink">Not sure what size to buy?</span>
+              <span className="block text-ink-2">Rug, curtain, art and lighting calculators</span>
+            </span>
+          </a>
         </div>
 
         <HeroCarousel rooms={heroRooms} />
@@ -95,6 +110,43 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* Size guides and budget picks: useful pages that are not rooms */}
+      <section id="guides" className="max-w-6xl mx-auto px-4 pt-12 pb-8 scroll-mt-20">
+        <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Get the size right</h2>
+        <p className="mt-2 text-ink-2">Pick your room size or tap a common one; the calculator tells you what to buy.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {GUIDES.map((g) => (
+            <a
+              key={g.slug}
+              href={`/guides/${g.slug}/`}
+              className="rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors"
+            >
+              <span className="block font-display text-xl text-ink leading-snug">{GUIDE_SHORT[g.slug] ?? g.title}</span>
+              <span className="block text-sm text-ink-2 mt-2 leading-relaxed">{g.summary}</span>
+            </a>
+          ))}
+        </div>
+        <h3 className="font-display text-2xl text-ink mt-10">Budget picks</h3>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {ROUNDUPS.map((r) => (
+            <a
+              key={r.slug}
+              href={`/picks/${r.slug}/`}
+              className="px-4 py-2 rounded-full border border-line bg-surface text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
+            >
+              {r.title}
+            </a>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
+
+const GUIDE_SHORT: Record<string, string> = {
+  "rug-size": "What size rug?",
+  "curtain-size": "How to hang curtains",
+  "hang-art": "How high to hang art",
+  lighting: "Light fixture size",
+};

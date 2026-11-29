@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalcCard, NumberField, Result, Tabs } from "./CalcBits";
+import { CalcCard, NumberField, Presets, Result, Tabs } from "./CalcBits";
 import { useUnits } from "./units";
 
 type Mode = "dining" | "room" | "island";
@@ -13,7 +13,7 @@ export function LightCalculator() {
   const [ceiling, setCeiling] = useState(8);
   const [roomL, setRoomL] = useState(12);
   const [roomW, setRoomW] = useState(12);
-  const [island, setIsland] = useState(84);
+  const [island, setIsland] = useState(72);
 
   // 30-36 in above the table or counter on an 8 ft ceiling, plus 3 in for every extra foot
   const extra = Math.max(0, ceiling - 8) * 3;
@@ -51,6 +51,39 @@ export function LightCalculator() {
   return (
     <CalcCard title="Light fixture size calculator" units={u}>
       <Tabs tabs={[["dining", "Over a dining table"], ["island", "Kitchen island pendants"], ["room", "Ceiling light for a room"]]} value={mode} onChange={setMode} label="Fixture type" />
+      {mode === "dining" && (
+        <Presets
+          title="Common dining tables"
+          items={([["4 seats", 36], ["6 seats", 40], ["8 seats", 42]] as const).map(([label, w]) => ({
+            label, detail: `${u.len(w)} wide`, active: tableW === w, apply: () => setTableW(w),
+          }))}
+        />
+      )}
+      {mode === "island" && (
+        <Presets
+          title="Common kitchen islands"
+          items={([["Small island", 48], ["Standard island", 72], ["Large island", 96], ["Extra long", 120]] as const).map(([label, l]) => ({
+            label, detail: `${u.len(l)} long`, active: island === l, apply: () => setIsland(l),
+          }))}
+        />
+      )}
+      {mode === "room" && (
+        <Presets
+          title="Common US rooms"
+          items={([["Bedroom", 12, 12], ["Primary bedroom", 14, 16], ["Kitchen", 10, 12], ["Living room", 12, 18]] as const).map(([label, w, l]) => ({
+            label, detail: u.dims(w, l), active: roomW === w && roomL === l, apply: () => { setRoomW(w); setRoomL(l); },
+          }))}
+        />
+      )}
+      <Presets
+        title="Ceiling height"
+        items={([8, 9, 10] as const).map((c) => ({
+          label: u.metric ? `${(c * 0.3048).toFixed(1)} m` : `${c} ft`,
+          detail: c === 8 ? "Most US homes" : c === 9 ? "Newer homes" : "Tall ceilings",
+          active: ceiling === c,
+          apply: () => setCeiling(c),
+        }))}
+      />
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         {mode === "dining" && <NumberField label="Table width" kind="in" units={u} value={tableW} onChange={setTableW} min={24} max={72} />}
         {mode === "island" && <NumberField label="Island length" kind="in" units={u} value={island} onChange={setIsland} min={30} max={200} />}

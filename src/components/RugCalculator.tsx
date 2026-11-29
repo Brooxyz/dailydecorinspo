@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalcCard, NumberField, Tabs, calcField } from "./CalcBits";
+import { CalcCard, NumberField, Presets, Tabs, calcField } from "./CalcBits";
 import { useUnits, type Units } from "./units";
 
 type Space = "living" | "bedroom" | "dining" | "hallway";
@@ -61,14 +61,14 @@ function hallway(u: Units, lenFt: number, widIn: number) {
 export function RugCalculator() {
   const u = useUnits();
   const [space, setSpace] = useState<Space>("living");
-  const [roomL, setRoomL] = useState(14);
+  const [roomL, setRoomL] = useState(18);
   const [roomW, setRoomW] = useState(12);
   const [bed, setBed] = useState("Queen");
   const [shape, setShape] = useState<"rect" | "round">("rect");
   const [tableL, setTableL] = useState(72);
   const [tableW, setTableW] = useState(40);
   const [hallL, setHallL] = useState(10);
-  const [hallW, setHallW] = useState(42);
+  const [hallW, setHallW] = useState(36);
 
   let result: { main: string; note: string };
   if (space === "living") result = living(u, roomL, roomW);
@@ -83,6 +83,33 @@ export function RugCalculator() {
     <CalcCard title="Rug size calculator" units={u}>
       <Tabs tabs={[["living", "Living room"], ["bedroom", "Bedroom"], ["dining", "Dining"], ["hallway", "Hall / entry"]]} value={space} onChange={setSpace} label="Choose a space" />
 
+      {space === "living" && (
+        <Presets
+          title="Common US living rooms"
+          items={([["Small apartment", 11, 13], ["Average", 12, 18], ["Large / open plan", 16, 20]] as const).map(([label, w, l]) => ({
+            label, detail: u.dims(w, l), active: roomW === w && roomL === l, apply: () => { setRoomW(w); setRoomL(l); },
+          }))}
+        />
+      )}
+      {space === "dining" && (
+        <Presets
+          title="Common dining tables"
+          items={([["4 seats, round", "round", 48, 48], ["4 seats", "rect", 48, 36], ["6 seats", "rect", 72, 40], ["8 seats", "rect", 96, 42]] as const).map(([label, sh, l, w]) => ({
+            label, detail: sh === "round" ? `${u.len(l)} round` : `${u.len(l)} x ${u.len(w)}`,
+            active: shape === sh && tableL === l && (sh === "round" || tableW === w),
+            apply: () => { setShape(sh); setTableL(l); setTableW(w); },
+          }))}
+        />
+      )}
+      {space === "hallway" && (
+        <Presets
+          title="Common US halls and entries"
+          items={([["Standard hall", 10, 36], ["Long hall", 16, 42], ["Wide entry", 8, 60]] as const).map(([label, l, w]) => ({
+            label, detail: `${u.len(w)} wide, ${u.ft(l)} long`, active: hallL === l && hallW === w, apply: () => { setHallL(l); setHallW(w); },
+          }))}
+        />
+      )}
+
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {space === "living" && (
           <>
@@ -91,14 +118,25 @@ export function RugCalculator() {
           </>
         )}
         {space === "bedroom" && (
-          <label className="block text-sm text-ink-2 sm:col-span-2">
-            Bed size
-            <select value={bed} onChange={(e) => setBed(e.target.value)} className={`${calcField} mt-1`}>
-              {Object.keys(BED).map((b) => (
-                <option key={b}>{b}</option>
+          <div className="sm:col-span-2">
+            <p className="text-sm text-muted">Bed size</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {Object.entries(BED).map(([b, v]) => (
+                <button
+                  key={b}
+                  type="button"
+                  aria-pressed={bed === b}
+                  onClick={() => setBed(b)}
+                  className={`text-left rounded-xl border px-3 py-2 text-sm transition-colors ${
+                    bed === b ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:border-muted hover:text-ink"
+                  }`}
+                >
+                  <span className="block font-semibold">{b}</span>
+                  <span className="block text-xs text-muted">{u.len(v.width)} wide</span>
+                </button>
               ))}
-            </select>
-          </label>
+            </div>
+          </div>
         )}
         {space === "dining" && (
           <>

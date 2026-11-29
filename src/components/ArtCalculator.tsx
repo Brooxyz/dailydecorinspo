@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalcCard, NumberField, Result, Tabs } from "./CalcBits";
+import { CalcCard, NumberField, Presets, Result, Tabs } from "./CalcBits";
 import { useUnits } from "./units";
 
 type Mode = "wall" | "furniture";
@@ -39,6 +39,21 @@ export function ArtCalculator() {
   return (
     <CalcCard title="Where to put the nail" units={u}>
       <Tabs tabs={[["wall", "Open wall"], ["furniture", "Above a sofa, bed or console"]]} value={mode} onChange={setMode} label="Where the art goes" />
+      {mode === "wall" ? (
+        <Presets
+          title="Common frame sizes"
+          items={([["Small print", "11 x 14", 14], ["Medium print", "18 x 24", 24], ["Large print", "24 x 36", 36], ["Oversized", "30 x 40", 40]] as const).map(([label, size, h]) => ({
+            label, detail: u.metric ? `${size} in, ${u.len(h)} tall` : `${size} in`, active: artH === h, apply: () => setArtH(h),
+          }))}
+        />
+      ) : (
+        <Presets
+          title="Common US furniture"
+          items={([["Sofa", 84, 34], ["Loveseat", 60, 34], ["Queen bed", 60, 48], ["King bed", 76, 48], ["Console or dresser", 48, 32]] as const).map(([label, w, top]) => ({
+            label, detail: `${u.len(w)} wide, ${u.len(top)} tall`, active: furnW === w && furnTop === top, apply: () => { setFurnW(w); setFurnTop(top); },
+          }))}
+        />
+      )}
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <NumberField label="Art height" kind="in" units={u} value={artH} onChange={setArtH} min={4} max={120} />
         <NumberField label="Top of frame to taut wire or hook" kind="in" units={u} value={drop} onChange={setDrop} min={0} max={30} step={0.25} />

@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
-import { CalcCard, NumberField, Result } from "./CalcBits";
+import { CalcCard, NumberField, Presets, Result } from "./CalcBits";
 import { useUnits } from "./units";
 
 const LENGTHS = [63, 84, 90, 95, 96, 102, 108, 120]; // common US panel lengths (in)
@@ -11,7 +11,7 @@ const PANEL_WIDTH = 52; // a typical single panel is 50-54 in wide
 export function CurtainCalculator() {
   const u = useUnits();
   const [winW, setWinW] = useState(48);
-  const [winTop, setWinTop] = useState(84);
+  const [winTop, setWinTop] = useState(80);
   const [ceiling, setCeiling] = useState(96);
 
   // Wide: rod 10 in past the frame on each side, so open panels sit on the wall, not the glass
@@ -29,6 +29,24 @@ export function CurtainCalculator() {
   // Amazon US sells panels in inches: in metric mode show the inch size too
   const panelLen = (i: number) => (u.metric ? `${u.len(i)} (${i}")` : u.len(i));
 
+  // Typical US windows: top of the frame at 80" (standard door/window head height), 8 or 9 ft ceilings
+  const presets = (
+    <Presets
+      title="Common US windows"
+      items={([
+        ["Single window", 36, 80, 96, "8 ft ceiling"],
+        ["Wide window", 48, 80, 96, "8 ft ceiling"],
+        ["Sliding glass door", 72, 80, 96, "8 ft ceiling"],
+        ["Picture window", 72, 84, 108, "9 ft ceiling"],
+      ] as const).map(([label, w, top, c, ceil]) => ({
+        label,
+        detail: `${u.len(w)} wide, ${u.metric ? `${(c * 0.0254).toFixed(1)} m ceiling` : ceil}`,
+        active: winW === w && winTop === top && ceiling === c,
+        apply: () => { setWinW(w); setWinTop(top); setCeiling(c); },
+      }))}
+    />
+  );
+
   const inputs = (
     <div className="mt-5 grid gap-4 sm:grid-cols-3">
       <NumberField label="Window width, frame to frame" kind="in" units={u} value={winW} onChange={setWinW} min={12} max={200} />
@@ -40,6 +58,7 @@ export function CurtainCalculator() {
   if (winTop + 4 > ceiling) {
     return (
       <CalcCard title="Curtain size calculator" units={u}>
+        {presets}
         {inputs}
         <Result rows={[["Check the numbers", "—"]]} note="The top of the window is too close to the ceiling. Use a ceiling-mounted track instead of a rod." />
       </CalcCard>
@@ -62,6 +81,7 @@ export function CurtainCalculator() {
 
   return (
     <CalcCard title="Curtain size calculator" units={u}>
+      {presets}
       {inputs}
       <Result
         rows={rows}

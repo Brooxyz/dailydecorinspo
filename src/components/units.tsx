@@ -28,6 +28,8 @@ export type Units = {
   ft: (feet: number) => string;
   /** a rug or panel size in feet; metric shows cm with the US size after it, since Amazon US lists feet */
   size: (a: number, b: number) => string;
+  /** a room footprint in feet: 12' x 18' or 3.7 x 5.5 m */
+  dims: (a: number, b: number) => string;
   /** unit labels for inputs */
   inLabel: string;
   ftLabel: string;
@@ -57,6 +59,7 @@ export function useUnits(): Units {
     ft: (f) => (metric ? `${(f * 0.3048).toFixed(1)} m` : fmtFt(f)),
     size: (a, b) =>
       metric ? `${Math.round(a * 30.48)} x ${Math.round(b * 30.48)} cm (${fmtFt(a)} x ${fmtFt(b)})` : `${fmtFt(a)} x ${fmtFt(b)}`,
+    dims: (a, b) => (metric ? `${(a * 0.3048).toFixed(1)} x ${(b * 0.3048).toFixed(1)} m` : `${a}' x ${b}'`),
     inLabel: metric ? "cm" : "in",
     ftLabel: metric ? "m" : "ft",
   };

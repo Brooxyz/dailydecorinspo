@@ -106,12 +106,22 @@ function Header() {
           <a href="/#shop-by-piece" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             Shop by piece
           </a>
+          <a href="/guides/" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+            Size guides
+          </a>
           <a href="/#newsletter" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             New rooms by email
           </a>
         </nav>
 
         <div className="ml-auto flex items-center gap-3 sm:gap-5">
+          <a href="/guides/" className="lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Size guides and calculators" title="Size guides">
+            {/* ruler */}
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 17L17 3l4 4L7 21z" />
+              <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+            </svg>
+          </a>
           <a href="/#newsletter" className="lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
