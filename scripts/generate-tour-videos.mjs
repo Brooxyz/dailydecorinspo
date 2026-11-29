@@ -1,0 +1,210 @@
+// Product tour videos: the camera starts on the whole room, glides to each product in turn while a card shows
+// its white packshot, name, price and rating, then pulls back to an end card with the total.
+// Real room photo only (no AI video), so every product on screen is the exact one we link.
+//
+// Two formats, same tour:
+//   pin    1000x1500 (2:3)  public/videos/tours/room-NN.mp4 (+ -cover.jpg). Pinterest video pins open the room
+//                           page when tapped, so the end card says "Tap the pin to shop every item".
+//   social 1080x1920 (9:16) social/tours/room-NN.mp4 (gitignored). TikTok / Reels / Shorts links are not
+//                           clickable, so the end card points to the pinned comment (which holds the room link) plus the #ad / AI-photo note.
+//                           The 2:3 photo fills the width over a blurred copy, so nothing is cropped, and all
+//                           text stays inside the apps' UI safe zone.
+//
+// usage: node scripts/generate-tour-videos.mjs [roomNumber ...] [--format pin|social|both] [--force]
+//   default: every room, both formats; existing files are skipped unless --force
+import fs from 'fs';
+import path from 'path';
+import sharp from 'sharp';
+import { spawn } from 'child_process';
+import { fileURLToPath } from 'url';
+import ffmpegPath from 'ffmpeg-static';
+import { text, wrap } from './pin-text.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
+const C = { linen: '#faf6f0', ink: '#2b1d14', ink2: '#5e4636', muted: '#8a7261', walnut: '#7a4a2b', amber: '#e2aa6c', night: '#1d1612' };
+
+const FORMATS = {
+  pin: {
+    W: 1000, H: 1500, safe: { x0: 40, x1: 960, y0: 50, y1: 1460 }, crf: 24,
+    dir: path.join(ROOT, 'public', 'videos', 'tours'),
+    cta: 'Tap the pin to shop every item', note: '',
+  },
+  social: {
+    W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
+    dir: path.join(ROOT, 'social', 'tours'),
+    cta: 'Every link in the pinned comment', note: '#ad  ·  Room photo is AI-generated; the products are real',
+  },
+};
+
+const args = process.argv.slice(2);
+const fmtIdx = args.indexOf('--format');
+const fmtArg = fmtIdx >= 0 ? args[fmtIdx + 1] : 'both';
+const formats = fmtArg === 'both' ? ['pin', 'social'] : [fmtArg];
+const wanted = args.filter((a, i) => /^\d+$/.test(a) && args[i - 1] !== '--format').map(Number);
+const FORCE = args.includes('--force');
+
+const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
+const fade = (t, start, len) => ease((t - start) / len);
+
+const TITLE = 1.8, MOVE = 0.55, HOLD = 1.15, OUTRO = 0.7, END = 2.4, ZOOM = 1.75, CARD_H = 250;
+
+function starPath(cx, cy, r) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
+    pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`);
+  }
+  return `<polygon points="${pts.join(' ')}" fill="${C.amber}"/>`;
+}
+
+async function renderRoom(room, num, fmt) {
+  const { W, H, safe, crf, dir, cta, note } = FORMATS[fmt];
+  const nn = String(num).padStart(2, '0');
+  const full = path.join(ROOT, '..', 'gemini-images', `room-${nn}`, 'hero', `r${nn}-hero.jpg`);
+  const src = fs.existsSync(full) ? full : path.join(ROOT, 'public', room.roomImage);
+
+  // stage = what the camera looks at, W x H at S scale. The photo fills the width (2:3); for taller formats
+  // the space above and below is a blurred, darkened copy of the same photo.
+  const SW = W * S, SH = H * S, pw = W, ph = Math.round(W * 1.5), oy = Math.round((H - ph) / 2);
+  const photo = await sharp(src).resize(pw * S, ph * S, { fit: 'cover' }).toBuffer();
+  let base;
+  if (oy <= 0) base = await sharp(photo).resize(SW, SH, { fit: 'cover' }).toBuffer();
+  else {
+    const bg = await sharp(src).resize(SW, SH, { fit: 'cover' }).blur(40).modulate({ brightness: 0.8 }).toBuffer();
+    base = await sharp(bg).composite([{ input: photo, left: 0, top: oy * S }]).toBuffer();
+  }
+
+  // tour order: three bands (top of the photo, the middle surface, the floor), left to right inside a band,
+  // so the camera sweeps instead of zigzagging
+  const band = (y) => (y < 38 ? 0 : y < 60 ? 1 : 2);
+  const prods = room.products.filter((p) => p.hotspot)
+    .map((p) => ({ ...p, px: (p.hotspot.x / 100) * pw, py: oy + (p.hotspot.y / 100) * ph }))
+    .sort((a, b) => band(a.hotspot.y) - band(b.hotspot.y) || a.px - b.px);
+  const packs = await Promise.all(prods.map(async (p) =>
+    'data:image/jpeg;base64,' + (await sharp(path.join(ROOT, 'public', p.image)).resize(190, 190, { fit: 'contain', background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer()).toString('base64')));
+
+  // layout from the safe zone
+  const cardX = safe.x0, cardW = safe.x1 - safe.x0, cardY = safe.y1 - CARD_H;
+  const CX = (safe.x0 + safe.x1) / 2;
+  const tx = CX, ty = (safe.y0 + cardY) / 2 - 40; // where the product sits on screen while its card is up
+
+  const clampCam = ({ x, y, z }) => {
+    const cw = W / z, ch = H / z;
+    return { x: Math.min(W - cw / 2, Math.max(cw / 2, x)), y: Math.min(H - ch / 2, Math.max(ch / 2, y)), z };
+  };
+  const wide = { x: W / 2, y: H / 2, z: 1 };
+  const stops = prods.map((p) => clampCam({ x: p.px + (W / 2 - tx) / ZOOM, y: p.py + (H / 2 - ty) / ZOOM, z: ZOOM }));
+  const keys = [{ t: 0, cam: wide }, { t: TITLE, cam: clampCam({ x: W / 2, y: H / 2, z: 1.06 }) }];
+  let t = TITLE;
+  stops.forEach((cam) => { keys.push({ t: t + MOVE, cam }); keys.push({ t: t + MOVE + HOLD, cam }); t += MOVE + HOLD; });
+  keys.push({ t: t + OUTRO, cam: wide });
+  const endStart = t + OUTRO * 0.6;
+  const DUR = t + OUTRO + END;
+
+  const camAt = (tt) => {
+    for (let i = 1; i < keys.length; i++) {
+      const a = keys[i - 1], b = keys[i];
+      if (tt <= b.t) {
+        const k = smooth((tt - a.t) / (b.t - a.t || 1));
+        // interpolate zoom in log space so speed feels even
+        const z = Math.exp(Math.log(a.cam.z) + (Math.log(b.cam.z) - Math.log(a.cam.z)) * k);
+        return { x: a.cam.x + (b.cam.x - a.cam.x) * k, y: a.cam.y + (b.cam.y - a.cam.y) * k, z };
+      }
+    }
+    return keys[keys.length - 1].cam;
+  };
+
+  const titleLines = wrap(room.title, { font: 'display', size: 56, maxWidth: cardW - 80, maxLines: 2 });
+  const isEtsy = room.products.some((p) => p.store === 'etsy');
+
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `room-${nn}.mp4`);
+  const ff = spawn(ffmpegPath, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file]);
+  const done = new Promise((res, rej) => { ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))); });
+  const write = (buf) => new Promise((res) => (ff.stdin.write(buf) ? res() : ff.stdin.once('drain', res)));
+
+  const total = Math.round(FPS * DUR);
+  let cover = null;
+  for (let f = 0; f < total; f++) {
+    const tt = f / FPS;
+    const cam = camAt(tt);
+    const cw = W / cam.z, ch = H / cam.z;
+    const left = cam.x - cw / 2, top = cam.y - ch / 2;
+    const toScreen = (x, y) => [(x - left) * cam.z, (y - top) * cam.z];
+
+    // product card: visible from late in its move until the next move begins
+    let cards = '';
+    prods.forEach((p, i) => {
+      const arrive = TITLE + i * (MOVE + HOLD) + MOVE;
+      const a = fade(tt, arrive - 0.25, 0.3) * (1 - fade(tt, arrive + HOLD - 0.05, 0.22));
+      if (a <= 0.001) return;
+      const [sx, sy] = toScreen(p.px, p.py);
+      const pulse = 1 + 0.18 * Math.sin(Math.min(1, (tt - arrive + 0.25) / 0.6) * Math.PI);
+      const lines = wrap(p.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), { font: 'sansBold', size: 34, maxWidth: cardW - 300, maxLines: 2 });
+      const y0 = cardY + (1 - a) * 50, tx0 = cardX + 260;
+      const py0 = y0 + 90 + lines.length * 42 + 20;
+      cards += `<g opacity="${a.toFixed(3)}">
+        <circle cx="${sx}" cy="${sy}" r="${(34 * pulse).toFixed(1)}" fill="#ffffff" fill-opacity="0.45"/>
+        <circle cx="${sx}" cy="${sy}" r="26" fill="${C.walnut}" stroke="#ffffff" stroke-width="4"/>
+        ${text(String(p.number), { font: 'sansBold', size: 26, x: sx, y: sy + 9, anchor: 'middle', fill: '#ffffff' })}
+        <rect x="${cardX}" y="${y0}" width="${cardW}" height="${CARD_H}" rx="30" fill="${C.linen}" fill-opacity="0.98"/>
+        <rect x="${cardX + 30}" y="${y0 + 28}" width="194" height="194" rx="18" fill="#ffffff"/>
+        <image href="${packs[i]}" x="${cardX + 32}" y="${y0 + 30}" width="190" height="190"/>
+        ${lines.map((l, k) => text(l, { font: 'sansBold', size: 34, x: tx0, y: y0 + 80 + k * 42, fill: C.ink })).join('')}
+        ${text(p.priceRange, { font: 'display', size: 40, x: tx0, y: py0, fill: C.walnut })}
+        ${p.rating ? starPath(tx0 + 200, py0 - 8, 15) + text(String(p.rating), { font: 'sansBold', size: 28, x: tx0 + 224, y: py0 + 2, fill: C.ink2 }) : ''}
+      </g>`;
+    });
+
+    const titleA = 1 - fade(tt, TITLE - 0.35, 0.35);
+    const endA = fade(tt, endStart, 0.5);
+    const tH = 70 + titleLines.length * 62, tY = safe.y0 + 10;
+    const e = safe.y1 - (note ? 40 : 0); // end card baseline
+    const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.night}" stop-opacity="0"/><stop offset="0.35" stop-color="${C.night}" stop-opacity="0.78"/><stop offset="1" stop-color="${C.night}" stop-opacity="0.92"/></linearGradient></defs>
+      ${cards}
+      <g opacity="${titleA.toFixed(3)}">
+        <rect x="${cardX + 20}" y="${tY}" width="${cardW - 40}" height="${tH}" rx="26" fill="${C.linen}" fill-opacity="0.97"/>
+        ${text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
+        ${titleLines.map((l, i) => text(l, { font: 'display', size: 56, x: cardX + 56, y: tY + 116 + i * 62, fill: C.ink })).join('')}
+      </g>
+      <g opacity="${endA.toFixed(3)}">
+        <rect x="0" y="${e - 520}" width="${W}" height="${H - e + 520}" fill="url(#g)"/>
+        ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: 'sans', size: 30, x: CX, y: e - 230, anchor: 'middle', fill: C.amber })}
+        ${text(`${room.totalPrice} for the whole look`, { font: 'display', size: 64, x: CX, y: e - 150, anchor: 'middle', fill: '#f6eee3', maxWidth: cardW })}
+        <rect x="${CX - 270}" y="${e - 100}" width="540" height="80" rx="40" fill="${C.linen}"/>
+        ${text(cta, { font: 'sansBold', size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
+        ${note ? text(note, { font: 'sans', size: 22, x: CX, y: e + 28, anchor: 'middle', fill: '#e9dccb', maxWidth: cardW }) : ''}
+      </g>
+    </svg>`;
+
+    const frame = await sharp(base)
+      .extract({ left: Math.round(left * S), top: Math.round(top * S), width: Math.min(SW, Math.round(cw * S)), height: Math.min(SH, Math.round(ch * S)) })
+      .resize(W, H, { kernel: 'lanczos3', fit: 'fill' })
+      .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    await write(frame);
+    if (f === Math.round(FPS * (TITLE + MOVE + HOLD / 2))) cover = frame;
+  }
+  ff.stdin.end();
+  await done;
+  await sharp(cover, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 88 }).toFile(file.replace(/\.mp4$/, '-cover.jpg'));
+  return [path.relative(ROOT, file), DUR.toFixed(1) + ' s', (fs.statSync(file).size / 1e6).toFixed(1) + ' MB'];
+}
+
+const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'rooms.json'), 'utf8')).rooms;
+const list = wanted.length ? wanted : rooms.map((_, i) => i + 1);
+for (const n of list) {
+  const r = rooms[n - 1];
+  if (!r) { console.log(`room ${n} not found`); continue; }
+  for (const fmt of formats) {
+    const target = path.join(FORMATS[fmt].dir, `room-${String(n).padStart(2, '0')}.mp4`);
+    if (!FORCE && fs.existsSync(target)) continue;
+    console.log('tour', fmt, ...(await renderRoom(r, n, fmt)));
+  }
+}

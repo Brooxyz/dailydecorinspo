@@ -84,6 +84,10 @@ def main() -> int:
     if run_step("2c/4 Generate Video Pins", ["node", "scripts/generate-video-pins.mjs"]) != 0:
         return 1
 
+    # Product tour videos for Pinterest (2:3); the 9:16 TikTok/Reels copies are made by hand with --format social
+    if run_step("2d/4 Generate Tour Videos", ["node", "scripts/generate-tour-videos.mjs", "--format", "pin"]) != 0:
+        return 1
+
     if run_step("3/4 Generate Pinterest RSS & CSV", [py, "scripts/generate_pinterest_feeds.py"]) != 0:
         return 1
 
