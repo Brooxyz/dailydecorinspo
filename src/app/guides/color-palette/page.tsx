@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
-import { PaletteChecker } from "@/components/PaletteChecker";
+import { PaletteChecker, type PaletteExample } from "@/components/PaletteChecker";
 import { PaletteStrip, paletteOf, paletteSummary, type PaletteData } from "@/components/RoomPalette";
 import { GuideDisclosure, GuideFaq, GuideList } from "@/components/GuideParts";
 import { hexToLab } from "@/lib/color";
@@ -30,10 +30,18 @@ function trio(p: PaletteData): [string, string, string] {
   return [main, second, accent];
 }
 
-const EXAMPLES = ["13", "02", "04", "03"].map((n) => {
+// Rooms offered as starting points in the checker: a spread of light/dark, warm/cool-accent and muted/rich palettes
+const EXAMPLES: PaletteExample[] = ["13", "02", "04", "03", "15", "14", "05", "22", "18", "21"].map((n) => {
   const r = roomBy(n);
   const p = paletteOf(r.slug)!;
-  return { label: r.title.replace(/ (Corner|Room)$/, ""), detail: paletteSummary(p).split(",").slice(0, 2).join(","), colors: trio(p) };
+  return {
+    slug: r.slug,
+    label: r.title,
+    image: r.roomImage,
+    summary: paletteSummary(p),
+    colors: trio(p),
+    swatches: [...p.colors, ...(p.accent ? [p.accent] : [])].map(({ hex, share, name }) => ({ hex, share, name })),
+  };
 });
 
 const COMPARE: { title: string; a: string; b: string; text: string }[] = [
@@ -136,6 +144,10 @@ export default function ColorPaletteGuide() {
         our own rooms measure up.
       </p>
 
+      <div className="mt-8">
+        <PaletteChecker examples={EXAMPLES} />
+      </div>
+
       <h2 className="font-display text-3xl text-ink mt-10">The short version</h2>
       <ol className="mt-3 space-y-2 text-ink-2 leading-relaxed list-decimal pl-5">
         <li>Keep hues related: neighbors on the color wheel, or neutrals that share an undertone.</li>
@@ -144,10 +156,6 @@ export default function ColorPaletteGuide() {
         <li>Split it roughly 60-30-10: main color, secondary color, accent.</li>
         <li>Check paint and fabric under your own bulbs: 2700K warm light shifts every color.</li>
       </ol>
-
-      <div className="mt-8">
-        <PaletteChecker examples={EXAMPLES} />
-      </div>
 
       <h2 className="font-display text-3xl text-ink mt-12">What the research says</h2>
       <div className="mt-4 space-y-5 text-ink-2 leading-relaxed">
