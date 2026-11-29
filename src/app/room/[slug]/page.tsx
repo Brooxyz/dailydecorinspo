@@ -6,6 +6,7 @@ import { ProductCard, type Product } from "@/components/ProductCard";
 import { notFound } from "next/navigation";
 import { categoryLabel } from "@/lib/categories";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
+import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -55,6 +56,7 @@ export default async function RoomPage({
   const room = roomsData.rooms.find((r) => r.slug === slug);
   if (!room) notFound();
   const hasEtsy = (room.products as Product[]).some((p) => p.store === "etsy");
+  const palette = paletteOf(room.slug);
   // Link the how-to guides that match what is in this room
   const has = (re: RegExp, not?: RegExp) => room.products.some((p) => re.test(p.name) && !(not && not.test(p.name)));
   const roomGuides = [
@@ -167,6 +169,21 @@ export default async function RoomPage({
               we picked it. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
+
+            {palette && (
+              <div className="rounded-2xl border border-line bg-surface p-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-sm font-semibold text-ink">This room&apos;s color palette</p>
+                  <a href="/guides/color-palette/" className="text-xs text-ink-2 underline underline-offset-2 hover:text-ink">
+                    Why it works
+                  </a>
+                </div>
+                <div className="mt-3">
+                  <PaletteStrip p={palette} />
+                </div>
+                <p className="text-xs text-muted mt-2">{paletteSummary(palette)}</p>
+              </div>
+            )}
 
             {roomGuides.length > 0 && (
               <div className="rounded-2xl border border-line bg-surface divide-y divide-line">

@@ -24,6 +24,13 @@ export const GUIDES: Guide[] = [
     updated: "2026-11-29",
   },
   {
+    slug: "color-palette",
+    title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker",
+    summary:
+      "Why some palettes look calm and finished: related hues, light-to-dark contrast, muted color and 60-30-10, measured on every one of our rooms.",
+    updated: "2026-11-29",
+  },
+  {
     slug: "lighting",
     title: "Light Fixture Size & Height Guide: Chandeliers, Pendants & Bulb Colors",
     summary:

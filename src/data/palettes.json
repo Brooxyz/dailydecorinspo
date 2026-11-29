@@ -1,0 +1,1949 @@
+{
+ "cozy-minimalist-bedroom-01": {
+  "colors": [
+   {
+    "lab": [
+     78.8,
+     2.0,
+     4.7
+    ],
+    "hex": "#cbc2ba",
+    "share": 18,
+    "L": 79,
+    "C": 5,
+    "h": 67,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     50.7,
+     4.7,
+     9.0
+    ],
+    "hex": "#87766a",
+    "share": 17,
+    "L": 51,
+    "C": 10,
+    "h": 62,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     65.1,
+     3.1,
+     6.6
+    ],
+    "hex": "#a99c92",
+    "share": 17,
+    "L": 65,
+    "C": 7,
+    "h": 65,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     93.3,
+     0.0,
+     3.7
+    ],
+    "hex": "#efebe5",
+    "share": 13,
+    "L": 93,
+    "C": 4,
+    "h": 90,
+    "name": "white"
+   },
+   {
+    "lab": [
+     33.3,
+     6.6,
+     12.2
+    ],
+    "hex": "#5f4a3b",
+    "share": 13,
+    "L": 33,
+    "C": 14,
+    "h": 62,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#e2e6ce",
+   "share": 1,
+   "L": 90,
+   "C": 13,
+   "h": 116,
+   "name": "sage"
+  },
+  "top3": [
+   18,
+   17,
+   17
+  ],
+  "lightnessRange": 60,
+  "avgChroma": 10.9,
+  "neutralShare": 66,
+  "warmShare": 33,
+  "coolShare": 0,
+  "hueSpread": 54,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "moody-earth-tone-bedroom-02": {
+  "colors": [
+   {
+    "lab": [
+     57.5,
+     0.4,
+     3.8
+    ],
+    "hex": "#8e8a84",
+    "share": 21,
+    "L": 58,
+    "C": 4,
+    "h": 84,
+    "name": "grey"
+   },
+   {
+    "lab": [
+     44.1,
+     0.4,
+     4.8
+    ],
+    "hex": "#6c6860",
+    "share": 18,
+    "L": 44,
+    "C": 5,
+    "h": 85,
+    "name": "dark brown"
+   },
+   {
+    "lab": [
+     73.7,
+     -0.1,
+     2.6
+    ],
+    "hex": "#b7b5b0",
+    "share": 15,
+    "L": 74,
+    "C": 3,
+    "h": 91,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     9.3,
+     1.6,
+     4.6
+    ],
+    "hex": "#1f1914",
+    "share": 15,
+    "L": 9,
+    "C": 5,
+    "h": 71,
+    "name": "black"
+   },
+   {
+    "lab": [
+     25.6,
+     1.4,
+     4.7
+    ],
+    "hex": "#423c36",
+    "share": 13,
+    "L": 26,
+    "C": 5,
+    "h": 73,
+    "name": "dark brown"
+   }
+  ],
+  "accent": {
+   "hex": "#3e4655",
+   "share": 4,
+   "L": 30,
+   "C": 10,
+   "h": 273,
+   "name": "navy"
+  },
+  "top3": [
+   21,
+   18,
+   15
+  ],
+  "lightnessRange": 65,
+  "avgChroma": 5.2,
+  "neutralShare": 96,
+  "warmShare": 2,
+  "coolShare": 2,
+  "hueSpread": 0,
+  "scheme": "neutral",
+  "temperature": "balanced",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "cozy-boucle-reading-nook-03": {
+  "colors": [
+   {
+    "lab": [
+     72.8,
+     4.1,
+     18.8
+    ],
+    "hex": "#c7af91",
+    "share": 38,
+    "L": 73,
+    "C": 19,
+    "h": 78,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     51.1,
+     9.1,
+     25.7
+    ],
+    "hex": "#97734e",
+    "share": 34,
+    "L": 51,
+    "C": 27,
+    "h": 71,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     26.8,
+     12.9,
+     22.5
+    ],
+    "hex": "#5a371d",
+    "share": 10,
+    "L": 27,
+    "C": 26,
+    "h": 60,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     91.0,
+     1.3,
+     12.0
+    ],
+    "hex": "#f2e4cf",
+    "share": 9,
+    "L": 91,
+    "C": 12,
+    "h": 84,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     8.0,
+     6.6,
+     8.3
+    ],
+    "hex": "#241409",
+    "share": 5,
+    "L": 8,
+    "C": 11,
+    "h": 51,
+    "name": "black"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   38,
+   34,
+   10
+  ],
+  "lightnessRange": 83,
+  "avgChroma": 22.2,
+  "neutralShare": 10,
+  "warmShare": 90,
+  "coolShare": 0,
+  "hueSpread": 24,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "rich",
+  "contrast": "high"
+ },
+ "warm-aesthetic-wfh-desk-setup-04": {
+  "colors": [
+   {
+    "lab": [
+     4.6,
+     -1.2,
+     2.9
+    ],
+    "hex": "#10100a",
+    "share": 27,
+    "L": 5,
+    "C": 3,
+    "h": 112,
+    "name": "black"
+   },
+   {
+    "lab": [
+     27.4,
+     13.0,
+     23.9
+    ],
+    "hex": "#5c381c",
+    "share": 17,
+    "L": 27,
+    "C": 27,
+    "h": 61,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     39.5,
+     13.0,
+     27.7
+    ],
+    "hex": "#7d5430",
+    "share": 16,
+    "L": 39,
+    "C": 31,
+    "h": 65,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     27.7,
+     -6.3,
+     9.4
+    ],
+    "hex": "#3d4433",
+    "share": 13,
+    "L": 28,
+    "C": 11,
+    "h": 124,
+    "name": "dark brown"
+   },
+   {
+    "lab": [
+     16.2,
+     7.1,
+     14.6
+    ],
+    "hex": "#382414",
+    "share": 12,
+    "L": 16,
+    "C": 16,
+    "h": 64,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#46503f",
+   "share": 8,
+   "L": 33,
+   "C": 12,
+   "h": 131,
+   "name": "sage"
+  },
+  "top3": [
+   27,
+   17,
+   16
+  ],
+  "lightnessRange": 34,
+  "avgChroma": 17.9,
+  "neutralShare": 42,
+  "warmShare": 52,
+  "coolShare": 6,
+  "hueSpread": 70,
+  "scheme": "mixed hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "low"
+ },
+ "cozy-fall-living-room-05": {
+  "colors": [
+   {
+    "lab": [
+     55.9,
+     7.6,
+     22.2
+    ],
+    "hex": "#a08060",
+    "share": 26,
+    "L": 56,
+    "C": 23,
+    "h": 71,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     71.7,
+     4.7,
+     17.6
+    ],
+    "hex": "#c5ac90",
+    "share": 18,
+    "L": 72,
+    "C": 18,
+    "h": 75,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     39.5,
+     7.6,
+     21.5
+    ],
+    "hex": "#74583a",
+    "share": 13,
+    "L": 39,
+    "C": 23,
+    "h": 70,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     88.7,
+     0.9,
+     10.1
+    ],
+    "hex": "#e9ddcc",
+    "share": 12,
+    "L": 89,
+    "C": 10,
+    "h": 85,
+    "name": "white"
+   },
+   {
+    "lab": [
+     14.8,
+     10.9,
+     16.1
+    ],
+    "hex": "#391f0e",
+    "share": 11,
+    "L": 15,
+    "C": 19,
+    "h": 56,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#280706",
+   "share": 1,
+   "L": 6,
+   "C": 17,
+   "h": 22,
+   "name": "terracotta"
+  },
+  "top3": [
+   26,
+   18,
+   13
+  ],
+  "lightnessRange": 74,
+  "avgChroma": 23.6,
+  "neutralShare": 11,
+  "warmShare": 88,
+  "coolShare": 1,
+  "hueSpread": 53,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "rich",
+  "contrast": "high"
+ },
+ "small-bathroom-hacks-spa-06": {
+  "colors": [
+   {
+    "lab": [
+     72.3,
+     1.0,
+     13.4
+    ],
+    "hex": "#bdb099",
+    "share": 52,
+    "L": 72,
+    "C": 13,
+    "h": 86,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     58.1,
+     3.2,
+     18.1
+    ],
+    "hex": "#9d896c",
+    "share": 14,
+    "L": 58,
+    "C": 18,
+    "h": 80,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     47.0,
+     6.5,
+     23.8
+    ],
+    "hex": "#876b48",
+    "share": 11,
+    "L": 47,
+    "C": 25,
+    "h": 75,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     89.7,
+     0.6,
+     8.2
+    ],
+    "hex": "#eae1d2",
+    "share": 10,
+    "L": 90,
+    "C": 8,
+    "h": 86,
+    "name": "white"
+   },
+   {
+    "lab": [
+     34.0,
+     10.1,
+     26.4
+    ],
+    "hex": "#6a4926",
+    "share": 8,
+    "L": 34,
+    "C": 28,
+    "h": 69,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   52,
+   14,
+   11
+  ],
+  "lightnessRange": 56,
+  "avgChroma": 16.8,
+  "neutralShare": 25,
+  "warmShare": 74,
+  "coolShare": 0,
+  "hueSpread": 17,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium"
+ },
+ "calacatta-viola-marble-powder-room-07": {
+  "colors": [
+   {
+    "lab": [
+     44.6,
+     4.2,
+     15.7
+    ],
+    "hex": "#7a6650",
+    "share": 23,
+    "L": 45,
+    "C": 16,
+    "h": 75,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     57.5,
+     2.7,
+     11.1
+    ],
+    "hex": "#978877",
+    "share": 21,
+    "L": 57,
+    "C": 11,
+    "h": 76,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     71.6,
+     0.8,
+     6.7
+    ],
+    "hex": "#b6aea3",
+    "share": 16,
+    "L": 72,
+    "C": 7,
+    "h": 83,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     32.2,
+     6.1,
+     19.0
+    ],
+    "hex": "#5e472e",
+    "share": 15,
+    "L": 32,
+    "C": 20,
+    "h": 72,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     51.8,
+     9.2,
+     26.0
+    ],
+    "hex": "#99754f",
+    "share": 9,
+    "L": 52,
+    "C": 28,
+    "h": 70,
+    "name": "tan"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   23,
+   21,
+   16
+  ],
+  "lightnessRange": 40,
+  "avgChroma": 15.5,
+  "neutralShare": 34,
+  "warmShare": 66,
+  "coolShare": 0,
+  "hueSpread": 5,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium"
+ },
+ "nero-marquina-black-marble-bathroom-08": {
+  "colors": [
+   {
+    "lab": [
+     63.7,
+     2.9,
+     12.1
+    ],
+    "hex": "#a89885",
+    "share": 47,
+    "L": 64,
+    "C": 12,
+    "h": 77,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     84.9,
+     0.1,
+     3.5
+    ],
+    "hex": "#d7d4ce",
+    "share": 26,
+    "L": 85,
+    "C": 3,
+    "h": 88,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     13.3,
+     -0.1,
+     0.9
+    ],
+    "hex": "#232221",
+    "share": 9,
+    "L": 13,
+    "C": 1,
+    "h": null,
+    "name": "black"
+   },
+   {
+    "lab": [
+     42.3,
+     4.0,
+     11.6
+    ],
+    "hex": "#726151",
+    "share": 7,
+    "L": 42,
+    "C": 12,
+    "h": 71,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     30.5,
+     7.6,
+     19.0
+    ],
+    "hex": "#5c432a",
+    "share": 6,
+    "L": 30,
+    "C": 20,
+    "h": 68,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   47,
+   26,
+   9
+  ],
+  "lightnessRange": 72,
+  "avgChroma": 10.5,
+  "neutralShare": 60,
+  "warmShare": 40,
+  "coolShare": 0,
+  "hueSpread": 9,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "warm-farmhouse-entryway-09": {
+  "colors": [
+   {
+    "lab": [
+     85.5,
+     1.0,
+     6.0
+    ],
+    "hex": "#ddd5ca",
+    "share": 58,
+    "L": 86,
+    "C": 6,
+    "h": 80,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     69.2,
+     4.2,
+     12.6
+    ],
+    "hex": "#baa692",
+    "share": 16,
+    "L": 69,
+    "C": 13,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     54.0,
+     2.9,
+     11.0
+    ],
+    "hex": "#8e7f6e",
+    "share": 8,
+    "L": 54,
+    "C": 11,
+    "h": 75,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     36.7,
+     6.8,
+     17.4
+    ],
+    "hex": "#6a523b",
+    "share": 5,
+    "L": 37,
+    "C": 19,
+    "h": 69,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     7.9,
+     2.1,
+     3.9
+    ],
+    "hex": "#1c1612",
+    "share": 4,
+    "L": 8,
+    "C": 4,
+    "h": 61,
+    "name": "black"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   58,
+   16,
+   8
+  ],
+  "lightnessRange": 78,
+  "avgChroma": 9.4,
+  "neutralShare": 72,
+  "warmShare": 26,
+  "coolShare": 1,
+  "hueSpread": 3,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "cozy-sage-coffee-bar-10": {
+  "colors": [
+   {
+    "lab": [
+     86.9,
+     0.3,
+     3.4
+    ],
+    "hex": "#ddd9d3",
+    "share": 32,
+    "L": 87,
+    "C": 3,
+    "h": 86,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     72.7,
+     1.3,
+     9.1
+    ],
+    "hex": "#bcb1a2",
+    "share": 24,
+    "L": 73,
+    "C": 9,
+    "h": 82,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     61.1,
+     3.4,
+     13.2
+    ],
+    "hex": "#a3917c",
+    "share": 17,
+    "L": 61,
+    "C": 14,
+    "h": 76,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     18.5,
+     5.4,
+     10.4
+    ],
+    "hex": "#3a2a1e",
+    "share": 9,
+    "L": 18,
+    "C": 12,
+    "h": 63,
+    "name": "black"
+   },
+   {
+    "lab": [
+     41.8,
+     3.3,
+     12.9
+    ],
+    "hex": "#70604e",
+    "share": 7,
+    "L": 42,
+    "C": 13,
+    "h": 76,
+    "name": "olive"
+   }
+  ],
+  "accent": {
+   "hex": "#8aa093",
+   "share": 1,
+   "L": 64,
+   "C": 11,
+   "h": 157,
+   "name": "sage"
+  },
+  "top3": [
+   32,
+   24,
+   17
+  ],
+  "lightnessRange": 69,
+  "avgChroma": 11.7,
+  "neutralShare": 63,
+  "warmShare": 35,
+  "coolShare": 2,
+  "hueSpread": 13,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "boho-kids-reading-nook-11": {
+  "colors": [
+   {
+    "lab": [
+     80.8,
+     2.0,
+     7.3
+    ],
+    "hex": "#d2c7bb",
+    "share": 66,
+    "L": 81,
+    "C": 8,
+    "h": 74,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     68.6,
+     6.1,
+     17.2
+    ],
+    "hex": "#bea389",
+    "share": 11,
+    "L": 69,
+    "C": 18,
+    "h": 70,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     94.7,
+     0.5,
+     0.9
+    ],
+    "hex": "#f2efee",
+    "share": 11,
+    "L": 95,
+    "C": 1,
+    "h": null,
+    "name": "white"
+   },
+   {
+    "lab": [
+     54.8,
+     6.9,
+     16.7
+    ],
+    "hex": "#997e67",
+    "share": 7,
+    "L": 55,
+    "C": 18,
+    "h": 67,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     34.6,
+     6.9,
+     17.1
+    ],
+    "hex": "#654d37",
+    "share": 3,
+    "L": 35,
+    "C": 18,
+    "h": 68,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#9bb4c5",
+   "share": 1,
+   "L": 72,
+   "C": 12,
+   "h": 246,
+   "name": "blue"
+  },
+  "top3": [
+   66,
+   11,
+   11
+  ],
+  "lightnessRange": 60,
+  "avgChroma": 9.7,
+  "neutralShare": 70,
+  "warmShare": 29,
+  "coolShare": 1,
+  "hueSpread": 179,
+  "scheme": "contrasting accent",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "warm-cafe-dining-nook-12": {
+  "colors": [
+   {
+    "lab": [
+     74.1,
+     3.8,
+     15.5
+    ],
+    "hex": "#c9b39a",
+    "share": 48,
+    "L": 74,
+    "C": 16,
+    "h": 76,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     56.1,
+     8.2,
+     22.3
+    ],
+    "hex": "#a18060",
+    "share": 15,
+    "L": 56,
+    "C": 24,
+    "h": 70,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     93.6,
+     1.1,
+     6.0
+    ],
+    "hex": "#f4ebe1",
+    "share": 14,
+    "L": 94,
+    "C": 6,
+    "h": 80,
+    "name": "white"
+   },
+   {
+    "lab": [
+     42.9,
+     11.7,
+     26.0
+    ],
+    "hex": "#845d3b",
+    "share": 11,
+    "L": 43,
+    "C": 29,
+    "h": 66,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     29.9,
+     6.2,
+     17.0
+    ],
+    "hex": "#58422c",
+    "share": 4,
+    "L": 30,
+    "C": 18,
+    "h": 70,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   48,
+   15,
+   14
+  ],
+  "lightnessRange": 64,
+  "avgChroma": 17.8,
+  "neutralShare": 22,
+  "warmShare": 77,
+  "coolShare": 1,
+  "hueSpread": 10,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "high"
+ },
+ "welcoming-neutral-guest-room-13": {
+  "colors": [
+   {
+    "lab": [
+     87.0,
+     1.5,
+     6.8
+    ],
+    "hex": "#e2d8cd",
+    "share": 50,
+    "L": 87,
+    "C": 7,
+    "h": 77,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     70.3,
+     4.6,
+     14.3
+    ],
+    "hex": "#bea892",
+    "share": 19,
+    "L": 70,
+    "C": 15,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     57.1,
+     4.7,
+     13.5
+    ],
+    "hex": "#9a8572",
+    "share": 12,
+    "L": 57,
+    "C": 14,
+    "h": 71,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     10.2,
+     5.0,
+     8.2
+    ],
+    "hex": "#261910",
+    "share": 7,
+    "L": 10,
+    "C": 10,
+    "h": 59,
+    "name": "black"
+   },
+   {
+    "lab": [
+     36.8,
+     5.0,
+     11.4
+    ],
+    "hex": "#655344",
+    "share": 6,
+    "L": 37,
+    "C": 12,
+    "h": 66,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   50,
+   19,
+   12
+  ],
+  "lightnessRange": 77,
+  "avgChroma": 11.5,
+  "neutralShare": 58,
+  "warmShare": 42,
+  "coolShare": 0,
+  "hueSpread": 6,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "sage-woodland-nursery-14": {
+  "colors": [
+   {
+    "lab": [
+     87.5,
+     0.6,
+     5.1
+    ],
+    "hex": "#e1dbd2",
+    "share": 52,
+    "L": 88,
+    "C": 5,
+    "h": 83,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     76.0,
+     2.8,
+     13.9
+    ],
+    "hex": "#cbb9a2",
+    "share": 13,
+    "L": 76,
+    "C": 14,
+    "h": 79,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     67.6,
+     9.7,
+     27.5
+    ],
+    "hex": "#c69d74",
+    "share": 10,
+    "L": 68,
+    "C": 29,
+    "h": 71,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     35.7,
+     0.9,
+     13.6
+    ],
+    "hex": "#5e533e",
+    "share": 7,
+    "L": 36,
+    "C": 14,
+    "h": 86,
+    "name": "olive"
+   },
+   {
+    "lab": [
+     46.1,
+     12.0,
+     26.5
+    ],
+    "hex": "#8d6541",
+    "share": 6,
+    "L": 46,
+    "C": 29,
+    "h": 66,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   52,
+   13,
+   10
+  ],
+  "lightnessRange": 52,
+  "avgChroma": 12.5,
+  "neutralShare": 59,
+  "warmShare": 40,
+  "coolShare": 1,
+  "hueSpread": 20,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium"
+ },
+ "japandi-home-office-corner-15": {
+  "colors": [
+   {
+    "lab": [
+     77.7,
+     2.0,
+     9.0
+    ],
+    "hex": "#cbbeaf",
+    "share": 54,
+    "L": 78,
+    "C": 9,
+    "h": 78,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     62.8,
+     5.8,
+     18.4
+    ],
+    "hex": "#ae9378",
+    "share": 18,
+    "L": 63,
+    "C": 19,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     89.9,
+     0.1,
+     2.6
+    ],
+    "hex": "#e4e2dd",
+    "share": 13,
+    "L": 90,
+    "C": 3,
+    "h": 87,
+    "name": "white"
+   },
+   {
+    "lab": [
+     48.8,
+     8.7,
+     23.4
+    ],
+    "hex": "#8f6e4d",
+    "share": 9,
+    "L": 49,
+    "C": 25,
+    "h": 70,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     31.3,
+     3.0,
+     19.1
+    ],
+    "hex": "#58472c",
+    "share": 3,
+    "L": 31,
+    "C": 19,
+    "h": 81,
+    "name": "olive"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   54,
+   18,
+   13
+  ],
+  "lightnessRange": 59,
+  "avgChroma": 11.9,
+  "neutralShare": 59,
+  "warmShare": 40,
+  "coolShare": 2,
+  "hueSpread": 11,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium"
+ },
+ "minimal-home-workout-corner-16": {
+  "colors": [
+   {
+    "lab": [
+     77.0,
+     3.3,
+     12.8
+    ],
+    "hex": "#cebba7",
+    "share": 54,
+    "L": 77,
+    "C": 13,
+    "h": 75,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     91.4,
+     0.1,
+     3.3
+    ],
+    "hex": "#e9e6e0",
+    "share": 21,
+    "L": 91,
+    "C": 3,
+    "h": 88,
+    "name": "white"
+   },
+   {
+    "lab": [
+     59.4,
+     8.7,
+     24.6
+    ],
+    "hex": "#ac8964",
+    "share": 8,
+    "L": 59,
+    "C": 26,
+    "h": 71,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     39.3,
+     10.2,
+     17.3
+    ],
+    "hex": "#765641",
+    "share": 7,
+    "L": 39,
+    "C": 20,
+    "h": 60,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     11.9,
+     1.4,
+     5.8
+    ],
+    "hex": "#241e18",
+    "share": 6,
+    "L": 12,
+    "C": 6,
+    "h": 77,
+    "name": "black"
+   }
+  ],
+  "accent": {
+   "hex": "#955d7d",
+   "share": 1,
+   "L": 47,
+   "C": 29,
+   "h": 343,
+   "name": "plum"
+  },
+  "top3": [
+   54,
+   21,
+   8
+  ],
+  "lightnessRange": 79,
+  "avgChroma": 13.6,
+  "neutralShare": 54,
+  "warmShare": 43,
+  "coolShare": 4,
+  "hueSpread": 92,
+  "scheme": "mixed hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "soft-pink-makeup-vanity-17": {
+  "colors": [
+   {
+    "lab": [
+     86.5,
+     0.6,
+     4.4
+    ],
+    "hex": "#ddd8d0",
+    "share": 53,
+    "L": 86,
+    "C": 4,
+    "h": 82,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     70.1,
+     3.6,
+     13.0
+    ],
+    "hex": "#bba894",
+    "share": 33,
+    "L": 70,
+    "C": 13,
+    "h": 75,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     57.2,
+     8.9,
+     21.3
+    ],
+    "hex": "#a58365",
+    "share": 9,
+    "L": 57,
+    "C": 23,
+    "h": 67,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     43.8,
+     12.2,
+     24.9
+    ],
+    "hex": "#875f3f",
+    "share": 5,
+    "L": 44,
+    "C": 28,
+    "h": 64,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     44.8,
+     -17.3,
+     36.2
+    ],
+    "hex": "#60712a",
+    "share": 0,
+    "L": 45,
+    "C": 40,
+    "h": 116,
+    "name": "green"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   53,
+   33,
+   9
+  ],
+  "lightnessRange": 42,
+  "avgChroma": 10.6,
+  "neutralShare": 66,
+  "warmShare": 34,
+  "coolShare": 1,
+  "hueSpread": 52,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium"
+ },
+ "cozy-neutral-christmas-corner-18": {
+  "colors": [
+   {
+    "lab": [
+     83.4,
+     0.9,
+     7.3
+    ],
+    "hex": "#d8cfc2",
+    "share": 34,
+    "L": 83,
+    "C": 7,
+    "h": 83,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     73.4,
+     4.9,
+     18.8
+    ],
+    "hex": "#cab092",
+    "share": 33,
+    "L": 73,
+    "C": 19,
+    "h": 75,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     58.9,
+     6.7,
+     22.2
+    ],
+    "hex": "#a78967",
+    "share": 13,
+    "L": 59,
+    "C": 23,
+    "h": 73,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     44.6,
+     6.7,
+     18.8
+    ],
+    "hex": "#7f654b",
+    "share": 7,
+    "L": 45,
+    "C": 20,
+    "h": 70,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     27.6,
+     8.4,
+     18.5
+    ],
+    "hex": "#563c25",
+    "share": 5,
+    "L": 28,
+    "C": 20,
+    "h": 66,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#492621",
+   "share": 1,
+   "L": 20,
+   "C": 19,
+   "h": 34,
+   "name": "terracotta"
+  },
+  "top3": [
+   34,
+   33,
+   13
+  ],
+  "lightnessRange": 55,
+  "avgChroma": 15.9,
+  "neutralShare": 40,
+  "warmShare": 57,
+  "coolShare": 3,
+  "hueSpread": 41,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium"
+ },
+ "festive-gold-home-bar-cart-19": {
+  "colors": [
+   {
+    "lab": [
+     86.2,
+     2.3,
+     5.6
+    ],
+    "hex": "#e1d6cd",
+    "share": 32,
+    "L": 86,
+    "C": 6,
+    "h": 68,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     75.0,
+     4.5,
+     11.5
+    ],
+    "hex": "#cab5a4",
+    "share": 23,
+    "L": 75,
+    "C": 12,
+    "h": 69,
+    "name": "sand"
+   },
+   {
+    "lab": [
+     63.9,
+     12.6,
+     39.0
+    ],
+    "hex": "#c49155",
+    "share": 11,
+    "L": 64,
+    "C": 41,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     59.8,
+     6.6,
+     21.7
+    ],
+    "hex": "#a98b6a",
+    "share": 11,
+    "L": 60,
+    "C": 23,
+    "h": 73,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     49.3,
+     15.2,
+     41.5
+    ],
+    "hex": "#9f6a2d",
+    "share": 10,
+    "L": 49,
+    "C": 44,
+    "h": 70,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#26321b",
+   "share": 1,
+   "L": 19,
+   "C": 16,
+   "h": 128,
+   "name": "sage"
+  },
+  "top3": [
+   32,
+   23,
+   11
+  ],
+  "lightnessRange": 37,
+  "avgChroma": 19.1,
+  "neutralShare": 47,
+  "warmShare": 51,
+  "coolShare": 2,
+  "hueSpread": 59,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium"
+ },
+ "bright-organized-laundry-room-20": {
+  "colors": [
+   {
+    "lab": [
+     81.2,
+     1.1,
+     2.5
+    ],
+    "hex": "#cec9c5",
+    "share": 73,
+    "L": 81,
+    "C": 3,
+    "h": 66,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     64.2,
+     2.5,
+     4.1
+    ],
+    "hex": "#a39a94",
+    "share": 9,
+    "L": 64,
+    "C": 5,
+    "h": 59,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     33.0,
+     3.5,
+     6.3
+    ],
+    "hex": "#574b44",
+    "share": 6,
+    "L": 33,
+    "C": 7,
+    "h": 61,
+    "name": "dark brown"
+   },
+   {
+    "lab": [
+     49.7,
+     3.1,
+     6.3
+    ],
+    "hex": "#80746c",
+    "share": 5,
+    "L": 50,
+    "C": 7,
+    "h": 64,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     57.5,
+     8.5,
+     27.2
+    ],
+    "hex": "#a8845b",
+    "share": 4,
+    "L": 57,
+    "C": 28,
+    "h": 73,
+    "name": "tan"
+   }
+  ],
+  "accent": {
+   "hex": "#9491a4",
+   "share": 1,
+   "L": 61,
+   "C": 11,
+   "h": 298,
+   "name": "blue"
+  },
+  "top3": [
+   73,
+   9,
+   6
+  ],
+  "lightnessRange": 48,
+  "avgChroma": 4.8,
+  "neutralShare": 93,
+  "warmShare": 6,
+  "coolShare": 1,
+  "hueSpread": 0,
+  "scheme": "neutral",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium"
+ },
+ "sage-cozy-dorm-room-21": {
+  "colors": [
+   {
+    "lab": [
+     67.9,
+     2.3,
+     9.8
+    ],
+    "hex": "#b1a494",
+    "share": 56,
+    "L": 68,
+    "C": 10,
+    "h": 77,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     84.6,
+     0.3,
+     2.2
+    ],
+    "hex": "#d6d3cf",
+    "share": 20,
+    "L": 85,
+    "C": 2,
+    "h": 83,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     47.3,
+     0.2,
+     10.1
+    ],
+    "hex": "#77705f",
+    "share": 10,
+    "L": 47,
+    "C": 10,
+    "h": 89,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     27.0,
+     5.0,
+     12.0
+    ],
+    "hex": "#4e3d2e",
+    "share": 4,
+    "L": 27,
+    "C": 13,
+    "h": 67,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     8.6,
+     2.8,
+     4.9
+    ],
+    "hex": "#1f1712",
+    "share": 4,
+    "L": 9,
+    "C": 6,
+    "h": 60,
+    "name": "black"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   56,
+   20,
+   10
+  ],
+  "lightnessRange": 76,
+  "avgChroma": 10.2,
+  "neutralShare": 71,
+  "warmShare": 28,
+  "coolShare": 1,
+  "hueSpread": 0,
+  "scheme": "neutral",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high"
+ },
+ "warm-neutral-kitchen-counter-22": {
+  "colors": [
+   {
+    "lab": [
+     85.5,
+     0.9,
+     4.1
+    ],
+    "hex": "#dbd5ce",
+    "share": 43,
+    "L": 86,
+    "C": 4,
+    "h": 78,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     50.6,
+     10.1,
+     23.8
+    ],
+    "hex": "#967150",
+    "share": 31,
+    "L": 51,
+    "C": 26,
+    "h": 67,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     64.9,
+     2.5,
+     9.6
+    ],
+    "hex": "#a99b8d",
+    "share": 10,
+    "L": 65,
+    "C": 10,
+    "h": 75,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     33.3,
+     9.6,
+     19.9
+    ],
+    "hex": "#66482f",
+    "share": 10,
+    "L": 33,
+    "C": 22,
+    "h": 64,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     69.6,
+     7.6,
+     26.6
+    ],
+    "hex": "#c8a47a",
+    "share": 5,
+    "L": 70,
+    "C": 28,
+    "h": 74,
+    "name": "tan"
+   }
+  ],
+  "accent": {
+   "hex": "#6a705a",
+   "share": 1,
+   "L": 46,
+   "C": 13,
+   "h": 120,
+   "name": "sage"
+  },
+  "top3": [
+   43,
+   31,
+   10
+  ],
+  "lightnessRange": 53,
+  "avgChroma": 14.9,
+  "neutralShare": 50,
+  "warmShare": 49,
+  "coolShare": 1,
+  "hueSpread": 56,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium"
+ }
+}

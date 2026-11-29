@@ -56,7 +56,7 @@ export default function HomePage() {
             </svg>
             <span>
               <span className="block font-semibold text-ink">Not sure what size to buy?</span>
-              <span className="block text-ink-2">Rug, curtain, art and lighting calculators</span>
+              <span className="block text-ink-2">Rug, curtain, art, lighting and color palette guides</span>
             </span>
           </a>
         </div>
@@ -115,7 +115,7 @@ export default function HomePage() {
       <section id="guides" className="max-w-6xl mx-auto px-4 pt-12 pb-8 scroll-mt-20">
         <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Get the size right</h2>
         <p className="mt-2 text-ink-2">Pick your room size or tap a common one; the calculator tells you what to buy.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((g) => (
             <a
               key={g.slug}
@@ -149,4 +149,5 @@ const GUIDE_SHORT: Record<string, string> = {
   "curtain-size": "How to hang curtains",
   "hang-art": "How high to hang art",
   lighting: "Light fixture size",
+  "color-palette": "Pick a color palette",
 };

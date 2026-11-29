@@ -153,6 +153,24 @@ const lightBulbs = (() => {
   }).join('');
 })();
 
+// ─── Color palette ───
+const sw = (x, y, w, h, fill) => rect(x, y, w, h, fill, `rx="10" stroke="${C.line}" stroke-width="2"`);
+const colorSplit =
+  sw(30, 40, 300 * 0.6, 220, '#ece2d2') + sw(30 + 300 * 0.6 + 6, 40, 300 * 0.3 - 6, 220, '#b9977a') + sw(30 + 300 * 0.9 + 6, 40, 300 * 0.1 - 6, 220, '#4a3a30') +
+  label('60%', 30 + 90, 290) + label('30%', 30 + 180 + 45, 290) + label('10%', 30 + 285, 290);
+const colorHues = (() => {
+  const good = ['#efe5d6', '#dcc6a8', '#c39a74', '#a8674a', '#6b4a36'];
+  const busy = ['#e9d36a', '#3f7fbf', '#d0553f', '#5aa05a', '#8a5bb0'];
+  const row = (cols, y) => cols.map((c, i) => sw(30 + i * 62, y, 54, 80, c)).join('');
+  return row(good, 40) + label('Related hues: calm', 180, 148, 'middle', C.sage, 20) +
+    row(busy, 172) + label('Clashing hues: busy', 180, 280, 'middle', C.muted, 20);
+})();
+const colorLight = (() => {
+  const ladder = ['#f6f0e6', '#e3d3bd', '#c4a582', '#8f6a4e', '#4a3a30', '#221a15'];
+  return ladder.map((c, i) => sw(30 + i * 51, 70, 45, 150, c)).join('') +
+    dim(30, 250, 330, 250, '', 0, 0) + label('light', 30, 285, 'start', C.muted, 18) + label('dark', 330, 285, 'end', C.muted, 18);
+})();
+
 // ─── Pins ───
 const PINS = {
   'rug-size': {
@@ -177,6 +195,14 @@ const PINS = {
       ['Open wall', '57-60"', ['From the floor to the', 'center of the art, the', 'height galleries use'], artEye],
       ['Above a sofa or bed', '8" above', ['6-10" gap so they read as', 'one group; art about 2/3', 'of the furniture width'], artSofa],
       ['Gallery wall', '2-3" apart', ['Same gap everywhere;', 'hang the group center', 'at 57-60" too'], artGallery],
+    ],
+  },
+  'color-palette': {
+    kicker: 'Color palette cheat sheet', title: ['Room Colors', 'That Just Work'], footer: 'Check your own palette + every room measured:',
+    panels: [
+      ['The split', '60-30-10', ['Main color on walls and', 'rug, secondary on textiles,', 'a small accent'], colorSplit],
+      ['Hues', 'Keep them close', ['Similar hues are rated', 'most harmonious in color', 'studies; contrast stays small'], colorHues],
+      ['Lightness', 'Light to dark', ['Light walls, mid textiles,', 'a few dark pieces: lightness', 'contrast makes it crisp'], colorLight],
     ],
   },
   lighting: {
