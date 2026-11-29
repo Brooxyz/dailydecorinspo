@@ -74,7 +74,7 @@ async function zoomPin(room, num, out) {
   const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.night}" stop-opacity="0"/><stop offset="0.32" stop-color="${C.night}" stop-opacity="0.62"/><stop offset="1" stop-color="${C.night}" stop-opacity="0.92"/></linearGradient></defs>
     <rect x="0" y="${H - 560}" width="${W}" height="560" fill="url(#g)"/>
-    ${text('Save this idea', { font: 'sans', size: 26, x: 60, y: H - 300, fill: C.amber })}
+    ${text('Tap to shop every piece', { font: 'sansBold', size: 28, x: 60, y: H - 300, fill: C.amber })}
     ${lines.map((l, i) => text(l, { font: 'display', size: 62, x: 58, y: H - 228 + i * 68, fill: '#f6eee3' })).join('')}
     ${text(`${room.products.length} ${kind} finds, ${room.totalPrice} for the whole look`, { font: 'sans', size: 25, x: 60, y: H - 66, fill: '#e2d3c1', maxWidth: 880 })}
   </svg>`;
@@ -125,7 +125,7 @@ async function main() {
     await zoomPin(room, num, path.join(OUT, zf));
     manifest.push({ ...base, id: `r${num}-zoom`, type: 'zoom', image: `/images/pins/extra/${zf}`, link: roomLink('zoom'),
       title: clip(`${room.title} Ideas (Shop the Exact Items)`, 100),
-      description: `${room.subtitle}. Save this ${(cat.label || 'room').toLowerCase()} idea and tap for the exact links to all ${room.products.length} pieces (${room.totalPrice}).\n\n${tags}\n\n${DISCLOSURE}` });
+      description: `Tap to shop all ${room.products.length} pieces in this ${(cat.label || 'room').toLowerCase()}, with prices and the exact Amazon links (${room.totalPrice} for the whole look). ${room.subtitle}.\n\n${tags}\n\n${DISCLOSURE}` });
 
     // Single-product pins are off (2026-11-28): room images get the clicks; set PRODUCT_PINS=1 to make them again
     for (const p of process.env.PRODUCT_PINS ? amazon : []) {

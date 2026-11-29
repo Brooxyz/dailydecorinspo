@@ -39,10 +39,16 @@ export async function generateMetadata({
   return {
     title: `${room.title} — Daily Decor Inspo`,
     description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. Total: ${room.totalPrice}`,
+    // Article metadata: Pinterest uses it for rich pins (site name, bold title and description on the pin)
     openGraph: {
-      title: `${room.title} — Shop the Look`,
-      description: `${room.products.length} curated finds • ${room.totalPrice}`,
-      images: [{ url: room.roomImage }],
+      type: "article",
+      siteName: "Daily Decor Inspo",
+      title: `${room.title}: Shop All ${room.products.length} Pieces`,
+      description: `Every piece in this ${categoryLabel(room.category).toLowerCase()} with its price and the exact link. ${room.totalPrice} for the whole look.`,
+      images: [{ url: room.roomImage, width: 1000, height: 1500, alt: room.title }],
+      publishedTime: `${room.createdAt}T12:00:00Z`,
+      modifiedTime: `${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`,
+      authors: ["Daily Decor Inspo"],
     },
   };
 }
@@ -113,6 +119,17 @@ export default async function RoomPage({
 
             <RoomHotspots products={room.products as Product[]} />
           </div>
+
+          {/* Phones: people arriving from a pin already saw the photo; take them straight to the pieces */}
+          <a
+            href="#shop-items"
+            className="lg:hidden -mt-4 flex items-center justify-center gap-2 rounded-full bg-accent text-accent-ink py-3 text-sm font-semibold"
+          >
+            Shop all {room.products.length} pieces ({room.totalPrice})
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
 
           {/* Room Info */}
           <div className="space-y-6 lg:pt-4">
@@ -218,7 +235,7 @@ export default async function RoomPage({
       </section>
 
       {/* Products Grid */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
+      <section id="shop-items" className="max-w-6xl mx-auto px-4 pb-16 scroll-mt-20">
         <h2 className="font-display text-3xl font-medium text-ink tracking-tight mb-6">Shop every item</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
