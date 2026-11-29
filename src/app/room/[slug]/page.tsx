@@ -5,8 +5,13 @@ import roomsData from "@/data/rooms.json";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { notFound } from "next/navigation";
 import { categoryLabel } from "@/lib/categories";
+import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 
 type Room = (typeof roomsData.rooms)[number];
+
+function formatDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
 
 // Average over rated (Amazon) items only; handmade Etsy items carry no star rating
 function avgRating(products: Product[]): string {
@@ -50,6 +55,8 @@ export default async function RoomPage({
   const room = roomsData.rooms.find((r) => r.slug === slug);
   if (!room) notFound();
   const hasEtsy = (room.products as Product[]).some((p) => p.store === "etsy");
+  // Floor rugs and runners (not bath mats) get a link to the rug size guide
+  const hasRug = room.products.some((p) => /\b(rug|runner)\b/i.test(p.name) && !/bath mat/i.test(p.name));
   // Amazon "Add to Cart" form (documented for Associates): puts every Amazon item of the room
   // into the shopper's cart in one tap, attributed to our tag.
   const cartAsins = (room.products as Product[])
@@ -147,6 +154,28 @@ export default async function RoomPage({
               )}
             </div>
 
+            <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
+              <strong className="text-ink">About this room:</strong> the room photo is AI-styled to show
+              the look. Every product is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by
+              hand: the exact variant, in stock{hasEtsy ? ", and every Amazon item" : " and"} rated
+              4.3★ or higher when checked. Products checked on {formatDate(room.createdAt)}.
+            </p>
+
+            {hasRug && (
+              <a
+                href="/guides/rug-size/"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 text-sm hover:border-muted transition-colors"
+              >
+                <span>
+                  <span className="block font-semibold text-ink">Not sure which rug size fits your space?</span>
+                  <span className="block text-ink-2 mt-0.5">Rug size guide with a quick calculator</span>
+                </span>
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-muted">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            )}
+
             <div className="flex flex-wrap gap-2">
               {room.tags.map((tag) => (
                 <span key={tag} className="px-3 py-1 rounded-full border border-line text-muted text-xs">
@@ -167,6 +196,8 @@ export default async function RoomPage({
             <ProductCard key={product.number} product={product as Product} />
           ))}
         </div>
+
+        {READING_CATEGORIES.includes(room.category) && <ReadingPerks category={room.category} />}
 
         {/* Disclosure */}
         <div className="mt-10 rounded-2xl border border-line p-5">

@@ -1,0 +1,177 @@
+import type { Metadata } from "next";
+import roomsData from "@/data/rooms.json";
+import { RugCalculator } from "@/components/RugCalculator";
+
+export const metadata: Metadata = {
+  title: "What Size Rug Do I Need? Rug Size Guide + Calculator — Daily Decor Inspo",
+  description:
+    "Rug sizes for living rooms, bedrooms, dining rooms and hallways: how much floor to leave, where furniture legs go, and a calculator for your room.",
+  openGraph: {
+    title: "Rug Size Guide + Calculator",
+    description: "Living room, bedroom, dining and hallway rug sizes in one place.",
+    images: [{ url: "/images/guides/rug-size-pin.jpg" }],
+  },
+};
+
+const CHART: { space: string; size: string; rule: string }[] = [
+  { space: "Small living room / apartment", size: "5' x 8' or 6' x 9'", rule: "Front legs of sofa and chairs on the rug" },
+  { space: "Most living rooms", size: "8' x 10'", rule: "Front legs on, 12-18 in of floor to the walls" },
+  { space: "Large or open-plan living room", size: "9' x 12' or 10' x 14'", rule: "All seating fully on the rug" },
+  { space: "Twin bed", size: "5' x 8'", rule: "Sideways under the lower two-thirds of the bed" },
+  { space: "Full bed", size: "6' x 9'", rule: "About 2 ft of rug on each side" },
+  { space: "Queen bed", size: "8' x 10'", rule: "About 30 in of rug on each side" },
+  { space: "King bed", size: "9' x 12'", rule: "Nightstands can sit off the rug" },
+  { space: "Dining table for 4", size: "8' round or 8' x 8'", rule: "Table + 24 in on every side" },
+  { space: "Dining table for 6", size: "8' x 10'", rule: "Chairs stay on the rug when pulled out" },
+  { space: "Hallway or entry", size: "2'-3' wide runner", rule: "8-12 in narrower than the hall, 1-2 ft shorter" },
+];
+
+const FAQ = [
+  {
+    q: "What size rug do I need for my living room?",
+    a: "For most living rooms an 8' x 10' rug works: it is big enough for the front legs of the sofa and chairs and still leaves 12 to 18 inches of floor around the edges. Use 5' x 8' or 6' x 9' in a small apartment and 9' x 12' in a large room.",
+  },
+  {
+    q: "What size rug goes under a queen bed?",
+    a: "An 8' x 10' rug, turned sideways and placed under the lower two-thirds of the bed, so about 30 inches of rug shows on each side.",
+  },
+  {
+    q: "How big should a dining room rug be?",
+    a: "At least 24 inches bigger than the table on every side, so chairs stay on the rug when someone pulls one out. A 72 x 40 inch table needs about 8' x 10'.",
+  },
+  {
+    q: "How much floor should show around a rug?",
+    a: "12 to 18 inches in most rooms; in a small room 8 to 12 inches is fine. A rug that touches the walls looks like wall-to-wall carpet that does not fit.",
+  },
+];
+
+// Rooms on the site that use a floor rug or runner (bath mats excluded)
+const RUG_ROOMS = roomsData.rooms
+  .map((r) => ({ room: r, rug: r.products.find((p) => /\b(rug|runner)\b/i.test(p.name) && !/bath mat/i.test(p.name)) }))
+  .filter((x): x is { room: (typeof roomsData.rooms)[number]; rug: (typeof roomsData.rooms)[number]["products"][number] } => Boolean(x.rug));
+
+export default function RugSizeGuide() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+
+  return (
+    <article className="max-w-3xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
+        ← All guides
+      </a>
+      <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
+        What size rug do I need?
+      </h1>
+      <p className="text-ink-2 mt-4 text-lg leading-relaxed">
+        The most common rug mistake is buying one that is too small. A rug should hold the furniture together, not
+        float in the middle of the floor. Measure the space, then use the chart or the calculator below.
+      </p>
+
+      <div className="mt-8">
+        <RugCalculator />
+      </div>
+
+      <h2 className="font-display text-3xl text-ink mt-12">Rug size chart</h2>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-sm">
+          <thead className="bg-surface-2 text-left text-ink">
+            <tr>
+              <th className="p-3 font-semibold">Space</th>
+              <th className="p-3 font-semibold">Rug size</th>
+              <th className="p-3 font-semibold">Placement</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line text-ink-2">
+            {CHART.map((c) => (
+              <tr key={c.space}>
+                <td className="p-3 text-ink">{c.space}</td>
+                <td className="p-3 whitespace-nowrap font-semibold text-ink">{c.size}</td>
+                <td className="p-3">{c.rule}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className="font-display text-3xl text-ink mt-12">Living room</h2>
+      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+        <li>Put at least the front legs of the sofa and every chair on the rug. That one rule fixes most layouts.</li>
+        <li>Leave 12 to 18 inches of bare floor between the rug and the walls (8 to 12 inches in a small room).</li>
+        <li>The rug should be at least as long as the sofa; about 6 inches extra on each end looks best.</li>
+        <li>Mark the size on the floor with painter&apos;s tape before you buy. It takes two minutes and saves a return.</li>
+      </ul>
+
+      <h2 className="font-display text-3xl text-ink mt-10">Bedroom</h2>
+      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+        <li>Turn the rug sideways and slide it under the lower two-thirds of the bed, stopping just before the nightstands.</li>
+        <li>Aim for 18 to 30 inches of rug on each side, so your feet land on it when you get up.</li>
+        <li>Small room or bed against a wall? Two runners, one on each side, or a single runner on the open side work too.</li>
+      </ul>
+
+      <h2 className="font-display text-3xl text-ink mt-10">Dining room</h2>
+      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+        <li>Add 24 inches to every side of the table (48 inches to its length and width). Chairs then stay on the rug when pulled out.</li>
+        <li>Match the shape: round rug under a round table, rectangle under a rectangle.</li>
+        <li>Pick a low, flat weave. Chairs catch on shag and food is harder to clean out of it.</li>
+      </ul>
+
+      <h2 className="font-display text-3xl text-ink mt-10">Hallway, entry and kitchen</h2>
+      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+        <li>A runner should be 8 to 12 inches narrower than the hall, so floor shows on both sides.</li>
+        <li>Keep it 1 to 2 feet shorter than the hall, and clear of doors that swing over it.</li>
+        <li>Choose washable and non-slip for entries, kitchens and laundry rooms.</li>
+      </ul>
+
+      <h2 className="font-display text-3xl text-ink mt-10">Common mistakes</h2>
+      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+        <li>A small rug floating in the middle of the seating area, touching no furniture.</li>
+        <li>A rug that runs into the walls or under a door.</li>
+        <li>A dining rug where the back chair legs fall off the edge.</li>
+        <li>No rug pad: rugs slide, corners curl and the floor can scratch.</li>
+      </ul>
+
+      {RUG_ROOMS.length > 0 && (
+        <>
+          <h2 className="font-display text-3xl text-ink mt-12">See it in our rooms</h2>
+          <p className="text-ink-2 mt-2">Each room lists the exact rug we used, with its size and price.</p>
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {RUG_ROOMS.map(({ room, rug }) => (
+              <a key={room.slug} href={`/room/${room.slug}/`} className="group block">
+                <img
+                  src={room.roomImage}
+                  alt={room.title}
+                  loading="lazy"
+                  className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity"
+                />
+                <span className="block text-sm font-semibold text-ink mt-2 leading-snug">{room.title}</span>
+                <span className="block text-xs text-muted mt-0.5 leading-snug">
+                  {rug.name} · {rug.priceRange}
+                </span>
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+
+      <h2 className="font-display text-3xl text-ink mt-12">Quick answers</h2>
+      <div className="mt-4 space-y-5">
+        {FAQ.map((f) => (
+          <div key={f.q}>
+            <h3 className="font-semibold text-ink">{f.q}</h3>
+            <p className="text-ink-2 mt-1 leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-12 rounded-2xl border border-line p-5 text-xs text-muted leading-relaxed">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases. Room photos
+        are AI-styled; the products in them are real Amazon listings. Sizes here are common design rules of thumb, so
+        measure your own space before you buy. Updated November 29, 2026.
+      </p>
+    </article>
+  );
+}

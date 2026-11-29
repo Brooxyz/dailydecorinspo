@@ -191,6 +191,9 @@ function Footer() {
             ))}
           </nav>
           <div className="flex items-center gap-5 text-xs text-muted">
+            <a href="/guides/" className="hover:text-ink underline underline-offset-2 transition-colors">
+              Decorating guides
+            </a>
             <a href="/privacy/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Privacy Policy
             </a>

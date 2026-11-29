@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import roomsData from "@/data/rooms.json";
 import { liveFindTypes } from "@/lib/finds";
+import { GUIDES } from "@/lib/guides";
 
 export const dynamic = "force-static";
 const BASE = "https://dailydecorinspo.vercel.app";
@@ -18,5 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
-  return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 }, ...rooms, ...finds];
+  const guides = [
+    { url: `${BASE}/guides/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
+    ...GUIDES.map((g) => ({
+      url: `${BASE}/guides/${g.slug}/`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+  return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 }, ...rooms, ...finds, ...guides];
 }
