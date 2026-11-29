@@ -57,20 +57,39 @@ export function GuideFaq({ items }: { items: { q: string; a: string }[] }) {
 /** Free printable (public/printables/room-planner.pdf, made by scripts/make-printable.mjs) */
 export function PrintableCard() {
   return (
-    <a
-      href="/printables/room-planner.pdf"
-      download
-      className="mt-10 flex items-center gap-4 rounded-2xl border border-line bg-surface-2 p-5 hover:border-muted transition-colors"
-    >
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
-        <path d="M6 2h9l5 5v15H6z" />
-        <path d="M14 2v6h6M9 13h8M9 17h6" />
-      </svg>
-      <span>
-        <span className="block font-semibold text-ink">Free printable: room measuring sheet + palette card</span>
-        <span className="block text-sm text-ink-2 mt-0.5">Two pages (PDF, US Letter). Fill in your room, tape in your swatches, take it shopping.</span>
-      </span>
-    </a>
+    <section className="mt-10 rounded-2xl border border-line bg-surface-2 p-5 sm:p-6" aria-labelledby="printable-title">
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,15rem)_1fr] items-start">
+        <a href="/printables/room-planner.pdf" download className="block" tabIndex={-1} aria-hidden="true">
+          <img
+            src="/printables/room-planner-preview.jpg"
+            alt=""
+            loading="lazy"
+            className="w-full rounded-lg border border-line shadow-sm"
+          />
+        </a>
+        <div>
+          <h2 id="printable-title" className="font-display text-2xl text-ink leading-snug">Free printable room planner</h2>
+          <p className="text-sm text-ink-2 mt-2 leading-relaxed">
+            A two-page sheet to fill in by hand before you shop, so you buy the right sizes the first time.
+            It is just for you: nothing to send back or upload.
+          </p>
+          <ol className="mt-3 space-y-1.5 text-sm text-ink-2 list-decimal pl-5">
+            <li>Print it (US Letter or A4).</li>
+            <li>Measure your room, windows and furniture and write the numbers in.</li>
+            <li>Tape your paint chip or fabric samples onto the palette card.</li>
+            <li>Take it shopping, or keep it next to you while you use our size calculators.</li>
+          </ol>
+          <a
+            href="/printables/room-planner.pdf"
+            download
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-accent-hover transition-colors"
+          >
+            Download the PDF (free)
+          </a>
+          <p className="text-xs text-muted mt-2">Page 1: room measuring sheet. Page 2: color palette card.</p>
+        </div>
+      </div>
+    </section>
   );
 }
 
