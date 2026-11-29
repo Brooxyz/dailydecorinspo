@@ -10,7 +10,9 @@
 //                           The 2:3 photo fills the width over a blurred copy, so nothing is cropped, and all
 //                           text stays inside the apps' UI safe zone.
 //
-// usage: node scripts/generate-tour-videos.mjs [roomNumber ...] [--format pin|social|both] [--force]
+//   bio    same as social with "Every link in bio" (Instagram Reels / YouTube Shorts, where the profile link is clickable)
+//
+// usage: node scripts/generate-tour-videos.mjs [roomNumber ...] [--format pin|social|bio|both|all] [--force]
 //   default: every room, both formats; existing files are skipped unless --force
 import fs from 'fs';
 import path from 'path';
@@ -28,19 +30,25 @@ const FORMATS = {
   pin: {
     W: 1000, H: 1500, safe: { x0: 40, x1: 960, y0: 50, y1: 1460 }, crf: 24,
     dir: path.join(ROOT, 'public', 'videos', 'tours'),
-    cta: 'Tap the pin to shop every item', note: '',
+    cta: 'Tap the pin to shop every item', note: '', pace: { TITLE: 1.8, HOLD: 1.15 }, hook: false,
   },
   social: {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours'),
+    pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
     cta: 'Every link in the pinned comment', note: '#ad  ·  Room photo is AI-generated; the products are real',
+  },  bio: {
+    W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
+    dir: path.join(ROOT, 'social', 'tours-bio'),
+    pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
+    cta: 'Every link in bio', note: '#ad  ·  Room photo is AI-generated; the products are real',
   },
 };
 
 const args = process.argv.slice(2);
 const fmtIdx = args.indexOf('--format');
 const fmtArg = fmtIdx >= 0 ? args[fmtIdx + 1] : 'both';
-const formats = fmtArg === 'both' ? ['pin', 'social'] : [fmtArg];
+const formats = fmtArg === 'both' ? ['pin', 'social'] : fmtArg === 'all' ? ['pin', 'social', 'bio'] : [fmtArg];
 const wanted = args.filter((a, i) => /^\d+$/.test(a) && args[i - 1] !== '--format').map(Number);
 const FORCE = args.includes('--force');
 
@@ -48,7 +56,7 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
 const fade = (t, start, len) => ease((t - start) / len);
 
-const TITLE = 1.8, MOVE = 0.55, HOLD = 1.15, OUTRO = 0.7, END = 2.4, ZOOM = 1.75, CARD_H = 250;
+const MOVE = 0.55, OUTRO = 0.7, END = 2.4, ZOOM = 1.75, CARD_H = 250;
 
 function starPath(cx, cy, r) {
   const pts = [];
@@ -60,7 +68,8 @@ function starPath(cx, cy, r) {
 }
 
 async function renderRoom(room, num, fmt) {
-  const { W, H, safe, crf, dir, cta, note } = FORMATS[fmt];
+  const { W, H, safe, crf, dir, cta, note, hook } = FORMATS[fmt];
+  const { TITLE, HOLD } = FORMATS[fmt].pace;
   const nn = String(num).padStart(2, '0');
   const full = path.join(ROOT, '..', 'gemini-images', `room-${nn}`, 'hero', `r${nn}-hero.jpg`);
   const src = fs.existsSync(full) ? full : path.join(ROOT, 'public', room.roomImage);
@@ -168,7 +177,10 @@ async function renderRoom(room, num, fmt) {
       ${cards}
       <g opacity="${titleA.toFixed(3)}">
         <rect x="${cardX + 20}" y="${tY}" width="${cardW - 40}" height="${tH}" rx="26" fill="${C.linen}" fill-opacity="0.97"/>
-        ${text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
+        ${hook
+          // short-form hook: the price shows from frame one (TikTok/Reels judge the first 2-3 seconds)
+          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${room.totalPrice} for everything`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - 116 })
+          : text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
         ${titleLines.map((l, i) => text(l, { font: 'display', size: 56, x: cardX + 56, y: tY + 116 + i * 62, fill: C.ink })).join('')}
       </g>
       <g opacity="${endA.toFixed(3)}">
