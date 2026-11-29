@@ -1,24 +1,51 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { UnitToggle, type Units } from "./units";
 
 export const calcField =
   "w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-accent";
 
+/**
+ * Number input. `value` is always in the base unit (inches for kind "in", feet for kind "ft");
+ * with `units.metric` on, it is shown and typed in cm or m and converted back.
+ */
 export function NumberField({
-  label, unit, value, onChange, min = 1, max = 200, step = 1,
-}: { label: string; unit: string; value: number; onChange: (n: number) => void; min?: number; max?: number; step?: number }) {
+  label, unit, value, onChange, min = 1, max = 200, step = 1, kind, units,
+}: {
+  label: string; unit?: string; value: number; onChange: (n: number) => void; min?: number; max?: number; step?: number;
+  kind?: "in" | "ft"; units?: Units;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const metric = Boolean(kind && units?.metric);
+  const f = !metric ? 1 : kind === "in" ? 2.54 : 0.3048;
+  // a half-typed value belongs to the old unit: drop it when the unit changes
+  useEffect(() => setDraft(null), [metric]);
+  const shown = metric ? (kind === "in" ? Math.round(value * f) : Math.round(value * f * 10) / 10) : Math.round(value * 100) / 100;
+  const label2 = metric ? (kind === "in" ? "cm" : "m") : unit ?? (kind === "ft" ? "ft" : "in");
   return (
     <label className="block text-sm text-ink-2">
-      {label} <span className="text-muted">({unit})</span>
+      {label} <span className="text-muted">({label2})</span>
       <input
         type="number"
         inputMode="decimal"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Math.min(max, Math.max(min, Number(e.target.value) || min)))}
+        min={metric ? Math.round(min * f * 10) / 10 : min}
+        max={metric ? Math.round(max * f * 10) / 10 : max}
+        step={metric ? (kind === "in" ? 1 : 0.1) : step}
+        value={draft ?? shown}
+        onChange={(e) => {
+          // keep what is typed; only push values that are complete and in range, clamp on blur
+          setDraft(e.target.value);
+          const base = (metric ? Number(e.target.value) / f : Number(e.target.value));
+          if (e.target.value !== "" && base >= min && base <= max) onChange(base);
+        }}
+        onBlur={() => {
+          if (draft !== null) {
+            const base = metric ? Number(draft) / f : Number(draft);
+            onChange(Math.min(max, Math.max(min, base || min)));
+          }
+          setDraft(null);
+        }}
         className={`${calcField} mt-1`}
       />
     </label>
@@ -46,10 +73,13 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
   );
 }
 
-export function CalcCard({ title, children }: { title: string; children: ReactNode }) {
+export function CalcCard({ title, children, units }: { title: string; children: ReactNode; units?: Units }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-      <p className="font-display text-2xl text-ink">{title}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-display text-2xl text-ink">{title}</p>
+        {units && <UnitToggle units={units} />}
+      </div>
       {children}
     </div>
   );

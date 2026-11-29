@@ -14,34 +14,34 @@ export const metadata: Metadata = {
 };
 
 const CHART: { space: string; size: string; rule: string }[] = [
-  { space: "Small living room / apartment", size: "5' x 8' or 6' x 9'", rule: "Front legs of sofa and chairs on the rug" },
-  { space: "Most living rooms", size: "8' x 10'", rule: "Front legs on, 12-18 in of floor to the walls" },
-  { space: "Large or open-plan living room", size: "9' x 12' or 10' x 14'", rule: "All seating fully on the rug" },
-  { space: "Twin bed", size: "5' x 8'", rule: "Sideways under the lower two-thirds of the bed" },
-  { space: "Full bed", size: "6' x 9'", rule: "About 2 ft of rug on each side" },
-  { space: "Queen bed", size: "8' x 10'", rule: "About 30 in of rug on each side" },
-  { space: "King bed", size: "9' x 12'", rule: "Nightstands can sit off the rug" },
-  { space: "Dining table for 4", size: "8' round or 8' x 8'", rule: "Table + 24 in on every side" },
-  { space: "Dining table for 6", size: "8' x 10'", rule: "Chairs stay on the rug when pulled out" },
-  { space: "Hallway or entry", size: "2'-3' wide runner", rule: "8-12 in narrower than the hall, 1-2 ft shorter" },
+  { space: "Small living room / apartment", size: "5' x 8' (152 x 244 cm) or 6' x 9' (183 x 274 cm)", rule: "Front legs of sofa and chairs on the rug" },
+  { space: "Most living rooms", size: "8' x 10' (244 x 305 cm)", rule: "Front legs on, 12-18 in (30-46 cm) of floor to the walls" },
+  { space: "Large or open-plan living room", size: "9' x 12' (274 x 366 cm) or 10' x 14' (305 x 427 cm)", rule: "All seating fully on the rug" },
+  { space: "Twin bed", size: "5' x 8' (152 x 244 cm)", rule: "Sideways under the lower two-thirds of the bed" },
+  { space: "Full bed", size: "6' x 9' (183 x 274 cm)", rule: "About 2 ft (60 cm) of rug on each side" },
+  { space: "Queen bed", size: "8' x 10' (244 x 305 cm)", rule: "About 30 in (76 cm) of rug on each side" },
+  { space: "King bed", size: "9' x 12' (274 x 366 cm)", rule: "Nightstands can sit off the rug" },
+  { space: "Dining table for 4", size: "8' round (244 cm) or 8' x 8' (244 x 244 cm)", rule: "Table + 24 in (61 cm) on every side" },
+  { space: "Dining table for 6", size: "8' x 10' (244 x 305 cm)", rule: "Chairs stay on the rug when pulled out" },
+  { space: "Hallway or entry", size: "2'-3' (60-90 cm) wide runner", rule: "8-12 in (20-30 cm) narrower than the hall, 1-2 ft (30-60 cm) shorter" },
 ];
 
 const FAQ = [
   {
     q: "What size rug do I need for my living room?",
-    a: "For most living rooms an 8' x 10' rug works: it is big enough for the front legs of the sofa and chairs and still leaves 12 to 18 inches of floor around the edges. Use 5' x 8' or 6' x 9' in a small apartment and 9' x 12' in a large room.",
+    a: "For most living rooms an 8' x 10' (244 x 305 cm) rug works: it is big enough for the front legs of the sofa and chairs and still leaves 12 to 18 inches (30-46 cm) of floor around the edges. Use 5' x 8' (152 x 244 cm) or 6' x 9' (183 x 274 cm) in a small apartment and 9' x 12' (274 x 366 cm) in a large room.",
   },
   {
     q: "What size rug goes under a queen bed?",
-    a: "An 8' x 10' rug, turned sideways and placed under the lower two-thirds of the bed, so about 30 inches of rug shows on each side.",
+    a: "An 8' x 10' (244 x 305 cm) rug, turned sideways and placed under the lower two-thirds of the bed, so about 30 inches (76 cm) of rug shows on each side.",
   },
   {
     q: "How big should a dining room rug be?",
-    a: "At least 24 inches bigger than the table on every side, so chairs stay on the rug when someone pulls one out. A 72 x 40 inch table needs about 8' x 10'.",
+    a: "At least 24 inches (61 cm) bigger than the table on every side, so chairs stay on the rug when someone pulls one out. A 72 x 40 inch (183 x 102 cm) table needs about 8' x 10' (244 x 305 cm).",
   },
   {
     q: "How much floor should show around a rug?",
-    a: "12 to 18 inches in most rooms; in a small room 8 to 12 inches is fine. A rug that touches the walls looks like wall-to-wall carpet that does not fit.",
+    a: "12 to 18 inches (30-46 cm) in most rooms; in a small room 8 to 12 inches (20-30 cm) is fine. A rug that touches the walls looks like wall-to-wall carpet that does not fit.",
   },
 ];
 
@@ -100,28 +100,28 @@ export default function RugSizeGuide() {
       <h2 className="font-display text-3xl text-ink mt-12">Living room</h2>
       <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
         <li>Put at least the front legs of the sofa and every chair on the rug. That one rule fixes most layouts.</li>
-        <li>Leave 12 to 18 inches of bare floor between the rug and the walls (8 to 12 inches in a small room).</li>
-        <li>The rug should be at least as long as the sofa; about 6 inches extra on each end looks best.</li>
+        <li>Leave 12 to 18 inches (30-46 cm) of bare floor between the rug and the walls (8 to 12 inches, or 20-30 cm, in a small room).</li>
+        <li>The rug should be at least as long as the sofa; about 6 inches (15 cm) extra on each end looks best.</li>
         <li>Mark the size on the floor with painter&apos;s tape before you buy. It takes two minutes and saves a return.</li>
       </ul>
 
       <h2 className="font-display text-3xl text-ink mt-10">Bedroom</h2>
       <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
         <li>Turn the rug sideways and slide it under the lower two-thirds of the bed, stopping just before the nightstands.</li>
-        <li>Aim for 18 to 30 inches of rug on each side, so your feet land on it when you get up.</li>
+        <li>Aim for 18 to 30 inches (46-76 cm) of rug on each side, so your feet land on it when you get up.</li>
         <li>Small room or bed against a wall? Two runners, one on each side, or a single runner on the open side work too.</li>
       </ul>
 
       <h2 className="font-display text-3xl text-ink mt-10">Dining room</h2>
       <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        <li>Add 24 inches to every side of the table (48 inches to its length and width). Chairs then stay on the rug when pulled out.</li>
+        <li>Add 24 inches (61 cm) to every side of the table (48 inches, or 122 cm, added to its length and width). Chairs then stay on the rug when pulled out.</li>
         <li>Match the shape: round rug under a round table, rectangle under a rectangle.</li>
         <li>Pick a low, flat weave. Chairs catch on shag and food is harder to clean out of it.</li>
       </ul>
 
       <h2 className="font-display text-3xl text-ink mt-10">Hallway, entry and kitchen</h2>
       <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        <li>A runner should be 8 to 12 inches narrower than the hall, so floor shows on both sides.</li>
+        <li>A runner should be 8 to 12 inches (20-30 cm) narrower than the hall, so floor shows on both sides.</li>
         <li>Keep it 1 to 2 feet shorter than the hall, and clear of doors that swing over it.</li>
         <li>Choose washable and non-slip for entries, kitchens and laundry rooms.</li>
       </ul>

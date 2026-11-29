@@ -23,19 +23,19 @@ const BULBS: { k: string; look: string; use: string }[] = [
 const FAQ = [
   {
     q: "How big should a chandelier be over a dining table?",
-    a: "Half to two-thirds of the table's width. A 40-inch-wide table takes a fixture about 20 to 27 inches across.",
+    a: "Half to two-thirds of the table's width. A 40-inch-wide table takes a fixture about 20 to 27 inches (51-69 cm) across.",
   },
   {
     q: "How high should a chandelier hang over a table?",
-    a: "The bottom of the fixture 30 to 36 inches above the tabletop with an 8-foot ceiling; add about 3 inches for every extra foot of ceiling height.",
+    a: "The bottom of the fixture 30 to 36 inches (76-91 cm) above the tabletop with an 8-foot (2.4 m) ceiling; add about 3 inches (8 cm) for every extra foot of ceiling height.",
   },
   {
     q: "How many pendants over a kitchen island?",
-    a: "Usually two for islands up to about 9 feet and three for longer ones, hung 30 to 36 inches above the counter with at least 6 inches between the shades and the island ends.",
+    a: "Usually two for islands up to about 9 feet (2.7 m) and three for longer ones, hung 30 to 36 inches (76-91 cm) above the counter with at least 6 inches (15 cm) between the shades and the island ends.",
   },
   {
     q: "What size ceiling light for a room?",
-    a: "Add the room's length and width in feet; the total is roughly the fixture width in inches. A 12 x 14 foot room takes a fixture about 26 inches wide.",
+    a: "Add the room's length and width in feet; the total is roughly the fixture width in inches. A 12 x 14-foot (3.7 x 4.3 m) room takes a fixture about 26 inches (66 cm) wide.",
   },
   {
     q: "What color light bulb is best for a living room?",
@@ -65,7 +65,7 @@ export default function LightingGuide() {
         title="Over a dining table"
         items={[
           "Fixture width: half to two-thirds of the table's width.",
-          "Bottom of the fixture 30 to 36 inches above the table (8-foot ceiling); add 3 inches per extra foot.",
+          "Bottom of the fixture 30 to 36 inches (76-91 cm) above the table (with an 8-foot or 2.4 m ceiling); add 3 inches (8 cm) per extra foot.",
           "Long table? Use two smaller fixtures or one linear fixture about two-thirds of the table's length.",
         ]}
       />
@@ -73,8 +73,8 @@ export default function LightingGuide() {
         title="Kitchen island"
         items={[
           "Two pendants for most islands, three for islands over about 9 feet.",
-          "30 to 36 inches from the counter to the bottom of the shade.",
-          "At least 6 inches between each end of the island and the nearest shade.",
+          "30 to 36 inches (76-91 cm) from the counter to the bottom of the shade.",
+          "At least 6 inches (15 cm) between each end of the island and the nearest shade.",
         ]}
       />
       <GuideList

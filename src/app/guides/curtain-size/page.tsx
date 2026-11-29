@@ -16,19 +16,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "How high should I hang curtains?",
-    a: "At least 4 inches above the window frame, and higher if you can: halfway to the ceiling or just under it makes the window and the ceiling look taller. Leave 1 to 2 inches under the ceiling or crown molding for the brackets.",
+    a: "At least 4 inches (10 cm) above the window frame, and higher if you can: halfway to the ceiling or just under it makes the window and the ceiling look taller. Leave 1 to 2 inches (3-5 cm) under the ceiling or crown molding for the brackets.",
   },
   {
     q: "How wide should a curtain rod be?",
-    a: "8 to 12 inches wider than the window frame on each side. Open panels then rest on the wall instead of covering the glass, so the room gets all the daylight.",
+    a: "8 to 12 inches (20-30 cm) wider than the window frame on each side. Open panels then rest on the wall instead of covering the glass, so the room gets all the daylight.",
   },
   {
     q: "What length curtains do I need?",
-    a: "Measure from the rod (or the bottom of the ring clips) to the floor. For a tailored look the hem should just kiss the floor, about 1/2 inch above it. 84-inch panels are usually too short once the rod is hung high; 90, 95 or 96 inches fit most 8-foot ceilings.",
+    a: "Measure from the rod (or the bottom of the ring clips) to the floor. For a tailored look the hem should just kiss the floor, about 1/2 inch (1 cm) above it. 84-inch panels are usually too short once the rod is hung high; 90, 95 or 96 inches (244 cm) fit most 8-foot (2.4 m) ceilings.",
   },
   {
     q: "How many curtain panels do I need?",
-    a: "The total width of the panels should be about twice the rod width so they look full when closed. A 68-inch rod needs about 136 inches of fabric: three 52-inch panels, or four for a fuller look.",
+    a: "The total width of the panels should be about twice the rod width so they look full when closed. A 68-inch rod needs about 136 inches (345 cm) of fabric: three 52-inch panels, or four for a fuller look.",
   },
 ];
 
@@ -53,25 +53,25 @@ export default function CurtainGuide() {
       <GuideList
         title="Rod height"
         items={[
-          "At least 4 inches above the window frame; halfway to the ceiling or just below it looks taller.",
-          "Leave 1 to 2 inches under the ceiling or crown molding for the brackets.",
+          "At least 4 inches (10 cm) above the window frame; halfway to the ceiling or just below it looks taller.",
+          "Leave 1 to 2 inches (3-5 cm) under the ceiling or crown molding for the brackets.",
           "Hang every rod in the room at the same height, even over windows of different sizes.",
         ]}
       />
       <GuideList
         title="Rod width"
         items={[
-          "8 to 12 inches past the frame on each side, so open panels cover the wall, not the glass.",
+          "8 to 12 inches (20-30 cm) past the frame on each side, so open panels cover the wall, not the glass.",
           "Rods longer than about 5 feet need a center bracket, or they sag.",
         ]}
       />
       <GuideList
         title="Panel length"
         items={[
-          "Kiss the floor (about 1/2 inch above it) for a tailored look that is easy to clean under.",
+          "Kiss the floor (about 1/2 inch (1 cm) above it) for a tailored look that is easy to clean under.",
           "A 1 to 2 inch break on the floor looks relaxed; skip it in kitchens, entries and homes with pets.",
           "Never stop at the window sill or just below it unless it is a short café curtain.",
-          "Common lengths: 63, 84, 90, 95, 96, 108 and 120 inches. Hang the rod to suit the length you can buy.",
+          "Common lengths: 63, 84, 90, 95, 96, 108 and 120 inches (160, 213, 229, 241, 244, 274 and 305 cm). Hang the rod to suit the length you can buy.",
         ]}
       />
       <GuideList

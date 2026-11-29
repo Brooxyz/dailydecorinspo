@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { CalcCard, NumberField, Result } from "./CalcBits";
+import { useUnits } from "./units";
 
 const LENGTHS = [63, 84, 90, 95, 96, 102, 108, 120]; // common US panel lengths (in)
 const RODS: [number, number][] = [[28, 48], [36, 72], [48, 84], [66, 120], [72, 144], [120, 170]];
 const PANEL_WIDTH = 52; // a typical single panel is 50-54 in wide
 
 export function CurtainCalculator() {
+  const u = useUnits();
   const [winW, setWinW] = useState(48);
   const [winTop, setWinTop] = useState(84);
   const [ceiling, setCeiling] = useState(96);
@@ -24,18 +26,20 @@ export function CurtainCalculator() {
   const hi = ceiling - 2;
   const fit = LENGTHS.filter((L) => L + 1 >= lo && L + 1 <= hi);
   const L = fit[fit.length - 1];
+  // Amazon US sells panels in inches: in metric mode show the inch size too
+  const panelLen = (i: number) => (u.metric ? `${u.len(i)} (${i}")` : u.len(i));
 
   const inputs = (
     <div className="mt-5 grid gap-4 sm:grid-cols-3">
-      <NumberField label="Window width, frame to frame" unit="in" value={winW} onChange={setWinW} min={12} max={200} />
-      <NumberField label="Floor to top of frame" unit="in" value={winTop} onChange={setWinTop} min={30} max={150} />
-      <NumberField label="Floor to ceiling" unit="in" value={ceiling} onChange={setCeiling} min={72} max={240} />
+      <NumberField label="Window width, frame to frame" kind="in" units={u} value={winW} onChange={setWinW} min={12} max={200} />
+      <NumberField label="Floor to top of frame" kind="in" units={u} value={winTop} onChange={setWinTop} min={30} max={150} />
+      <NumberField label="Floor to ceiling" kind="in" units={u} value={ceiling} onChange={setCeiling} min={72} max={240} />
     </div>
   );
 
   if (winTop + 4 > ceiling) {
     return (
-      <CalcCard title="Curtain size calculator">
+      <CalcCard title="Curtain size calculator" units={u}>
         {inputs}
         <Result rows={[["Check the numbers", "—"]]} note="The top of the window is too close to the ceiling. Use a ceiling-mounted track instead of a rod." />
       </CalcCard>
@@ -44,26 +48,25 @@ export function CurtainCalculator() {
 
   const rows: [string, string][] = L
     ? [
-        ["Panel length", `${L}"`],
-        ["Hang the rod at", `${L + 1}" from the floor`],
-        ["Rod width", `${rod}"${rodRange ? ` (a ${rodRange[0]}-${rodRange[1]}" rod)` : ""}`],
-        ["Panels", `${panels} panels, about ${PANEL_WIDTH}" wide each`],
+        ["Panel length", panelLen(L)],
+        ["Hang the rod at", `${u.len(L + 1)} from the floor`],
+        ["Rod width", `${u.len(rod)}${rodRange ? ` (a ${u.range(rodRange[0], rodRange[1])} rod)` : ""}`],
+        ["Panels", `${panels} panels, about ${u.len(PANEL_WIDTH)} wide each`],
       ]
     : [
-        ["Panel length", `Custom: ${Math.round(hi - 1)}"`],
-        ["Hang the rod at", `${Math.round(hi)}" from the floor`],
-        ["Rod width", `${rod}"`],
-        ["Panels", `${panels} panels, about ${PANEL_WIDTH}" wide each`],
+        ["Panel length", `Custom: ${u.len(Math.round(hi - 1))}`],
+        ["Hang the rod at", `${u.len(Math.round(hi))} from the floor`],
+        ["Rod width", u.len(rod)],
+        ["Panels", `${panels} panels, about ${u.len(PANEL_WIDTH)} wide each`],
       ];
 
   return (
-    <CalcCard title="Curtain size calculator">
+    <CalcCard title="Curtain size calculator" units={u}>
       {inputs}
       <Result
         rows={rows}
-        note={`That puts the rod ${L ? L + 1 - winTop : Math.round(hi - winTop)}" above the window and the hem about 1/2" off the floor ("kissing" it). With ring clips, measure the length from the bottom of the rings, not the rod.`}
+        note={`That puts the rod ${u.len(L ? L + 1 - winTop : Math.round(hi - winTop))} above the window and the hem about ${u.metric ? "1 cm" : '1/2"'} off the floor ("kissing" it). With ring clips, measure the length from the bottom of the rings, not the rod.`}
       />
     </CalcCard>
   );
-
 }

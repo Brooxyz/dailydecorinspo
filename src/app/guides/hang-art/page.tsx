@@ -5,7 +5,7 @@ import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/G
 export const metadata: Metadata = {
   title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing — Daily Decor Inspo",
   description:
-    "Hang art at eye level (57-60 in to the center), 8 in above a sofa, at 2/3 of the furniture width. Nail height calculator and gallery wall spacing.",
+    "Hang art at eye level (57-60 in or 145-152 cm to the center), 8 in (20 cm) above a sofa, at 2/3 of the furniture width. Nail height calculator and gallery wall spacing.",
   openGraph: {
     title: "How High to Hang Art (Nail Height Calculator)",
     description: "Eye level, above a sofa or bed, art size and gallery wall spacing.",
@@ -16,19 +16,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "How high should you hang art?",
-    a: "Put the center of the art 57 to 60 inches from the floor, the eye-level height galleries use. In a room with very high ceilings you can go a little higher, but keep every piece in the room on the same center line.",
+    a: "Put the center of the art 57 to 60 inches (145-152 cm) from the floor, the eye-level height galleries use. In a room with very high ceilings you can go a little higher, but keep every piece in the room on the same center line.",
   },
   {
     q: "How high should art be above a sofa?",
-    a: "About 8 inches above the back of the sofa (6 to 10 inches works), so the art and the sofa read as one group instead of two separate things.",
+    a: "About 8 inches (20 cm) above the back of the sofa (anywhere from 6 to 10 inches, or 15-25 cm, works), so the art and the sofa read as one group instead of two separate things.",
   },
   {
     q: "What size art goes over a sofa?",
-    a: "About two-thirds of the sofa's width (60 to 75 percent). An 84-inch sofa takes art, or a group of frames, about 50 to 63 inches wide.",
+    a: "About two-thirds of the sofa's width (60 to 75 percent). An 84-inch sofa takes art, or a group of frames, about 50 to 63 inches (127-160 cm) wide.",
   },
   {
     q: "How far apart should frames be in a gallery wall?",
-    a: "2 to 3 inches between frames. Keep the gap the same everywhere; even spacing matters more than matching frames.",
+    a: "2 to 3 inches (5-8 cm) between frames. Keep the gap the same everywhere; even spacing matters more than matching frames.",
   },
 ];
 
@@ -53,8 +53,8 @@ export default function HangArtGuide() {
       <GuideList
         title="Height"
         items={[
-          "Center of the art 57 to 60 inches from the floor, whatever the ceiling height.",
-          "Above a sofa, bed, dresser or console: the bottom of the frame 6 to 10 inches above it.",
+          "Center of the art 57 to 60 inches (145-152 cm) from the floor, whatever the ceiling height.",
+          "Above a sofa, bed, dresser or console: the bottom of the frame 6 to 10 inches (15-25 cm) above it.",
           "Use the same center line for every piece in the room so walls look planned.",
           "To find the drop: pull the hanging wire up tight with one finger and measure from it to the top of the frame.",
         ]}
@@ -70,16 +70,16 @@ export default function HangArtGuide() {
       <GuideList
         title="Gallery walls"
         items={[
-          "2 to 3 inches between frames, the same gap everywhere.",
+          "2 to 3 inches (5-8 cm) between frames, the same gap everywhere.",
           "Plan it on the floor first, or cut paper templates and tape them to the wall.",
-          "Treat the whole group as one piece: its center goes at 57 to 60 inches.",
+          "Treat the whole group as one piece: its center goes at 57 to 60 inches (145-152 cm).",
           "Start with the largest piece in the middle and build out.",
         ]}
       />
       <GuideList
         title="Mirrors"
         items={[
-          "Same rules as art: center at eye level, or 6 to 10 inches above a console or vanity.",
+          "Same rules as art: center at eye level, or 6 to 10 inches (15-25 cm) above a console or vanity.",
           "Heavy mirrors go on two hooks or a French cleat, screwed into studs or rated anchors.",
         ]}
       />

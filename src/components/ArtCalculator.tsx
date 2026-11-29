@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { CalcCard, NumberField, Result, Tabs } from "./CalcBits";
+import { useUnits } from "./units";
 
 type Mode = "wall" | "furniture";
-const r = (n: number) => Math.round(n * 4) / 4; // quarter inches
 
 export function ArtCalculator() {
+  const u = useUnits();
   const [mode, setMode] = useState<Mode>("wall");
   const [artH, setArtH] = useState(24);
   const [drop, setDrop] = useState(3);
@@ -20,33 +21,33 @@ export function ArtCalculator() {
     // Center of the art at eye level (57-60 in), so the nail sits half the height above it, minus the drop
     const nail = center + artH / 2 - drop;
     rows = [
-      ["Nail or hook height", `${r(nail)}" from the floor`],
-      ["Top of the frame", `${r(center + artH / 2)}"`],
+      ["Nail or hook height", `${u.len(nail)} from the floor`],
+      ["Top of the frame", u.len(center + artH / 2)],
     ];
-    note = `The middle of the art ends up at ${center}" (eye level). For a gallery wall, treat the whole group as one piece: use its total height and hang the center at the same ${center}".`;
+    note = `The middle of the art ends up at ${u.len(center)} (eye level). For a gallery wall, treat the whole group as one piece: use its total height and hang the center at the same ${u.len(center)}.`;
   } else {
     // 8 in above the furniture, art about 2/3 of the furniture's width
     const bottom = furnTop + 8;
     const nail = bottom + artH - drop;
     rows = [
-      ["Nail or hook height", `${r(nail)}" from the floor`],
-      ["Art width to aim for", `${Math.round(furnW * 0.6)}-${Math.round(furnW * 0.75)}"`],
+      ["Nail or hook height", `${u.len(nail)} from the floor`],
+      ["Art width to aim for", `${u.len(furnW * 0.6)} to ${u.len(furnW * 0.75)}`],
     ];
-    note = `The bottom of the frame sits 8" above the furniture (${bottom}" from the floor), close enough that the two read as one group. Keep 6-10" between them.`;
+    note = `The bottom of the frame sits ${u.len(8)} above the furniture (${u.len(bottom)} from the floor), close enough that the two read as one group. Keep ${u.range(6, 10)} between them.`;
   }
 
   return (
-    <CalcCard title="Where to put the nail">
+    <CalcCard title="Where to put the nail" units={u}>
       <Tabs tabs={[["wall", "Open wall"], ["furniture", "Above a sofa, bed or console"]]} value={mode} onChange={setMode} label="Where the art goes" />
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
-        <NumberField label="Art height" unit="in" value={artH} onChange={setArtH} min={4} max={120} />
-        <NumberField label="Top of frame to taut wire or hook" unit="in" value={drop} onChange={setDrop} min={0} max={30} step={0.25} />
+        <NumberField label="Art height" kind="in" units={u} value={artH} onChange={setArtH} min={4} max={120} />
+        <NumberField label="Top of frame to taut wire or hook" kind="in" units={u} value={drop} onChange={setDrop} min={0} max={30} step={0.25} />
         {mode === "wall" ? (
-          <NumberField label="Eye level (57 or 60)" unit="in" value={center} onChange={setCenter} min={48} max={66} />
+          <NumberField label={u.metric ? "Eye level (145 or 152)" : "Eye level (57 or 60)"} kind="in" units={u} value={center} onChange={setCenter} min={48} max={66} />
         ) : (
           <>
-            <NumberField label="Top of the furniture" unit="in" value={furnTop} onChange={setFurnTop} min={10} max={60} />
-            <NumberField label="Furniture width" unit="in" value={furnW} onChange={setFurnW} min={12} max={150} />
+            <NumberField label="Top of the furniture" kind="in" units={u} value={furnTop} onChange={setFurnTop} min={10} max={60} />
+            <NumberField label="Furniture width" kind="in" units={u} value={furnW} onChange={setFurnW} min={12} max={150} />
           </>
         )}
       </div>
