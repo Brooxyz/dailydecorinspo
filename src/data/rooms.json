@@ -96,7 +96,8 @@
           "priceRange": "$46-52",
           "rating": 4.4
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "moody-earth-tone-bedroom-02",
@@ -186,7 +187,8 @@
           "rating": 4.5,
           "asin": "B0C9QHK4HS"
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "cozy-boucle-reading-nook-03",
@@ -259,7 +261,8 @@
           "priceRange": "$42-56",
           "rating": 4.5
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "warm-aesthetic-wfh-desk-setup-04",
@@ -342,7 +345,8 @@
           "priceRange": "$18-22",
           "rating": 4.4
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "cozy-fall-living-room-05",
@@ -425,7 +429,8 @@
           "priceRange": "$16-20",
           "rating": 4.6
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "small-bathroom-hacks-spa-06",
@@ -498,7 +503,8 @@
           "priceRange": "$18-24",
           "rating": 4.4
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "calacatta-viola-marble-powder-room-07",
@@ -581,7 +587,8 @@
           "priceRange": "$14-17",
           "rating": 4.6
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "nero-marquina-black-marble-bathroom-08",
@@ -654,7 +661,8 @@
           "priceRange": "$16-19",
           "rating": 4.5
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "warm-farmhouse-entryway-09",
@@ -737,7 +745,8 @@
           "priceRange": "$40-50",
           "rating": 4.5
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "cozy-sage-coffee-bar-10",
@@ -830,7 +839,8 @@
           "priceRange": "$57-65",
           "rating": 4.4
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "boho-kids-reading-nook-11",
@@ -933,7 +943,8 @@
           "priceRange": "$17-21",
           "rating": 4.7
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "warm-cafe-dining-nook-12",
@@ -1026,7 +1037,8 @@
           "priceRange": "$11-14",
           "rating": 4.4
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "welcoming-neutral-guest-room-13",
@@ -1109,7 +1121,8 @@
           "priceRange": "$57-65",
           "rating": 4.8
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "sage-woodland-nursery-14",
@@ -1192,7 +1205,8 @@
           "priceRange": "$17-21",
           "rating": 4.5
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "japandi-home-office-corner-15",
@@ -1275,7 +1289,8 @@
           "priceRange": "$55-60",
           "rating": 4.6
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "minimal-home-workout-corner-16",
@@ -1358,7 +1373,8 @@
           "priceRange": "$42-46",
           "rating": 4.7
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "soft-pink-makeup-vanity-17",
@@ -1441,7 +1457,8 @@
           "priceRange": "$19-21",
           "rating": 4.5
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "cozy-neutral-christmas-corner-18",
@@ -1554,7 +1571,8 @@
           "priceRange": "$19-21",
           "rating": 4.6
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "festive-gold-home-bar-cart-19",
@@ -1667,7 +1685,8 @@
           "priceRange": "$30-33",
           "rating": 4.7
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "bright-organized-laundry-room-20",
@@ -1780,7 +1799,8 @@
           "priceRange": "$17-19",
           "rating": 4.5
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "sage-cozy-dorm-room-21",
@@ -1883,7 +1903,8 @@
           "priceRange": "$9-10",
           "rating": 4.6
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     },
     {
       "id": "warm-neutral-kitchen-counter-22",
@@ -1996,7 +2017,8 @@
           "priceRange": "$9-11",
           "rating": 4.6
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29"
     }
   ]
 }

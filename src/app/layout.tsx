@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { liveFindTypes } from "@/lib/finds";
+import { ROUNDUPS } from "@/lib/roundups";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SavedLink } from "@/components/SaveButton";
@@ -172,6 +173,18 @@ function Footer() {
                 className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink-2 text-xs font-medium hover:text-ink hover:border-muted transition-colors"
               >
                 {t.label}
+              </a>
+            ))}
+          </nav>
+          <p className="text-sm font-semibold text-ink pt-2">Budget picks</p>
+          <nav className="flex flex-wrap gap-2" aria-label="Budget picks">
+            {ROUNDUPS.map((r) => (
+              <a
+                key={r.slug}
+                href={`/picks/${r.slug}/`}
+                className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink-2 text-xs font-medium hover:text-ink hover:border-muted transition-colors"
+              >
+                {r.title}
               </a>
             ))}
           </nav>

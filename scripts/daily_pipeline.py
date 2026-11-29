@@ -97,6 +97,10 @@ def main() -> int:
     if run_step("4/4 Storefront Audit", audit_cmd) != 0:
         return 1
 
+    # Online audit: rooms whose Amazon links are all live get today's "Products checked on" date
+    if args.online and run_step("4b/4 Update Checked Dates", [py, "scripts/update_checked_dates.py"]) != 0:
+        return 1
+
     if args.build:
         build_rc = run_step("5/5 Next.js Static Build", 'cmd /c "npm run build"', shell=True)
         if build_rc != 0:

@@ -163,8 +163,9 @@ export default async function RoomPage({
             <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
               <strong className="text-ink">About this room:</strong> the room photo is AI-styled to show
               the look. Every product is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by
-              hand: the exact variant, in stock{hasEtsy ? ", and every Amazon item" : " and"} rated
-              4.3★ or higher when checked. Products checked on {formatDate(room.createdAt)}.
+              hand: the exact variant{hasEtsy ? ", and every Amazon item" : ","} rated 4.3★ or higher when
+              we picked it. Links and stock last checked on{" "}
+              {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
 
             {roomGuides.length > 0 && (

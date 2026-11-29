@@ -1,0 +1,74 @@
+import { notFound } from "next/navigation";
+import { ProductCard } from "@/components/ProductCard";
+import { ROUNDUPS, roundupItems } from "@/lib/roundups";
+
+export function generateStaticParams() {
+  return ROUNDUPS.map((r) => ({ slug: r.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const r = ROUNDUPS.find((x) => x.slug === slug);
+  if (!r) return {};
+  const items = roundupItems(r);
+  return {
+    title: `${items.length} ${r.title} (Amazon) — Daily Decor Inspo`,
+    description: `${items.length} well-reviewed Amazon finds under $${r.max}, each styled in one of our rooms. ${r.intro}`,
+    alternates: { canonical: `/picks/${r.slug}/` },
+    openGraph: { images: [{ url: `/images/pins/picks/${r.slug}.jpg` }] },
+  };
+}
+
+export default async function PicksPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const r = ROUNDUPS.find((x) => x.slug === slug);
+  if (!r) notFound();
+  const items = roundupItems(r);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: r.title,
+    itemListElement: items.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: `https://dailydecorinspo.vercel.app/room/${p.roomSlug}/`,
+      image: `https://dailydecorinspo.vercel.app${p.image}`,
+    })),
+  };
+  return (
+    <section className="max-w-6xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <a href="/" className="text-sm text-muted hover:text-ink">All rooms</a>
+      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">
+        {items.length} {r.title}
+      </h1>
+      <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
+        {r.intro} Sorted by Amazon rating; each card shows the room it was styled in.
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        {items.map((p, i) => (
+          <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
+            <ProductCard product={{ ...p, number: i + 1 }} />
+            <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
+              See it styled in: {p.roomTitle}
+            </a>
+          </div>
+        ))}
+      </div>
+      <div className="mt-10 bg-surface-2 rounded-2xl p-5">
+        <p className="text-xs text-ink-2 leading-relaxed">
+          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Prices were under ${r.max} when we
+          checked and can change; check each listing for the current price.
+        </p>
+      </div>
+      <nav className="mt-8 flex flex-wrap gap-2" aria-label="More budget picks">
+        {ROUNDUPS.filter((x) => x.slug !== r.slug).map((x) => (
+          <a key={x.slug} href={`/picks/${x.slug}/`} className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+            {x.title}
+          </a>
+        ))}
+      </nav>
+    </section>
+  );
+}

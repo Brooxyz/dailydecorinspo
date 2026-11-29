@@ -27,13 +27,13 @@ function lines(str, opts, x, y, lh, extra = {}) {
   return wrap(str, opts).map((l, i) => text(l, { ...opts, ...extra, x, y: y + i * lh })).join('');
 }
 
-async function finds(room) {
+async function finds(room, opts = {}) {
   const items = room.products.slice(0, 8);
   const cols = 2, cw = 430, ch = items.length > 6 ? 228 : 300, gx = 40, gy = 22, x0 = (W - cols * cw - gx) / 2;
   const rows = Math.ceil(items.length / cols);
   const top = items.length > 6 ? 288 : 300;
   const parts = [rect(0, 0, W, H, C.linen)];
-  parts.push(text(`${room.products.length} Amazon finds for a`, { font: 'sansBold', size: 32, x: 500, y: 92, anchor: 'middle', fill: C.sage }));
+  parts.push(text(opts.kicker ?? `${room.products.length} Amazon finds for a`, { font: 'sansBold', size: 32, x: 500, y: 92, anchor: 'middle', fill: C.sage }));
   parts.push(lines(room.title, { font: 'display', size: 70, maxWidth: 880, maxLines: 2 }, 500, 180, 78, { anchor: 'middle', fill: C.ink }));
   const comps = [];
   for (const [i, p] of items.entries()) {
@@ -50,7 +50,7 @@ async function finds(room) {
   const by = top + rows * (ch + gy) + 10;
   parts.push(rect(60, by, 880, 1440 - by, C.ink, 'rx="24"'));
   const mid = by + (1440 - by) / 2;
-  parts.push(text(`Whole look ${room.totalPrice}`, { font: 'display', size: 46, x: 500, y: mid - 4, anchor: 'middle', fill: '#fff8f0' }));
+  parts.push(text(opts.bottom ?? `Whole look ${room.totalPrice}`, { font: 'display', size: 46, x: 500, y: mid - 4, anchor: 'middle', fill: '#fff8f0' }));
   parts.push(text('Tap the pin for every exact link', { font: 'sans', size: 26, x: 500, y: mid + 40, anchor: 'middle', fill: '#e2c9a8' }));
   return { svg: parts.join(''), under: [], comps };
 }
@@ -82,6 +82,39 @@ async function split(room) {
   }
   parts.push(text('Tap for every link', { font: 'sans', size: 24, x: 940, y: PH + 70, anchor: 'end', fill: C.muted }));
   return { svg: parts.join(''), under, comps };
+}
+
+// Budget roundups (src/data/roundups.json): same rules as src/lib/roundups.ts, top 8 for the pin
+const maxPrice = (r) => { const n = String(r).match(/\d+(?:\.\d+)?/g); return n ? Number(n[n.length - 1]) : Infinity; };
+function roundupRoom(r) {
+  const seen = new Set(), items = [];
+  for (const room of rooms) {
+    if (!r.categories.includes(room.category)) continue;
+    for (const p of room.products) {
+      if (p.store === 'etsy' || maxPrice(p.priceRange) > r.max) continue;
+      const key = p.asin || p.amazonUrl || p.name;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push(p);
+    }
+  }
+  items.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || maxPrice(a.priceRange) - maxPrice(b.priceRange));
+  return { title: r.title.replace(/\s+Under \$\d+$/, ''), products: items.slice(0, 8), total: Math.min(items.length, 12) };
+}
+if (process.argv[2] === 'picks') {
+  const ROUNDUPS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/roundups.json'), 'utf8'));
+  const dir = path.join(PUB, 'images/pins/picks');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const r of ROUNDUPS) {
+    const room = roundupRoom(r);
+    const { svg, under, comps } = await finds(room, { kicker: `Amazon finds, all under $${r.max}`, bottom: `See all ${room.total} picks` });
+    const base = await sharp({ create: { width: W, height: H, channels: 3, background: C.linen } }).png().toBuffer();
+    const layer = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg}</svg>`);
+    const out = path.join(dir, `${r.slug}.jpg`);
+    await sharp(base).composite([...under, { input: layer, left: 0, top: 0 }, ...comps]).jpeg({ quality: 86 }).toFile(out);
+    console.log('wrote', path.relative(ROOT, out));
+  }
+  process.exit(0);
 }
 
 const args = process.argv.slice(2);
