@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
+import { rugMatches } from "@/lib/matches";
 
 export const metadata: Metadata = {
   title: "What Size Rug Do I Need? Rug Size Guide + Calculator — Daily Decor Inspo",
@@ -72,7 +73,7 @@ export default function RugSizeGuide() {
       </p>
 
       <div className="mt-8">
-        <RugCalculator />
+        <RugCalculator rugs={rugMatches()} />
       </div>
 
       <h2 className="font-display text-3xl text-ink mt-12">Rug size chart</h2>

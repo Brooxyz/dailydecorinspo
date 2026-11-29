@@ -1,6 +1,7 @@
 import roomsData from "@/data/rooms.json";
 import roundups from "@/data/roundups.json";
 import type { Product } from "@/components/ProductCard";
+import { withTag } from "@/lib/affiliate";
 
 export type Roundup = (typeof roundups)[number];
 export type RoundupItem = Product & { roomSlug: string; roomTitle: string };
@@ -25,7 +26,7 @@ export function roundupItems(r: Roundup): RoundupItem[] {
       const key = p.asin || p.amazonUrl || p.name;
       if (seen.has(key)) continue;
       seen.add(key);
-      items.push({ ...p, roomSlug: room.slug, roomTitle: room.title });
+      items.push({ ...p, amazonUrl: withTag(p.amazonUrl), roomSlug: room.slug, roomTitle: room.title });
     }
   }
   return items

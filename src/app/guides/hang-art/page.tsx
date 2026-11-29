@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ArtCalculator } from "@/components/ArtCalculator";
+import { MatchList } from "@/components/MatchList";
+import { artMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
 
 export const metadata: Metadata = {
@@ -48,6 +50,7 @@ export default function HangArtGuide() {
 
       <div className="mt-8">
         <ArtCalculator />
+        <MatchList title="Art and mirrors from our rooms" note="Sizes are on each listing; use the calculator above to place them." items={artMatches()} />
       </div>
 
       <GuideList

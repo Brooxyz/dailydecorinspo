@@ -54,13 +54,36 @@ export function GuideFaq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
+/** Free printable (public/printables/room-planner.pdf, made by scripts/make-printable.mjs) */
+export function PrintableCard() {
+  return (
+    <a
+      href="/printables/room-planner.pdf"
+      download
+      className="mt-10 flex items-center gap-4 rounded-2xl border border-line bg-surface-2 p-5 hover:border-muted transition-colors"
+    >
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
+        <path d="M6 2h9l5 5v15H6z" />
+        <path d="M14 2v6h6M9 13h8M9 17h6" />
+      </svg>
+      <span>
+        <span className="block font-semibold text-ink">Free printable: room measuring sheet + palette card</span>
+        <span className="block text-sm text-ink-2 mt-0.5">Two pages (PDF, US Letter). Fill in your room, tape in your swatches, take it shopping.</span>
+      </span>
+    </a>
+  );
+}
+
 export function GuideDisclosure({ updated }: { updated: string }) {
   return (
+    <>
+    <PrintableCard />
     <p className="mt-12 rounded-2xl border border-line p-5 text-xs text-muted leading-relaxed">
       <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases. Room photos
       are AI-styled; the products in them are real Amazon listings. The measurements here are common design rules of
       thumb, so measure your own space before you buy. Updated {updated}.
     </p>
+    </>
   );
 }
 

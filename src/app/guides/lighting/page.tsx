@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { LightCalculator } from "@/components/LightCalculator";
+import { MatchList } from "@/components/MatchList";
+import { lightMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
 
 export const metadata: Metadata = {
@@ -59,6 +61,7 @@ export default function LightingGuide() {
 
       <div className="mt-8">
         <LightCalculator />
+        <MatchList title="Lamps and fixtures from our rooms" note="Check the fixture width and cord length on each listing against the numbers above." items={lightMatches()} />
       </div>
 
       <GuideList

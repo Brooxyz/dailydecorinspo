@@ -4,6 +4,7 @@ import { PaletteChecker, type PaletteExample } from "@/components/PaletteChecker
 import { PaletteStrip, paletteOf, paletteSummary, type PaletteData } from "@/components/RoomPalette";
 import { GuideDisclosure, GuideFaq, GuideList } from "@/components/GuideParts";
 import { hexToLab } from "@/lib/color";
+import { colorMatches } from "@/lib/matches";
 
 export const metadata: Metadata = {
   title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker — Daily Decor Inspo",
@@ -145,7 +146,7 @@ export default function ColorPaletteGuide() {
       </p>
 
       <div className="mt-8">
-        <PaletteChecker examples={EXAMPLES} />
+        <PaletteChecker examples={EXAMPLES} products={colorMatches()} />
       </div>
 
       <h2 className="font-display text-3xl text-ink mt-10">The short version</h2>

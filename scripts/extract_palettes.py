@@ -162,12 +162,32 @@ def describe(p: dict) -> dict:
     return {"scheme": scheme, "temperature": temp, "saturation": mood, "contrast": contrast}
 
 
+def moods(slug: str, p: dict) -> list[str]:
+    """Browse tags for the home page palette filter."""
+    cs = p["colors"]
+    tot = sum(c["share"] for c in cs) or 1
+    mean_L = sum(c["L"] * c["share"] for c in cs) / tot
+    dark = sum(c["share"] for c in cs if c["L"] < 35) / tot
+    names = [c["name"] for c in cs] + ([p["accent"]["name"]] if p.get("accent") else [])
+    tags = []
+    if cs[0]["L"] >= 78 and cs[0]["share"] >= 40:
+        tags.append("light-airy")
+    if mean_L < 55 or dark >= 0.3:
+        tags.append("moody")
+    if any(n in ("walnut", "tan", "honey", "terracotta") for n in [c["name"] for c in cs if c["share"] >= 13]) and p["saturation"] != "muted":
+        tags.append("warm-wood")
+    if "sage" in slug or any(n in ("sage", "green", "olive", "teal") for n in names):
+        tags.append("greenery")
+    return tags or ["warm-neutral"]
+
+
 def main():
     rooms = json.loads(ROOMS.read_text(encoding="utf-8"))["rooms"]
     out = {}
     for r in rooms:
         p = analyse(ROOT / "public" / r["roomImage"].lstrip("/"))
         p.update(describe(p))
+        p["moods"] = moods(r["slug"], p)
         out[r["slug"]] = p
         print(f"{r['slug'][:34]:34} {p['scheme']:18} {p['temperature']:8} {p['saturation']:6} contrast={p['contrast']:6} "
               f"top3={p['top3']} " + " ".join(f"{c['name']}" for c in p["colors"]) + (f" | accent {p['accent']['name']} {p['accent']['share']}%" if p["accent"] else ""))

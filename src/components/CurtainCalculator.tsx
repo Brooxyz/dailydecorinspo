@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { CalcCard, NumberField, Presets, Result } from "./CalcBits";
 import { useUnits } from "./units";
+import { MatchList } from "./MatchList";
+import type { Match } from "@/lib/matches";
 
 const LENGTHS = [63, 84, 90, 95, 96, 102, 108, 120]; // common US panel lengths (in)
 const RODS: [number, number][] = [[28, 48], [36, 72], [48, 84], [66, 120], [72, 144], [120, 170]];
 const PANEL_WIDTH = 52; // a typical single panel is 50-54 in wide
 
-export function CurtainCalculator() {
+export function CurtainCalculator({ curtains = [] }: { curtains?: Match[] }) {
   const u = useUnits();
   const [winW, setWinW] = useState(48);
   const [winTop, setWinTop] = useState(80);
@@ -86,6 +88,12 @@ export function CurtainCalculator() {
       <Result
         rows={rows}
         note={`That puts the rod ${u.len(L ? L + 1 - winTop : Math.round(hi - winTop))} above the window and the hem about ${u.metric ? "1 cm" : '1/2"'} off the floor ("kissing" it). With ring clips, measure the length from the bottom of the rings, not the rod.`}
+      />
+      <MatchList
+        title={L && curtains.some((m) => m.size?.a === L) ? "Curtains from our rooms in your length" : "Curtains from our rooms"}
+        note={`Curtain listings usually come in several lengths${L ? `: pick ${L}" on the Amazon page` : ""}. Buy ${panels} panels (many listings are a pair).`}
+        items={[...curtains].sort((x, y) => Number(y.size?.a === L) - Number(x.size?.a === L))}
+        badges={Object.fromEntries(curtains.filter((m) => L && m.size?.a === L).map((m) => [m.key, "Your length"]))}
       />
     </CalcCard>
   );

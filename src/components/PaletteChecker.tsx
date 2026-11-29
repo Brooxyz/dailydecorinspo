@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { measure } from "@/lib/color";
+import { hexToLab, measure } from "@/lib/color";
+import { MatchList } from "./MatchList";
+import type { Match } from "@/lib/matches";
 
 export type PaletteExample = {
   slug: string;
@@ -26,12 +28,30 @@ function Strip({ swatches, tall = false }: { swatches: PaletteExample["swatches"
 }
 
 /** Check a 3-color room palette (main, secondary, accent), starting from one of our rooms */
-export function PaletteChecker({ examples }: { examples: PaletteExample[] }) {
+export function PaletteChecker({ examples, products = [] }: { examples: PaletteExample[]; products?: Match[] }) {
   const [picked, setPicked] = useState<string | null>(examples[0]?.slug ?? null);
   const [colors, setColors] = useState<[string, string, string]>(examples[0]?.colors ?? ["#ece4d8", "#b89878", "#5f7357"]);
   const room = examples.find((e) => e.slug === picked) ?? null;
   const m = measure(colors);
   const roles = ["Main (about 60%): walls, rug, big furniture", "Secondary (about 30%): textiles, wood, cabinets", "Accent (about 10%): pillows, art, plants, metal"];
+
+  // Products whose packshot color is closest to each palette color (CIE76 distance), two per role
+  const ROLE = ["Main", "Secondary", "Accent"];
+  const picks: Match[] = [];
+  const badges: Record<string, string> = {};
+  colors.forEach((hex, i) => {
+    const t = hexToLab(hex);
+    const near = products
+      .filter((p) => p.lab && !badges[p.key])
+      .map((p) => ({ p, d: Math.hypot(p.lab![0] - t.L, p.lab![1] - t.a, p.lab![2] - t.b) }))
+      .filter((x) => x.d < 22)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 2);
+    for (const { p } of near) {
+      picks.push(p);
+      badges[p.key] = ROLE[i];
+    }
+  });
 
   const notes: { ok: boolean; text: string }[] = [];
   if (m.tintedCount <= 1) notes.push({ ok: true, text: "Mostly neutrals with at most one real color: the safest, calmest kind of palette. Add texture (linen, wood, boucle) so it does not feel flat." });
@@ -143,6 +163,12 @@ export function PaletteChecker({ examples }: { examples: PaletteExample[] }) {
           </li>
         ))}
       </ul>
+      <MatchList
+        title="Pieces from our rooms in these colors"
+        note="Matched by the main color of each product photo. Tap a color above to change the matches."
+        items={picks}
+        badges={badges}
+      />
     </div>
   );
 }

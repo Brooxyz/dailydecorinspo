@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { CalcCard, NumberField, Presets, Tabs, calcField } from "./CalcBits";
 import { useUnits, type Units } from "./units";
+import { MatchList } from "./MatchList";
+import type { Match } from "@/lib/matches";
 
 type Space = "living" | "bedroom" | "dining" | "hallway";
 
@@ -58,7 +60,32 @@ function hallway(u: Units, lenFt: number, widIn: number) {
   return { main: `${u.size(w, l)} runner`, note: "Leaves floor showing on both sides and at both ends, so the runner looks placed, not squeezed in." };
 }
 
-export function RugCalculator() {
+type Want = { kind: "rect" | "round" | "runner"; a: number; b: number } | null;
+
+/** The size the calculator recommends, in feet, to match against the rugs in our rooms */
+function wantSize(space: Space, roomL: number, roomW: number, bed: string, shape: "rect" | "round", tableL: number, tableW: number, hallL: number, hallW: number): Want {
+  if (space === "living") {
+    const L = Math.max(roomL, roomW), W = Math.min(roomL, roomW);
+    const fits = RECT.filter(([a, b]) => b <= L - 2 && a <= W - 2);
+    const best = fits[fits.length - 1];
+    return best ? { kind: "rect", a: best[0], b: best[1] } : null;
+  }
+  if (space === "bedroom") return { kind: "rect", a: BED[bed].rug[0], b: BED[bed].rug[1] };
+  if (space === "dining") {
+    if (shape === "round") {
+      const d = ROUND.find((s) => s * 12 >= tableL + 48);
+      return d ? { kind: "round", a: d, b: d } : null;
+    }
+    const nL = Math.max(tableL, tableW) + 48, nW = Math.min(tableL, tableW) + 48;
+    const r = RECT.find(([a, b]) => a * 12 >= nW && b * 12 >= nL);
+    return r ? { kind: "rect", a: r[0], b: r[1] } : null;
+  }
+  const w = [2, 2.5, 3].filter((x) => x * 12 <= hallW - 8).pop();
+  const l = [6, 8, 10, 12, 14].filter((x) => x <= hallL - 1).pop();
+  return w && l ? { kind: "runner", a: w, b: l } : null;
+}
+
+export function RugCalculator({ rugs = [] }: { rugs?: Match[] }) {
   const u = useUnits();
   const [space, setSpace] = useState<Space>("living");
   const [roomL, setRoomL] = useState(18);
@@ -78,6 +105,15 @@ export function RugCalculator() {
     result = { main: u.size(b.rug[0], b.rug[1]), note: `Turned sideways under the lower two-thirds of the bed, about ${u.len(side)} of rug shows on each side; ${b.alt(u)}.` };
   } else if (space === "dining") result = dining(u, shape, tableL, tableW);
   else result = hallway(u, hallL, hallW);
+
+  // Rugs from our rooms: exact size first, then the same shape, then the rest
+  const want = wantSize(space, roomL, roomW, bed, shape, tableL, tableW, hallL, hallW);
+  const sameKind = (m: Match) => want && m.size && m.size.kind === want.kind;
+  const exact = (m: Match) => sameKind(m) && m.size!.a === want!.a && m.size!.b === want!.b;
+  const ranked = [...rugs].sort((x, y) => Number(exact(y)) - Number(exact(x)) || Number(sameKind(y)) - Number(sameKind(x)));
+  const badges: Record<string, string> = {};
+  for (const m of rugs) if (exact(m)) badges[m.key] = "Your size";
+  const anyExact = Object.keys(badges).length > 0;
 
   return (
     <CalcCard title="Rug size calculator" units={u}>
@@ -165,6 +201,16 @@ export function RugCalculator() {
         <p className="text-sm text-ink-2 mt-2 leading-relaxed">{result.note}</p>
         {u.metric && <p className="text-xs text-muted mt-2">Rugs on Amazon US are sold in feet; the size in brackets is the one to search for.</p>}
       </div>
+      <MatchList
+        title={anyExact ? "Rugs from our rooms in your size" : "Rugs from our rooms"}
+        note={
+          want
+            ? `${anyExact ? "Marked ones are linked in your size. " : ""}Many rug listings offer several sizes: look for ${want.kind === "round" ? `${want.a}' round` : `${want.a}' x ${want.b}'`} on the Amazon page.`
+            : "Many rug listings offer several sizes: look for yours on the Amazon page."
+        }
+        items={ranked}
+        badges={badges}
+      />
     </CalcCard>
   );
 }

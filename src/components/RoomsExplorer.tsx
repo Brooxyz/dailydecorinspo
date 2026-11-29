@@ -4,12 +4,23 @@ import { useState } from "react";
 import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
 import categoryData from "@/data/categories.json";
+import palettes from "@/data/palettes.json";
 import { KeepHandy } from "@/components/KeepHandy";
 
 type Room = (typeof roomsData.rooms)[number];
 
+// Palette moods measured from each room photo (scripts/extract_palettes.py); swatches are representative
+const MOODS = [
+  { id: "light-airy", label: "Light & airy", swatch: ["#f1ebe2", "#e0d3c1"] },
+  { id: "warm-wood", label: "Warm wood", swatch: ["#c39a74", "#7a5238"] },
+  { id: "greenery", label: "Greenery & sage", swatch: ["#a7b49a", "#5f7357"] },
+  { id: "moody", label: "Moody & dark", swatch: ["#5b5550", "#2a2420"] },
+  { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
+];
+
 export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedMood, setSelectedMood] = useState("all");
 
   // Tabs come from src/data/categories.json; only categories that have rooms are shown, with counts
   const counts = initialRooms.reduce<Record<string, number>>((acc, r) => {
@@ -33,8 +44,13 @@ export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
       .map((r) => r.slug)
   );
 
+  const moodOf = (slug: string) => (palettes as Record<string, { moods?: string[] }>)[slug]?.moods ?? [];
+  const moodCounts = MOODS.map((m) => ({ ...m, count: initialRooms.filter((r) => moodOf(r.slug).includes(m.id)).length })).filter((m) => m.count);
+
   const filteredRooms = initialRooms.filter(
-    (room) => selectedCategory === "all" || room.category === selectedCategory
+    (room) =>
+      (selectedCategory === "all" || room.category === selectedCategory) &&
+      (selectedMood === "all" || moodOf(room.slug).includes(selectedMood))
   );
 
   return (
@@ -65,6 +81,41 @@ export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
             );
           })}
         </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter rooms by color palette">
+          <span className="text-sm text-muted mr-1">Palette</span>
+          {[{ id: "all", label: "Any", swatch: [] as string[], count: 0 }, ...moodCounts].map((m) => {
+            const isActive = selectedMood === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setSelectedMood(m.id)}
+                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors border ${
+                  isActive ? "bg-surface-2 text-ink border-accent" : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
+                }`}
+              >
+                {m.swatch.length > 0 && (
+                  <span className="flex h-3.5 w-6 overflow-hidden rounded-full border border-line" aria-hidden="true">
+                    {m.swatch.map((c) => (
+                      <span key={c} className="flex-1" style={{ background: c }} />
+                    ))}
+                  </span>
+                )}
+                {m.label}
+                {m.count > 0 && <span className="text-xs text-muted">{m.count}</span>}
+              </button>
+            );
+          })}
+        </div>
+        {filteredRooms.length === 0 && (
+          <p className="mt-4 text-sm text-ink-2">
+            No room in this type has that palette yet.{" "}
+            <button type="button" className="underline underline-offset-2" onClick={() => setSelectedMood("all")}>
+              Show any palette
+            </button>
+          </p>
+        )}
       </section>
 
       <section className="max-w-6xl mx-auto px-4 pb-16">

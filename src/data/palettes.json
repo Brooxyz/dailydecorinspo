@@ -89,7 +89,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "greenery"
+  ]
  },
  "moody-earth-tone-bedroom-02": {
   "colors": [
@@ -181,7 +184,10 @@
   "scheme": "neutral",
   "temperature": "balanced",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "moody"
+  ]
  },
  "cozy-boucle-reading-nook-03": {
   "colors": [
@@ -266,7 +272,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "rich",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "warm-wood"
+  ]
  },
  "warm-aesthetic-wfh-desk-setup-04": {
   "colors": [
@@ -358,7 +367,12 @@
   "scheme": "mixed hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "low"
+  "contrast": "low",
+  "moods": [
+   "moody",
+   "warm-wood",
+   "greenery"
+  ]
  },
  "cozy-fall-living-room-05": {
   "colors": [
@@ -450,7 +464,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "rich",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "warm-wood"
+  ]
  },
  "small-bathroom-hacks-spa-06": {
   "colors": [
@@ -535,7 +552,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "warm-wood"
+  ]
  },
  "calacatta-viola-marble-powder-room-07": {
   "colors": [
@@ -620,7 +640,11 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "moody",
+   "warm-wood"
+  ]
  },
  "nero-marquina-black-marble-bathroom-08": {
   "colors": [
@@ -705,7 +729,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "warm-neutral"
+  ]
  },
  "warm-farmhouse-entryway-09": {
   "colors": [
@@ -790,7 +817,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "light-airy"
+  ]
  },
  "cozy-sage-coffee-bar-10": {
   "colors": [
@@ -882,7 +912,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "greenery"
+  ]
  },
  "boho-kids-reading-nook-11": {
   "colors": [
@@ -974,7 +1007,10 @@
   "scheme": "contrasting accent",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "light-airy"
+  ]
  },
  "warm-cafe-dining-nook-12": {
   "colors": [
@@ -1059,7 +1095,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "warm-wood"
+  ]
  },
  "welcoming-neutral-guest-room-13": {
   "colors": [
@@ -1144,7 +1183,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "light-airy"
+  ]
  },
  "sage-woodland-nursery-14": {
   "colors": [
@@ -1229,7 +1271,11 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "light-airy",
+   "greenery"
+  ]
  },
  "japandi-home-office-corner-15": {
   "colors": [
@@ -1314,7 +1360,11 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "light-airy",
+   "greenery"
+  ]
  },
  "minimal-home-workout-corner-16": {
   "colors": [
@@ -1406,7 +1456,10 @@
   "scheme": "mixed hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "warm-neutral"
+  ]
  },
  "soft-pink-makeup-vanity-17": {
   "colors": [
@@ -1491,7 +1544,11 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "light-airy",
+   "greenery"
+  ]
  },
  "cozy-neutral-christmas-corner-18": {
   "colors": [
@@ -1583,7 +1640,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "warm-wood"
+  ]
  },
  "festive-gold-home-bar-cart-19": {
   "colors": [
@@ -1675,7 +1735,10 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "greenery"
+  ]
  },
  "bright-organized-laundry-room-20": {
   "colors": [
@@ -1767,7 +1830,10 @@
   "scheme": "neutral",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "light-airy"
+  ]
  },
  "sage-cozy-dorm-room-21": {
   "colors": [
@@ -1852,7 +1918,10 @@
   "scheme": "neutral",
   "temperature": "warm",
   "saturation": "muted",
-  "contrast": "high"
+  "contrast": "high",
+  "moods": [
+   "greenery"
+  ]
  },
  "warm-neutral-kitchen-counter-22": {
   "colors": [
@@ -1944,6 +2013,11 @@
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "medium"
+  "contrast": "medium",
+  "moods": [
+   "light-airy",
+   "warm-wood",
+   "greenery"
+  ]
  }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
+import { curtainMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
 
 export const metadata: Metadata = {
@@ -47,7 +48,7 @@ export default function CurtainGuide() {
       </p>
 
       <div className="mt-8">
-        <CurtainCalculator />
+        <CurtainCalculator curtains={curtainMatches()} />
       </div>
 
       <GuideList

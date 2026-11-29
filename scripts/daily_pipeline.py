@@ -91,6 +91,9 @@ def main() -> int:
     # Measured color palette of every room photo (room pages + /guides/color-palette/)
     if run_step("2e/4 Extract Room Palettes", [py, "scripts/extract_palettes.py"]) != 0:
         return 1
+    # Main color of each product packshot (palette checker suggestions)
+    if run_step("2f/4 Extract Product Colors", [py, "scripts/extract_product_colors.py"]) != 0:
+        return 1
 
     if run_step("3/4 Generate Pinterest RSS & CSV", [py, "scripts/generate_pinterest_feeds.py"]) != 0:
         return 1

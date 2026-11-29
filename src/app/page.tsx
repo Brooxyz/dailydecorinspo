@@ -7,6 +7,7 @@ import { findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
+import { PrintableCard } from "@/components/GuideParts";
 
 export default function HomePage() {
   const rooms = roomsData.rooms;
@@ -145,6 +146,7 @@ export default function HomePage() {
             </a>
           ))}
         </div>
+        <PrintableCard />
         <h3 className="font-display text-2xl text-ink mt-10">Budget picks</h3>
         <div className="mt-4 flex flex-wrap gap-2">
           {ROUNDUPS.map((r) => (
