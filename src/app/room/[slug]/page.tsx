@@ -55,8 +55,14 @@ export default async function RoomPage({
   const room = roomsData.rooms.find((r) => r.slug === slug);
   if (!room) notFound();
   const hasEtsy = (room.products as Product[]).some((p) => p.store === "etsy");
-  // Floor rugs and runners (not bath mats) get a link to the rug size guide
-  const hasRug = room.products.some((p) => /\b(rug|runner)\b/i.test(p.name) && !/bath mat/i.test(p.name));
+  // Link the how-to guides that match what is in this room
+  const has = (re: RegExp, not?: RegExp) => room.products.some((p) => re.test(p.name) && !(not && not.test(p.name)));
+  const roomGuides = [
+    has(/\b(rug|runner)\b/i, /bath mat/i) && { href: "/guides/rug-size/", title: "Which rug size fits your space?", sub: "Rug size guide with a calculator" },
+    has(/curtain/i) && { href: "/guides/curtain-size/", title: "How high and wide to hang curtains", sub: "Rod height, width and panel length calculator" },
+    has(/(wall art|framed .*art|canvas|wall mirror|bathroom mirror|arched black mirror)/i) && { href: "/guides/hang-art/", title: "How high to hang art and mirrors", sub: "Nail height calculator and gallery wall spacing" },
+    has(/(lamp|pendant|sconce|string lights|lantern)/i, /duvet|vanity mirror/i) && { href: "/guides/lighting/", title: "Light fixture size and bulb color", sub: "Pendant, chandelier and lamp guide" },
+  ].filter((g): g is { href: string; title: string; sub: string } => Boolean(g));
   // Amazon "Add to Cart" form (documented for Associates): puts every Amazon item of the room
   // into the shopper's cart in one tap, attributed to our tag.
   const cartAsins = (room.products as Product[])
@@ -161,19 +167,25 @@ export default async function RoomPage({
               4.3★ or higher when checked. Products checked on {formatDate(room.createdAt)}.
             </p>
 
-            {hasRug && (
-              <a
-                href="/guides/rug-size/"
-                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 text-sm hover:border-muted transition-colors"
-              >
-                <span>
-                  <span className="block font-semibold text-ink">Not sure which rug size fits your space?</span>
-                  <span className="block text-ink-2 mt-0.5">Rug size guide with a quick calculator</span>
-                </span>
-                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-muted">
-                  <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
+            {roomGuides.length > 0 && (
+              <div className="rounded-2xl border border-line bg-surface divide-y divide-line">
+                <p className="px-4 pt-4 pb-3 text-sm font-semibold text-ink">Get the measurements right</p>
+                {roomGuides.map((g) => (
+                  <a
+                    key={g.href}
+                    href={g.href}
+                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-surface-2 transition-colors last:rounded-b-2xl"
+                  >
+                    <span>
+                      <span className="block font-medium text-ink">{g.title}</span>
+                      <span className="block text-ink-2 mt-0.5">{g.sub}</span>
+                    </span>
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-muted">
+                      <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                ))}
+              </div>
             )}
 
             <div className="flex flex-wrap gap-2">

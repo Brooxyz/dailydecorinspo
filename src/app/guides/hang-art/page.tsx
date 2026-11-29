@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import { ArtCalculator } from "@/components/ArtCalculator";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+
+export const metadata: Metadata = {
+  title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing — Daily Decor Inspo",
+  description:
+    "Hang art at eye level (57-60 in to the center), 8 in above a sofa, at 2/3 of the furniture width. Nail height calculator and gallery wall spacing.",
+  openGraph: {
+    title: "How High to Hang Art (Nail Height Calculator)",
+    description: "Eye level, above a sofa or bed, art size and gallery wall spacing.",
+    images: [{ url: "/images/guides/hang-art-pin.jpg" }],
+  },
+};
+
+const FAQ = [
+  {
+    q: "How high should you hang art?",
+    a: "Put the center of the art 57 to 60 inches from the floor, the eye-level height galleries use. In a room with very high ceilings you can go a little higher, but keep every piece in the room on the same center line.",
+  },
+  {
+    q: "How high should art be above a sofa?",
+    a: "About 8 inches above the back of the sofa (6 to 10 inches works), so the art and the sofa read as one group instead of two separate things.",
+  },
+  {
+    q: "What size art goes over a sofa?",
+    a: "About two-thirds of the sofa's width (60 to 75 percent). An 84-inch sofa takes art, or a group of frames, about 50 to 63 inches wide.",
+  },
+  {
+    q: "How far apart should frames be in a gallery wall?",
+    a: "2 to 3 inches between frames. Keep the gap the same everywhere; even spacing matters more than matching frames.",
+  },
+];
+
+export default function HangArtGuide() {
+  return (
+    <article className="max-w-3xl mx-auto px-4 py-10">
+      <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
+        ← All guides
+      </a>
+      <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
+        How high to hang art (and where the nail goes)
+      </h1>
+      <p className="text-ink-2 mt-4 text-lg leading-relaxed">
+        Most art is hung too high. Put its center at eye level, keep it close to the furniture below it and size it to
+        that furniture. The calculator turns that into one number: how high to put the nail.
+      </p>
+
+      <div className="mt-8">
+        <ArtCalculator />
+      </div>
+
+      <GuideList
+        title="Height"
+        items={[
+          "Center of the art 57 to 60 inches from the floor, whatever the ceiling height.",
+          "Above a sofa, bed, dresser or console: the bottom of the frame 6 to 10 inches above it.",
+          "Use the same center line for every piece in the room so walls look planned.",
+          "To find the drop: pull the hanging wire up tight with one finger and measure from it to the top of the frame.",
+        ]}
+      />
+      <GuideList
+        title="Size"
+        items={[
+          "About two-thirds of the width of the furniture below it (60 to 75 percent).",
+          "On an open wall, leave at least a hand's width of wall on each side of a large piece.",
+          "Too small is the common mistake: if in doubt, go bigger or add pieces to make a group.",
+        ]}
+      />
+      <GuideList
+        title="Gallery walls"
+        items={[
+          "2 to 3 inches between frames, the same gap everywhere.",
+          "Plan it on the floor first, or cut paper templates and tape them to the wall.",
+          "Treat the whole group as one piece: its center goes at 57 to 60 inches.",
+          "Start with the largest piece in the middle and build out.",
+        ]}
+      />
+      <GuideList
+        title="Mirrors"
+        items={[
+          "Same rules as art: center at eye level, or 6 to 10 inches above a console or vanity.",
+          "Heavy mirrors go on two hooks or a French cleat, screwed into studs or rated anchors.",
+        ]}
+      />
+
+      <GuideRooms
+        match={/(wall art|framed .*art|canvas|wall mirror|bathroom mirror|arched black mirror)/i}
+        intro="Each room lists the exact art or mirror we used, with its size and price."
+      />
+      <GuideFaq items={FAQ} />
+      <GuideDisclosure updated="November 29, 2026" />
+    </article>
+  );
+}

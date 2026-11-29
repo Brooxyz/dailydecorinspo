@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import { CurtainCalculator } from "@/components/CurtainCalculator";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+
+export const metadata: Metadata = {
+  title: "How to Hang Curtains: Rod Height, Width & Length Calculator — Daily Decor Inspo",
+  description:
+    "Hang curtains high and wide: rod height, rod width, which panel length to buy and how many panels, with a calculator for your window.",
+  openGraph: {
+    title: "How to Hang Curtains: Rod Height, Width & Length",
+    description: "Rod height, rod width, panel length and panel count for your window.",
+    images: [{ url: "/images/guides/curtain-size-pin.jpg" }],
+  },
+};
+
+const FAQ = [
+  {
+    q: "How high should I hang curtains?",
+    a: "At least 4 inches above the window frame, and higher if you can: halfway to the ceiling or just under it makes the window and the ceiling look taller. Leave 1 to 2 inches under the ceiling or crown molding for the brackets.",
+  },
+  {
+    q: "How wide should a curtain rod be?",
+    a: "8 to 12 inches wider than the window frame on each side. Open panels then rest on the wall instead of covering the glass, so the room gets all the daylight.",
+  },
+  {
+    q: "What length curtains do I need?",
+    a: "Measure from the rod (or the bottom of the ring clips) to the floor. For a tailored look the hem should just kiss the floor, about 1/2 inch above it. 84-inch panels are usually too short once the rod is hung high; 90, 95 or 96 inches fit most 8-foot ceilings.",
+  },
+  {
+    q: "How many curtain panels do I need?",
+    a: "The total width of the panels should be about twice the rod width so they look full when closed. A 68-inch rod needs about 136 inches of fabric: three 52-inch panels, or four for a fuller look.",
+  },
+];
+
+export default function CurtainGuide() {
+  return (
+    <article className="max-w-3xl mx-auto px-4 py-10">
+      <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
+        ← All guides
+      </a>
+      <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
+        How to hang curtains: high, wide and the right length
+      </h1>
+      <p className="text-ink-2 mt-4 text-lg leading-relaxed">
+        Curtains hung just above the frame, on a rod the width of the window, make a room look smaller and darker. Two
+        small changes fix it: hang the rod higher and wider, and buy panels long enough to reach the floor.
+      </p>
+
+      <div className="mt-8">
+        <CurtainCalculator />
+      </div>
+
+      <GuideList
+        title="Rod height"
+        items={[
+          "At least 4 inches above the window frame; halfway to the ceiling or just below it looks taller.",
+          "Leave 1 to 2 inches under the ceiling or crown molding for the brackets.",
+          "Hang every rod in the room at the same height, even over windows of different sizes.",
+        ]}
+      />
+      <GuideList
+        title="Rod width"
+        items={[
+          "8 to 12 inches past the frame on each side, so open panels cover the wall, not the glass.",
+          "Rods longer than about 5 feet need a center bracket, or they sag.",
+        ]}
+      />
+      <GuideList
+        title="Panel length"
+        items={[
+          "Kiss the floor (about 1/2 inch above it) for a tailored look that is easy to clean under.",
+          "A 1 to 2 inch break on the floor looks relaxed; skip it in kitchens, entries and homes with pets.",
+          "Never stop at the window sill or just below it unless it is a short café curtain.",
+          "Common lengths: 63, 84, 90, 95, 96, 108 and 120 inches. Hang the rod to suit the length you can buy.",
+        ]}
+      />
+      <GuideList
+        title="Fullness"
+        items={[
+          "Total panel width about 2x the rod width (2.5x for sheers).",
+          "Linen and linen-look panels hang best with ring clips or back tabs; grommets suit heavier fabrics.",
+          "Blackout lining in bedrooms; light-filtering linen in living and dining rooms.",
+        ]}
+      />
+
+      <GuideRooms
+        match={/curtain/i}
+        intro="Each room lists the exact curtains we used, with their length and price."
+      />
+      <GuideFaq items={FAQ} />
+      <GuideDisclosure updated="November 29, 2026" />
+    </article>
+  );
+}

@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import { LightCalculator } from "@/components/LightCalculator";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+
+export const metadata: Metadata = {
+  title: "Light Fixture Size & Height Guide: Chandeliers, Pendants & Bulb Colors — Daily Decor Inspo",
+  description:
+    "Chandelier and pendant size, hanging height over tables and islands, how many pendants, and the right bulb color (2700K vs 3000K) for each room.",
+  openGraph: {
+    title: "Light Fixture Size & Height Guide",
+    description: "Chandeliers, island pendants, ceiling lights and bulb colors.",
+    images: [{ url: "/images/guides/lighting-pin.jpg" }],
+  },
+};
+
+const BULBS: { k: string; look: string; use: string }[] = [
+  { k: "2700K", look: "Warm white, like a classic incandescent", use: "Living rooms, bedrooms, dining rooms, reading lamps" },
+  { k: "3000K", look: "Soft white, a little crisper", use: "Kitchens, bathrooms, entries" },
+  { k: "4000K", look: "Neutral, bright", use: "Desks, laundry rooms, garages, closets" },
+  { k: "5000K+", look: "Cool, bluish daylight", use: "Workshops; too harsh for living spaces" },
+];
+
+const FAQ = [
+  {
+    q: "How big should a chandelier be over a dining table?",
+    a: "Half to two-thirds of the table's width. A 40-inch-wide table takes a fixture about 20 to 27 inches across.",
+  },
+  {
+    q: "How high should a chandelier hang over a table?",
+    a: "The bottom of the fixture 30 to 36 inches above the tabletop with an 8-foot ceiling; add about 3 inches for every extra foot of ceiling height.",
+  },
+  {
+    q: "How many pendants over a kitchen island?",
+    a: "Usually two for islands up to about 9 feet and three for longer ones, hung 30 to 36 inches above the counter with at least 6 inches between the shades and the island ends.",
+  },
+  {
+    q: "What size ceiling light for a room?",
+    a: "Add the room's length and width in feet; the total is roughly the fixture width in inches. A 12 x 14 foot room takes a fixture about 26 inches wide.",
+  },
+  {
+    q: "What color light bulb is best for a living room?",
+    a: "2700K (warm white) for living rooms, bedrooms and dining rooms; 3000K for kitchens and bathrooms. Keep one color temperature per room so the light looks even.",
+  },
+];
+
+export default function LightingGuide() {
+  return (
+    <article className="max-w-3xl mx-auto px-4 py-10">
+      <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
+        ← All guides
+      </a>
+      <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
+        Light fixture size and height, without guessing
+      </h1>
+      <p className="text-ink-2 mt-4 text-lg leading-relaxed">
+        A fixture that is too small looks like an afterthought; one hung too high leaves the table in shadow. These are
+        the measurements lighting showrooms use, plus the bulb color that makes a room feel warm instead of clinical.
+      </p>
+
+      <div className="mt-8">
+        <LightCalculator />
+      </div>
+
+      <GuideList
+        title="Over a dining table"
+        items={[
+          "Fixture width: half to two-thirds of the table's width.",
+          "Bottom of the fixture 30 to 36 inches above the table (8-foot ceiling); add 3 inches per extra foot.",
+          "Long table? Use two smaller fixtures or one linear fixture about two-thirds of the table's length.",
+        ]}
+      />
+      <GuideList
+        title="Kitchen island"
+        items={[
+          "Two pendants for most islands, three for islands over about 9 feet.",
+          "30 to 36 inches from the counter to the bottom of the shade.",
+          "At least 6 inches between each end of the island and the nearest shade.",
+        ]}
+      />
+      <GuideList
+        title="Lamps and layers"
+        items={[
+          "Every room needs three kinds of light: ceiling or ambient, task (reading, cooking, desk) and accent (lamps, sconces, string lights).",
+          "Table lamp next to a sofa or bed: the bottom of the shade at about eye level when seated, so you see light, not the bulb.",
+          "Put lamps on dimmers or smart plugs: one switch for the whole evening look.",
+        ]}
+      />
+
+      <h2 className="font-display text-3xl text-ink mt-10">Bulb color by room</h2>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-sm">
+          <thead className="bg-surface-2 text-left text-ink">
+            <tr>
+              <th className="p-3 font-semibold">Color</th>
+              <th className="p-3 font-semibold">Looks like</th>
+              <th className="p-3 font-semibold">Use it in</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line text-ink-2">
+            {BULBS.map((b) => (
+              <tr key={b.k}>
+                <td className="p-3 font-semibold text-ink whitespace-nowrap">{b.k}</td>
+                <td className="p-3">{b.look}</td>
+                <td className="p-3">{b.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm text-ink-2 mt-3 leading-relaxed">
+        Look for CRI 90 or higher on the box: colors of wood, fabric and skin look natural instead of flat.
+      </p>
+
+      <GuideRooms
+        match={/(lamp|pendant|sconce|string lights|light bar|lantern)/i}
+        exclude={/duvet|vanity mirror/i}
+        intro="Each room lists the exact lamp or fixture we used, with its price."
+      />
+      <GuideFaq items={FAQ} />
+      <GuideDisclosure updated="November 29, 2026" />
+    </article>
+  );
+}
