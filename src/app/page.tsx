@@ -46,19 +46,37 @@ export default function HomePage() {
               Shop by piece
             </a>
           </div>
-          <a
-            href="/guides/"
-            className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
-              <path d="M3 17L17 3l4 4L7 21z" />
-              <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
-            </svg>
-            <span>
-              <span className="block font-semibold text-ink">Not sure what size to buy?</span>
-              <span className="block text-ink-2">Rug, curtain, art, lighting and color palette guides</span>
-            </span>
-          </a>
+          <div className="mt-6 flex flex-col gap-3 max-w-sm">
+            <a
+              href="/guides/"
+              className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
+                <path d="M3 17L17 3l4 4L7 21z" />
+                <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+              </svg>
+              <span>
+                <span className="block font-semibold text-ink">Not sure what size to buy?</span>
+                <span className="block text-ink-2">Rug, curtain, art and lighting calculators</span>
+              </span>
+            </a>
+            <a
+              href="/guides/color-palette/"
+              className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
+            >
+              {/* mini palette: four colors from our rooms */}
+              <span className="grid grid-cols-2 gap-0.5 shrink-0 w-[22px] h-[22px] rounded-md overflow-hidden" aria-hidden="true">
+                <span style={{ background: "#ece2d2" }} />
+                <span style={{ background: "#c39a74" }} />
+                <span style={{ background: "#6b7d5f" }} />
+                <span style={{ background: "#4a3a30" }} />
+              </span>
+              <span>
+                <span className="block font-semibold text-ink">Pick a color palette</span>
+                <span className="block text-ink-2">See our palettes, check your own</span>
+              </span>
+            </a>
+          </div>
         </div>
 
         <HeroCarousel rooms={heroRooms} />
