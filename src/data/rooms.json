@@ -1884,6 +1884,119 @@
           "rating": 4.6
         }
       ]
+    },
+    {
+      "id": "warm-neutral-kitchen-counter-22",
+      "slug": "warm-neutral-kitchen-counter-22",
+      "title": "Warm Neutral Kitchen Counter",
+      "subtitle": "Rattan pendant, cane-back stools, acacia wood & glass canisters for a calm, styled kitchen island",
+      "category": "kitchen",
+      "tags": ["kitchen decor ideas", "kitchen counter decor", "neutral kitchen", "kitchen island styling", "amazon finds"],
+      "roomImage": "/images/rooms/room-22.jpg",
+      "createdAt": "2026-11-29",
+      "totalPrice": "$329-355",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 50.3, "y": 25.9},
+          "name": "InterMaka 12.4\" Rattan Pendant Light (Brown)",
+          "description": "Hand-woven tiered rattan shade that warms up a kitchen island",
+          "image": "/images/products/room-22/pendant.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D4Q6L26W?tag=dailydecorins-20",
+          "priceRange": "$50-54",
+          "rating": 4.8
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 29.5, "y": 63.0},
+          "name": "Rattan Counter Height Bar Stools, Set of 2 (White Seat)",
+          "description": "Natural wood stools with woven cane backs and soft white seats",
+          "image": "/images/products/room-22/stools.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C9MF3VR7?tag=dailydecorins-20",
+          "priceRange": "$125-130",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 48.3, "y": 53.7},
+          "name": "Barnyard Designs Ceramic Utensil Holder 6.75\" (White)",
+          "description": "Farmhouse crock with a twine tag that keeps spoons within reach",
+          "image": "/images/products/room-22/utensil-crock.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B085LRFK95?tag=dailydecorins-20",
+          "priceRange": "$18-20",
+          "rating": 4.8
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 56.9, "y": 46.0},
+          "name": "Acacia Wood Cutting Board with Handle, 17x10",
+          "description": "Warm acacia board for prep, serving or leaning as decor",
+          "image": "/images/products/room-22/cutting-board.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09MFLFPGY?tag=dailydecorins-20",
+          "priceRange": "$19-21",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 34.0, "y": 54.0},
+          "name": "Le'raze Glass Canisters with Bamboo Lids, Set of 2",
+          "description": "Airtight jars with round-knob bamboo lids for pasta, oats or flour",
+          "image": "/images/products/room-22/canisters.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CQ3PWGG4?tag=dailydecorins-20",
+          "priceRange": "$27-30",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 85.7, "y": 53.7},
+          "name": "JASAI Glass Soap Dispensers, 18 oz, 2 Pack (Clear)",
+          "description": "Ribbed glass bottles with rust-proof steel pumps for dish & hand soap",
+          "image": "/images/products/room-22/soap-dispensers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B5TYRW23?tag=dailydecorins-20",
+          "priceRange": "$14-16",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 64.3, "y": 53.7},
+          "name": "Mango Wood Footed Fruit Bowl",
+          "description": "Round footed wood bowl that turns fruit into counter decor",
+          "image": "/images/products/room-22/fruit-bowl.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CNLL2R7L?tag=dailydecorins-20",
+          "priceRange": "$24-26",
+          "rating": 4.6
+        },
+        {
+          "number": 8,
+          "hotspot": {"x": 75.7, "y": 43.1},
+          "name": "SHACOS Faux Olive Branches, 28\", 4 Pcs",
+          "description": "Lifelike olive stems with small fruit for an easy vase of greenery",
+          "image": "/images/products/room-22/olive-branches.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07R21HCMT?tag=dailydecorins-20",
+          "priceRange": "$21-23",
+          "rating": 4.5
+        },
+        {
+          "number": 9,
+          "hotspot": {"x": 91.4, "y": 63.8},
+          "name": "Premium Cotton Kitchen Towels, 6 Pack (Tan)",
+          "description": "Absorbent tan striped & waffle dish towels in soft neutrals",
+          "image": "/images/products/room-22/towels.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08DV991BD?tag=dailydecorins-20",
+          "priceRange": "$22-24",
+          "rating": 4.7
+        },
+        {
+          "number": 10,
+          "hotspot": {"x": 20.0, "y": 55.1},
+          "name": "EFFORTICH Wooden Cookbook Stand (Brown)",
+          "description": "Folding X-shaped wood stand that props up recipes or a tablet",
+          "image": "/images/products/room-22/cookbook-stand.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C1GR61VV?tag=dailydecorins-20",
+          "priceRange": "$9-11",
+          "rating": 4.6
+        }
+      ]
     }
   ]
 }

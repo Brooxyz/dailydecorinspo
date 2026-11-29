@@ -133,5 +133,14 @@
     "tags": "#dormroom #dormdecor #collegedorm #dormroomideas #amazonfinds #dormessentials",
     "keywords": "dorm room ideas, college dorm decor, dorm essentials, dorm room inspiration, amazon finds",
     "pinHashtags": "#amazonfinds #dormroom #dormdecor #collegedorm #dormroomideas #dormessentials #budgetdecor"
+  },
+  "kitchen": {
+    "label": "Kitchen",
+    "tab": "Kitchens",
+    "board": "Kitchen Decor Ideas",
+    "feedTitle": "Kitchen Decor Ideas",
+    "tags": "#kitchendecor #kitchencounterdecor #neutralkitchen #kitchenideas #amazonfinds #kitchenstyling",
+    "keywords": "kitchen decor ideas, kitchen counter decor, neutral kitchen, kitchen island styling, amazon finds",
+    "pinHashtags": "#amazonfinds #kitchendecor #kitchencounterdecor #neutralkitchen #kitchenideas #kitchenstyling #homedecor"
   }
 }
