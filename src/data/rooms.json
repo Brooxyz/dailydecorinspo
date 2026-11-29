@@ -2019,6 +2019,119 @@
         }
       ],
       "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "cozy-winter-reading-nook-23",
+      "slug": "cozy-winter-reading-nook-23",
+      "title": "Cozy Winter Reading Nook",
+      "subtitle": "Teddy swivel chair, chunky knit throw, plaid pillows and a Kindle for long winter evenings",
+      "category": "reading-nook",
+      "tags": ["reading nook ideas", "cozy reading corner", "winter decor", "kindle reading nook", "amazon finds"],
+      "roomImage": "/images/rooms/room-23.jpg",
+      "createdAt": "2026-11-29",
+      "totalPrice": "$694-739",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 56.4, "y": 58.0},
+          "name": "Amazon Kindle Paperwhite Signature Edition, 32GB (Black)",
+          "description": "Glare-free 7\" screen with warm light, made for reading in the evening",
+          "image": "/images/products/room-23/kindle.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C8RR4WN3?tag=dailydecorins-20",
+          "priceRange": "$180-190",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 67.1, "y": 66.2},
+          "name": "Sherpa Teddy Swivel Barrel Accent Chair (Cream)",
+          "description": "Soft teddy fabric and a deep rounded back that swivels toward the light",
+          "image": "/images/products/room-23/chair.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D114B3GV?tag=dailydecorins-20",
+          "priceRange": "$285-300",
+          "rating": 4.6
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 42.9, "y": 61.4},
+          "name": "Chunky Chenille Knit Throw Blanket (Cream)",
+          "description": "Thick hand-knit-look throw to drape over the chair arm",
+          "image": "/images/products/room-23/throw.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D264M84J?tag=dailydecorins-20",
+          "priceRange": "$33-36",
+          "rating": 4.5
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 85.4, "y": 27.8},
+          "name": "Wood Tripod Floor Lamp with Shelf & Linen Shade",
+          "description": "Natural wood tripod with a small shelf and a soft linen drum shade",
+          "image": "/images/products/room-23/lamp.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D2GWCPBB?tag=dailydecorins-20",
+          "priceRange": "$50-54",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 68.6, "y": 86.3},
+          "name": "MIULEE Faux Sheepskin Fluffy Rug, 3x5 (White)",
+          "description": "Plush faux fur rug for warm feet in front of the chair",
+          "image": "/images/products/room-23/rug.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08RXQJXR4?tag=dailydecorins-20",
+          "priceRange": "$29-32",
+          "rating": 4.3
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 17.1, "y": 72.9},
+          "name": "VASAGLE Round Side Table with Lower Shelf (Rustic Brown)",
+          "description": "Two-tier wood side table for a mug, candles and the next book",
+          "image": "/images/products/room-23/side-table.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B18NB7ZF?tag=dailydecorins-20",
+          "priceRange": "$34-36",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 68.0, "y": 47.5},
+          "name": "Red & Cream Plaid Throw Pillow Covers, Set of 2",
+          "description": "Farmhouse winter plaid that adds one warm accent color",
+          "image": "/images/products/room-23/pillows.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BB1JM547?tag=dailydecorins-20",
+          "priceRange": "$9-11",
+          "rating": 4.6
+        },
+        {
+          "number": 8,
+          "hotspot": {"x": 56.4, "y": 31.6},
+          "name": "upsimples Natural Wood Floating Shelves",
+          "description": "Light wood picture-ledge shelves for books and small decor",
+          "image": "/images/products/room-23/shelves.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DGGQZ4HQ?tag=dailydecorins-20",
+          "priceRange": "$24-26",
+          "rating": 4.7
+        },
+        {
+          "number": 9,
+          "hotspot": {"x": 15.7, "y": 56.6},
+          "name": "Beige Flameless Pillar Candles with Remote, Set of 3",
+          "description": "Real-wax LED pillars with a flickering warm glow, no open flame",
+          "image": "/images/products/room-23/candles.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0GLYL3VXR?tag=dailydecorins-20",
+          "priceRange": "$20-22",
+          "rating": 4.6
+        },
+        {
+          "number": 10,
+          "hotspot": {"x": 29.3, "y": 58.5},
+          "name": "Sango Stoneware Coffee Mugs, Set of 4 (Rustic Colors)",
+          "description": "Big 17.5 oz speckled mugs for tea or cocoa while you read",
+          "image": "/images/products/room-23/mugs.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B097NHLL8R?tag=dailydecorins-20",
+          "priceRange": "$30-32",
+          "rating": 4.7
+        }
+      ]
     }
   ]
 }

@@ -2019,5 +2019,100 @@
    "warm-wood",
    "greenery"
   ]
+ },
+ "cozy-winter-reading-nook-23": {
+  "colors": [
+   {
+    "lab": [
+     75.0,
+     7.9,
+     21.7
+    ],
+    "hex": "#d6b291",
+    "share": 26,
+    "L": 75,
+    "C": 23,
+    "h": 70,
+    "name": "sand"
+   },
+   {
+    "lab": [
+     57.7,
+     10.6,
+     22.0
+    ],
+    "hex": "#aa8365",
+    "share": 20,
+    "L": 58,
+    "C": 24,
+    "h": 64,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     40.8,
+     14.0,
+     25.1
+    ],
+    "hex": "#815738",
+    "share": 15,
+    "L": 41,
+    "C": 29,
+    "h": 61,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     92.5,
+     2.7,
+     12.5
+    ],
+    "hex": "#f9e7d2",
+    "share": 10,
+    "L": 93,
+    "C": 13,
+    "h": 78,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     34.9,
+     8.3,
+     11.7
+    ],
+    "hex": "#654d40",
+    "share": 9,
+    "L": 35,
+    "C": 14,
+    "h": 55,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#84899e",
+   "share": 6,
+   "L": 57,
+   "C": 12,
+   "h": 282,
+   "name": "blue"
+  },
+  "top3": [
+   26,
+   20,
+   15
+  ],
+  "lightnessRange": 58,
+  "avgChroma": 20.5,
+  "neutralShare": 17,
+  "warmShare": 78,
+  "coolShare": 4,
+  "hueSpread": 156,
+  "scheme": "contrasting accent",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium",
+  "moods": [
+   "warm-wood"
+  ]
  }
 }
