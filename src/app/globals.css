@@ -17,7 +17,7 @@
   --accent-hover: #643a20;
   --accent-ink: #fff8f0;  /* text on accent */
   --sage: #5f7357;        /* ratings, small positives */
-  --well: #ffffff;        /* product photo well (packshots are pure white) */
+  --well: #f5efe6;        /* product photo well: soft cream; packshots are pure white and multiply into it */
   color-scheme: light;
 }
 
@@ -33,7 +33,7 @@
   --accent-hover: #ecbd88;
   --accent-ink: #1e140d;
   --sage: #a9bc9b;
-  --well: #f6f1ea;        /* soften pure-white packshots at night */
+  --well: #d9cdbd;        /* night: warm sand tile; packshots use mix-blend-multiply, so their white becomes this tone */
   color-scheme: dark;
 }
 

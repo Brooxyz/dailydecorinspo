@@ -100,11 +100,11 @@ export default function HomePage() {
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <div className="flex-1">
             <p className="text-sm font-semibold text-sage">Christmas gift guides</p>
-            <p className="font-display text-2xl text-ink mt-1 leading-snug">Cozy gifts from Amazon&apos;s best-sellers</p>
+            <p className="font-display text-2xl text-ink mt-1 leading-snug">Cozy gifts, picked from best-sellers and our rooms</p>
             <p className="text-sm text-ink-2 mt-1">Checked in stock, in the exact version shown.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {GIFT_GUIDES.map((g) => (
+            {GIFT_GUIDES.slice(0, 4).map((g) => (
               <a
                 key={g.slug}
                 href={`/gifts/${g.slug}/`}
@@ -113,6 +113,12 @@ export default function HomePage() {
                 {g.title.replace(/^Christmas /, "").replace(/^Cozy Christmas /, "Cozy ")}
               </a>
             ))}
+            <a
+              href="/gifts/"
+              className="px-4 py-2 rounded-full border border-line text-ink text-sm font-semibold hover:border-muted transition-colors"
+            >
+              All {GIFT_GUIDES.length} gift guides
+            </a>
           </div>
         </div>
       </section>

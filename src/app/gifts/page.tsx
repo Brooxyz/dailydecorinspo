@@ -2,7 +2,7 @@ import { GIFT_GUIDES } from "@/lib/gifts";
 
 export const metadata = {
   title: "Christmas Gift Guides (Amazon Best-Sellers) — Daily Decor Inspo",
-  description: "Cozy Christmas gift ideas from Amazon's best-sellers: gifts for her, for the home cook, and stocking stuffers.",
+  description: "Cozy Christmas gift ideas: gifts for her, the home cook, coffee lovers, book lovers, the holiday host, housewarming gifts and stocking stuffers.",
   alternates: { canonical: "/gifts/" },
 };
 
@@ -11,8 +11,8 @@ export default function GiftsIndex() {
     <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Christmas gift guides</h1>
       <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
-        Gifts people actually keep: every pick is an Amazon best-seller in its category, checked in stock, in the exact
-        version shown.
+        Gifts people actually keep: Amazon best-sellers and favorite pieces from the rooms we styled, each checked in stock,
+        in the exact version shown.
       </p>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-8">
         {GIFT_GUIDES.map((g) => (

@@ -6,12 +6,54 @@
     "intro": "Warm, calm, home-loving gifts she will actually use all winter: the throws, candles and little comforts that sit at the top of Amazon's best-seller lists every December.",
     "board": "Christmas Gift Ideas",
     "items": [
-      { "asin": "B0158EQJSY", "name": "Bedsure GentleSoft Sherpa Fleece Throw Blanket (Grey, 50x60)", "description": "Thick plush throw with a sherpa back; one of Amazon's best-selling blankets for years", "image": "/images/gifts/throw.jpg", "priceRange": "$15-18", "rating": 4.7 },
-      { "asin": "B0BZR6YBHK", "name": "Bedsure Heated Throw Blanket with Preheat", "description": "Electric throw with a handheld controller and fast preheat for cold evenings", "image": "/images/gifts/heated-throw.jpg", "priceRange": "$33-40", "rating": 4.3 },
-      { "asin": "B0CTJGJL2T", "name": "GODONLIF Candle Warmer Lamp with Timer", "description": "Melts the candle from the top, no flame, with a timer; one of the most-bought gifts this season", "image": "/images/gifts/candle-warmer.jpg", "priceRange": "$16-20", "rating": 4.6 },
-      { "asin": "B0F3DPXQP1", "name": "Yankee Candle Balsam & Cedar Large Jar Candle (22 oz)", "description": "The classic Christmas-tree scent in the big jar; pairs with the candle warmer", "image": "/images/gifts/yankee-candle.jpg", "priceRange": "$15-30", "rating": 4.6 },
-      { "asin": "B00V9JP8EE", "name": "InnoGear Essential Oil Diffuser (White)", "description": "Simple ultrasonic diffuser with a soft night light; a long-time best-seller", "image": "/images/gifts/diffuser.jpg", "priceRange": "$12-15", "rating": 4.4 },
-      { "asin": "B0CC8DS2S5", "name": "Coffee Mug Warmer with Auto Shut-Off", "description": "Keeps her coffee or tea hot at the desk; display, timer and auto shut-off", "image": "/images/gifts/mug-warmer.jpg", "priceRange": "$17-20", "rating": 4.6 }
+      {
+        "asin": "B0158EQJSY",
+        "name": "Bedsure GentleSoft Sherpa Fleece Throw Blanket (Grey, 50x60)",
+        "description": "Thick plush throw with a sherpa back; one of Amazon's best-selling blankets for years",
+        "image": "/images/gifts/throw.jpg",
+        "priceRange": "$15-18",
+        "rating": 4.7
+      },
+      {
+        "asin": "B0BZR6YBHK",
+        "name": "Bedsure Heated Throw Blanket with Preheat",
+        "description": "Electric throw with a handheld controller and fast preheat for cold evenings",
+        "image": "/images/gifts/heated-throw.jpg",
+        "priceRange": "$33-40",
+        "rating": 4.3
+      },
+      {
+        "asin": "B0CTJGJL2T",
+        "name": "GODONLIF Candle Warmer Lamp with Timer",
+        "description": "Melts the candle from the top, no flame, with a timer; one of the most-bought gifts this season",
+        "image": "/images/gifts/candle-warmer.jpg",
+        "priceRange": "$16-20",
+        "rating": 4.6
+      },
+      {
+        "asin": "B0F3DPXQP1",
+        "name": "Yankee Candle Balsam & Cedar Large Jar Candle (22 oz)",
+        "description": "The classic Christmas-tree scent in the big jar; pairs with the candle warmer",
+        "image": "/images/gifts/yankee-candle.jpg",
+        "priceRange": "$15-30",
+        "rating": 4.6
+      },
+      {
+        "asin": "B00V9JP8EE",
+        "name": "InnoGear Essential Oil Diffuser (White)",
+        "description": "Simple ultrasonic diffuser with a soft night light; a long-time best-seller",
+        "image": "/images/gifts/diffuser.jpg",
+        "priceRange": "$12-15",
+        "rating": 4.4
+      },
+      {
+        "asin": "B0CC8DS2S5",
+        "name": "Coffee Mug Warmer with Auto Shut-Off",
+        "description": "Keeps her coffee or tea hot at the desk; display, timer and auto shut-off",
+        "image": "/images/gifts/mug-warmer.jpg",
+        "priceRange": "$17-20",
+        "rating": 4.6
+      }
     ]
   },
   {
@@ -21,12 +63,54 @@
     "intro": "Useful kitchen gifts with huge fan bases on Amazon: tools a home cook reaches for every day, from a cast iron skillet to a frother for holiday lattes.",
     "board": "Christmas Gift Ideas",
     "items": [
-      { "asin": "B00006JSUA", "name": "Lodge Pre-Seasoned Cast Iron Skillet (10.25 in)", "description": "The American kitchen classic; pre-seasoned and made to last for decades", "image": "/images/gifts/skillet.jpg", "priceRange": "$20-25", "rating": 4.7 },
-      { "asin": "B09V57Y5NV", "name": "PUERSI Wooden Cookbook Stand (Rustic Brown)", "description": "Keeps a cookbook or tablet open on the counter; a #1 best-seller in its category", "image": "/images/gifts/cookbook-stand.jpg", "priceRange": "$11-13", "rating": 4.4 },
-      { "asin": "B082314NFL", "name": "Zulay Kitchen Handheld Milk Frother (Black)", "description": "Foams milk for lattes, hot chocolate and matcha in seconds; comes with a stand", "image": "/images/gifts/frother.jpg", "priceRange": "$7-12", "rating": 4.4 },
-      { "asin": "B0CJF94M8J", "name": "TrendPlain 16 oz Glass Olive Oil Sprayer (Black)", "description": "Mist or pour oil for salads, air fryers and pans; a best-seller in its category", "image": "/images/gifts/oil-sprayer.jpg", "priceRange": "$7-10", "rating": 4.6 },
-      { "asin": "B08J8CM68R", "name": "KitchenAid Albany Kitchen Towels, 4-Pack (Milkshake Tan)", "description": "Soft, absorbent cotton towels in a warm neutral that suits any kitchen", "image": "/images/gifts/towels.jpg", "priceRange": "$12-15", "rating": 4.8 },
-      { "asin": "B0113UZJE2", "name": "Etekcity Digital Kitchen Food Scale (11 lb)", "description": "Slim stainless scale for baking and meal prep; one of Amazon's most-reviewed kitchen tools", "image": "/images/gifts/scale.jpg", "priceRange": "$10-13", "rating": 4.6 }
+      {
+        "asin": "B00006JSUA",
+        "name": "Lodge Pre-Seasoned Cast Iron Skillet (10.25 in)",
+        "description": "The American kitchen classic; pre-seasoned and made to last for decades",
+        "image": "/images/gifts/skillet.jpg",
+        "priceRange": "$20-25",
+        "rating": 4.7
+      },
+      {
+        "asin": "B09V57Y5NV",
+        "name": "PUERSI Wooden Cookbook Stand (Rustic Brown)",
+        "description": "Keeps a cookbook or tablet open on the counter; a #1 best-seller in its category",
+        "image": "/images/gifts/cookbook-stand.jpg",
+        "priceRange": "$11-13",
+        "rating": 4.4
+      },
+      {
+        "asin": "B082314NFL",
+        "name": "Zulay Kitchen Handheld Milk Frother (Black)",
+        "description": "Foams milk for lattes, hot chocolate and matcha in seconds; comes with a stand",
+        "image": "/images/gifts/frother.jpg",
+        "priceRange": "$7-12",
+        "rating": 4.4
+      },
+      {
+        "asin": "B0CJF94M8J",
+        "name": "TrendPlain 16 oz Glass Olive Oil Sprayer (Black)",
+        "description": "Mist or pour oil for salads, air fryers and pans; a best-seller in its category",
+        "image": "/images/gifts/oil-sprayer.jpg",
+        "priceRange": "$7-10",
+        "rating": 4.6
+      },
+      {
+        "asin": "B08J8CM68R",
+        "name": "KitchenAid Albany Kitchen Towels, 4-Pack (Milkshake Tan)",
+        "description": "Soft, absorbent cotton towels in a warm neutral that suits any kitchen",
+        "image": "/images/gifts/towels.jpg",
+        "priceRange": "$12-15",
+        "rating": 4.8
+      },
+      {
+        "asin": "B0113UZJE2",
+        "name": "Etekcity Digital Kitchen Food Scale (11 lb)",
+        "description": "Slim stainless scale for baking and meal prep; one of Amazon's most-reviewed kitchen tools",
+        "image": "/images/gifts/scale.jpg",
+        "priceRange": "$10-13",
+        "rating": 4.6
+      }
     ]
   },
   {
@@ -36,11 +120,411 @@
     "intro": "Little gifts that fit in a stocking and still feel thoughtful: fuzzy socks, a book light for late-night reading, hand warmers and more, all well-loved on Amazon.",
     "board": "Christmas Gift Ideas",
     "items": [
-      { "asin": "B08GHNRG5Q", "name": "Fluffy Fuzzy Slipper Socks, 5 Pairs (Pastel)", "description": "Five pairs of soft plush socks in cozy pastels, easy to split between stockings", "image": "/images/gifts/socks.jpg", "priceRange": "$8-12", "rating": 4.5 },
-      { "asin": "B08GG42WXY", "name": "Gritin 9 LED Rechargeable Book Light", "description": "Clip-on reading light with warm and white modes, for reading in bed", "image": "/images/gifts/book-light.jpg", "priceRange": "$9-12", "rating": 4.8 },
-      { "asin": "B0CG65PYBV", "name": "Rechargeable Hand Warmers, 2 Pack", "description": "Pocket-size electric hand warmers for cold walks, games and commutes", "image": "/images/gifts/hand-warmers.jpg", "priceRange": "$17-22", "rating": 4.6 },
-      { "asin": "B0054LHI5A", "name": "Burt's Bees Beeswax Lip Balm, 4-Pack", "description": "The classic stocking stuffer: four tubes of the original beeswax balm", "image": "/images/gifts/lip-balm.jpg", "priceRange": "$6-12", "rating": 4.8 },
-      { "asin": "B09C5PD9VD", "name": "YFONG Weighted 3D Sleep Mask (Black)", "description": "Contoured, gently weighted mask that blocks light without pressing on the eyes", "image": "/images/gifts/sleep-mask.jpg", "priceRange": "$12-15", "rating": 4.6 }
+      {
+        "asin": "B08GHNRG5Q",
+        "name": "Fluffy Fuzzy Slipper Socks, 5 Pairs (Pastel)",
+        "description": "Five pairs of soft plush socks in cozy pastels, easy to split between stockings",
+        "image": "/images/gifts/socks.jpg",
+        "priceRange": "$8-12",
+        "rating": 4.5
+      },
+      {
+        "asin": "B08GG42WXY",
+        "name": "Gritin 9 LED Rechargeable Book Light",
+        "description": "Clip-on reading light with warm and white modes, for reading in bed",
+        "image": "/images/gifts/book-light.jpg",
+        "priceRange": "$9-12",
+        "rating": 4.8
+      },
+      {
+        "asin": "B0CG65PYBV",
+        "name": "Rechargeable Hand Warmers, 2 Pack",
+        "description": "Pocket-size electric hand warmers for cold walks, games and commutes",
+        "image": "/images/gifts/hand-warmers.jpg",
+        "priceRange": "$17-22",
+        "rating": 4.6
+      },
+      {
+        "asin": "B0054LHI5A",
+        "name": "Burt's Bees Beeswax Lip Balm, 4-Pack",
+        "description": "The classic stocking stuffer: four tubes of the original beeswax balm",
+        "image": "/images/gifts/lip-balm.jpg",
+        "priceRange": "$6-12",
+        "rating": 4.8
+      },
+      {
+        "asin": "B09C5PD9VD",
+        "name": "YFONG Weighted 3D Sleep Mask (Black)",
+        "description": "Contoured, gently weighted mask that blocks light without pressing on the eyes",
+        "image": "/images/gifts/sleep-mask.jpg",
+        "priceRange": "$12-15",
+        "rating": 4.6
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-the-coffee-lover",
+    "title": "Gifts for the Coffee Lover",
+    "kicker": "From our coffee bar rooms",
+    "intro": "Pretty, useful pieces for the person who starts every day with a cup: stoneware mugs, glass canisters and a mug tree, each one styled in a real coffee corner of ours.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0DPGF2NX7",
+        "name": "Ava Nord Stoneware Coffee Mugs, Set of 4 (Sage Ash)",
+        "description": "Speckled cream reactive glaze with terracotta rims, 12 oz",
+        "image": "/images/products/room-10/mugs.jpg",
+        "priceRange": "$25-32",
+        "rating": 4.6,
+        "room": "cozy-sage-coffee-bar-10",
+        "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      },
+      {
+        "asin": "B097NHLL8R",
+        "name": "Sango Stoneware Coffee Mugs, Set of 4 (Rustic Colors)",
+        "description": "Big 17.5 oz speckled mugs for tea or cocoa while you read",
+        "image": "/images/products/room-23/mugs.jpg",
+        "priceRange": "$30-32",
+        "rating": 4.7,
+        "room": "cozy-winter-reading-nook-23",
+        "roomTitle": "Cozy Winter Reading Nook"
+      },
+      {
+        "asin": "B0C9JFF1YJ",
+        "name": "Glass Coffee Canisters with Wood Stand (2 x 40oz)",
+        "description": "Airtight clear glass jars with rose-gold clasps & copper scoops on a wooden display stand",
+        "image": "/images/products/room-10/canisters.jpg",
+        "priceRange": "$35-42",
+        "rating": 4.5,
+        "room": "cozy-sage-coffee-bar-10",
+        "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      },
+      {
+        "asin": "B0CHVD1NXP",
+        "name": "MyLifeUNIT Wooden Mug Tree Holder",
+        "description": "Brown wood countertop mug tree with 6 hooks, anti-slip base",
+        "image": "/images/products/room-10/mugtree.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.7,
+        "room": "cozy-sage-coffee-bar-10",
+        "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      },
+      {
+        "asin": "B00MVWGQX0",
+        "name": "Cuisinart 14-Cup Programmable Coffee Maker",
+        "description": "Brushed stainless drip brewer with glass carafe & digital panel",
+        "image": "/images/products/room-10/coffeemaker.jpg",
+        "priceRange": "$57-65",
+        "rating": 4.4,
+        "room": "cozy-sage-coffee-bar-10",
+        "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      },
+      {
+        "asin": "B085LRFK95",
+        "name": "Barnyard Designs Ceramic Utensil Holder 6.75\" (White)",
+        "description": "Farmhouse crock with a twine tag that keeps spoons within reach",
+        "image": "/images/products/room-22/utensil-crock.jpg",
+        "priceRange": "$18-20",
+        "rating": 4.8,
+        "room": "warm-neutral-kitchen-counter-22",
+        "roomTitle": "Warm Neutral Kitchen Counter"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-book-lovers",
+    "title": "Cozy Gifts for Book Lovers",
+    "kicker": "From our reading nooks",
+    "intro": "Everything that makes a reading corner hard to leave: a reading pillow, a soft throw, a clip-on shelf for the nightstand and warm flameless candles.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0CXY131X1",
+        "name": "Sasttie Reading Pillow with Arms (Dark Grey)",
+        "description": "Plush backrest pillow with arms for studying in bed",
+        "image": "/images/products/room-21/reading-pillow.jpg",
+        "priceRange": "$26-28",
+        "rating": 4.4,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B0D264M84J",
+        "name": "Chunky Chenille Knit Throw Blanket (Cream)",
+        "description": "Thick hand-knit-look throw to drape over the chair arm",
+        "image": "/images/products/room-23/throw.jpg",
+        "priceRange": "$33-36",
+        "rating": 4.5,
+        "room": "cozy-winter-reading-nook-23",
+        "roomTitle": "Cozy Winter Reading Nook"
+      },
+      {
+        "asin": "B0GFTJJD3N",
+        "name": "Exclusivo Mezcla 100% Cotton Waffle Blanket",
+        "description": "Soft breathable 100% cotton waffle weave throw blanket in warm burnt orange terracotta",
+        "image": "/images/products/room-03/blanket.jpg",
+        "priceRange": "$24-28",
+        "rating": 4.5,
+        "room": "cozy-boucle-reading-nook-03",
+        "roomTitle": "Cozy Bouclé Reading Nook"
+      },
+      {
+        "asin": "B09XLWZ1T1",
+        "name": "BedShelfie Clip-On Bedside Shelf (Black)",
+        "description": "Clip-on shelf with a cable catch for a phone, glasses and a drink",
+        "image": "/images/products/room-21/bedside-shelf.jpg",
+        "priceRange": "$20-22",
+        "rating": 4.5,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B07226MHP7",
+        "name": "Command Picture Ledge Display Shelf",
+        "description": "Damage-free wall-mounted picture ledge floating display shelf for books & art",
+        "image": "/images/products/room-03/shelves.jpg",
+        "priceRange": "$18-25",
+        "rating": 4.7,
+        "room": "cozy-boucle-reading-nook-03",
+        "roomTitle": "Cozy Bouclé Reading Nook"
+      },
+      {
+        "asin": "B0GLYL3VXR",
+        "name": "Beige Flameless Pillar Candles with Remote, Set of 3",
+        "description": "Real-wax LED pillars with a flickering warm glow, no open flame",
+        "image": "/images/products/room-23/candles.jpg",
+        "priceRange": "$20-22",
+        "rating": 4.6,
+        "room": "cozy-winter-reading-nook-23",
+        "roomTitle": "Cozy Winter Reading Nook"
+      }
+    ]
+  },
+  {
+    "slug": "housewarming-gifts",
+    "title": "Housewarming Gifts They Will Use",
+    "kicker": "From our styled rooms",
+    "intro": "Gifts for a new home that look good on day one: candles, vases, a wood fruit bowl and a cutting board pretty enough to leave out, all from rooms we styled.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0C28QF7P9",
+        "name": "Sweet Water Decor Farmhouse Amber Jar Candle",
+        "description": "9oz amber glass jar soy wax candle with black lid, warm apple, clove, cinnamon & orange fall scent",
+        "image": "/images/products/room-05/candle.jpg",
+        "priceRange": "$16-22",
+        "rating": 4.6,
+        "room": "cozy-fall-living-room-05",
+        "roomTitle": "Cozy Fall Apartment Living Room"
+      },
+      {
+        "asin": "B0C7WH88W7",
+        "name": "Snuggle Hollow Ceramic Donut Vase Set of 2",
+        "description": "Nordic matte milky-white hollow circular ceramic donut vase pair for dried pampas & florals",
+        "image": "/images/products/room-05/vases.jpg",
+        "priceRange": "$23-30",
+        "rating": 4.7,
+        "room": "cozy-fall-living-room-05",
+        "roomTitle": "Cozy Fall Apartment Living Room"
+      },
+      {
+        "asin": "B0DPC5KD18",
+        "name": "Kocat Natural Dried Pampas & Eucalyptus Bouquet",
+        "description": "Fluffy natural dried pampas grass, bunny tails, eucalyptus & autumn stems tied with twine",
+        "image": "/images/products/room-05/pampas.jpg",
+        "priceRange": "$14-18",
+        "rating": 4.5,
+        "room": "cozy-fall-living-room-05",
+        "roomTitle": "Cozy Fall Apartment Living Room"
+      },
+      {
+        "asin": "B0CNLL2R7L",
+        "name": "Mango Wood Footed Fruit Bowl",
+        "description": "Round footed wood bowl that turns fruit into counter decor",
+        "image": "/images/products/room-22/fruit-bowl.jpg",
+        "priceRange": "$24-26",
+        "rating": 4.6,
+        "room": "warm-neutral-kitchen-counter-22",
+        "roomTitle": "Warm Neutral Kitchen Counter"
+      },
+      {
+        "asin": "B09MFLFPGY",
+        "name": "Acacia Wood Cutting Board with Handle, 17x10",
+        "description": "Warm acacia board for prep, serving or leaning as decor",
+        "image": "/images/products/room-22/cutting-board.jpg",
+        "priceRange": "$19-21",
+        "rating": 4.6,
+        "room": "warm-neutral-kitchen-counter-22",
+        "roomTitle": "Warm Neutral Kitchen Counter"
+      },
+      {
+        "asin": "B0DPGJQDN2",
+        "name": "Amber Glass Soap Dispenser Set with Silicone Tray",
+        "description": "Two 16.8oz dark amber glass pump bottles with matte black stainless pumps on a matte black silicone tray",
+        "image": "/images/products/room-06/dispenser.jpg",
+        "priceRange": "$28-34",
+        "rating": 4.6,
+        "room": "small-bathroom-hacks-spa-06",
+        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B0HCJ86PL5",
+        "name": "PÜSKÜL Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
+        "description": "Raw-undyed cream 100% Turkish cotton 32x16 honeycomb waffle-weave spa hand towel set",
+        "image": "/images/products/room-06/towels.jpg",
+        "priceRange": "$28-32",
+        "rating": 4.4,
+        "room": "small-bathroom-hacks-spa-06",
+        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B0DS7T4JJZ",
+        "name": "Faux Eucalyptus Stems in Glass Vase",
+        "description": "13.5\" artificial eucalyptus with faux water, zero-care greenery",
+        "image": "/images/products/room-10/eucalyptus.jpg",
+        "priceRange": "$14-18",
+        "rating": 4.8,
+        "room": "cozy-sage-coffee-bar-10",
+        "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-the-host",
+    "title": "Gifts for the Holiday Host",
+    "kicker": "From our home bar corner",
+    "intro": "For the friend who always has people over: coupe glasses, a whiskey decanter set, a gold ice bucket and a cocktail shaker set, styled in our festive bar cart corner.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0F48HS3LR",
+        "name": "Ribbed Coupe Cocktail Glasses, Set of 4 (10 oz)",
+        "description": "Vintage-style ribbed coupes for martinis and champagne",
+        "image": "/images/products/room-19/coupes.jpg",
+        "priceRange": "$30-33",
+        "rating": 4.6,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B07YJN8DHX",
+        "name": "Whiskey Decanter Set with 4 Glasses",
+        "description": "Cut-glass decanter with four rocks glasses",
+        "image": "/images/products/room-19/decanter.jpg",
+        "priceRange": "$40-44",
+        "rating": 4.7,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B0DG1HSPZD",
+        "name": "Hammered Gold Insulated Ice Bucket with Lid, 3 L",
+        "description": "Double-wall gold ice bucket with a hammered finish and tongs",
+        "image": "/images/products/room-19/ice-bucket.jpg",
+        "priceRange": "$31-34",
+        "rating": 4.5,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B07P9RPJQQ",
+        "name": "Mixology Gold Cocktail Shaker Set with Wood Stand",
+        "description": "Gold bartender kit with shaker, jigger and tools on a dark wood stand",
+        "image": "/images/products/room-19/shaker-set.jpg",
+        "priceRange": "$36-40",
+        "rating": 4.6,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B091PYL8BV",
+        "name": "White Marble Look Coasters with Gold Holder, Set of 6",
+        "description": "Absorbent white marble-look coasters in a gold stand",
+        "image": "/images/products/room-19/coasters.jpg",
+        "priceRange": "$13-14",
+        "rating": 4.6,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B0CPDPJYRW",
+        "name": "Round Gold Mirrored Tray",
+        "description": "Round mirrored tray with an ornate gold rim for bottles and glasses",
+        "image": "/images/products/room-19/tray.jpg",
+        "priceRange": "$17-19",
+        "rating": 4.6,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      }
+    ]
+  },
+  {
+    "slug": "christmas-decor-gifts",
+    "title": "Christmas Decor Gifts",
+    "kicker": "From our Christmas rooms",
+    "intro": "Decor gifts for someone who loves to deck the halls: a plaid throw, knit stockings, wooden nutcrackers and candlelight, all from our two Christmas rooms.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0CDKXVK32",
+        "name": "Chenille Plaid Christmas Throw Blanket, 50x60 (Red & Green Stewart)",
+        "description": "Soft chenille throw in a classic red, cream and green plaid",
+        "image": "/images/products/room-18/throw.jpg",
+        "priceRange": "$28-31",
+        "rating": 4.6,
+        "room": "cozy-neutral-christmas-corner-18",
+        "roomTitle": "Cozy Neutral Christmas Living Room Corner"
+      },
+      {
+        "asin": "B0FH6SKG6F",
+        "name": "Cable Knit Christmas Stockings, 18 in, Set of 4 (Burgundy)",
+        "description": "Chunky burgundy knit stockings with a hanging loop for the family",
+        "image": "/images/products/room-24/stockings.jpg",
+        "priceRange": "$30-34",
+        "rating": 4.4,
+        "room": "classic-red-velvet-christmas-mantel-24",
+        "roomTitle": "Classic Red Velvet Christmas Mantel"
+      },
+      {
+        "asin": "B08MFMCR7G",
+        "name": "The Twiddlers 12 in Wooden Nutcrackers, Set of 2 (Pikeman & Bugler)",
+        "description": "Traditional painted wooden nutcracker soldiers for the mantel",
+        "image": "/images/products/room-24/nutcrackers.jpg",
+        "priceRange": "$31-35",
+        "rating": 4.7,
+        "room": "classic-red-velvet-christmas-mantel-24",
+        "roomTitle": "Classic Red Velvet Christmas Mantel"
+      },
+      {
+        "asin": "B0CFPYX5VP",
+        "name": "Rustic Wood Candle Lantern, Large",
+        "description": "Arched wood lantern with a glass hurricane and metal ring",
+        "image": "/images/products/room-18/lantern.jpg",
+        "priceRange": "$25-28",
+        "rating": 4.5,
+        "room": "cozy-neutral-christmas-corner-18",
+        "roomTitle": "Cozy Neutral Christmas Living Room Corner"
+      },
+      {
+        "asin": "B0FNC948CM",
+        "name": "Homemory Red Real Wax LED Taper Candles with Remote, Set of 6",
+        "description": "Flameless red tapers with a warm flicker and timer",
+        "image": "/images/products/room-24/taper-candles.jpg",
+        "priceRange": "$17-19",
+        "rating": 4.4,
+        "room": "classic-red-velvet-christmas-mantel-24",
+        "roomTitle": "Classic Red Velvet Christmas Mantel"
+      },
+      {
+        "asin": "B09CL9DM28",
+        "name": "Natural Wood Bead Garland, 12 ft",
+        "description": "Natural wooden bead garland to drape on the tree",
+        "image": "/images/products/room-18/garland.jpg",
+        "priceRange": "$16-18",
+        "rating": 4.7,
+        "room": "cozy-neutral-christmas-corner-18",
+        "roomTitle": "Cozy Neutral Christmas Living Room Corner"
+      }
     ]
   }
 ]

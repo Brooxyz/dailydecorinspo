@@ -44,13 +44,20 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">{g.intro}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p) => (
-          <ProductCard key={p.asin} product={p} />
+          <div key={p.asin ?? p.name} className="flex flex-col gap-2">
+            <ProductCard product={p} />
+            {p.room && (
+              <a href={`/room/${p.room}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
+                See it styled in: {p.roomTitle}
+              </a>
+            )}
+          </div>
         ))}
       </div>
       <div className="mt-10 bg-surface-2 rounded-2xl p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
-          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was in stock and among
-          Amazon&apos;s best-sellers in its category when we checked; tap any item for today&apos;s price and delivery date.
+          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was in stock and well
+          reviewed when we checked; tap any item for today&apos;s price and delivery date.
         </p>
       </div>
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More gift guides">

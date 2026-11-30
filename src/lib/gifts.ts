@@ -2,20 +2,36 @@ import gifts from "@/data/gifts.json";
 import type { Product } from "@/components/ProductCard";
 import { withTag } from "@/lib/affiliate";
 
-// Christmas gift guides: hand-picked Amazon best-sellers (verified in stock, 4.3+ stars, exact variant).
+// Christmas gift guides (src/data/gifts.json). Two kinds of picks:
+// - new Amazon best-sellers, verified in stock / 4.3+ / exact variant, with their own packshots in /images/gifts/
+// - pieces from our rooms (they carry `room` + `roomTitle`), reusing the room packshots; the card links to the room
 // Product links use the guides tracking ID (TOOL_TAG), like the budget picks, so gift sales show up separately.
-export type GiftGuide = (typeof gifts)[number];
+type RawItem = {
+  asin: string | null;
+  name: string;
+  description: string;
+  image: string;
+  priceRange: string;
+  rating?: number | null;
+  room?: string;
+  roomTitle?: string;
+  amazonUrl?: string;
+};
+export type GiftGuide = { slug: string; title: string; kicker: string; intro: string; board: string; items: RawItem[] };
+export type GiftItem = Product & { room?: string; roomTitle?: string };
 
-export const GIFT_GUIDES: GiftGuide[] = gifts;
+export const GIFT_GUIDES: GiftGuide[] = gifts as GiftGuide[];
 
-export function giftItems(g: GiftGuide): Product[] {
+export function giftItems(g: GiftGuide): GiftItem[] {
   return g.items.map((p, i) => ({
     number: i + 1,
     name: p.name,
     description: p.description,
     image: p.image,
     priceRange: p.priceRange,
-    asin: p.asin,
-    amazonUrl: withTag(`https://www.amazon.com/dp/${p.asin}`),
+    asin: p.asin ?? undefined,
+    amazonUrl: p.asin ? withTag(`https://www.amazon.com/dp/${p.asin}`) : withTag(p.amazonUrl),
+    room: p.room,
+    roomTitle: p.roomTitle,
   }));
 }
