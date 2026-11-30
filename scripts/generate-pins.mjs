@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
 import { text, wrap } from './pin-text.mjs';
+import { priceLabel, lookTier } from './price-labels.mjs';
 
 const WIDTH = 1000;
 const HEIGHT = 1500;
@@ -103,7 +104,7 @@ async function generatePinB({
       <rect x="0" y="0" width="900" height="118" rx="24" fill="${C.night}" fill-opacity="0.94" />
     </g>
     ${text(`Shop the look, room ${Number(roomNumber)}`, { font: 'sans', size: 19, x: 500, y: 80, anchor: 'middle', fill: C.amber })}
-    ${text(`${title}  ${totalPrice}`, { font: 'display', size: 36, x: 500, y: 128, anchor: 'middle', fill: '#f3e9dc', maxWidth: 840 })}
+    ${text(title, { font: 'display', size: 36, x: 500, y: 128, anchor: 'middle', fill: '#f3e9dc', maxWidth: 840 })}
 
     ${badgesSvg}
 
@@ -128,9 +129,9 @@ async function generatePinB({
         <circle cx="${x + 24}" cy="${y0 + 24}" r="14" fill="${C.walnut}" />
         ${text(String(p.number), { font: 'sansBold', size: 15, x: x + 24, y: y0 + 29, anchor: 'middle', fill: '#ffffff' })}
         <rect x="${x + cardWidth - 92}" y="${y0 + 11}" width="82" height="26" rx="13" fill="${C.oat}" />
-        ${text(p.priceRange, { font: 'sansBold', size: 14, x: x + cardWidth - 51, y: y0 + 29, anchor: 'middle', fill: C.ink, maxWidth: 74 })}
+        ${text(priceLabel(p), { font: 'sansBold', size: 13, x: x + cardWidth - 51, y: y0 + 29, anchor: 'middle', fill: C.ink, maxWidth: 74 })}
         ${text(wrap(p.name, { font: 'sansBold', size: 14, maxWidth: cardWidth - 24, maxLines: 1 })[0], { font: 'sansBold', size: 14, x: x + 12, y: y0 + 200, fill: C.ink })}
-        ${text(p.store === 'etsy' ? 'Handmade, our Etsy shop' : (p.rating ? `Rated ${p.rating} on Amazon` : 'On Amazon'), { font: 'sans', size: 13, x: x + 12, y: y0 + 222, fill: C.sage })}
+        ${text(p.store === 'etsy' ? 'Handmade, our Etsy shop' : 'On Amazon', { font: 'sans', size: 13, x: x + 12, y: y0 + 222, fill: C.sage })}
       `;
     }).join('\n')}
   </svg>

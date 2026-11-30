@@ -2,8 +2,8 @@
 // (add a trending sound inside each app). Built to loop: starts and ends on the room photo.
 //   0.0-1.8 s  hook card over the room ("This whole makeup vanity / from $266 on Amazon")
 //   1.8-6.0 s  push-in, numbered product tags pop in (labels kept inside the platforms' UI safe zone)
-//   6.0-11.6 s quick cuts: each product's packshot, name and price
-//   11.6-13 s  end card: total price + "Every link in bio"
+//   6.0-11.6 s quick cuts: each product's packshot, name and price label
+//   11.6-13 s  end card: look label + "Every link in bio"
 // Same palette and type as the site and pins (scripts/pin-text.mjs). H.264 via ffmpeg-static.
 //
 // usage: node scripts/generate-social-videos.mjs [roomNumber ...] [--out dir] [--force]
@@ -15,6 +15,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap, measure } from './pin-text.mjs';
+import { priceLabel, lookTier } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1080, H = 1920, FPS = 30;
@@ -36,8 +37,8 @@ const cats = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'categori
 // ---- tag labels (same look as the video pins, bigger for phones) ----
 const FS = 30, FS2 = 27, LH = 35, PAD = 20;
 function labelBox(p) {
-  // Room tags show the price only; the product cuts that follow carry the names
-  return { lines: [], w: measure(p.priceRange, 'sansBold', FS) + PAD * 2, h: 58 };
+  // Room tags show the price label only; the product cuts that follow carry the names
+  return { lines: [], w: measure(priceLabel(p), 'sansBold', FS) + PAD * 2, h: 58 };
 }
 function placeLabels(points) {
   const placed = points.map(({ x, y }) => ({ x: x - 34, y: y - 34, w: 68, h: 68, dot: true }));
@@ -80,7 +81,7 @@ function tagSvg(p, x, y, a, box, off) {
       ${text(String(p.number), { font: 'sansBold', size: 25, x, y: y + 9, anchor: 'middle', fill: '#ffffff' })}
     </g>
     <rect x="${bx}" y="${by}" width="${box.w}" height="${box.h}" rx="18" fill="${C.linen}" fill-opacity="0.97"/>
-    ${text(p.priceRange, { font: 'sansBold', size: FS, x: bx + PAD, y: by + 40, fill: C.ink })}
+    ${text(priceLabel(p), { font: 'sansBold', size: FS, x: bx + PAD, y: by + 40, fill: C.ink })}
   </g>`;
 }
 
@@ -137,13 +138,13 @@ async function renderRoom(room, num) {
       ${text(String(p.number), { font: 'sansBold', size: 42, x: CX, y: by - 45, anchor: 'middle', fill: '#ffffff' })}
       ${lines.map((l, i) => text(l, { font: 'display', size: 54, x: CX, y: yName + i * 62, anchor: 'middle', fill: C.ink })).join('')}
       <rect x="${CX - 150}" y="${yName + lines.length * 62 - 20}" width="300" height="80" rx="40" fill="${C.walnut}"/>
-      ${text(p.priceRange, { font: 'sansBold', size: 38, x: CX, y: yName + lines.length * 62 + 33, anchor: 'middle', fill: '#fff8f0' })}
+      ${text(priceLabel(p), { font: 'sansBold', size: 34, x: CX, y: yName + lines.length * 62 + 33, anchor: 'middle', fill: '#fff8f0' })}
     </svg>`;
     cards.push(await sharp(Buffer.from(svg)).composite([{ input: shot, left: bx + 20, top: by + 20 }]).removeAlpha().raw().toBuffer());
   }
 
   const hook1 = `This whole ${label}`;
-  const hook2 = isEtsy ? 'every piece linked' : `from ${low} on Amazon`;
+  const hook2 = isEtsy ? 'every piece linked' : lookTier(room.totalPrice).toLowerCase();
   fs.mkdirSync(OUT, { recursive: true });
   const file = path.join(OUT, `room-${String(num).padStart(2, '0')}-social.mp4`);
   const ff = spawn(ffmpegPath, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
@@ -170,7 +171,7 @@ async function renderRoom(room, num) {
       <g opacity="${endA.toFixed(3)}">
         <rect width="${W}" height="${H}" fill="${C.night}" fill-opacity="0.55"/>
         ${text(`${room.products.length} ${isEtsy ? 'pieces' : 'Amazon finds'}`, { font: 'sans', size: 46, x: CX, y: 720, anchor: 'middle', fill: C.amber })}
-        ${text(room.totalPrice, { font: 'display', size: 110, x: CX, y: 850, anchor: 'middle', fill: '#f6eee3', maxWidth: SAFE.x1 - SAFE.x0 })}
+        ${text(lookTier(room.totalPrice), { font: 'display', size: 84, x: CX, y: 850, anchor: 'middle', fill: '#f6eee3', maxWidth: SAFE.x1 - SAFE.x0 })}
         <rect x="${CX - 300}" y="920" width="600" height="110" rx="55" fill="${C.linen}"/>
         ${text('Every link in bio', { font: 'sansBold', size: 46, x: CX, y: 992, anchor: 'middle', fill: C.walnut })}
       </g>

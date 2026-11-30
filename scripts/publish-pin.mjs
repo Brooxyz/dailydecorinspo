@@ -71,12 +71,12 @@ async function main() {
     description = `Curated Room #${roomNum}: ${room.title} styled with budget-friendly Amazon finds. ${room.subtitle}.\n\n✨ Tap to explore the shoppable room and see exact product links!\n\n${categoryTags}\n\n#ad As an Amazon Associate, I earn from qualifying purchases.`;
   } else {
     imageFile = path.join(root, `public/images/pins/room-${roomNum}-catalog.jpg`);
-    title = `Shop the Look: ${room.products.length} Amazon Finds for a ${room.title} (${room.totalPrice})`;
+    title = `Shop the Look: ${room.products.length} Amazon Finds for a ${room.title}`;
     const productList = room.products
       .slice(0, 5)
       .map(p => `${p.number}. ${p.name}`)
       .join('\n');
-    description = `Shop the Look Room #${roomNum}! Every numbered item is curated from Amazon with 4.3+ star ratings:\n\n${productList}\n\n👉 Tap the pin to get direct Amazon links & real-time prices!\n\n#shopthelook #amazonhome #affiliate ${categoryTags}\n\n#ad As an Amazon Associate, I earn from qualifying purchases.`;
+    description = `Shop the Look Room #${roomNum}! Every numbered item is a well-reviewed Amazon find:\n\n${productList}\n\n👉 Tap the pin to get direct Amazon links and today's prices on Amazon!\n\n#shopthelook #amazonhome #affiliate ${categoryTags}\n\n#ad As an Amazon Associate, I earn from qualifying purchases.`;
   }
 
   if (!fs.existsSync(imageFile)) {

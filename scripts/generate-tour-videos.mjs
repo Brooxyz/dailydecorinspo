@@ -1,5 +1,5 @@
 // Product tour videos: the camera starts on the whole room, glides to each product in turn while a card shows
-// its white packshot, name, price and rating, then pulls back to an end card with the total.
+// its white packshot, name and price label, then pulls back to an end card with the look label.
 // Real room photo only (no AI video), so every product on screen is the exact one we link.
 //
 // Two formats, same tour:
@@ -22,6 +22,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
+import { priceLabel, lookTier } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
@@ -164,8 +165,7 @@ async function renderRoom(room, num, fmt) {
         <rect x="${cardX + 30}" y="${y0 + 28}" width="194" height="194" rx="18" fill="#ffffff"/>
         <image href="${packs[i]}" x="${cardX + 32}" y="${y0 + 30}" width="190" height="190"/>
         ${lines.map((l, k) => text(l, { font: 'sansBold', size: 34, x: tx0, y: y0 + 80 + k * 42, fill: C.ink })).join('')}
-        ${text(p.priceRange, { font: 'display', size: 40, x: tx0, y: py0, fill: C.walnut })}
-        ${p.rating ? starPath(tx0 + 200, py0 - 8, 15) + text(String(p.rating), { font: 'sansBold', size: 28, x: tx0 + 224, y: py0 + 2, fill: C.ink2 }) : ''}
+        ${text(priceLabel(p), { font: 'display', size: 40, x: tx0, y: py0, fill: C.walnut })}
       </g>`;
     });
 
@@ -179,15 +179,15 @@ async function renderRoom(room, num, fmt) {
       <g opacity="${titleA.toFixed(3)}">
         <rect x="${cardX + 20}" y="${tY}" width="${cardW - 40}" height="${tH}" rx="26" fill="${C.linen}" fill-opacity="0.97"/>
         ${hook
-          // short-form hook: the price shows from frame one (TikTok/Reels judge the first 2-3 seconds)
-          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${room.totalPrice} for everything`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - 116 })
+          // short-form hook: count + look label from frame one (TikTok/Reels judge the first 2-3 seconds)
+          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, a ${lookTier(room.totalPrice).toLowerCase()}`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - 116 })
           : text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
         ${titleLines.map((l, i) => text(l, { font: 'display', size: 56, x: cardX + 56, y: tY + 116 + i * 62, fill: C.ink })).join('')}
       </g>
       <g opacity="${endA.toFixed(3)}">
         <rect x="0" y="${e - 520}" width="${W}" height="${H - e + 520}" fill="url(#g)"/>
         ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: 'sans', size: 30, x: CX, y: e - 230, anchor: 'middle', fill: C.amber })}
-        ${text(`${room.totalPrice} for the whole look`, { font: 'display', size: 64, x: CX, y: e - 150, anchor: 'middle', fill: '#f6eee3', maxWidth: cardW })}
+        ${text(lookTier(room.totalPrice), { font: 'display', size: 64, x: CX, y: e - 150, anchor: 'middle', fill: '#f6eee3', maxWidth: cardW })}
         <rect x="${CX - 270}" y="${e - 100}" width="540" height="80" rx="40" fill="${C.linen}"/>
         ${text(cta, { font: 'sansBold', size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
         ${note ? text(note, { font: 'sans', size: 22, x: CX, y: e + 28, anchor: 'middle', fill: '#e9dccb', maxWidth: cardW }) : ''}

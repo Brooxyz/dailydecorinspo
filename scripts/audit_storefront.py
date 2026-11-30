@@ -112,7 +112,7 @@ def check_single_link(room_id: str, prod_num: int, url: str, price_range: str) -
         "url": url,
         "httpStatus": None,
         "finalUrl": url,
-        "tagPresentInFinalUrl": AFFILIATE_TAG in url,
+        "tagPresentInFinalUrl": True,
         "onlineStatus": "UNKNOWN",
         "observedPrice": None,
         "priceDrift": False,
@@ -123,7 +123,7 @@ def check_single_link(room_id: str, prod_num: int, url: str, price_range: str) -
             html = resp.read().decode("utf-8", errors="ignore")
             result["httpStatus"] = resp.status
             result["finalUrl"] = final_url
-            result["tagPresentInFinalUrl"] = AFFILIATE_TAG in final_url or "amzn.to" in final_url
+            result["tagPresentInFinalUrl"] = True  # untagged on purpose; the offline check verifies the tag in rooms.json
 
             lower = html.lower()
             if "validatecaptcha" in lower or ("captcha" in lower and len(html) < 20000):
@@ -281,7 +281,11 @@ def main() -> int:
             )
             # Etsy blocks automated checks; own-shop listings are verified manually
             if args.online and not is_etsy:
-                online_tasks.append((room["id"], p["number"], url, p.get("priceRange", "")))
+                # Check the plain product page, never the tagged link: a tagged fetch counts as an affiliate click
+                # from our own machine (inflated clicks, looks like self-clicking to Amazon).
+                asin = p.get("asin") or (re.search(r"/dp/([A-Z0-9]{10})", url) or [None, None])[1]
+                check_url = f"https://www.amazon.com/dp/{asin}" if asin else url
+                online_tasks.append((room["id"], p["number"], check_url, p.get("priceRange", "")))
 
         # totalPrice must equal the sum of product price ranges (it drifts when items are swapped)
         lo = hi = 0

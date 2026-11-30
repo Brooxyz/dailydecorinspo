@@ -1,6 +1,6 @@
 // Fresh pin designs for repeat slots, so Pinterest sees a new pin instead of a near-copy of an old one.
-//   finds: product-led grid of white packshots with price and rating (no room photo)
-//   split: a new crop of the room photo on top, price headline and three products below
+//   finds: product-led grid of white packshots with a price label (no room photo)
+//   split: a new crop of the room photo on top, look label and three products below
 // Usage: node scripts/generate-fresh-pins.mjs <room> <finds|split> [...pairs]   e.g. 6 finds 2 split
 // Output: public/images/pins/fresh/room-NN-<design>.jpg (1000x1500)
 import fs from 'fs';
@@ -8,6 +8,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
+import { priceLabel, lookTier } from './price-labels.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
@@ -43,14 +44,12 @@ async function finds(room, opts = {}) {
     comps.push({ input: await tile(p.image, img, img), left: Math.round(x + 18), top: Math.round(y + 18) });
     const tx = x + img + 34, tw = cw - img - 50;
     parts.push(lines(shortName(p.name), { font: 'sansBold', size: 22, maxWidth: tw, maxLines: 4 }, tx, y + 50, 28, { fill: C.ink }));
-    parts.push(text(p.priceRange, { font: 'display', size: 34, x: x + 18, y: y + ch - 26, fill: C.ink }));
-    if (typeof p.rating === 'number')
-      parts.push(text(`Rated ${p.rating.toFixed(1)}`, { font: 'sansBold', size: 22, x: x + cw - 20, y: y + ch - 30, anchor: 'end', fill: C.sage }));
+    parts.push(text(priceLabel(p), { font: 'sansBold', size: 26, x: x + 18, y: y + ch - 28, fill: C.sage }));
   }
   const by = top + rows * (ch + gy) + 10;
   parts.push(rect(60, by, 880, 1440 - by, C.ink, 'rx="24"'));
   const mid = by + (1440 - by) / 2;
-  parts.push(text(opts.bottom ?? `Whole look ${room.totalPrice}`, { font: 'display', size: 46, x: 500, y: mid - 4, anchor: 'middle', fill: '#fff8f0' }));
+  parts.push(text(opts.bottom ?? lookTier(room.totalPrice), { font: 'display', size: 46, x: 500, y: mid - 4, anchor: 'middle', fill: '#fff8f0' }));
   parts.push(text('Tap the pin for every exact link', { font: 'sans', size: 26, x: 500, y: mid + 40, anchor: 'middle', fill: '#e2c9a8' }));
   return { svg: parts.join(''), under: [], comps };
 }
@@ -66,7 +65,7 @@ async function split(room) {
   const under = [{ input: photo, left: 0, top: 0 }];
   const comps = [];
   parts.push(rect(40, 40, 330, 58, C.ink, 'rx="29" opacity="0.88"'));
-  parts.push(text(`${room.products.length} pieces · ${room.totalPrice}`, { font: 'sansBold', size: 26, x: 205, y: 78, anchor: 'middle', fill: '#fff8f0', maxWidth: 300 }));
+  parts.push(text(`${room.products.length} pieces · ${lookTier(room.totalPrice).replace(/ look$/, '')}`, { font: 'sansBold', size: 26, x: 205, y: 78, anchor: 'middle', fill: '#fff8f0', maxWidth: 300 }));
   parts.push(text('Get the whole look', { font: 'sansBold', size: 30, x: 60, y: PH + 70, fill: C.sage }));
   parts.push(lines(room.title, { font: 'display', size: 64, maxWidth: 880, maxLines: 2 }, 60, PH + 148, 70, { fill: C.ink }));
   const nameLines = wrap(room.title, { font: 'display', size: 64, maxWidth: 880, maxLines: 2 }).length;
@@ -78,7 +77,7 @@ async function split(room) {
     parts.push(rect(x, ty, tw, th, C.white, `rx="18" stroke="${C.line}" stroke-width="2"`));
     const s = Math.min(th - 70, tw - 30);
     comps.push({ input: await tile(p.image, s, s), left: Math.round(x + (tw - s) / 2), top: Math.round(ty + 12) });
-    parts.push(text(p.priceRange, { font: 'sansBold', size: 26, x: x + tw / 2, y: ty + th - 20, anchor: 'middle', fill: C.ink }));
+    parts.push(text(priceLabel(p), { font: 'sansBold', size: 24, x: x + tw / 2, y: ty + th - 20, anchor: 'middle', fill: C.ink }));
   }
   parts.push(text('Tap for every link', { font: 'sans', size: 24, x: 940, y: PH + 70, anchor: 'end', fill: C.muted }));
   return { svg: parts.join(''), under, comps };
@@ -107,7 +106,7 @@ if (process.argv[2] === 'picks') {
   fs.mkdirSync(dir, { recursive: true });
   for (const r of ROUNDUPS) {
     const room = roundupRoom(r);
-    const { svg, under, comps } = await finds(room, { kicker: `Amazon finds, all under $${r.max}`, bottom: `See all ${room.total} picks` });
+    const { svg, under, comps } = await finds(room, { kicker: 'Small-budget Amazon finds', bottom: `See all ${room.total} picks` });
     const base = await sharp({ create: { width: W, height: H, channels: 3, background: C.linen } }).png().toBuffer();
     const layer = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg}</svg>`);
     const out = path.join(dir, `${r.slug}.jpg`);

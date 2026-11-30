@@ -1,5 +1,5 @@
 // Video pins: an ~8.5 s silent 1000x1500 MP4 per room. Slow push-in on the room photo, a title card,
-// numbered product tags popping in one by one, then an end card with the item count and the total price.
+// numbered product tags popping in one by one, then an end card with the item count and the look label.
 // Same palette and type as the image pins (scripts/pin-text.mjs). Encoded with ffmpeg-static (H.264, yuv420p).
 //
 // usage: node scripts/generate-video-pins.mjs [roomNumber ...] [--out dir]
@@ -12,6 +12,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap, measure } from './pin-text.mjs';
+import { priceLabel, lookTier } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1000, H = 1500, FPS = 30, DUR = 8.5;
@@ -35,7 +36,7 @@ function labelLines(name) {
 
 function labelBox(p) {
   const lines = labelLines(p.name);
-  const w = Math.max(...lines.map((l) => measure(l, 'sansBold', FS)), measure(p.priceRange, 'sans', FS2)) + PAD * 2;
+  const w = Math.max(...lines.map((l) => measure(l, 'sansBold', FS)), measure(priceLabel(p), 'sans', FS2)) + PAD * 2;
   const h = PAD + lines.length * LH + 30;
   return { lines, w, h };
 }
@@ -89,7 +90,7 @@ function tagSvg(p, x, y, a, box, off) {
     </g>
     <rect x="${bx}" y="${by}" width="${box.w}" height="${box.h}" rx="16" fill="${C.linen}" fill-opacity="0.97"/>
     ${box.lines.map((l, i) => text(l, { font: 'sansBold', size: FS, x: bx + PAD, y: by + PAD + 20 + i * LH, fill: C.ink })).join('')}
-    ${text(p.priceRange, { font: 'sans', size: FS2, x: bx + PAD, y: by + PAD + 20 + box.lines.length * LH + 2, fill: C.walnut })}
+    ${text(priceLabel(p), { font: 'sans', size: FS2, x: bx + PAD, y: by + PAD + 20 + box.lines.length * LH + 2, fill: C.walnut })}
   </g>`;
 }
 
@@ -144,7 +145,7 @@ async function renderRoom(room, num) {
       <g opacity="${endA.toFixed(3)}">
         <rect x="0" y="${H - 520}" width="${W}" height="520" fill="url(#g)"/>
         ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: 'sans', size: 30, x: W / 2, y: H - 270, anchor: 'middle', fill: C.amber })}
-        ${text(`${room.totalPrice} for the whole look`, { font: 'display', size: 64, x: W / 2, y: H - 190, anchor: 'middle', fill: '#f6eee3', maxWidth: 880 })}
+        ${text(lookTier(room.totalPrice), { font: 'display', size: 64, x: W / 2, y: H - 190, anchor: 'middle', fill: '#f6eee3', maxWidth: 880 })}
         <rect x="${W / 2 - 250}" y="${H - 138}" width="500" height="80" rx="40" fill="${C.linen}"/>
         ${text('Tap for every link', { font: 'sansBold', size: 30, x: W / 2, y: H - 87, anchor: 'middle', fill: C.walnut })}
       </g>
