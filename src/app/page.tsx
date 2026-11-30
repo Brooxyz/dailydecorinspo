@@ -30,8 +30,8 @@ export default function HomePage() {
             Rooms you can buy, piece by piece.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-ink-2 max-w-[34rem]">
-            Cozy, livable corners styled with well-reviewed Amazon finds. Open one to see every piece in the photo,
-            what it costs and where to get it, one item at a time.
+            Cozy, livable corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see exactly
+            what it is, then add one item or the whole room to your Amazon cart.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

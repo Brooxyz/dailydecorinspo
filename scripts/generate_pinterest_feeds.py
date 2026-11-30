@@ -29,7 +29,7 @@ def _max_price(rng: str) -> float:
 def look_tier(total: str) -> str:
     """Word label for a room (Amazon prices are never shown: Associates policy allows only API prices)."""
     m = _max_price(total)
-    return "budget-friendly look" if m <= 300 else "mid-range look" if m <= 600 else "splurge look"
+    return "budget-friendly look" if m <= 300 else "mid-range look" if m <= 600 else "investment look"
 
 
 def price_tier(p: dict) -> str:
@@ -37,7 +37,7 @@ def price_tier(p: dict) -> str:
     if p.get("store") == "etsy":
         return p.get("priceRange", "")
     m = _max_price(p.get("priceRange", ""))
-    return "budget find" if m <= 30 else "mid-range" if m <= 100 else "splurge"
+    return "budget find" if m <= 30 else "mid-range" if m <= 100 else "investment piece"
 
 def has_etsy(room: dict) -> bool:
     return any(p.get("store") == "etsy" for p in room.get("products", []))

@@ -3,11 +3,19 @@
 import { useState } from "react";
 import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
-import categoryData from "@/data/categories.json";
 import palettes from "@/data/palettes.json";
 import { KeepHandy } from "@/components/KeepHandy";
 
 type Room = (typeof roomsData.rooms)[number];
+
+const GROUPS = [
+  { id: "bedrooms", label: "Bedrooms", cats: ["bedroom", "dorm-room"] },
+  { id: "living", label: "Living & Reading", cats: ["living-room", "reading-nook", "entryway"] },
+  { id: "kitchen", label: "Kitchen & Dining", cats: ["kitchen", "dining-nook", "coffee-bar", "home-bar"] },
+  { id: "bath", label: "Bath & Laundry", cats: ["bathroom", "vanity", "laundry-room"] },
+  { id: "work", label: "Work & Fitness", cats: ["desktop-setup", "home-gym"] },
+  { id: "kids", label: "Kids & Nursery", cats: ["kids-room", "nursery"] },
+];
 
 // Palette moods measured from each room photo (scripts/extract_palettes.py); swatches are representative
 const MOODS = [
@@ -22,16 +30,19 @@ export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedMood, setSelectedMood] = useState("all");
 
-  // Tabs come from src/data/categories.json; only categories that have rooms are shown, with counts
+  // Six broad tabs instead of one per category (16 chips with one room each were hard to scan).
+  // Each card still shows its exact category. A category missing from GROUPS lands in "More rooms".
+  const groupOf = (cat: string) => GROUPS.find((g) => g.cats.includes(cat))?.id ?? "more";
   const counts = initialRooms.reduce<Record<string, number>>((acc, r) => {
-    acc[r.category] = (acc[r.category] || 0) + 1;
+    const g = groupOf(r.category);
+    acc[g] = (acc[g] || 0) + 1;
     return acc;
   }, {});
   const tabs = [
     { id: "all", label: "All rooms", count: initialRooms.length },
-    ...Object.entries(categoryData)
-      .filter(([id]) => counts[id])
-      .map(([id, c]) => ({ id, label: c.tab, count: counts[id] })),
+    ...[...GROUPS, { id: "more", label: "More rooms", cats: [] as string[] }]
+      .filter((g) => counts[g.id])
+      .map((g) => ({ id: g.id, label: g.label, count: counts[g.id] })),
   ];
 
   // "New": the three newest rooms, if they were added within a week of the latest one
@@ -49,7 +60,7 @@ export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
 
   const filteredRooms = initialRooms.filter(
     (room) =>
-      (selectedCategory === "all" || room.category === selectedCategory) &&
+      (selectedCategory === "all" || groupOf(room.category) === selectedCategory) &&
       (selectedMood === "all" || moodOf(room.slug).includes(selectedMood))
   );
 

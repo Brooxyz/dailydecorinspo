@@ -148,7 +148,7 @@ export default async function RoomPage({
               </div>
               <div className="p-4 text-center">
                 <dt className="text-xs text-muted">Whole look</dt>
-                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.totalPrice).replace(/ look$/, "")}</dd>
+                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.totalPrice).replace(/-friendly look$| look$/, "")}</dd>
               </div>
               <div className="p-4 text-center">
                 <dt className="text-xs text-muted">Links checked</dt>
@@ -177,10 +177,10 @@ export default async function RoomPage({
             </div>
 
             <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
-              <strong className="text-ink">About this room:</strong> the room photo is AI-styled to show
-              the look. Every product is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by
-              hand: the exact variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when
-              we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
+              <strong className="text-ink">About this room:</strong> the room photo is AI-styled so you can see
+              how the pieces look together; the white-background photos below show the real products. Every one
+              is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by hand: the exact
+              variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
 
@@ -258,6 +258,24 @@ export default async function RoomPage({
       </section>
 
       <EmailSignup />
+
+      {cartAsins.length >= 2 && (
+        <>
+          {/* spacer so the fixed bar never covers the last lines of the page */}
+          <div className="h-20 lg:hidden" aria-hidden="true" />
+          <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-canvas/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <a
+              href={cartUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              className="block w-full text-center py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+            >
+              Add all {cartAsins.length} items to your Amazon cart
+            </a>
+            <p className="mt-1.5 text-center text-[11px] text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>
+          </div>
+        </>
+      )}
     </>
   );
 }

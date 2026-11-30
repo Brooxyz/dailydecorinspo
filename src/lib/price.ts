@@ -10,12 +10,12 @@ export function maxPrice(range: string | undefined): number {
   return nums ? Number(nums[nums.length - 1]) : Infinity;
 }
 
-/** Word label for one item: "Budget find" (up to ~$30), "Mid-range" (up to ~$100), "Splurge" */
+/** Word label for one item: "Budget find" (up to ~$30), "Mid-range" (up to ~$100), "Investment piece" */
 export function priceTier(range: string | undefined): string {
   const m = maxPrice(range);
   if (m <= 30) return "Budget find";
   if (m <= 100) return "Mid-range";
-  return "Splurge";
+  return "Investment piece";
 }
 
 /** Label shown in place of a product's price: Etsy keeps its own price, Amazon items get a word label */
@@ -23,10 +23,15 @@ export function priceLabel(p: { priceRange?: string; store?: string }): string {
   return p.store === "etsy" ? p.priceRange || "" : priceTier(p.priceRange);
 }
 
-/** Word label for a whole room: "Budget-friendly look" (up to ~$300), "Mid-range look" (up to ~$600), "Splurge look" */
+/** Word label for a whole room: "Budget-friendly look" (up to ~$300), "Mid-range look" (up to ~$600), "Investment look" */
 export function lookTier(total: string | undefined): string {
   const m = maxPrice(total);
   if (m <= 300) return "Budget-friendly look";
   if (m <= 600) return "Mid-range look";
-  return "Splurge look";
+  return "Investment look";
+}
+
+/** Short room label for small spaces (room cards): "Budget", "Mid-range", "Investment" */
+export function lookShort(total: string | undefined): string {
+  return lookTier(total).replace(/-friendly look$| look$/, "");
 }
