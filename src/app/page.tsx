@@ -3,6 +3,7 @@ import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
 import { NewSinceVisit } from "@/components/NewSinceVisit";
 import { EmailSignup } from "@/components/EmailSignup";
+import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
 import { findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
 import { GUIDES } from "@/lib/guides";
@@ -142,15 +143,17 @@ export default function HomePage() {
         <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Get the size right</h2>
         <p className="mt-2 text-ink-2">Pick your room size or tap a common one; the calculator tells you what to buy.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {GUIDES.map((g) => (
-            <a
+          {GUIDES.map((g, i) => (
+            <AnimatedGuideCard
               key={g.slug}
               href={`/guides/${g.slug}/`}
+              delay={i * 120}
               className="rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors"
             >
-              <span className="block font-display text-xl text-ink leading-snug">{GUIDE_SHORT[g.slug] ?? g.title}</span>
+              <GuideIcon slug={g.slug} />
+              <span className="block font-display text-xl text-ink leading-snug mt-3">{GUIDE_SHORT[g.slug] ?? g.title}</span>
               <span className="block text-sm text-ink-2 mt-2 leading-relaxed">{g.summary}</span>
-            </a>
+            </AnimatedGuideCard>
           ))}
         </div>
         <h3 className="font-display text-2xl text-ink mt-10">Budget picks</h3>

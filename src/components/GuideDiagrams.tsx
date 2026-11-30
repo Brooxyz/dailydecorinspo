@@ -2,6 +2,7 @@
 // Pure SVG drawn with the theme tokens, so they follow light/dark mode and stay quiet next to the text.
 // Numbers match the guide text; change both together.
 import type { ReactNode } from "react";
+import { DrawIn } from "@/components/GuideAnim";
 
 const INK = "var(--ink-2)";
 const FILL = "var(--surface-2)";
@@ -12,9 +13,11 @@ const LINE = "var(--line)";
 function Fig({ label, caption, children, h = 180 }: { label: string; caption?: string; children: ReactNode; h?: number }) {
   return (
     <figure className="rounded-2xl border border-line bg-surface p-3">
-      <svg viewBox={`0 0 240 ${h}`} role="img" aria-label={label} className="w-full h-auto" fontFamily="inherit">
-        {children}
-      </svg>
+      <DrawIn>
+        <svg viewBox={`0 0 240 ${h}`} role="img" aria-label={label} className="w-full h-auto" fontFamily="inherit">
+          {children}
+        </svg>
+      </DrawIn>
       {caption && <figcaption className="mt-1 text-xs text-muted text-center leading-snug">{caption}</figcaption>}
     </figure>
   );

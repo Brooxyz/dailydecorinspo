@@ -3,6 +3,7 @@ import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { PrintableCard } from "@/components/GuideParts";
 import { EmailSignup } from "@/components/EmailSignup";
+import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
 
 export const metadata: Metadata = {
   title: "Decorating Guides: Size Calculators & Color Palettes — Daily Decor Inspo",
@@ -19,15 +20,19 @@ export default function GuidesPage() {
           The measurements and rules of thumb behind our rooms, so you can get the same look to fit your own space.
         </p>
         <ul className="mt-8 space-y-4">
-          {GUIDES.map((g) => (
+          {GUIDES.map((g, i) => (
             <li key={g.slug}>
-              <a
+              <AnimatedGuideCard
                 href={`/guides/${g.slug}/`}
-                className="block rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors"
+                delay={i * 120}
+                className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors"
               >
-                <span className="block font-display text-2xl text-ink">{g.title}</span>
-                <span className="block text-ink-2 mt-2 leading-relaxed">{g.summary}</span>
-              </a>
+                <GuideIcon slug={g.slug} />
+                <span>
+                  <span className="block font-display text-2xl text-ink">{g.title}</span>
+                  <span className="block text-ink-2 mt-2 leading-relaxed">{g.summary}</span>
+                </span>
+              </AnimatedGuideCard>
             </li>
           ))}
         </ul>

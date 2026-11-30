@@ -35,7 +35,7 @@ def main() -> int:
                 room["checkedAt"] = today
                 stamped += 1
         for p in bad:
-            problems.append(f"Room {r['roomNumber']:02d} #{p['number']} {p['name'][:50]}: {p['onlineStatus']}")
+            problems.append(f"Room {str(r['roomNumber']).zfill(2)} #{p['number']} {p['name'][:50]}: {p['onlineStatus']}")
     # same compact style as tools/common.py dump_rooms (inline hotspots and tags)
     txt = json.dumps(data, indent=2, ensure_ascii=False)
     txt = re.sub(r'"hotspot": \{\s*"x": ([\d.]+),\s*"y": ([\d.]+)\s*\}', r'"hotspot": {"x": \1, "y": \2}', txt)
