@@ -104,6 +104,26 @@ body {
 .hero-in { animation: hero-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero-tag { animation: hero-tag 0.35s 0.25s ease-out both; }
 
+/* Hero photos breathe: the main photo slowly zooms in and back out around its tagged product (origin is set
+   inline, so the tag never drifts off its item); the side photos float at different speeds.
+   Uses the individual `scale` / `translate` properties so they stack with hero-in, which owns `transform`. */
+@keyframes hero-breathe {
+  from { scale: 1; }
+  to { scale: 1.06; }
+}
+@keyframes hero-float {
+  from { translate: 0 0; }
+  to { translate: 0 -8px; }
+}
+.hero-breathe { animation: hero-breathe 9s ease-in-out infinite alternate; }
+.hero-float-a { animation: hero-float 5.5s ease-in-out infinite alternate; }
+.hero-float-b { animation: hero-float 7s ease-in-out 1.2s infinite alternate-reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-breathe,
+  .hero-float-a,
+  .hero-float-b { animation: none; }
+}
+
 
 /* Guide cards: playful icons. Resting state = finished state; .ga-play (added on hover / first view) replays */
 .ga * { transform-box: fill-box; }

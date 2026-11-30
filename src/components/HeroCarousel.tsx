@@ -63,7 +63,7 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
           onClick={() => go(-1)}
           tabIndex={-1}
           aria-hidden="true"
-          className="absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100 transition-opacity"
+          className="hero-float-a absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100 transition-opacity"
         >
           <img key={prev.slug} src={prev.roomImage} alt="" className="hero-in w-full h-full object-cover" />
         </button>
@@ -72,7 +72,7 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
           onClick={() => go(1)}
           tabIndex={-1}
           aria-hidden="true"
-          className="absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100 transition-opacity"
+          className="hero-float-b absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100 transition-opacity"
         >
           <img key={next.slug} src={next.roomImage} alt="" className="hero-in w-full h-full object-cover" />
         </button>
@@ -84,7 +84,14 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
             className="hero-in block w-full h-full rounded-2xl overflow-hidden shadow-2xl ring-4 ring-canvas"
             aria-label={`${current.title}, room ${index + 1} of ${n}`}
           >
-            <img src={current.roomImage} alt={current.title} className="w-full h-full object-cover" loading="eager" />
+            {/* slow zoom anchored on the tagged product, so the tag stays on its item */}
+            <img
+              src={current.roomImage}
+              alt={current.title}
+              className="hero-breathe w-full h-full object-cover"
+              style={{ transformOrigin: tag ? `${tag.x}% ${tag.y}%` : "50% 50%" }}
+              loading="eager"
+            />
           </a>
           {tag && (
             <a
