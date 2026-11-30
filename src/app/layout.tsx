@@ -102,6 +102,10 @@ function Header() {
         </a>
 
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+          {/* Seasonal (December): gift guides first and in the accent color */}
+          <a href="/gifts/" className="whitespace-nowrap text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
+            Gifts
+          </a>
           <a href="/#rooms" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
             Rooms
           </a>
@@ -117,6 +121,14 @@ function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3 sm:gap-5">
+          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors" aria-label="Christmas gift guides" title="Gifts">
+            {/* gift box */}
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1" />
+              <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+            </svg>
+          </a>
           <a href="/guides/" className="lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Size guides and calculators" title="Size guides">
             {/* ruler */}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -124,15 +136,16 @@ function Header() {
               <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
             </svg>
           </a>
-          <a href="/#newsletter" className="lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
+          {/* phones: no room for this icon next to Gifts; the email box is on the home page */}
+          <a href="/#newsletter" className="hidden sm:inline lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M3 7l9 6 9-6" />
             </svg>
           </a>
           <SavedLink />
-          {/* lg..xl: the page links take this room, so the icons step aside (they are in the footer too) */}
-          <nav className="hidden sm:flex lg:hidden xl:flex items-center gap-3" aria-label="Daily Decor Inspo on social media">
+          {/* lg..2xl: the page links take this room, so the icons step aside (they are in the footer too) */}
+          <nav className="hidden sm:flex lg:hidden 2xl:flex items-center gap-3" aria-label="Daily Decor Inspo on social media">
             {SOCIALS.map((s) => (
               <a
                 key={s.name}
