@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
+import { GuideList } from "@/components/GuideParts";
 import { rugMatches } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
+import { RugLivingDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
 
 export const metadata: Metadata = {
   title: "What Size Rug Do I Need? Rug Size Guide + Calculator — Daily Decor Inspo",
@@ -99,34 +101,46 @@ export default function RugSizeGuide() {
         </table>
       </div>
 
-      <h2 className="font-display text-3xl text-ink mt-12">Living room</h2>
-      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        <li>Put at least the front legs of the sofa and every chair on the rug. That one rule fixes most layouts.</li>
-        <li>Leave 12 to 18 inches (30-46 cm) of bare floor between the rug and the walls (8 to 12 inches, or 20-30 cm, in a small room).</li>
-        <li>The rug should be at least as long as the sofa; about 6 inches (15 cm) extra on each end looks best.</li>
-        <li>Mark the size on the floor with painter&apos;s tape before you buy. It takes two minutes and saves a return.</li>
-      </ul>
+      <GuideList
+        title="Living room"
+        figure={<RugLivingDiagram />}
+        items={[
+          "Put at least the front legs of the sofa and every chair on the rug. That one rule fixes most layouts.",
+          "Leave 12 to 18 inches (30-46 cm) of bare floor between the rug and the walls (8 to 12 inches, or 20-30 cm, in a small room).",
+          "The rug should be at least as long as the sofa; about 6 inches (15 cm) extra on each end looks best.",
+          "Mark the size on the floor with painter's tape before you buy. It takes two minutes and saves a return.",
+        ]}
+      />
 
-      <h2 className="font-display text-3xl text-ink mt-10">Bedroom</h2>
-      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        <li>Turn the rug sideways and slide it under the lower two-thirds of the bed, stopping just before the nightstands.</li>
-        <li>Aim for 18 to 30 inches (46-76 cm) of rug on each side, so your feet land on it when you get up.</li>
-        <li>Small room or bed against a wall? Two runners, one on each side, or a single runner on the open side work too.</li>
-      </ul>
+      <GuideList
+        title="Bedroom"
+        figure={<RugBedroomDiagram />}
+        items={[
+          "Turn the rug sideways and slide it under the lower two-thirds of the bed, stopping just before the nightstands.",
+          "Aim for 18 to 30 inches (46-76 cm) of rug on each side, so your feet land on it when you get up.",
+          "Small room or bed against a wall? Two runners, one on each side, or a single runner on the open side work too.",
+        ]}
+      />
 
-      <h2 className="font-display text-3xl text-ink mt-10">Dining room</h2>
-      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        <li>Add 24 inches (61 cm) to every side of the table (48 inches, or 122 cm, added to its length and width). Chairs then stay on the rug when pulled out.</li>
-        <li>Match the shape: round rug under a round table, rectangle under a rectangle.</li>
-        <li>Pick a low, flat weave. Chairs catch on shag and food is harder to clean out of it.</li>
-      </ul>
+      <GuideList
+        title="Dining room"
+        figure={<RugDiningDiagram />}
+        items={[
+          "Add 24 inches (61 cm) to every side of the table (48 inches, or 122 cm, added to its length and width). Chairs then stay on the rug when pulled out.",
+          "Match the shape: round rug under a round table, rectangle under a rectangle.",
+          "Pick a low, flat weave. Chairs catch on shag and food is harder to clean out of it.",
+        ]}
+      />
 
-      <h2 className="font-display text-3xl text-ink mt-10">Hallway, entry and kitchen</h2>
-      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        <li>A runner should be 8 to 12 inches (20-30 cm) narrower than the hall, so floor shows on both sides.</li>
-        <li>Keep it 1 to 2 feet shorter than the hall, and clear of doors that swing over it.</li>
-        <li>Choose washable and non-slip for entries, kitchens and laundry rooms.</li>
-      </ul>
+      <GuideList
+        title="Hallway, entry and kitchen"
+        figure={<RunnerDiagram />}
+        items={[
+          "A runner should be 8 to 12 inches (20-30 cm) narrower than the hall, so floor shows on both sides.",
+          "Keep it 1 to 2 feet shorter than the hall, and clear of doors that swing over it.",
+          "Choose washable and non-slip for entries, kitchens and laundry rooms.",
+        ]}
+      />
 
       <h2 className="font-display text-3xl text-ink mt-10">Common mistakes</h2>
       <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">

@@ -5,6 +5,7 @@ import { PaletteStrip, paletteOf, paletteSummary, type PaletteData } from "@/com
 import { GuideDisclosure, GuideFaq, GuideList } from "@/components/GuideParts";
 import { hexToLab } from "@/lib/color";
 import { colorMatches } from "@/lib/matches";
+import { SixtyThirtyTenBar } from "@/components/GuideDiagrams";
 
 export const metadata: Metadata = {
   title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker — Daily Decor Inspo",
@@ -157,6 +158,7 @@ export default function ColorPaletteGuide() {
         <li>Split it roughly 60-30-10: main color, secondary color, accent.</li>
         <li>Check paint and fabric under your own bulbs: 2700K warm light shifts every color.</li>
       </ol>
+      <SixtyThirtyTenBar />
 
       <h2 className="font-display text-3xl text-ink mt-12">What the research says</h2>
       <div className="mt-4 space-y-5 text-ink-2 leading-relaxed">

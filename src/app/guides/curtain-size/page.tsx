@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
 import { curtainMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+import { CurtainHeightDiagram, CurtainWidthDiagram, CurtainLengthDiagram, CurtainFullnessDiagram } from "@/components/GuideDiagrams";
 
 export const metadata: Metadata = {
   title: "How to Hang Curtains: Rod Height, Width & Length Calculator — Daily Decor Inspo",
@@ -53,6 +54,7 @@ export default function CurtainGuide() {
 
       <GuideList
         title="Rod height"
+        figure={<CurtainHeightDiagram />}
         items={[
           "At least 4 inches (10 cm) above the window frame; halfway to the ceiling or just below it looks taller.",
           "Leave 1 to 2 inches (3-5 cm) under the ceiling or crown molding for the brackets.",
@@ -61,6 +63,7 @@ export default function CurtainGuide() {
       />
       <GuideList
         title="Rod width"
+        figure={<CurtainWidthDiagram />}
         items={[
           "8 to 12 inches (20-30 cm) past the frame on each side, so open panels cover the wall, not the glass.",
           "Rods longer than about 5 feet need a center bracket, or they sag.",
@@ -68,6 +71,7 @@ export default function CurtainGuide() {
       />
       <GuideList
         title="Panel length"
+        figure={<CurtainLengthDiagram />}
         items={[
           "Kiss the floor (about 1/2 inch (1 cm) above it) for a tailored look that is easy to clean under.",
           "A 1 to 2 inch break on the floor looks relaxed; skip it in kitchens, entries and homes with pets.",
@@ -77,6 +81,7 @@ export default function CurtainGuide() {
       />
       <GuideList
         title="Fullness"
+        figure={<CurtainFullnessDiagram />}
         items={[
           "Total panel width about 2x the rod width (2.5x for sheers).",
           "Linen and linen-look panels hang best with ring clips or back tabs; grommets suit heavier fabrics.",

@@ -18,7 +18,6 @@ export default function GuidesPage() {
         <p className="text-ink-2 mt-3 text-lg leading-relaxed">
           The measurements and rules of thumb behind our rooms, so you can get the same look to fit your own space.
         </p>
-        <PrintableCard />
         <ul className="mt-8 space-y-4">
           {GUIDES.map((g) => (
             <li key={g.slug}>
@@ -44,6 +43,7 @@ export default function GuidesPage() {
             </a>
           ))}
         </div>
+        <PrintableCard />
       </div>
       <EmailSignup />
     </>

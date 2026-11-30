@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import roomsData from "@/data/rooms.json";
 import { priceLabel } from "@/lib/price";
 
@@ -107,15 +108,26 @@ export function GuideDisclosure({ updated }: { updated: string }) {
   );
 }
 
-export function GuideList({ title, items }: { title: string; items: string[] }) {
+export function GuideList({ title, items, figure }: { title: string; items: string[]; figure?: ReactNode }) {
+  const list = (
+    <ul className="space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
   return (
     <>
       <h2 className="font-display text-3xl text-ink mt-10">{title}</h2>
-      <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
-        {items.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
+      {figure ? (
+        // Diagram beside the list on wider screens, above it on phones (kept narrow so it never dominates)
+        <div className="mt-3 grid gap-4 sm:grid-cols-[1fr_240px] md:grid-cols-[1fr_270px] sm:items-start">
+          <div className="max-w-[300px] w-full mx-auto sm:max-w-none sm:order-last">{figure}</div>
+          {list}
+        </div>
+      ) : (
+        <div className="mt-3">{list}</div>
+      )}
     </>
   );
 }

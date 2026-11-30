@@ -153,7 +153,6 @@ export default function HomePage() {
             </a>
           ))}
         </div>
-        <PrintableCard />
         <h3 className="font-display text-2xl text-ink mt-10">Budget picks</h3>
         <div className="mt-4 flex flex-wrap gap-2">
           {ROUNDUPS.map((r) => (
@@ -166,6 +165,7 @@ export default function HomePage() {
             </a>
           ))}
         </div>
+        <PrintableCard />
       </section>
     </>
   );

@@ -3,6 +3,7 @@ import { LightCalculator } from "@/components/LightCalculator";
 import { MatchList } from "@/components/MatchList";
 import { lightMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+import { PendantDiningDiagram, IslandDiagram, LayersDiagram, BulbColorBar } from "@/components/GuideDiagrams";
 
 export const metadata: Metadata = {
   title: "Light Fixture Size & Height Guide: Chandeliers, Pendants & Bulb Colors — Daily Decor Inspo",
@@ -66,6 +67,7 @@ export default function LightingGuide() {
 
       <GuideList
         title="Over a dining table"
+        figure={<PendantDiningDiagram />}
         items={[
           "Fixture width: half to two-thirds of the table's width.",
           "Bottom of the fixture 30 to 36 inches (76-91 cm) above the table (with an 8-foot or 2.4 m ceiling); add 3 inches (8 cm) per extra foot.",
@@ -74,6 +76,7 @@ export default function LightingGuide() {
       />
       <GuideList
         title="Kitchen island"
+        figure={<IslandDiagram />}
         items={[
           "Two pendants for most islands, three for islands over about 9 feet.",
           "30 to 36 inches (76-91 cm) from the counter to the bottom of the shade.",
@@ -82,6 +85,7 @@ export default function LightingGuide() {
       />
       <GuideList
         title="Lamps and layers"
+        figure={<LayersDiagram />}
         items={[
           "Every room needs three kinds of light: ceiling or ambient, task (reading, cooking, desk) and accent (lamps, sconces, string lights).",
           "Table lamp next to a sofa or bed: the bottom of the shade at about eye level when seated, so you see light, not the bulb.",
@@ -90,6 +94,7 @@ export default function LightingGuide() {
       />
 
       <h2 className="font-display text-3xl text-ink mt-10">Bulb color by room</h2>
+      <BulbColorBar />
       <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
         <table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-ink">

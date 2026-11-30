@@ -3,6 +3,7 @@ import { ArtCalculator } from "@/components/ArtCalculator";
 import { MatchList } from "@/components/MatchList";
 import { artMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+import { ArtHeightDiagram, ArtSizeDiagram, GalleryDiagram, MirrorDiagram } from "@/components/GuideDiagrams";
 
 export const metadata: Metadata = {
   title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing — Daily Decor Inspo",
@@ -55,6 +56,7 @@ export default function HangArtGuide() {
 
       <GuideList
         title="Height"
+        figure={<ArtHeightDiagram />}
         items={[
           "Center of the art 57 to 60 inches (145-152 cm) from the floor, whatever the ceiling height.",
           "Above a sofa, bed, dresser or console: the bottom of the frame 6 to 10 inches (15-25 cm) above it.",
@@ -64,6 +66,7 @@ export default function HangArtGuide() {
       />
       <GuideList
         title="Size"
+        figure={<ArtSizeDiagram />}
         items={[
           "About two-thirds of the width of the furniture below it (60 to 75 percent).",
           "On an open wall, leave at least a hand's width of wall on each side of a large piece.",
@@ -72,6 +75,7 @@ export default function HangArtGuide() {
       />
       <GuideList
         title="Gallery walls"
+        figure={<GalleryDiagram />}
         items={[
           "2 to 3 inches (5-8 cm) between frames, the same gap everywhere.",
           "Plan it on the floor first, or cut paper templates and tape them to the wall.",
@@ -81,6 +85,7 @@ export default function HangArtGuide() {
       />
       <GuideList
         title="Mirrors"
+        figure={<MirrorDiagram />}
         items={[
           "Same rules as art: center at eye level, or 6 to 10 inches (15-25 cm) above a console or vanity.",
           "Heavy mirrors go on two hooks or a French cleat, screwed into studs or rated anchors.",
