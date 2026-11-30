@@ -2114,5 +2114,101 @@
   "moods": [
    "warm-wood"
   ]
+ },
+ "classic-red-velvet-christmas-mantel-24": {
+  "colors": [
+   {
+    "lab": [
+     77.1,
+     7.0,
+     20.4
+    ],
+    "hex": "#d9b999",
+    "share": 26,
+    "L": 77,
+    "C": 22,
+    "h": 71,
+    "name": "sand"
+   },
+   {
+    "lab": [
+     65.8,
+     9.4,
+     24.8
+    ],
+    "hex": "#bf9974",
+    "share": 21,
+    "L": 66,
+    "C": 27,
+    "h": 69,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     51.5,
+     24.3,
+     43.9
+    ],
+    "hex": "#b2692e",
+    "share": 13,
+    "L": 51,
+    "C": 50,
+    "h": 61,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     42.4,
+     9.9,
+     24.5
+    ],
+    "hex": "#805d3c",
+    "share": 10,
+    "L": 42,
+    "C": 26,
+    "h": 68,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     25.0,
+     1.6,
+     21.7
+    ],
+    "hex": "#473a1a",
+    "share": 9,
+    "L": 25,
+    "C": 22,
+    "h": 86,
+    "name": "olive"
+   }
+  ],
+  "accent": {
+   "hex": "#291015",
+   "share": 1,
+   "L": 8,
+   "C": 14,
+   "h": 10,
+   "name": "terracotta"
+  },
+  "top3": [
+   26,
+   21,
+   13
+  ],
+  "lightnessRange": 52,
+  "avgChroma": 28.7,
+  "neutralShare": 4,
+  "warmShare": 95,
+  "coolShare": 1,
+  "hueSpread": 76,
+  "scheme": "mixed hues",
+  "temperature": "warm",
+  "saturation": "rich",
+  "contrast": "medium",
+  "moods": [
+   "warm-wood",
+   "greenery"
+  ]
  }
 }
