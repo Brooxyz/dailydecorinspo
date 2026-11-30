@@ -266,7 +266,7 @@ export default async function RoomPage({
               rel="noopener noreferrer nofollow sponsored"
               className="block w-full text-center py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
             >
-              Add the whole room to your Amazon cart
+              {hasEtsy ? "Add all Amazon items to your cart" : "Add the whole room to your Amazon cart"}
             </a>
             <p className="mt-1.5 text-center text-[11px] text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>
           </div>
