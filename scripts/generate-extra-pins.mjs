@@ -9,7 +9,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
-import { priceLabel, lookTier } from './price-labels.mjs';
+import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/images/pins/extra');
@@ -54,7 +54,7 @@ async function collagePin(room, num, products, out) {
     ${titleLines.map((l, i) => text(l, { font: 'display', size: 50, x: W / 2, y: 142 + i * 56, anchor: 'middle', fill: C.ink })).join('')}
     ${cards}
     <rect x="70" y="${H - 120}" width="${W - 140}" height="84" rx="42" fill="${C.walnut}"/>
-    ${text(`${lookTier(room.totalPrice)}. Tap for every link`, { font: 'sansBold', size: 27, x: W / 2, y: H - 68, anchor: 'middle', fill: '#fff8f0', maxWidth: W - 200 })}
+    ${text(`${lookTier(room.products)}. Tap for every link`, { font: 'sansBold', size: 27, x: W / 2, y: H - 68, anchor: 'middle', fill: '#fff8f0', maxWidth: W - 200 })}
   </svg>`;
   await sharp({ create: { width: W, height: H, channels: 3, background: C.linen } })
     .composite([{ input: Buffer.from(svg), top: 0, left: 0 }, ...comps]).jpeg({ quality: 90 }).toFile(out);
@@ -77,7 +77,7 @@ async function zoomPin(room, num, out) {
     <rect x="0" y="${H - 560}" width="${W}" height="560" fill="url(#g)"/>
     ${text('Tap to shop every piece', { font: 'sansBold', size: 28, x: 60, y: H - 300, fill: C.amber })}
     ${lines.map((l, i) => text(l, { font: 'display', size: 62, x: 58, y: H - 228 + i * 68, fill: '#f6eee3' })).join('')}
-    ${text(`${room.products.length} ${kind} finds, a ${lookTier(room.totalPrice).toLowerCase()}`, { font: 'sans', size: 25, x: 60, y: H - 66, fill: '#e2d3c1', maxWidth: 880 })}
+    ${text(`${room.products.length} ${kind} finds, ${aLook(room.products)}`, { font: 'sans', size: 25, x: 60, y: H - 66, fill: '#e2d3c1', maxWidth: 880 })}
   </svg>`;
   await sharp(base).composite([{ input: Buffer.from(svg), top: 0, left: 0 }]).jpeg({ quality: 90 }).toFile(out);
 }
@@ -120,13 +120,13 @@ async function main() {
       await collagePin(room, num, amazon, path.join(OUT, f));
       manifest.push({ ...base, id: `r${num}-collage`, type: 'collage', image: `/images/pins/extra/${f}`, link: roomLink('collage'),
         title: clip(`The Exact ${amazon.length} Amazon Finds in This ${room.title}`, 100),
-        description: `Not look-alikes: the exact pieces in our ${room.title}, a ${lookTier(room.totalPrice).toLowerCase()}. Tap for the exact links to all ${room.products.length} items.\n\n${tags}\n\n${DISCLOSURE}` });
+        description: `Not look-alikes: the exact pieces in our ${room.title}, ${aLook(room.products)}. Tap for the exact links to all ${room.products.length} items.\n\n${tags}\n\n${DISCLOSURE}` });
     }
     const zf = `room-${num}-zoom.jpg`;
     await zoomPin(room, num, path.join(OUT, zf));
     manifest.push({ ...base, id: `r${num}-zoom`, type: 'zoom', image: `/images/pins/extra/${zf}`, link: roomLink('zoom'),
       title: clip(`${room.title} Ideas (Shop the Exact Items)`, 100),
-      description: `Tap to shop all ${room.products.length} pieces in this ${(cat.label || 'room').toLowerCase()}, with the exact Amazon links (a ${lookTier(room.totalPrice).toLowerCase()}). ${room.subtitle}.\n\n${tags}\n\n${DISCLOSURE}` });
+      description: `Tap to shop all ${room.products.length} pieces in this ${(cat.label || 'room').toLowerCase()}, with the exact Amazon links (${aLook(room.products)}). ${room.subtitle}.\n\n${tags}\n\n${DISCLOSURE}` });
 
     // Single-product pins are off (2026-11-28): room images get the clicks; set PRODUCT_PINS=1 to make them again
     for (const p of process.env.PRODUCT_PINS ? amazon : []) {

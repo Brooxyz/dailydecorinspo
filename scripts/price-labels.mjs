@@ -16,8 +16,16 @@ export const priceTier = (range) => {
 /** Shown where a price used to be: Etsy keeps its own price, Amazon items get a word label */
 export const priceLabel = (p) => (p.store === 'etsy' ? p.priceRange || '' : priceTier(p.priceRange));
 
-/** "Budget-friendly look" (up to ~$300), "Mid-range look" (up to ~$600), "Investment look" */
-export const lookTier = (total) => {
-  const m = maxPrice(total);
-  return m <= 300 ? 'Budget-friendly look' : m <= 600 ? 'Mid-range look' : 'Investment look';
+/** Room label from the AVERAGE price of its Amazon items (same rule as src/lib/price.ts):
+ *  "Budget-friendly look" (avg up to ~$40), "Mid-range look" (up to ~$70), "Investment look" */
+export const lookTier = (items) => {
+  const prices = (items || []).filter((p) => p.store !== 'etsy').map((p) => maxPrice(p.priceRange)).filter(Number.isFinite);
+  const avg = prices.length ? prices.reduce((x, y) => x + y, 0) / prices.length : Infinity;
+  return avg <= 40 ? 'Budget-friendly look' : avg <= 70 ? 'Mid-range look' : 'Investment look';
+};
+
+/** "a budget-friendly look" / "an investment look" */
+export const aLook = (items) => {
+  const l = lookTier(items).toLowerCase();
+  return (/^[aeiou]/.test(l) ? 'an ' : 'a ') + l;
 };

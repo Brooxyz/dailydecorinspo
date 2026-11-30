@@ -33,13 +33,13 @@ export async function generateMetadata({
 
   return {
     title: `${room.title} — Daily Decor Inspo`,
-    description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. ${lookTier(room.totalPrice)}.`,
+    description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. ${lookTier(room.products as Product[])}.`,
     // Article metadata: Pinterest uses it for rich pins (site name, bold title and description on the pin)
     openGraph: {
       type: "article",
       siteName: "Daily Decor Inspo",
-      title: `${room.title}: Shop All ${room.products.length} Pieces`,
-      description: `Every piece in this ${categoryLabel(room.category).toLowerCase()} with the exact link. ${lookTier(room.totalPrice)}.`,
+      title: `${room.title}: Shop Every Piece`,
+      description: `Every piece in this ${categoryLabel(room.category).toLowerCase()} with the exact link. ${lookTier(room.products as Product[])}.`,
       images: [{ url: room.roomImage, width: 1000, height: 1500, alt: room.title }],
       publishedTime: `${room.createdAt}T12:00:00Z`,
       modifiedTime: `${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`,
@@ -120,7 +120,7 @@ export default async function RoomPage({
             href="#shop-items"
             className="lg:hidden -mt-4 flex items-center justify-center gap-2 rounded-full bg-accent text-accent-ink py-3 text-sm font-semibold"
           >
-            Shop all {room.products.length} pieces
+            Shop every piece
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -141,14 +141,10 @@ export default async function RoomPage({
               <p className="text-ink-2 mt-3 text-lg leading-relaxed">{room.subtitle}</p>
             </div>
 
-            <dl className="grid grid-cols-3 rounded-2xl border border-line bg-surface divide-x divide-line">
-              <div className="p-4 text-center">
-                <dt className="text-xs text-muted">Pieces</dt>
-                <dd className="font-display text-2xl text-ink mt-1">{room.products.length}</dd>
-              </div>
+            <dl className="grid grid-cols-2 rounded-2xl border border-line bg-surface divide-x divide-line">
               <div className="p-4 text-center">
                 <dt className="text-xs text-muted">Whole look</dt>
-                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.totalPrice).replace(/-friendly look$| look$/, "")}</dd>
+                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.products as Product[]).replace(/-friendly look$| look$/, "")}</dd>
               </div>
               <div className="p-4 text-center">
                 <dt className="text-xs text-muted">Links checked</dt>
@@ -270,7 +266,7 @@ export default async function RoomPage({
               rel="noopener noreferrer nofollow sponsored"
               className="block w-full text-center py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
             >
-              Add all {cartAsins.length} items to your Amazon cart
+              Add the whole room to your Amazon cart
             </a>
             <p className="mt-1.5 text-center text-[11px] text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>
           </div>

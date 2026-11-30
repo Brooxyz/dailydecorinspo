@@ -15,7 +15,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap, measure } from './pin-text.mjs';
-import { priceLabel, lookTier } from './price-labels.mjs';
+import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1080, H = 1920, FPS = 30;
@@ -144,7 +144,7 @@ async function renderRoom(room, num) {
   }
 
   const hook1 = `This whole ${label}`;
-  const hook2 = isEtsy ? 'every piece linked' : lookTier(room.totalPrice).toLowerCase();
+  const hook2 = isEtsy ? 'every piece linked' : lookTier(room.products).toLowerCase();
   fs.mkdirSync(OUT, { recursive: true });
   const file = path.join(OUT, `room-${String(num).padStart(2, '0')}-social.mp4`);
   const ff = spawn(ffmpegPath, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
@@ -171,7 +171,7 @@ async function renderRoom(room, num) {
       <g opacity="${endA.toFixed(3)}">
         <rect width="${W}" height="${H}" fill="${C.night}" fill-opacity="0.55"/>
         ${text(`${room.products.length} ${isEtsy ? 'pieces' : 'Amazon finds'}`, { font: 'sans', size: 46, x: CX, y: 720, anchor: 'middle', fill: C.amber })}
-        ${text(lookTier(room.totalPrice), { font: 'display', size: 84, x: CX, y: 850, anchor: 'middle', fill: '#f6eee3', maxWidth: SAFE.x1 - SAFE.x0 })}
+        ${text(lookTier(room.products), { font: 'display', size: 84, x: CX, y: 850, anchor: 'middle', fill: '#f6eee3', maxWidth: SAFE.x1 - SAFE.x0 })}
         <rect x="${CX - 300}" y="920" width="600" height="110" rx="55" fill="${C.linen}"/>
         ${text('Every link in bio', { font: 'sansBold', size: 46, x: CX, y: 992, anchor: 'middle', fill: C.walnut })}
       </g>

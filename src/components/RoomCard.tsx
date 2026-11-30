@@ -52,7 +52,7 @@ export function RoomCard({ room, isNew = false }: { room: Room; isNew?: boolean 
               ))}
             </div>
             <span className="text-sm text-ink-2 truncate">
-              {room.products.length} items · <span className="font-semibold text-ink">{lookShort(room.totalPrice)}</span>
+              <span className="font-semibold text-ink">{lookShort(room.products)}</span>
             </span>
           </div>
           <span className="text-sm font-medium text-ink-2 group-hover:text-ink transition-colors shrink-0">

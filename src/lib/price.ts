@@ -23,15 +23,22 @@ export function priceLabel(p: { priceRange?: string; store?: string }): string {
   return p.store === "etsy" ? p.priceRange || "" : priceTier(p.priceRange);
 }
 
-/** Word label for a whole room: "Budget-friendly look" (up to ~$300), "Mid-range look" (up to ~$600), "Investment look" */
-export function lookTier(total: string | undefined): string {
-  const m = maxPrice(total);
-  if (m <= 300) return "Budget-friendly look";
-  if (m <= 600) return "Mid-range look";
+type PricedItem = { priceRange?: string; store?: string };
+
+/**
+ * Word label for a whole room, from the AVERAGE price of its Amazon items (not the total, so a room
+ * with more pieces does not look pricier, and our own Etsy piece does not count):
+ * "Budget-friendly look" (average up to ~$40), "Mid-range look" (up to ~$70), "Investment look".
+ */
+export function lookTier(items: PricedItem[] | undefined): string {
+  const prices = (items || []).filter((p) => p.store !== "etsy").map((p) => maxPrice(p.priceRange)).filter((n) => Number.isFinite(n));
+  const avg = prices.length ? prices.reduce((x, y) => x + y, 0) / prices.length : Infinity;
+  if (avg <= 40) return "Budget-friendly look";
+  if (avg <= 70) return "Mid-range look";
   return "Investment look";
 }
 
 /** Short room label for small spaces (room cards): "Budget", "Mid-range", "Investment" */
-export function lookShort(total: string | undefined): string {
-  return lookTier(total).replace(/-friendly look$| look$/, "");
+export function lookShort(items: PricedItem[] | undefined): string {
+  return lookTier(items).replace(/-friendly look$| look$/, "");
 }

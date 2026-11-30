@@ -12,7 +12,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap, measure } from './pin-text.mjs';
-import { priceLabel, lookTier } from './price-labels.mjs';
+import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1000, H = 1500, FPS = 30, DUR = 8.5;
@@ -145,7 +145,7 @@ async function renderRoom(room, num) {
       <g opacity="${endA.toFixed(3)}">
         <rect x="0" y="${H - 520}" width="${W}" height="520" fill="url(#g)"/>
         ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: 'sans', size: 30, x: W / 2, y: H - 270, anchor: 'middle', fill: C.amber })}
-        ${text(lookTier(room.totalPrice), { font: 'display', size: 64, x: W / 2, y: H - 190, anchor: 'middle', fill: '#f6eee3', maxWidth: 880 })}
+        ${text(lookTier(room.products), { font: 'display', size: 64, x: W / 2, y: H - 190, anchor: 'middle', fill: '#f6eee3', maxWidth: 880 })}
         <rect x="${W / 2 - 250}" y="${H - 138}" width="500" height="80" rx="40" fill="${C.linen}"/>
         ${text('Tap for every link', { font: 'sansBold', size: 30, x: W / 2, y: H - 87, anchor: 'middle', fill: C.walnut })}
       </g>

@@ -13,7 +13,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { text, wrap, measure } from './pin-text.mjs';
-import { priceLabel, lookTier } from './price-labels.mjs';
+import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'social', 'carousels');
@@ -65,7 +65,7 @@ async function render(room, num, fmtName) {
 
   // 01 hook
   const h1 = lines(`This whole ${label}`, 92, sw, 2);
-  const h2 = isEtsy ? 'every piece linked' : lookTier(room.totalPrice).toLowerCase();
+  const h2 = isEtsy ? 'every piece linked' : lookTier(room.products).toLowerCase();
   const hy = safe.y0 + 110;
   await save(sharp(buf).composite([{ input: Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
     <defs>${SHADOW}</defs>
@@ -130,7 +130,7 @@ async function render(room, num, fmtName) {
     ${rows}
     <line x1="${safe.x0}" y1="${yEnd - 20}" x2="${safe.x1}" y2="${yEnd - 20}" stroke="#e6d8c6" stroke-width="3"/>
     ${text('Whole look', { font: 'sansBold', size: 48, x: safe.x0, y: yEnd + 50, fill: C.ink })}
-    ${text(lookTier(room.totalPrice).replace(/ look$/, ''), { font: 'sansBold', size: 48, x: safe.x1, y: yEnd + 52, anchor: 'end', fill: C.walnut })}
+    ${text(lookTier(room.products).replace(/ look$/, ''), { font: 'sansBold', size: 48, x: safe.x1, y: yEnd + 52, anchor: 'end', fill: C.walnut })}
     <rect x="${cx - 260}" y="${yEnd + 110}" width="520" height="100" rx="50" fill="${C.walnut}"/>
     ${text('All links in bio', { font: 'sansBold', size: 46, x: cx, y: yEnd + 176, anchor: 'middle', fill: '#fff8f0' })}
     ${text('Room styled with AI. Every product is real and linked.', { font: 'sans', size: 30, x: cx, y: yEnd + 270, anchor: 'middle', fill: C.muted, maxWidth: sw })}

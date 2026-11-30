@@ -22,7 +22,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
-import { priceLabel, lookTier } from './price-labels.mjs';
+import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
@@ -180,14 +180,14 @@ async function renderRoom(room, num, fmt) {
         <rect x="${cardX + 20}" y="${tY}" width="${cardW - 40}" height="${tH}" rx="26" fill="${C.linen}" fill-opacity="0.97"/>
         ${hook
           // short-form hook: count + look label from frame one (TikTok/Reels judge the first 2-3 seconds)
-          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, a ${lookTier(room.totalPrice).toLowerCase()}`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - 116 })
+          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${aLook(room.products)}`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - 116 })
           : text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
         ${titleLines.map((l, i) => text(l, { font: 'display', size: 56, x: cardX + 56, y: tY + 116 + i * 62, fill: C.ink })).join('')}
       </g>
       <g opacity="${endA.toFixed(3)}">
         <rect x="0" y="${e - 520}" width="${W}" height="${H - e + 520}" fill="url(#g)"/>
         ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: 'sans', size: 30, x: CX, y: e - 230, anchor: 'middle', fill: C.amber })}
-        ${text(lookTier(room.totalPrice), { font: 'display', size: 64, x: CX, y: e - 150, anchor: 'middle', fill: '#f6eee3', maxWidth: cardW })}
+        ${text(lookTier(room.products), { font: 'display', size: 64, x: CX, y: e - 150, anchor: 'middle', fill: '#f6eee3', maxWidth: cardW })}
         <rect x="${CX - 270}" y="${e - 100}" width="540" height="80" rx="40" fill="${C.linen}"/>
         ${text(cta, { font: 'sansBold', size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
         ${note ? text(note, { font: 'sans', size: 22, x: CX, y: e + 28, anchor: 'middle', fill: '#e9dccb', maxWidth: cardW }) : ''}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -26,10 +27,17 @@ def _max_price(rng: str) -> float:
     return float(nums[-1]) if nums else float("inf")
 
 
-def look_tier(total: str) -> str:
-    """Word label for a room (Amazon prices are never shown: Associates policy allows only API prices)."""
-    m = _max_price(total)
-    return "budget-friendly look" if m <= 300 else "mid-range look" if m <= 600 else "investment look"
+def look_tier(items) -> str:
+    """Room label from the AVERAGE price of its Amazon items (same rule as src/lib/price.ts)."""
+    nums = []
+    for p in items or []:
+        if p.get("store") == "etsy":
+            continue
+        found = re.findall(r"\d+(?:\.\d+)?", p.get("priceRange", ""))
+        if found:
+            nums.append(float(found[-1]))
+    avg = sum(nums) / len(nums) if nums else float("inf")
+    return "budget-friendly look" if avg <= 40 else "mid-range look" if avg <= 70 else "investment look"
 
 
 def price_tier(p: dict) -> str:
@@ -118,7 +126,7 @@ def build_pin_records(rooms: list[dict], broken_rooms: set[str]) -> list[dict]:
                 )
                 desc = (
                     f"Tap to shop all {len(room['products'])} {finds} in this photo, with the exact links "
-                    f"(a {look_tier(room['totalPrice'])}). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
+                    f"(a {look_tier(room['products'])}). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
                     f"{meta['tags']}\n\n{room_disclosure(room)}"
                 )
                 pub_dt = base_dt

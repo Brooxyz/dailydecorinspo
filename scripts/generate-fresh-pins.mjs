@@ -8,7 +8,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
-import { priceLabel, lookTier } from './price-labels.mjs';
+import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
@@ -49,7 +49,7 @@ async function finds(room, opts = {}) {
   const by = top + rows * (ch + gy) + 10;
   parts.push(rect(60, by, 880, 1440 - by, C.ink, 'rx="24"'));
   const mid = by + (1440 - by) / 2;
-  parts.push(text(opts.bottom ?? lookTier(room.totalPrice), { font: 'display', size: 46, x: 500, y: mid - 4, anchor: 'middle', fill: '#fff8f0' }));
+  parts.push(text(opts.bottom ?? lookTier(room.products), { font: 'display', size: 46, x: 500, y: mid - 4, anchor: 'middle', fill: '#fff8f0' }));
   parts.push(text('Tap the pin for every exact link', { font: 'sans', size: 26, x: 500, y: mid + 40, anchor: 'middle', fill: '#e2c9a8' }));
   return { svg: parts.join(''), under: [], comps };
 }
@@ -65,7 +65,7 @@ async function split(room) {
   const under = [{ input: photo, left: 0, top: 0 }];
   const comps = [];
   parts.push(rect(40, 40, 330, 58, C.ink, 'rx="29" opacity="0.88"'));
-  parts.push(text(`${room.products.length} pieces · ${lookTier(room.totalPrice).replace(/ look$/, '')}`, { font: 'sansBold', size: 26, x: 205, y: 78, anchor: 'middle', fill: '#fff8f0', maxWidth: 300 }));
+  parts.push(text(`${room.products.length} pieces · ${lookTier(room.products).replace(/ look$/, '')}`, { font: 'sansBold', size: 26, x: 205, y: 78, anchor: 'middle', fill: '#fff8f0', maxWidth: 300 }));
   parts.push(text('Get the whole look', { font: 'sansBold', size: 30, x: 60, y: PH + 70, fill: C.sage }));
   parts.push(lines(room.title, { font: 'display', size: 64, maxWidth: 880, maxLines: 2 }, 60, PH + 148, 70, { fill: C.ink }));
   const nameLines = wrap(room.title, { font: 'display', size: 64, maxWidth: 880, maxLines: 2 }).length;
