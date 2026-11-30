@@ -116,6 +116,23 @@ if (process.argv[2] === 'picks') {
   process.exit(0);
 }
 
+// Christmas gift guides (src/data/gifts.json): one product grid pin per guide
+if (process.argv[2] === 'gifts') {
+  const GIFTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/gifts.json'), 'utf8'));
+  const dir = path.join(PUB, 'images/pins/gifts');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const g of GIFTS) {
+    const room = { title: g.title, products: g.items };
+    const { svg, under, comps } = await finds(room, { kicker: g.kicker, bottom: `See all ${g.items.length} gift picks` });
+    const base = await sharp({ create: { width: W, height: H, channels: 3, background: C.linen } }).png().toBuffer();
+    const layer = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg}</svg>`);
+    const out = path.join(dir, `${g.slug}.jpg`);
+    await sharp(base).composite([...under, { input: layer, left: 0, top: 0 }, ...comps]).jpeg({ quality: 86 }).toFile(out);
+    console.log('wrote', path.relative(ROOT, out));
+  }
+  process.exit(0);
+}
+
 const args = process.argv.slice(2);
 fs.mkdirSync(OUT, { recursive: true });
 for (let i = 0; i < args.length; i += 2) {

@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "cozy-gifts-for-her",
+    "title": "Cozy Christmas Gifts for Her",
+    "kicker": "Amazon best-sellers, gift-ready",
+    "intro": "Warm, calm, home-loving gifts she will actually use all winter: the throws, candles and little comforts that sit at the top of Amazon's best-seller lists every December.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      { "asin": "B0158EQJSY", "name": "Bedsure GentleSoft Sherpa Fleece Throw Blanket (Grey, 50x60)", "description": "Thick plush throw with a sherpa back; one of Amazon's best-selling blankets for years", "image": "/images/gifts/throw.jpg", "priceRange": "$15-18", "rating": 4.7 },
+      { "asin": "B0BZR6YBHK", "name": "Bedsure Heated Throw Blanket with Preheat", "description": "Electric throw with a handheld controller and fast preheat for cold evenings", "image": "/images/gifts/heated-throw.jpg", "priceRange": "$33-40", "rating": 4.3 },
+      { "asin": "B0CTJGJL2T", "name": "GODONLIF Candle Warmer Lamp with Timer", "description": "Melts the candle from the top, no flame, with a timer; one of the most-bought gifts this season", "image": "/images/gifts/candle-warmer.jpg", "priceRange": "$16-20", "rating": 4.6 },
+      { "asin": "B0F3DPXQP1", "name": "Yankee Candle Balsam & Cedar Large Jar Candle (22 oz)", "description": "The classic Christmas-tree scent in the big jar; pairs with the candle warmer", "image": "/images/gifts/yankee-candle.jpg", "priceRange": "$15-30", "rating": 4.6 },
+      { "asin": "B00V9JP8EE", "name": "InnoGear Essential Oil Diffuser (White)", "description": "Simple ultrasonic diffuser with a soft night light; a long-time best-seller", "image": "/images/gifts/diffuser.jpg", "priceRange": "$12-15", "rating": 4.4 },
+      { "asin": "B0CC8DS2S5", "name": "Coffee Mug Warmer with Auto Shut-Off", "description": "Keeps her coffee or tea hot at the desk; display, timer and auto shut-off", "image": "/images/gifts/mug-warmer.jpg", "priceRange": "$17-20", "rating": 4.6 }
+    ]
+  },
+  {
+    "slug": "gifts-for-the-home-cook",
+    "title": "Christmas Gifts for the Home Cook",
+    "kicker": "Kitchen best-sellers on Amazon",
+    "intro": "Useful kitchen gifts with huge fan bases on Amazon: tools a home cook reaches for every day, from a cast iron skillet to a frother for holiday lattes.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      { "asin": "B00006JSUA", "name": "Lodge Pre-Seasoned Cast Iron Skillet (10.25 in)", "description": "The American kitchen classic; pre-seasoned and made to last for decades", "image": "/images/gifts/skillet.jpg", "priceRange": "$20-25", "rating": 4.7 },
+      { "asin": "B09V57Y5NV", "name": "PUERSI Wooden Cookbook Stand (Rustic Brown)", "description": "Keeps a cookbook or tablet open on the counter; a #1 best-seller in its category", "image": "/images/gifts/cookbook-stand.jpg", "priceRange": "$11-13", "rating": 4.4 },
+      { "asin": "B082314NFL", "name": "Zulay Kitchen Handheld Milk Frother (Black)", "description": "Foams milk for lattes, hot chocolate and matcha in seconds; comes with a stand", "image": "/images/gifts/frother.jpg", "priceRange": "$7-12", "rating": 4.4 },
+      { "asin": "B0CJF94M8J", "name": "TrendPlain 16 oz Glass Olive Oil Sprayer (Black)", "description": "Mist or pour oil for salads, air fryers and pans; a best-seller in its category", "image": "/images/gifts/oil-sprayer.jpg", "priceRange": "$7-10", "rating": 4.6 },
+      { "asin": "B08J8CM68R", "name": "KitchenAid Albany Kitchen Towels, 4-Pack (Milkshake Tan)", "description": "Soft, absorbent cotton towels in a warm neutral that suits any kitchen", "image": "/images/gifts/towels.jpg", "priceRange": "$12-15", "rating": 4.8 },
+      { "asin": "B0113UZJE2", "name": "Etekcity Digital Kitchen Food Scale (11 lb)", "description": "Slim stainless scale for baking and meal prep; one of Amazon's most-reviewed kitchen tools", "image": "/images/gifts/scale.jpg", "priceRange": "$10-13", "rating": 4.6 }
+    ]
+  },
+  {
+    "slug": "cozy-stocking-stuffers",
+    "title": "Cozy Stocking Stuffers",
+    "kicker": "Small gifts, big best-sellers",
+    "intro": "Little gifts that fit in a stocking and still feel thoughtful: fuzzy socks, a book light for late-night reading, hand warmers and more, all well-loved on Amazon.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      { "asin": "B08GHNRG5Q", "name": "Fluffy Fuzzy Slipper Socks, 5 Pairs (Pastel)", "description": "Five pairs of soft plush socks in cozy pastels, easy to split between stockings", "image": "/images/gifts/socks.jpg", "priceRange": "$8-12", "rating": 4.5 },
+      { "asin": "B08GG42WXY", "name": "Gritin 9 LED Rechargeable Book Light", "description": "Clip-on reading light with warm and white modes, for reading in bed", "image": "/images/gifts/book-light.jpg", "priceRange": "$9-12", "rating": 4.8 },
+      { "asin": "B0CG65PYBV", "name": "Rechargeable Hand Warmers, 2 Pack", "description": "Pocket-size electric hand warmers for cold walks, games and commutes", "image": "/images/gifts/hand-warmers.jpg", "priceRange": "$17-22", "rating": 4.6 },
+      { "asin": "B0054LHI5A", "name": "Burt's Bees Beeswax Lip Balm, 4-Pack", "description": "The classic stocking stuffer: four tubes of the original beeswax balm", "image": "/images/gifts/lip-balm.jpg", "priceRange": "$6-12", "rating": 4.8 },
+      { "asin": "B09C5PD9VD", "name": "YFONG Weighted 3D Sleep Mask (Black)", "description": "Contoured, gently weighted mask that blocks light without pressing on the eyes", "image": "/images/gifts/sleep-mask.jpg", "priceRange": "$12-15", "rating": 4.6 }
+    ]
+  }
+]

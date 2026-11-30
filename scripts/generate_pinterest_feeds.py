@@ -180,6 +180,11 @@ def build_pin_records(rooms: list[dict], broken_rooms: set[str]) -> list[dict]:
                     "publish_date_csv": publish_date,
                 }
             )
+    # Newest rooms first in the bulk CSV schedule: a new (often seasonal) room should get the next free days,
+    # not land weeks out behind every older room. Real scheduling still goes through tools/schedule.py.
+    slots = sorted(r["publish_date_csv"] for r in records)
+    for rec, slot in zip(sorted(records, key=lambda r: (-int(r["room_num"]), r["guid"])), slots):
+        rec["publish_date_csv"] = slot
     return records
 
 

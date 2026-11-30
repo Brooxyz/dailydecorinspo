@@ -1,0 +1,68 @@
+import { notFound } from "next/navigation";
+import { ProductCard } from "@/components/ProductCard";
+import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
+
+export function generateStaticParams() {
+  return GIFT_GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const g = GIFT_GUIDES.find((x) => x.slug === slug);
+  if (!g) return {};
+  return {
+    title: `${g.title} (Amazon Best-Sellers) — Daily Decor Inspo`,
+    description: g.intro,
+    alternates: { canonical: `/gifts/${g.slug}/` },
+    openGraph: { images: [{ url: `/images/pins/gifts/${g.slug}.jpg` }] },
+  };
+}
+
+export default async function GiftGuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const g = GIFT_GUIDES.find((x) => x.slug === slug);
+  if (!g) notFound();
+  const items = giftItems(g);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: g.title,
+    itemListElement: items.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: p.amazonUrl,
+      image: `https://dailydecorinspo.vercel.app${p.image}`,
+    })),
+  };
+  return (
+    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
+      <p className="mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
+      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{g.title}</h1>
+      <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">{g.intro}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
+        {items.map((p) => (
+          <ProductCard key={p.asin} product={p} />
+        ))}
+      </div>
+      <div className="mt-10 bg-surface-2 rounded-2xl p-5">
+        <p className="text-xs text-ink-2 leading-relaxed">
+          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was in stock and among
+          Amazon&apos;s best-sellers in its category when we checked; tap any item for today&apos;s price and delivery date.
+        </p>
+      </div>
+      <nav className="mt-8 flex flex-wrap gap-2" aria-label="More gift guides">
+        {GIFT_GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
+          <a key={x.slug} href={`/gifts/${x.slug}/`} className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+            {x.title}
+          </a>
+        ))}
+        <a href="/room/classic-red-velvet-christmas-mantel-24/" className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+          Shop our Christmas mantel room
+        </a>
+      </nav>
+    </section>
+  );
+}
