@@ -5,7 +5,7 @@ import type { Product } from "@/components/ProductCard";
 // A product goes to the first type whose pattern matches its name. Etsy items are left out.
 export const FIND_TYPES = [
   { slug: "curtains", label: "Curtains", title: "Best Amazon Curtains for Cozy, Light-Filled Rooms", re: /curtain/i },
-  { slug: "rugs", label: "Rugs", title: "Best Amazon Rugs & Runners Under $300", re: /\brug|runner/i },
+  { slug: "rugs", label: "Rugs", title: "Best Amazon Rugs & Runners", re: /\brug|runner/i },
   { slug: "mirrors", label: "Mirrors", title: "Best Amazon Wall Mirrors for Small Spaces", re: /mirror/i },
   { slug: "wall-art", label: "Wall Art", title: "Best Amazon Wall Art Sets for a Styled Look", re: /wall art|\bart\b|print|canvas|painting|poster|still life/i },
   { slug: "lighting", label: "Lighting", title: "Best Amazon Lamps, Pendants & Cozy Lighting", re: /lamp|\blight(s|ing)?\b(?! (greige|gr[ae]y|blue|pink|wood|beige))|sconce|pendant|lantern|candle/i },

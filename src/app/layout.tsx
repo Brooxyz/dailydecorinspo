@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SavedLink } from "@/components/SaveButton";
 import { KeepHandy } from "@/components/KeepHandy";
+import { ChannelTag } from "@/components/ChannelTag";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dailydecorinspo.vercel.app"),
@@ -82,6 +83,7 @@ export default function RootLayout({
         <Footer />
         {/* Vercel Web Analytics (free Hobby tier: collection pauses at the limit, never billed) */}
         <Analytics />
+        <ChannelTag />
       </body>
     </html>
   );

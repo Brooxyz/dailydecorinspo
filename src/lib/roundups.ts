@@ -2,6 +2,7 @@ import roomsData from "@/data/rooms.json";
 import roundups from "@/data/roundups.json";
 import type { Product } from "@/components/ProductCard";
 import { withTag } from "@/lib/affiliate";
+import { maxPrice } from "@/lib/price";
 
 export type Roundup = (typeof roundups)[number];
 export type RoundupItem = Product & { roomSlug: string; roomTitle: string };
@@ -9,11 +10,7 @@ export type RoundupItem = Product & { roomSlug: string; roomTitle: string };
 export const ROUNDUPS: Roundup[] = roundups;
 export const ROUNDUP_LIMIT = 12;
 
-/** Upper end of a price range like "$25-35" */
-export function maxPrice(range: string): number {
-  const nums = range.match(/\d+(?:\.\d+)?/g);
-  return nums ? Number(nums[nums.length - 1]) : Infinity;
-}
+export { maxPrice };
 
 /** Amazon items from rooms in the roundup's categories whose price tops out at or under `max`, best rated first. */
 export function roundupItems(r: Roundup): RoundupItem[] {

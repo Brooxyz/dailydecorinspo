@@ -1,4 +1,5 @@
 import { SaveButton } from "@/components/SaveButton";
+import { priceLabel } from "@/lib/price";
 
 export type Product = {
   number: number;
@@ -41,10 +42,6 @@ export function ProductCard({ product }: { product: Product }) {
           <span className="absolute top-3 right-3 rounded-full px-2.5 py-1 bg-white/90 text-xs font-semibold text-[#2b1d14]">
             Handmade
           </span>
-        ) : product.rating ? (
-          <span className="absolute top-3 right-3 rounded-full px-2.5 py-1 bg-white/90 text-xs font-semibold text-[#2b1d14]">
-            ★ {product.rating}
-          </span>
         ) : null}
         {/* Saved by packshot path: unique per product, the same on room and roundup pages */}
         <SaveButton kind="products" id={product.image} label={product.name} className="absolute bottom-3 right-3" />
@@ -58,14 +55,14 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="font-display text-xl font-medium text-ink">{product.priceRange}</span>
+          <span className={isEtsy ? "font-display text-xl font-medium text-ink" : "text-sm font-semibold text-ink-2"}>{priceLabel(product)}</span>
           <a
             href={href}
             target="_blank"
             rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
             className="py-2.5 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
           >
-            {isEtsy ? "Shop on Etsy" : "Shop on Amazon"}
+            {isEtsy ? "Shop on Etsy" : "See price on Amazon"}
           </a>
         </div>
       </div>

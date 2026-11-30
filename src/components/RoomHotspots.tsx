@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/components/ProductCard";
+import { priceLabel } from "@/lib/price";
 
 /** Numbered dots on the room photo. Clicking one opens a small card beside it (it may reach past the
  *  photo's edge and sits on top of the page) with the product's
- *  name, note, price, rating and the shop button (same link and rel as the product list below).
+ *  name, note, price label and the shop button (same link and rel as the product list below).
  *  On phones the card docks to the bottom of the photo so it always fits. */
 export function RoomHotspots({ products }: { products: Product[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -30,7 +31,7 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             key={p.number}
             href={`#product-${p.number}`}
             onClick={(e) => { e.preventDefault(); setOpen((o) => (o === p.number ? null : p.number)); }}
-            aria-label={`${p.number}. ${p.name}, ${p.priceRange}`}
+            aria-label={`${p.number}. ${p.name}, ${priceLabel(p)}`}
             aria-expanded={open === p.number}
             aria-controls="hotspot-card"
             style={{ left: `${p.hotspot.x}%`, top: `${p.hotspot.y}%`, pointerEvents: "auto" }}
@@ -109,19 +110,19 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
       <div className="mt-3 flex items-center gap-2 text-xs text-ink-2">
         {isEtsy ? (
           <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">Handmade, our Etsy shop</span>
-        ) : p.rating ? (
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">★ {p.rating} on Amazon</span>
-        ) : null}
+        ) : (
+          <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">{priceLabel(p)}</span>
+        )}
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="font-display text-xl font-medium text-ink">{p.priceRange}</span>
+        <span className="text-xs text-muted">{isEtsy ? p.priceRange : "Today's price on Amazon"}</span>
         <a
           href={href}
           target="_blank"
           rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
           className="py-2 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
-          {isEtsy ? "Shop on Etsy" : "Shop on Amazon"}
+          {isEtsy ? "Shop on Etsy" : "See price on Amazon"}
         </a>
       </div>
       <a href={`#product-${p.number}`} onClick={onClose} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">

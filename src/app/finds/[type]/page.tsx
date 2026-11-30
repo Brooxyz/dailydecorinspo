@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ type: str
   const items = findsBySlug()[t.slug] || [];
   return {
     title: `${t.title} (${items.length} Picks) — Daily Decor Inspo`,
-    description: `${items.length} hand-picked, well-reviewed Amazon ${t.label.toLowerCase()} we used in real styled rooms, with prices and direct links.`,
+    description: `${items.length} hand-picked, well-reviewed Amazon ${t.label.toLowerCase()} we used in real styled rooms, with direct links.`,
     alternates: { canonical: `/finds/${t.slug}/` },
   };
 }

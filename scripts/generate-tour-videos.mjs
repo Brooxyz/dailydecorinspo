@@ -6,7 +6,8 @@
 //   pin    1000x1500 (2:3)  public/videos/tours/room-NN.mp4 (+ -cover.jpg). Pinterest video pins open the room
 //                           page when tapped, so the end card says "Tap the pin to shop every item".
 //   social 1080x1920 (9:16) social/tours/room-NN.mp4 (gitignored). TikTok / Reels / Shorts links are not
-//                           clickable, so the end card points to the pinned comment (which holds the room link) plus the #ad / AI-photo note.
+//                           clickable, so the end card points to the profile link plus the #ad / AI-photo note.
+//                           (TikTok does not offer "Pin comment" on Paid-partnership posts, so we no longer say "pinned comment".)
 //                           The 2:3 photo fills the width over a blurred copy, so nothing is cropped, and all
 //                           text stays inside the apps' UI safe zone.
 //
@@ -36,7 +37,7 @@ const FORMATS = {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'Every link in the pinned comment', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    cta: 'Every link in our profile', note: '#ad  ·  Room photo is AI-generated; the products are real',
   },  bio: {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours-bio'),

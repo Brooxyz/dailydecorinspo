@@ -1,4 +1,5 @@
 import type { Match } from "@/lib/matches";
+import { priceTier } from "@/lib/price";
 
 /** Compact product cards under a calculator or the palette checker. `badges` marks cards (by key). */
 export function MatchList({
@@ -22,8 +23,7 @@ export function MatchList({
             </a>
             <span className="mt-2 text-xs font-semibold text-ink leading-snug line-clamp-2">{m.name}</span>
             <span className="mt-1 text-xs text-ink-2">
-              {m.priceRange}
-              {typeof m.rating === "number" && <span className="text-sage"> · ★ {m.rating.toFixed(1)}</span>}
+              {priceTier(m.priceRange)}
             </span>
             <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="mt-2 text-xs font-semibold text-accent underline underline-offset-2">
               See it on Amazon

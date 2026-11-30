@@ -1,0 +1,32 @@
+// Amazon Associates policy: a site may only show Amazon prices (and star ratings) that come from
+// Amazon's API or an Amazon-served link. Ours are typed by hand, so the site never shows them.
+// Instead each item gets a word label from its checked price; the live price is one tap away on Amazon.
+// priceRange / totalPrice stay in rooms.json for these labels, sorting and the budget picks filter.
+// Our own Etsy pieces are not Amazon products, so their price may be shown.
+
+/** Upper end of a price range like "$25-35" */
+export function maxPrice(range: string | undefined): number {
+  const nums = (range || "").match(/\d+(?:\.\d+)?/g);
+  return nums ? Number(nums[nums.length - 1]) : Infinity;
+}
+
+/** Word label for one item: "Budget find" (up to ~$30), "Mid-range" (up to ~$100), "Splurge" */
+export function priceTier(range: string | undefined): string {
+  const m = maxPrice(range);
+  if (m <= 30) return "Budget find";
+  if (m <= 100) return "Mid-range";
+  return "Splurge";
+}
+
+/** Label shown in place of a product's price: Etsy keeps its own price, Amazon items get a word label */
+export function priceLabel(p: { priceRange?: string; store?: string }): string {
+  return p.store === "etsy" ? p.priceRange || "" : priceTier(p.priceRange);
+}
+
+/** Word label for a whole room: "Budget-friendly look" (up to ~$300), "Mid-range look" (up to ~$600), "Splurge look" */
+export function lookTier(total: string | undefined): string {
+  const m = maxPrice(total);
+  if (m <= 300) return "Budget-friendly look";
+  if (m <= 600) return "Mid-range look";
+  return "Splurge look";
+}

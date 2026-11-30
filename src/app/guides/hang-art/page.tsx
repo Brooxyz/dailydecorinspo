@@ -89,7 +89,7 @@ export default function HangArtGuide() {
 
       <GuideRooms
         match={/(wall art|framed .*art|canvas|wall mirror|bathroom mirror|arched black mirror)/i}
-        intro="Each room lists the exact art or mirror we used, with its size and price."
+        intro="Each room lists the exact art or mirror we used, with its size."
       />
       <GuideFaq items={FAQ} />
       <GuideDisclosure updated="November 29, 2026" />

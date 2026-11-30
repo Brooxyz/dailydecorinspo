@@ -5,6 +5,12 @@
 export const SITE_TAG = "dailydecorins-20";
 export const TOOL_TAG: string = "dailydecorguide-20";
 
+// Channel tags: a visitor who arrives with ?src=<key> (the link in our TikTok / YouTube / Instagram bio)
+// gets that channel's tag on every Amazon link for 24h (Amazon's own cookie window), so Associates reports
+// show which social channel sells. ChannelTag.tsx applies it in the browser.
+// Only list tags that already exist in Associates Central (Manage Tracking IDs): an unknown tag earns nothing.
+export const CHANNEL_TAGS: Record<string, string> = {};
+
 /** Re-tag a full amazon.com product URL; short amzn.to links carry their own tag and stay as they are */
 export function withTag(url: string | undefined, tag: string = TOOL_TAG): string | undefined {
   if (!url || !/^https:\/\/www\.amazon\.com\//.test(url)) return url;

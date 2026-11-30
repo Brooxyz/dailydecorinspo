@@ -1,38 +1,58 @@
 [
   {
     "slug": "cozy-bedroom-finds-under-30",
-    "title": "Cozy Bedroom Finds Under $30",
+    "title": "Cozy Budget Bedroom Finds",
     "kicker": "Amazon bedroom finds",
     "max": 30,
-    "categories": ["bedroom", "dorm-room", "kids-room", "nursery"],
-    "intro": "Small things that make a bedroom feel finished: throws, lamps, storage and decor, all under $30 and all used in our styled rooms.",
+    "categories": [
+      "bedroom",
+      "dorm-room",
+      "kids-room",
+      "nursery"
+    ],
+    "intro": "Small things that make a bedroom feel finished: throws, lamps, storage and decor, all small-budget pieces used in our styled rooms.",
     "board": "Small Bedroom Hacks"
   },
   {
     "slug": "bathroom-upgrades-under-25",
-    "title": "Bathroom Upgrades Under $25",
+    "title": "Budget Bathroom Upgrades",
     "kicker": "Amazon bathroom finds",
     "max": 25,
-    "categories": ["bathroom", "laundry-room", "vanity"],
-    "intro": "Soap dispensers, towels, mats and organizers that make a plain bathroom look styled, all under $25.",
+    "categories": [
+      "bathroom",
+      "laundry-room",
+      "vanity"
+    ],
+    "intro": "Soap dispensers, towels, mats and organizers that make a plain bathroom look styled, all small-budget pieces.",
     "board": "Small Bathroom Hacks"
   },
   {
     "slug": "kitchen-coffee-bar-finds-under-30",
-    "title": "Kitchen & Coffee Bar Finds Under $30",
+    "title": "Budget Kitchen & Coffee Bar Finds",
     "kicker": "Amazon kitchen finds",
     "max": 30,
-    "categories": ["kitchen", "coffee-bar", "dining-nook", "home-bar"],
-    "intro": "Canisters, mugs, trays and counter decor for a kitchen or coffee corner that looks put together, all under $30.",
+    "categories": [
+      "kitchen",
+      "coffee-bar",
+      "dining-nook",
+      "home-bar"
+    ],
+    "intro": "Canisters, mugs, trays and counter decor for a kitchen or coffee corner that looks put together, all small-budget pieces.",
     "board": "Kitchen Decor Ideas"
   },
   {
     "slug": "living-room-finds-under-35",
-    "title": "Living Room Finds Under $35",
+    "title": "Budget Living Room Finds",
     "kicker": "Amazon living room finds",
     "max": 35,
-    "categories": ["living-room", "entryway", "reading-nook", "desktop-setup", "home-gym"],
-    "intro": "Pillows, plants, lighting and decor that warm up a living room, entry or reading corner, all under $35.",
+    "categories": [
+      "living-room",
+      "entryway",
+      "reading-nook",
+      "desktop-setup",
+      "home-gym"
+    ],
+    "intro": "Pillows, plants, lighting and decor that warm up a living room, entry or reading corner, all small-budget pieces.",
     "board": "Cozy Fall Apartment Decor"
   }
 ]

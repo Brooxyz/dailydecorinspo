@@ -117,7 +117,7 @@ export default function LightingGuide() {
       <GuideRooms
         match={/(lamp|pendant|sconce|string lights|light bar|lantern)/i}
         exclude={/duvet|vanity mirror/i}
-        intro="Each room lists the exact lamp or fixture we used, with its price."
+        intro="Each room lists the exact lamp or fixture we used."
       />
       <GuideFaq items={FAQ} />
       <GuideDisclosure updated="November 29, 2026" />

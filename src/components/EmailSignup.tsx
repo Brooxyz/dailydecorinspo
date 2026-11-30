@@ -34,7 +34,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
           <p className="mt-2 text-sm text-ink-2 leading-relaxed">
             Sign up and confirm your email to download the printable room planner (a measuring sheet and palette card to
             fill in before you shop). After that: one short email when a new room goes live, with every piece and its
-            price. Unsubscribe anytime.
+            link. Unsubscribe anytime.
           </p>
         </div>
         {state === "done" ? (

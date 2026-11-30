@@ -5,6 +5,7 @@ import roomsData from "@/data/rooms.json";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { notFound } from "next/navigation";
 import { categoryLabel } from "@/lib/categories";
+import { lookTier } from "@/lib/price";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 
@@ -14,12 +15,6 @@ function formatDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
-// Average over rated (Amazon) items only; handmade Etsy items carry no star rating
-function avgRating(products: Product[]): string {
-  const rated = products.filter((p) => typeof p.rating === "number");
-  if (!rated.length) return "—";
-  return (rated.reduce((a, p) => a + (p.rating ?? 0), 0) / rated.length).toFixed(1);
-}
 
 export function generateStaticParams() {
   return roomsData.rooms.map((room) => ({
@@ -38,13 +33,13 @@ export async function generateMetadata({
 
   return {
     title: `${room.title} — Daily Decor Inspo`,
-    description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. Total: ${room.totalPrice}`,
+    description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. ${lookTier(room.totalPrice)}.`,
     // Article metadata: Pinterest uses it for rich pins (site name, bold title and description on the pin)
     openGraph: {
       type: "article",
       siteName: "Daily Decor Inspo",
       title: `${room.title}: Shop All ${room.products.length} Pieces`,
-      description: `Every piece in this ${categoryLabel(room.category).toLowerCase()} with its price and the exact link. ${room.totalPrice} for the whole look.`,
+      description: `Every piece in this ${categoryLabel(room.category).toLowerCase()} with the exact link. ${lookTier(room.totalPrice)}.`,
       images: [{ url: room.roomImage, width: 1000, height: 1500, alt: room.title }],
       publishedTime: `${room.createdAt}T12:00:00Z`,
       modifiedTime: `${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`,
@@ -125,7 +120,7 @@ export default async function RoomPage({
             href="#shop-items"
             className="lg:hidden -mt-4 flex items-center justify-center gap-2 rounded-full bg-accent text-accent-ink py-3 text-sm font-semibold"
           >
-            Shop all {room.products.length} pieces ({room.totalPrice})
+            Shop all {room.products.length} pieces
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -153,11 +148,13 @@ export default async function RoomPage({
               </div>
               <div className="p-4 text-center">
                 <dt className="text-xs text-muted">Whole look</dt>
-                <dd className="font-display text-2xl text-ink mt-1">{room.totalPrice}</dd>
+                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.totalPrice).replace(/ look$/, "")}</dd>
               </div>
               <div className="p-4 text-center">
-                <dt className="text-xs text-muted">Avg rating</dt>
-                <dd className="font-display text-2xl text-sage mt-1">★ {avgRating(room.products as Product[])}</dd>
+                <dt className="text-xs text-muted">Links checked</dt>
+                <dd className="font-display text-lg text-sage mt-1.5 leading-tight">
+                  {new Date(`${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
+                </dd>
               </div>
             </dl>
 
@@ -182,8 +179,8 @@ export default async function RoomPage({
             <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
               <strong className="text-ink">About this room:</strong> the room photo is AI-styled to show
               the look. Every product is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by
-              hand: the exact variant{hasEtsy ? ", and every Amazon item" : ","} rated 4.3★ or higher when
-              we picked it. Links and stock last checked on{" "}
+              hand: the exact variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when
+              we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
 
@@ -250,7 +247,7 @@ export default async function RoomPage({
         <div className="mt-10 rounded-2xl border border-line p-5">
           <p className="text-xs text-muted leading-relaxed">
             <strong className="text-ink-2">#ad</strong> — As an Amazon Associate, I earn from
-            qualifying purchases. Prices may vary. Product images are
+            qualifying purchases. Prices are shown on Amazon and change often. Product images are
             illustrative; check each listing for exact details.
             {hasEtsy &&
               " Items marked \"Handmade\" are sold by our own Etsy shop, so we earn from those sales."}{" "}

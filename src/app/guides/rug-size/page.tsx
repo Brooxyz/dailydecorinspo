@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
 import { rugMatches } from "@/lib/matches";
+import { priceTier } from "@/lib/price";
 
 export const metadata: Metadata = {
   title: "What Size Rug Do I Need? Rug Size Guide + Calculator — Daily Decor Inspo",
@@ -138,7 +139,7 @@ export default function RugSizeGuide() {
       {RUG_ROOMS.length > 0 && (
         <>
           <h2 className="font-display text-3xl text-ink mt-12">See it in our rooms</h2>
-          <p className="text-ink-2 mt-2">Each room lists the exact rug we used, with its size and price.</p>
+          <p className="text-ink-2 mt-2">Each room lists the exact rug we used, with its size.</p>
           <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
             {RUG_ROOMS.map(({ room, rug }) => (
               <a key={room.slug} href={`/room/${room.slug}/`} className="group block">
@@ -150,7 +151,7 @@ export default function RugSizeGuide() {
                 />
                 <span className="block text-sm font-semibold text-ink mt-2 leading-snug">{room.title}</span>
                 <span className="block text-xs text-muted mt-0.5 leading-snug">
-                  {rug.name} · {rug.priceRange}
+                  {rug.name} · {priceTier(rug.priceRange)}
                 </span>
               </a>
             ))}

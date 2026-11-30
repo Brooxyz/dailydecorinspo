@@ -19,6 +19,26 @@ DISCLOSURE = "#ad As an Amazon Associate, I earn from qualifying purchases."
 ETSY_NOTE = "Includes a handmade piece from our own Etsy shop."
 
 
+
+def _max_price(rng: str) -> float:
+    import re
+    nums = re.findall(r"\d+(?:\.\d+)?", rng or "")
+    return float(nums[-1]) if nums else float("inf")
+
+
+def look_tier(total: str) -> str:
+    """Word label for a room (Amazon prices are never shown: Associates policy allows only API prices)."""
+    m = _max_price(total)
+    return "budget-friendly look" if m <= 300 else "mid-range look" if m <= 600 else "splurge look"
+
+
+def price_tier(p: dict) -> str:
+    """Word label for one item; our own Etsy pieces may keep their price."""
+    if p.get("store") == "etsy":
+        return p.get("priceRange", "")
+    m = _max_price(p.get("priceRange", ""))
+    return "budget find" if m <= 30 else "mid-range" if m <= 100 else "splurge"
+
 def has_etsy(room: dict) -> bool:
     return any(p.get("store") == "etsy" for p in room.get("products", []))
 
@@ -97,18 +117,18 @@ def build_pin_records(rooms: list[dict], broken_rooms: set[str]) -> list[dict]:
                     else f"{room['title']} Ideas on a Budget (Amazon Finds)"
                 )
                 desc = (
-                    f"Tap to shop all {len(room['products'])} {finds} in this photo, with prices and the exact links "
-                    f"({room['totalPrice']} for the whole look). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
+                    f"Tap to shop all {len(room['products'])} {finds} in this photo, with the exact links "
+                    f"(a {look_tier(room['totalPrice'])}). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
                     f"{meta['tags']}\n\n{room_disclosure(room)}"
                 )
                 pub_dt = base_dt
             else:
                 amazon_word = "" if has_etsy(room) else "Amazon "
-                title = f"Shop the Exact Look: {len(room['products'])} {amazon_word}Finds for {room['title']} ({room['totalPrice']})"
+                title = f"Shop the Exact Look: {len(room['products'])} {amazon_word}Finds for {room['title']}"
                 # Pinterest truncates descriptions over 500 chars, which would cut the
                 # #ad disclosure at the end — drop list items until it fits.
                 item_lines = [
-                    f"{p['number']}. {p['name']} ({p['priceRange']})"
+                    f"{p['number']}. {p['name']} ({price_tier(p)})"
                     for p in room["products"][:6]
                 ]
                 total = len(room["products"])

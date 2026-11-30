@@ -1,6 +1,7 @@
 import roomsData from "@/data/rooms.json";
 import { categoryLabel } from "@/lib/categories";
 import { SaveButton } from "@/components/SaveButton";
+import { lookTier } from "@/lib/price";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -51,7 +52,7 @@ export function RoomCard({ room, isNew = false }: { room: Room; isNew?: boolean 
               ))}
             </div>
             <span className="text-sm text-ink-2 truncate">
-              {room.products.length} items · <span className="font-semibold text-ink">{room.totalPrice}</span>
+              {room.products.length} items · <span className="font-semibold text-ink">{lookTier(room.totalPrice)}</span>
             </span>
           </div>
           <span className="text-sm font-medium text-ink-2 group-hover:text-ink transition-colors shrink-0">

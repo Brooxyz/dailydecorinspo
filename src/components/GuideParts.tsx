@@ -1,4 +1,5 @@
 import roomsData from "@/data/rooms.json";
+import { priceLabel } from "@/lib/price";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -23,7 +24,7 @@ export function GuideRooms({ match, exclude, intro }: { match: RegExp; exclude?:
             />
             <span className="block text-sm font-semibold text-ink mt-2 leading-snug">{room.title}</span>
             <span className="block text-xs text-muted mt-0.5 leading-snug">
-              {item!.name} · {item!.priceRange}
+              {item!.name} · {priceLabel(item!)}
             </span>
           </a>
         ))}

@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const items = roundupItems(r);
   return {
     title: `${items.length} ${r.title} (Amazon) — Daily Decor Inspo`,
-    description: `${items.length} well-reviewed Amazon finds under $${r.max}, each styled in one of our rooms. ${r.intro}`,
+    description: `${items.length} well-reviewed, small-budget Amazon finds, each styled in one of our rooms. ${r.intro}`,
     alternates: { canonical: `/picks/${r.slug}/` },
     openGraph: { images: [{ url: `/images/pins/picks/${r.slug}.jpg` }] },
   };
@@ -44,7 +44,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
         {items.length} {r.title}
       </h1>
       <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
-        {r.intro} Sorted by Amazon rating; each card shows the room it was styled in.
+        {r.intro} Best reviewed first; each card shows the room it was styled in.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {items.map((p, i) => (
@@ -58,8 +58,8 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
       </div>
       <div className="mt-10 bg-surface-2 rounded-2xl p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
-          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Prices were under ${r.max} when we
-          checked and can change; check each listing for the current price.
+          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every item was a budget find when we
+          checked; tap any item for today&apos;s price on Amazon.
         </p>
       </div>
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More budget picks">

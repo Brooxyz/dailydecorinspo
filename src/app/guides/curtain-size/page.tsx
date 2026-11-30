@@ -86,7 +86,7 @@ export default function CurtainGuide() {
 
       <GuideRooms
         match={/curtain/i}
-        intro="Each room lists the exact curtains we used, with their length and price."
+        intro="Each room lists the exact curtains we used, with their length."
       />
       <GuideFaq items={FAQ} />
       <GuideDisclosure updated="November 29, 2026" />
