@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero: a real room with a real, shoppable tag */}
-      <section className="max-w-6xl mx-auto px-4 pt-10 pb-14 sm:pt-16 sm:pb-20 grid gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
+      <section className="max-w-6xl mx-auto px-4 pt-5 pb-14 sm:pt-16 sm:pb-20 grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
         <div className="max-w-xl">
           <h1 className="font-display text-[2.6rem] leading-[1.05] sm:text-6xl font-medium text-ink tracking-tight">
             Rooms you can buy, piece by piece.
@@ -80,18 +80,25 @@ export default function HomePage() {
           </div>
         </div>
 
-        <HeroCarousel rooms={heroRooms} />
+        {/* Phones: the room photo comes first; visitors from Pinterest/TikTok expect a picture, not a paragraph */}
+        <div className="order-first lg:order-none">
+          <HeroCarousel rooms={heroRooms} />
+        </div>
       </section>
 
       {/* Returning visitors: what was added since they last came */}
       <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
 
-      {/* New rooms by email, right under the hero so it is easy to find */}
-      <EmailSignup />
-
-      {/* Rooms */}
+      {/* Rooms; the email box sits after the first six cards, so people see rooms before we ask for an email */}
       <div id="rooms" className="scroll-mt-20">
-        <RoomsExplorer initialRooms={[...rooms].reverse()} />
+        <RoomsExplorer
+          initialRooms={[...rooms].reverse()}
+          midSlot={
+            <div id="newsletter" className="scroll-mt-24">
+              <EmailSignup compact />
+            </div>
+          }
+        />
       </div>
 
       {/* Shop by piece: roundup pages built from every room */}

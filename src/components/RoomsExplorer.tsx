@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
 import palettes from "@/data/palettes.json";
@@ -26,7 +26,9 @@ const MOODS = [
   { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
 ];
 
-export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
+const MID_AFTER = 6; // cards before the mid-list slot (email signup on the home page)
+
+export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[]; midSlot?: ReactNode }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedMood, setSelectedMood] = useState("all");
 
@@ -131,8 +133,11 @@ export function RoomsExplorer({ initialRooms }: { initialRooms: Room[] }) {
 
       <section className="max-w-6xl mx-auto px-4 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredRooms.map((room) => (
-            <RoomCard key={room.id} room={room} isNew={newSlugs.has(room.slug)} />
+          {filteredRooms.map((room, i) => (
+            <Fragment key={room.id}>
+              <RoomCard room={room} isNew={newSlugs.has(room.slug)} />
+              {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && <div className="col-span-full">{midSlot}</div>}
+            </Fragment>
           ))}
 
           <div className="rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8">

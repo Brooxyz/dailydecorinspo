@@ -57,7 +57,7 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
-      <div className="relative h-[440px] sm:h-[540px]">
+      <div className="relative h-[340px] sm:h-[540px]">
         <button
           type="button"
           onClick={() => go(-1)}
