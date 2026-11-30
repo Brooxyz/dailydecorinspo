@@ -118,6 +118,18 @@ body {
 .hero-breathe { animation: hero-breathe 9s ease-in-out infinite alternate; }
 .hero-float-a { animation: hero-float 5.5s ease-in-out infinite alternate; }
 .hero-float-b { animation: hero-float 7s ease-in-out 1.2s infinite alternate-reverse; }
+/* Hover (mouse only): the side cards fan out a little so more of the next/previous room shows, the main card
+   lifts. `transform` is free here: the float uses `translate`, the tilt uses `rotate`, centering uses `translate`. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-side,
+  .hero-main { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease; }
+  .hero-stage:hover .hero-main { transform: translateY(-6px); }
+  .hero-stage:hover .hero-side-l { transform: translate(-14px, -6px); }
+  .hero-stage:hover .hero-side-r { transform: translate(14px, -6px); }
+  /* the card under the pointer comes out a bit more: it is the one a click moves to */
+  .hero-stage .hero-side-l:hover { transform: translate(-30px, -12px); }
+  .hero-stage .hero-side-r:hover { transform: translate(30px, -12px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-breathe,
   .hero-float-a,

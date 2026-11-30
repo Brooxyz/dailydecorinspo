@@ -65,7 +65,7 @@ export function KeepHandy({ className = "", variant = "button" }: { className?: 
           className="inline-flex items-center gap-1.5 h-9 px-2.5 md:px-3.5 rounded-full whitespace-nowrap border border-line bg-surface text-ink text-sm font-semibold hover:border-muted transition-colors"
         >
           {icon}
-          <span className="hidden md:inline">Add to home screen</span>
+          <span className="hidden md:inline lg:hidden xl:inline">Add to home screen</span>
         </button>
         {hint && (
           <span role="status" className="hero-tag absolute right-0 top-full mt-2 w-64 text-xs text-ink-2 bg-surface border border-line rounded-lg px-3 py-2 shadow-lg z-50">

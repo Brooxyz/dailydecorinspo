@@ -57,13 +57,14 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
-      <div className="relative h-[340px] sm:h-[540px]">
+      {/* hero-stage: on hover the side cards fan out and the main card lifts (globals.css, mouse devices only) */}
+      <div className="hero-stage relative h-[340px] sm:h-[540px]">
         <button
           type="button"
           onClick={() => go(-1)}
           tabIndex={-1}
           aria-hidden="true"
-          className="hero-float-a absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100 transition-opacity"
+          className="hero-float-a hero-side hero-side-l absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
           <img key={prev.slug} src={prev.roomImage} alt="" className="hero-in w-full h-full object-cover" />
         </button>
@@ -72,12 +73,12 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
           onClick={() => go(1)}
           tabIndex={-1}
           aria-hidden="true"
-          className="hero-float-b absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100 transition-opacity"
+          className="hero-float-b hero-side hero-side-r absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
           <img key={next.slug} src={next.roomImage} alt="" className="hero-in w-full h-full object-cover" />
         </button>
 
-        <div className="absolute left-1/2 -translate-x-1/2 top-0 h-full aspect-[2/3] max-w-[72%] sm:max-w-none">
+        <div className="hero-main absolute left-1/2 -translate-x-1/2 top-0 h-full aspect-[2/3] max-w-[72%] sm:max-w-none">
           <a
             key={current.slug}
             href={`/room/${current.slug}/`}

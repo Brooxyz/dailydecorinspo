@@ -131,7 +131,8 @@ function Header() {
             </svg>
           </a>
           <SavedLink />
-          <nav className="hidden sm:flex items-center gap-3" aria-label="Daily Decor Inspo on social media">
+          {/* lg..xl: the page links take this room, so the icons step aside (they are in the footer too) */}
+          <nav className="hidden sm:flex lg:hidden xl:flex items-center gap-3" aria-label="Daily Decor Inspo on social media">
             {SOCIALS.map((s) => (
               <a
                 key={s.name}
