@@ -49,35 +49,42 @@ export default function HomePage() {
             </a>
           </div>
           <div className="mt-6 flex flex-col gap-3 max-w-sm">
-            <a
+            <AnimatedGuideCard
               href="/guides/"
+              delay={300}
               className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
-                <path d="M3 17L17 3l4 4L7 21z" />
-                <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+              {/* ruler: swings into place, then its marks tick in (ga-* classes in globals.css) */}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-accent overflow-visible">
+                <g className="ga-ruler">
+                  <path d="M3 17L17 3l4 4L7 21z" />
+                  <path className="ga-tick ga-tick1" d="M7 13l2 2" />
+                  <path className="ga-tick ga-tick2" d="M10 10l2 2" />
+                  <path className="ga-tick ga-tick3" d="M13 7l2 2" />
+                </g>
               </svg>
               <span>
                 <span className="block font-semibold text-ink">Not sure what size to buy?</span>
                 <span className="block text-ink-2">Rug, curtain, art and lighting calculators</span>
               </span>
-            </a>
-            <a
+            </AnimatedGuideCard>
+            <AnimatedGuideCard
               href="/guides/color-palette/"
+              delay={550}
               className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
             >
-              {/* mini palette: four colors from our rooms */}
-              <span className="grid grid-cols-2 gap-0.5 shrink-0 w-[22px] h-[22px] rounded-md overflow-hidden" aria-hidden="true">
-                <span style={{ background: "#ece2d2" }} />
-                <span style={{ background: "#c39a74" }} />
-                <span style={{ background: "#6b7d5f" }} />
-                <span style={{ background: "#4a3a30" }} />
+              {/* mini palette: four colors from our rooms; the squares pop in one by one */}
+              <span className="ga grid grid-cols-2 gap-0.5 shrink-0 w-[22px] h-[22px] rounded-md overflow-hidden" aria-hidden="true">
+                <span className="ga-pop ga-sw1" style={{ background: "#ece2d2" }} />
+                <span className="ga-pop ga-sw2" style={{ background: "#c39a74" }} />
+                <span className="ga-pop ga-sw4" style={{ background: "#6b7d5f" }} />
+                <span className="ga-pop ga-sw3" style={{ background: "#4a3a30" }} />
               </span>
               <span>
                 <span className="block font-semibold text-ink">Pick a color palette</span>
                 <span className="block text-ink-2">See our palettes, check your own</span>
               </span>
-            </a>
+            </AnimatedGuideCard>
           </div>
         </div>
 

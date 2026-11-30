@@ -134,6 +134,21 @@ body {
 @keyframes ga-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ga-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
+/* Home hero quick links: ruler swings in and ticks; palette squares pop in order */
+.ga-ruler { transform-origin: 20% 80%; }
+.ga-play .ga-ruler { animation: ga-ruler 0.8s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.ga-play .ga-tick { animation: ga-fade 0.25s ease-out both; }
+.ga-play .ga-tick1 { animation-delay: 0.45s; }
+.ga-play .ga-tick2 { animation-delay: 0.6s; }
+.ga-play .ga-tick3 { animation-delay: 0.75s; }
+.ga-pop { transform-origin: center; }
+.ga-play .ga-pop { animation: ga-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+@keyframes ga-ruler { 0% { transform: rotate(-35deg) scale(0.8); opacity: 0.4; } 60% { transform: rotate(6deg) scale(1); opacity: 1; } 100% { transform: rotate(0); } }
+@keyframes ga-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.ga-play .ga-pop.ga-sw2 { animation-delay: 0.12s; }
+.ga-play .ga-pop.ga-sw3 { animation-delay: 0.24s; }
+.ga-play .ga-pop.ga-sw4 { animation-delay: 0.36s; }
+
 /* Guide diagrams: pieces appear in drawing order the first time the figure is on screen */
 [data-anim="wait"] svg > * { opacity: 0; }
 [data-anim="go"] svg > * { animation: gd-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-box: fill-box; transform-origin: center; }
