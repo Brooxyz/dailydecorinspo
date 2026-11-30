@@ -36,7 +36,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
     })),
   };
   return (
-    <section className="max-w-6xl mx-auto px-4 py-10">
+    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/" className="text-sm text-muted hover:text-ink">All rooms</a>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">{t.title}</h1>
@@ -44,7 +44,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         {items.length} {t.label.toLowerCase()} picks from our styled rooms, all well-reviewed on Amazon and sorted by rating.
         Each card shows the room it was styled in, so you can see it in a real space before you buy.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
             <ProductCard product={{ ...p, number: items.indexOf(p) + 1 }} />

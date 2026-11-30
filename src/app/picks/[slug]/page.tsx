@@ -37,7 +37,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
     })),
   };
   return (
-    <section className="max-w-6xl mx-auto px-4 py-10">
+    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/" className="text-sm text-muted hover:text-ink">All rooms</a>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">
@@ -46,7 +46,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
       <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
         {r.intro} Best reviewed first; each card shows the room it was styled in.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
             <ProductCard product={{ ...p, number: i + 1 }} />

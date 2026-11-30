@@ -27,7 +27,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <section id={compact ? undefined : "newsletter"} className={compact ? "" : "max-w-6xl mx-auto px-4 pb-12 scroll-mt-24"} aria-label="New rooms by email">
+    <section id={compact ? undefined : "newsletter"} className={compact ? "" : "max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-12 scroll-mt-24"} aria-label="New rooms by email">
       <div className="rounded-2xl bg-surface-2 border border-line p-6 sm:p-8 grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center">
         <div>
           <p className="font-display text-2xl sm:text-3xl text-ink leading-tight">Get the free room planner + each new room by email</p>

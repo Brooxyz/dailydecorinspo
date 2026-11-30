@@ -159,7 +159,7 @@ function Header() {
 function Footer() {
   return (
     <footer className="bg-surface-2 border-t border-line mt-20">
-      <div className="max-w-6xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr]">
+      <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
           <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
           <p className="text-sm text-ink-2 max-w-md leading-relaxed">

@@ -18,7 +18,7 @@ export function NewSinceVisit({ rooms }: { rooms: R[] }) {
 
   if (!fresh.length || closed) return null;
   return (
-    <section className="max-w-6xl mx-auto px-4 pb-8" aria-label="New since your last visit">
+    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-8" aria-label="New since your last visit">
       <div className="hero-tag rounded-2xl border border-line bg-surface p-4 sm:p-5 flex items-center gap-4">
         <div className="flex -space-x-3 shrink-0">
           {fresh.slice(0, 3).map((r) => (

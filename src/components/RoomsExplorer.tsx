@@ -26,7 +26,7 @@ const MOODS = [
   { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
 ];
 
-const MID_AFTER = 6; // cards before the mid-list slot (email signup on the home page)
+const MID_AFTER = 12; // cards before the mid-list slot (email signup); 12 fills whole rows at 1, 2, 3 or 4 columns
 
 export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[]; midSlot?: ReactNode }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -68,7 +68,7 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
 
   return (
     <>
-      <section className="max-w-6xl mx-auto px-4 pt-4 pb-6">
+      <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-4 pb-6">
         <div className="flex items-end justify-between gap-4 mb-5">
           <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">The rooms</h2>
         </div>
@@ -131,8 +131,8 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
         )}
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
           {filteredRooms.map((room, i) => (
             <Fragment key={room.id}>
               <RoomCard room={room} isNew={newSlugs.has(room.slug)} />
