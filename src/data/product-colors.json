@@ -1834,5 +1834,68 @@
    12.8
   ],
   "share": 0.49
+ },
+ "renter-friendly-warm-kitchen-counter-27#1": {
+  "hex": "#faecd4",
+  "lab": [
+   93.8,
+   1.2,
+   13.1
+  ],
+  "share": 0.41
+ },
+ "renter-friendly-warm-kitchen-counter-27#2": {
+  "hex": "#8d532e",
+  "lab": [
+   41.3,
+   20.5,
+   31.7
+  ],
+  "share": 0.46
+ },
+ "renter-friendly-warm-kitchen-counter-27#3": {
+  "hex": "#b58b6a",
+  "lab": [
+   61.1,
+   11.6,
+   23.8
+  ],
+  "share": 0.48
+ },
+ "renter-friendly-warm-kitchen-counter-27#4": {
+  "hex": "#2a2a2a",
+  "lab": [
+   17.1,
+   0.1,
+   0.0
+  ],
+  "share": 0.36
+ },
+ "renter-friendly-warm-kitchen-counter-27#5": {
+  "hex": "#c4bcae",
+  "lab": [
+   76.5,
+   0.5,
+   8.0
+  ],
+  "share": 0.5
+ },
+ "renter-friendly-warm-kitchen-counter-27#6": {
+  "hex": "#b0a28e",
+  "lab": [
+   67.2,
+   1.9,
+   12.0
+  ],
+  "share": 0.45
+ },
+ "renter-friendly-warm-kitchen-counter-27#7": {
+  "hex": "#c78342",
+  "lab": [
+   60.5,
+   20.5,
+   44.8
+  ],
+  "share": 0.55
  }
 }

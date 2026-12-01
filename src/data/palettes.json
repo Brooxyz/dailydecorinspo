@@ -2387,5 +2387,93 @@
    "moody",
    "warm-wood"
   ]
+ },
+ "renter-friendly-warm-kitchen-counter-27": {
+  "colors": [
+   {
+    "lab": [
+     48.4,
+     13.3,
+     35.4
+    ],
+    "hex": "#986937",
+    "share": 22,
+    "L": 48,
+    "C": 38,
+    "h": 69,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     77.2,
+     8.6,
+     35.2
+    ],
+    "hex": "#e4b77e",
+    "share": 21,
+    "L": 77,
+    "C": 36,
+    "h": 76,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     64.4,
+     11.4,
+     35.9
+    ],
+    "hex": "#c3935c",
+    "share": 19,
+    "L": 64,
+    "C": 38,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     90.8,
+     2.6,
+     24.2
+    ],
+    "hex": "#fbe1b6",
+    "share": 12,
+    "L": 91,
+    "C": 24,
+    "h": 84,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     20.4,
+     6.1,
+     13.7
+    ],
+    "hex": "#402d1d",
+    "share": 7,
+    "L": 20,
+    "C": 15,
+    "h": 66,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   22,
+   21,
+   19
+  ],
+  "lightnessRange": 71,
+  "avgChroma": 32.4,
+  "neutralShare": 9,
+  "warmShare": 91,
+  "coolShare": 0,
+  "hueSpread": 18,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "rich",
+  "contrast": "high",
+  "moods": [
+   "warm-wood"
+  ]
  }
 }

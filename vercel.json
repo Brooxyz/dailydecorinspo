@@ -405,6 +405,16 @@
       "permanent": false
     },
     {
+      "source": "/r/27",
+      "destination": "/room/renter-friendly-warm-kitchen-counter-27/",
+      "permanent": false
+    },
+    {
+      "source": "/r/27/",
+      "destination": "/room/renter-friendly-warm-kitchen-counter-27/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

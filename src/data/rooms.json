@@ -2411,6 +2411,89 @@
           "rating": 4.5
         }
       ]
+    },
+    {
+      "id": "renter-friendly-warm-kitchen-counter-27",
+      "slug": "renter-friendly-warm-kitchen-counter-27",
+      "title": "Renter-Friendly Warm Kitchen Counter Upgrade",
+      "subtitle": "Warm under-cabinet glow, amber glass accents and zero-drill countertop organization for rental kitchens",
+      "category": "kitchen",
+      "tags": ["renter friendly kitchen", "kitchen counter organization", "under cabinet lighting", "warm kitchen decor", "amazon kitchen finds"],
+      "roomImage": "/images/rooms/room-27.jpg",
+      "createdAt": "2026-12-01",
+      "totalPrice": "$165-193",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 44, "y": 26},
+          "name": "Rechargeable Magnetic Under-Cabinet LED Light Bars, 10 in, 2-Pack",
+          "description": "No-drill wireless motion-sensor LED bars with warm 3000K light that transform a rental kitchen at night",
+          "image": "/images/products/room-27/light-bars.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CX5DNVJ6?tag=dailydecorins-20",
+          "priceRange": "$16-20",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 31.5, "y": 68},
+          "name": "Amber Glass Dish & Hand Soap Dispenser Set with Wood Tray",
+          "description": "Two refillable amber glass pump bottles with matte black stainless pumps on a matching wooden tray",
+          "image": "/images/products/room-27/soap-set.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CS2HLX7L?tag=dailydecorins-20",
+          "priceRange": "$24-28",
+          "rating": 4.8
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 69, "y": 77},
+          "name": "Acacia Wood Countertop Riser Stand, 8.7 x 4 in",
+          "description": "Compact footed acacia wood pedestal tray to elevate soap, sponges or oils off the counter",
+          "image": "/images/products/room-27/wood-riser.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0F9NZRR3P?tag=dailydecorins-20",
+          "priceRange": "$11-14",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 7, "y": 74},
+          "name": "Silicone Appliance Cord Organizers, 6-Pack (Neutral)",
+          "description": "Peel-and-stick silicone cord keepers in white, grey and black to tuck away mixer and kettle cords",
+          "image": "/images/products/room-27/cord-wraps.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BCX3KPYM?tag=dailydecorins-20",
+          "priceRange": "$8-11",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 50, "y": 43},
+          "name": "Peel-and-Stick Cream White Subway Backsplash Tiles, 3 x 6 in",
+          "description": "Renter-safe textured cream-white peel-and-stick subway tiles that install with zero grout",
+          "image": "/images/products/room-27/backsplash.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0GZPBYN3H?tag=dailydecorins-20",
+          "priceRange": "$47-53",
+          "rating": 4.4
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 80, "y": 69},
+          "name": "Warm White Ceramic Kitchen Utensil Crock, 7.3 in",
+          "description": "Heavy stoneware utensil holder with a warm white reactive glaze for wooden spoons and spatulas",
+          "image": "/images/products/room-27/utensil-crock.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0H38BC3CG?tag=dailydecorins-20",
+          "priceRange": "$25-29",
+          "rating": 4.8
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 94, "y": 73},
+          "name": "Natural Woven Rattan Round Fruit Baskets, Set of 3",
+          "description": "Hand-woven stackable rattan bowls that bring warm organic texture to kitchen counters",
+          "image": "/images/products/room-27/fruit-basket.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B089K96Y6H?tag=dailydecorins-20",
+          "priceRange": "$34-38",
+          "rating": 4.8
+        }
+      ]
     }
   ]
 }
