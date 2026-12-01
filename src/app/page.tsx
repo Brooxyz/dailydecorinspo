@@ -86,20 +86,25 @@ export default function HomePage() {
                 <span className="block text-ink-2">See our palettes, check your own</span>
               </span>
             </AnimatedGuideCard>
-            <a
+            <AnimatedGuideCard
               href="/quiz/"
+              delay={800}
               className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
+              {/* compass: the needle swings, settles on a direction, then a small sparkle pops (ga-* classes in globals.css) */}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-accent overflow-visible">
                 <circle cx="12" cy="12" r="9" />
-                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14" />
-                <path d="M12 17h.01" />
+                <g className="ga-needle">
+                  <path d="M15.5 8.5 13.3 13.3 8.5 15.5 10.7 10.7Z" fill="currentColor" fillOpacity="0.25" />
+                  <circle cx="12" cy="12" r="0.6" fill="currentColor" />
+                </g>
+                <path className="ga-pop ga-spark" d="M20 2.5v3M18.5 4h3" strokeWidth="1.6" />
               </svg>
               <span>
                 <span className="block font-semibold text-ink">Not sure where to start?</span>
                 <span className="block text-ink-2">Take the 30-second style quiz</span>
               </span>
-            </a>
+            </AnimatedGuideCard>
           </div>
         </div>
 
