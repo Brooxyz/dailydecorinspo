@@ -15,3 +15,6 @@ export const SOCIAL_LINKS = [
   { name: "TikTok", href: "https://www.tiktok.com/@dailydecorinspoo" },
   { name: "YouTube", href: "https://www.youtube.com/@dailydecorinspo" },
 ] as const;
+
+/** Google Analytics 4 measurement ID (public, it is in every page's HTML anyway). Empty = GA off. */
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-7JZ6J4VTKK";

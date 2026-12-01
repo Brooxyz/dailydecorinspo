@@ -37,6 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div
       id={`product-${product.number}`}
+      data-asin={product.asin || product.amazonUrl?.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}
       className="group bg-surface rounded-2xl overflow-hidden border border-line hover:border-muted transition-colors flex flex-col h-full scroll-mt-24"
     >
       {/* Product photo well: packshots are pure white, the well stays light in dark mode too */}

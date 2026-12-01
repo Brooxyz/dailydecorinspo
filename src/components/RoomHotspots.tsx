@@ -83,7 +83,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
       };
 
   return (
-    <div
+    <div data-hotspot-card
       id="hotspot-card"
       role="dialog"
       aria-label={p.name}

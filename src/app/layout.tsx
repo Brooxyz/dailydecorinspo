@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { SavedLink } from "@/components/SaveButton";
 import { KeepHandy } from "@/components/KeepHandy";
 import { ChannelTag } from "@/components/ChannelTag";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ export default function RootLayout({
         {/* Vercel Web Analytics (free Hobby tier: collection pauses at the limit, never billed) */}
         <Analytics />
         <ChannelTag />
+        <GoogleAnalytics />
       </body>
     </html>
   );

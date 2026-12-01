@@ -1,0 +1,73 @@
+"use client";
+
+import Script from "next/script";
+import { useEffect } from "react";
+import { GA_MEASUREMENT_ID } from "@/lib/site";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+// Which channel brought the visitor: ?src= / ?utm_source= / ?ref= aliases, kept for the session
+// so every later Amazon click on any page carries it.
+const SOURCE_KEY = "visitSource";
+const ALIASES: Record<string, string> = { tt: "tiktok", yt: "youtube", ig: "instagram", pin: "pinterest" };
+
+function visitSource(): string {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const raw = (q.get("src") || q.get("utm_source") || q.get("ref") || "").toLowerCase();
+    let src = ALIASES[raw] || raw;
+    if (!src && /pinterest\./.test(document.referrer)) src = "pinterest";
+    if (src) sessionStorage.setItem(SOURCE_KEY, src.slice(0, 30));
+    return sessionStorage.getItem(SOURCE_KEY) || "direct";
+  } catch {
+    return "direct";
+  }
+}
+
+/** Where on the page the Amazon link sits, for the cta_type event field */
+function ctaType(a: HTMLAnchorElement): string {
+  if (a.href.includes("/gp/aws/cart/add")) return a.closest("details") ? "selected_cart" : "add_all_cart";
+  if (a.closest("[data-hotspot-card]")) return "hotspot";
+  if (a.closest('[id^="product-"]')) return "product_card";
+  return "other";
+}
+
+/** GA4 page views plus one "amazon_outbound_click" event per Amazon link tap.
+ *  Renders nothing until GA_MEASUREMENT_ID is set in src/lib/site.ts. */
+export function GoogleAnalytics() {
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID) return;
+    const source = visitSource();
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a") as HTMLAnchorElement | null;
+      if (!a || !/^https:\/\/(www\.amazon\.com|amzn\.to)\//.test(a.href)) return;
+      const asin = a.href.match(/\/dp\/([A-Z0-9]{10})/)?.[1] || a.closest("[data-asin]")?.getAttribute("data-asin") || "";
+      const room = window.location.pathname.match(/^\/room\/([^/]+)/)?.[1] || "";
+      window.gtag?.("event", "amazon_outbound_click", {
+        room_id: room,
+        page_path: window.location.pathname,
+        asin,
+        source,
+        cta_type: ctaType(a),
+        transport_type: "beacon",
+      });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
+  if (!GA_MEASUREMENT_ID) return null;
+  return (
+    <>
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+      <Script id="ga4" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
+      </Script>
+    </>
+  );
+}
