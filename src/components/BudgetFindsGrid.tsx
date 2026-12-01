@@ -42,7 +42,7 @@ export function BudgetFindsGrid({ items }: { items: BudgetFind[] }) {
             <div className="mt-auto pt-3 flex items-center justify-between gap-2">
               <span className="text-xs text-ink-2">Budget find</span>
               <a href={p.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="text-xs font-semibold text-accent underline underline-offset-2">
-                See price on Amazon
+                See photos & price on Amazon
               </a>
             </div>
           </div>

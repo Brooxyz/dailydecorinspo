@@ -130,7 +130,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
           rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
           className="py-2 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
-          {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "See price on Amazon"}
+          {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "See photos & price"}
         </a>
       </div>
       <a href={`#product-${p.number}`} onClick={onClose} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">

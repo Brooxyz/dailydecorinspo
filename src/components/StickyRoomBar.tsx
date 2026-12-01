@@ -29,16 +29,20 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
   return (
     <div
       data-cta="sticky_mobile_bar"
+      data-room={code || undefined}
       aria-hidden={!show}
       className={`lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-canvas/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 motion-reduce:transition-none ${
         show ? "translate-y-0" : "translate-y-full pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-3">
-        <p className="text-xs text-ink-2 leading-tight shrink-0">
-          {code && <span className="block font-semibold text-ink">Room #{code}</span>}
-          {pieces} pieces
-        </p>
+      <div className="flex items-center gap-2">
+        <a
+          href="#shop-items"
+          tabIndex={show ? 0 : -1}
+          className="shrink-0 py-3 px-4 rounded-full border border-line text-ink text-sm font-semibold hover:bg-surface-2 transition-colors"
+        >
+          See pieces
+        </a>
         <a
           href={href}
           target="_blank"
@@ -46,7 +50,7 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
           tabIndex={show ? 0 : -1}
           className="flex-1 text-center py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
-          {label}
+          {label} ({pieces})
         </a>
       </div>
       <p className="mt-1.5 text-center text-[11px] text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>

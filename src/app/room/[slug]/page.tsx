@@ -6,7 +6,8 @@ import roomNotes from "@/data/room-notes.json";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { notFound } from "next/navigation";
 import { categoryLabel } from "@/lib/categories";
-import { lookTier } from "@/lib/price";
+import { lookTier, maxPrice } from "@/lib/price";
+import { BountyCard } from "@/components/BountyCard";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 import { RoomCart } from "@/components/RoomCart";
@@ -67,7 +68,10 @@ export default async function RoomPage({
   if (!room) notFound();
   const hasEtsy = (room.products as Product[]).some((p) => p.store === "etsy");
   const palette = paletteOf(room.slug);
-  const notes = (roomNotes as unknown as Record<string, { why: string; tips: string[] } | undefined>)[room.slug];
+  const notes = (roomNotes as unknown as Record<string, { why: string; tips: string[]; starter?: number } | undefined>)[room.slug];
+  // "Start here" pill: room-notes "starter" number, else the "#N" in the "Start with just 1 piece" tip, else piece #1 (the hero piece)
+  const starterTip = notes?.tips.find((t) => /^Start with just 1 piece/i.test(t));
+  const starterNumber = notes?.starter ?? (starterTip ? Number(starterTip.match(/#(\d+)/)?.[1] ?? 1) : 1);
   // Link the how-to guides that match what is in this room
   const has = (re: RegExp, not?: RegExp) => room.products.some((p) => re.test(p.name) && !(not && not.test(p.name)));
   const roomGuides = [
@@ -87,128 +91,18 @@ export default async function RoomPage({
   const cartUrl = buildCartUrl(cartAsins);
   const cartItems = (room.products as Product[])
     .filter((p) => p.inStock !== false)
-    .map((p) => ({ number: p.number, name: p.name, asin: p.store === "etsy" ? "" : p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "" }))
+    .map((p) => ({
+      number: p.number,
+      name: p.name,
+      image: p.image,
+      max: maxPrice(p.priceRange),
+      asin: p.store === "etsy" ? "" : p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "",
+    }))
     .filter((i) => i.asin);
+  // "Start with the top 3 budget picks": the three lowest-priced Amazon items (only when the room has 5+)
+  const starterAsins = cartItems.length >= 5 ? [...cartItems].sort((a, b) => a.max - b.max).slice(0, 3).map((i) => i.asin) : [];
 
-  const pageUrl = `${SITE_URL}/room/${room.slug}/`;
-  // CollectionPage + breadcrumbs + the item list. No Offer/price: we show no Amazon prices.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "@id": pageUrl,
-        url: pageUrl,
-        name: `${room.title}: shop the look`,
-        description: room.subtitle,
-        image: `${SITE_URL}${room.roomImage}`,
-        datePublished: room.createdAt,
-        isPartOf: { "@type": "WebSite", name: "Daily Decor Inspo", url: `${SITE_URL}/` },
-        mainEntity: { "@id": `${pageUrl}#items` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Rooms", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: categoryLabel(room.category), item: `${SITE_URL}/#rooms` },
-          { "@type": "ListItem", position: 3, name: room.title, item: pageUrl },
-        ],
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${pageUrl}#items`,
-        name: `${room.title}: every piece`,
-        itemListElement: (room.products as Product[]).map((p) => ({
-          "@type": "ListItem",
-          position: p.number,
-          name: p.name,
-          image: `${SITE_URL}${p.image}`,
-          url: `${pageUrl}#product-${p.number}`,
-        })),
-      },
-    ],
-  };
-
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {/* Back Navigation */}
-      <div className="max-w-6xl mx-auto px-4 pt-6">
-        <a href="/#rooms" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          All rooms
-        </a>
-      </div>
-
-      {/* Room Hero */}
-      <section className="max-w-6xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Room Image with shoppable hotspots */}
-          {/* No overflow-hidden here: the product card may reach past the photo's edge */}
-          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
-            <img src={room.roomImage} alt={room.title} className="w-full aspect-[2/3] object-cover rounded-2xl" loading="eager" />
-
-            <RoomHotspots products={room.products as Product[]} />
-          </div>
-
-          {/* Phones: people arriving from a pin already saw the photo; take them straight to the pieces */}
-          <a
-            href="#shop-items"
-            className="lg:hidden -mt-4 flex items-center justify-center gap-2 rounded-full bg-accent text-accent-ink py-3 text-sm font-semibold"
-          >
-            Shop every piece
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-
-          {/* Room Info */}
-          <div className="space-y-6 lg:pt-4">
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="inline-block px-3 py-1 rounded-full bg-surface-2 text-ink-2 text-xs font-semibold">
-                  {categoryLabel(room.category)}
-                </span>
-                <SaveButton kind="rooms" id={room.slug} label={room.title} variant="pill" />
-              </div>
-              <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-[1.05] tracking-tight">
-                {room.title}
-              </h1>
-              <p className="text-ink-2 mt-3 text-lg leading-relaxed">{room.subtitle}</p>
-              <ShareRoom
-                pageUrl={pageUrl}
-                imageUrl={`${SITE_URL}${room.roomImage}`}
-                title={`${room.title}: shop every piece on Amazon`}
-                shortUrl={`${SITE_URL}/r/${roomCode(room.slug)}/`}
-              />
-            </div>
-
-            <dl className="grid grid-cols-2 rounded-2xl border border-line bg-surface divide-x divide-line">
-              <div className="p-4 text-center">
-                <dt className="text-xs text-muted">Whole look</dt>
-                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.products as Product[]).replace(/-friendly look$| look$/, "")}</dd>
-              </div>
-              <div className="p-4 text-center">
-                <dt className="text-xs text-muted">Links checked</dt>
-                <dd className="font-display text-lg text-sage mt-1.5 leading-tight">
-                  {new Date(`${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="rounded-2xl bg-surface-2 p-5">
-              <p className="font-display text-xl text-ink">Love this room?</p>
-              <p className="text-ink-2 text-sm mt-1 leading-relaxed">
-                Tap a number on the photo or scroll down: every item is linked to{" "}
-                {hasEtsy ? "Amazon or our Etsy shop" : "Amazon"}.
-              </p>
-              {cartItems.length >= 2 && (
-                <RoomCart items={cartItems} allLabel={hasEtsy ? "Add all Amazon items to your cart" : "Add all items to your Amazon cart"} />
-              )}
-            </div>
-
+  const about = (
             <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
               <strong className="text-ink">About this room:</strong> the room photo is AI-styled so you can see
               how the pieces look together, and the white-background images below are our own renders of each
@@ -216,7 +110,9 @@ export default async function RoomPage({
               variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
-
+  );
+  const extras = (
+    <>
             {notes && (
               <div className="rounded-2xl border border-line bg-surface p-5">
                 <h2 className="font-display text-xl text-ink">Why this room works</h2>
@@ -277,6 +173,146 @@ export default async function RoomPage({
                 </span>
               ))}
             </div>
+    </>
+  );
+
+  const pageUrl = `${SITE_URL}/room/${room.slug}/`;
+  // CollectionPage + breadcrumbs + the item list. No Offer/price: we show no Amazon prices.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": pageUrl,
+        url: pageUrl,
+        name: `${room.title}: shop the look`,
+        description: room.subtitle,
+        image: `${SITE_URL}${room.roomImage}`,
+        datePublished: room.createdAt,
+        isPartOf: { "@type": "WebSite", name: "Daily Decor Inspo", url: `${SITE_URL}/` },
+        mainEntity: { "@id": `${pageUrl}#items` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Rooms", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: categoryLabel(room.category), item: `${SITE_URL}/#rooms` },
+          { "@type": "ListItem", position: 3, name: room.title, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#items`,
+        name: `${room.title}: every piece`,
+        itemListElement: (room.products as Product[]).map((p) => ({
+          "@type": "ListItem",
+          position: p.number,
+          name: p.name,
+          image: `${SITE_URL}${p.image}`,
+          url: `${pageUrl}#product-${p.number}`,
+        })),
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* Back Navigation */}
+      <div className="max-w-6xl mx-auto px-4 pt-6">
+        <a href="/#rooms" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          All rooms
+        </a>
+        {/* FTC: disclosure before the first affiliate link on the page (hotspots and cart buttons sit above the grid) */}
+        <p className="mt-2 text-xs text-muted">
+          <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+        </p>
+      </div>
+
+      {/* Room Hero */}
+      <section className="max-w-6xl mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          {/* Room Image with shoppable hotspots */}
+          {/* No overflow-hidden here: the product card may reach past the photo's edge */}
+          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
+            <img src={room.roomImage} alt={room.title} className="w-full aspect-[2/3] object-cover rounded-2xl" loading="eager" />
+
+            <RoomHotspots products={room.products as Product[]} />
+          </div>
+
+          {/* Phones: people arriving from a pin already saw the photo; take them straight to the pieces */}
+          <a
+            href="#shop-items"
+            className="lg:hidden -mt-4 flex items-center justify-center gap-2 rounded-full bg-accent text-accent-ink py-3 text-sm font-semibold"
+          >
+            Shop every piece
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+          <nav aria-label="Jump to a piece" className="lg:hidden -mt-4 -mx-4 px-4 flex gap-2 overflow-x-auto pb-1">
+            {(room.products as Product[]).map((p) => (
+              <a key={p.number} href={`#product-${p.number}`} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image} alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
+                <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-ink text-canvas text-[10px] font-semibold leading-4 text-center">{p.number}</span>
+              </a>
+            ))}
+          </nav>
+
+          {/* Room Info */}
+          <div className="space-y-6 lg:pt-4">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-surface-2 text-ink-2 text-xs font-semibold">
+                  {categoryLabel(room.category)}
+                </span>
+                <SaveButton kind="rooms" id={room.slug} label={room.title} variant="pill" />
+              </div>
+              <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-[1.05] tracking-tight">
+                {room.title}
+              </h1>
+              <p className="text-ink-2 mt-3 text-lg leading-relaxed">{room.subtitle}</p>
+              <ShareRoom
+                pageUrl={pageUrl}
+                imageUrl={`${SITE_URL}${room.roomImage}`}
+                title={`${room.title}: shop every piece on Amazon`}
+                shortUrl={`${SITE_URL}/r/${roomCode(room.slug)}/`}
+              />
+            </div>
+
+            <dl className="grid grid-cols-2 rounded-2xl border border-line bg-surface divide-x divide-line">
+              <div className="p-4 text-center">
+                <dt className="text-xs text-muted">Whole look</dt>
+                <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.products as Product[]).replace(/-friendly look$| look$/, "")}</dd>
+              </div>
+              <div className="p-4 text-center">
+                <dt className="text-xs text-muted">Links checked</dt>
+                <dd className="font-display text-lg text-sage mt-1.5 leading-tight">
+                  {new Date(`${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="rounded-2xl bg-surface-2 p-5">
+              <p className="font-display text-xl text-ink">Love this room?</p>
+              <p className="text-ink-2 text-sm mt-1 leading-relaxed">
+                Tap a number on the photo or scroll down: every item is a real {hasEtsy ? "Amazon or Etsy" : "Amazon"} listing
+                we checked by hand, linked to the exact variant.
+              </p>
+              {cartItems.length >= 2 && (
+                <RoomCart
+                  items={cartItems.map(({ number, name, asin, image }) => ({ number, name, asin, image }))}
+                  starter={starterAsins}
+                  allLabel={hasEtsy ? "Add all Amazon items to your cart" : "Add all items to your Amazon cart"}
+                />
+              )}
+            </div>
+
+            <div className="hidden lg:block space-y-6">{extras}</div>
           </div>
         </div>
       </section>
@@ -293,10 +329,15 @@ export default async function RoomPage({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {room.products.map((product) => (
-            <ProductCard key={product.number} product={product as Product} />
+            <ProductCard key={product.number} product={product as Product} starter={product.number === starterNumber} />
           ))}
         </div>
 
+        <div className="mt-8">{about}</div>
+
+        <div className="lg:hidden mt-10 space-y-6">{extras}</div>
+
+        <BountyCard category={room.category} />
         {READING_CATEGORIES.includes(room.category) && <ReadingPerks category={room.category} />}
 
         {/* Disclosure */}

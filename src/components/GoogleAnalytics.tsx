@@ -23,9 +23,22 @@ function visitSource(): string {
     let src = ALIASES[raw] || raw;
     if (!src && /pinterest\./.test(document.referrer)) src = "pinterest";
     if (src) sessionStorage.setItem(SOURCE_KEY, src.slice(0, 30));
+    // Which video/pin/campaign: kept for the session like the source
+    for (const k of ["utm_campaign", "utm_content"]) {
+      const v = q.get(k);
+      if (v) sessionStorage.setItem(k, v.slice(0, 100));
+    }
     return sessionStorage.getItem(SOURCE_KEY) || "direct";
   } catch {
     return "direct";
+  }
+}
+
+function stored(k: string): string {
+  try {
+    return sessionStorage.getItem(k) || "";
+  } catch {
+    return "";
   }
 }
 
@@ -56,6 +69,9 @@ export function GoogleAnalytics() {
         asin,
         source,
         cta_type: ctaType(a),
+        price_tier: a.closest("[data-tier]")?.getAttribute("data-tier") || "",
+        utm_campaign: stored("utm_campaign"),
+        utm_content: stored("utm_content"),
         transport_type: "beacon",
       });
     };

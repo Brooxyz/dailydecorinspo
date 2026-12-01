@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { track } from "@/lib/analytics";
 import newsletter from "@/data/newsletter.json";
 
 /** "Get each new room by email" box. Posts straight to the Kit form (double opt-in, unsubscribe in every
@@ -20,6 +21,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
       // no-cors: Kit does not send CORS headers; the request still lands and Kit emails the confirm link
       await fetch(action, { method: "POST", body: new FormData(form), mode: "no-cors" });
       setState("done");
+      track("generate_lead", { method: "email_signup", page_path: window.location.pathname });
       form.reset();
     } catch {
       setState("error");

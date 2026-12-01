@@ -155,7 +155,9 @@ function styleQuiz(cta) {
   const seasonal = (r) => /christmas|holiday|festive|new year/i.test(r.title + ' ' + r.tags.join(' '));
   const used = new Set();
   const picks = want.map(([id, label]) => {
-    const r = [...rooms].reverse().find((x) => !seasonal(x) && !used.has(x.slug) && (palettes[x.slug]?.moods ?? []).includes(id));
+    // living spaces only: a bathroom, vanity or laundry room is an odd answer to "which room would you live in?"
+    const livable = (x) => !['bathroom', 'vanity', 'laundry-room'].includes(x.category);
+    const r = [...rooms].reverse().find((x) => !seasonal(x) && livable(x) && !used.has(x.slug) && (palettes[x.slug]?.moods ?? []).includes(id));
     used.add(r.slug);
     return { slug: r.slug, label };
   });

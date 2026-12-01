@@ -87,7 +87,7 @@ export function GiftsBrowser({ guides, budget }: { guides: GiftGuide[]; budget: 
                 rel="noopener noreferrer nofollow sponsored"
                 className="mt-auto pt-3 text-xs font-semibold text-accent underline underline-offset-2"
               >
-                See price on Amazon
+                See photos & price on Amazon
               </a>
             </div>
           ))}

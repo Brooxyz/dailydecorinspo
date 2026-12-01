@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ROOM_GROUPS } from "@/lib/groups";
 import { EmailSignup } from "@/components/EmailSignup";
+import { track } from "@/lib/analytics";
 
 export type QuizRoom = { slug: string; title: string; image: string; code: string; group: string; moods: string[]; tier: string; category: string };
 
@@ -35,6 +36,10 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
     const b = BUDGETS.find((x) => x.id.toLowerCase().startsWith((bd || "").toLowerCase()) && bd);
     if (b) setBudget(b.id);
   }, []);
+
+  useEffect(() => {
+    if (space && vibe && budget) track("quiz_complete", { space, vibe, budget });
+  }, [space, vibe, budget]);
 
   const results =
     step === 4

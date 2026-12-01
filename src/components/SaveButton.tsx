@@ -1,6 +1,7 @@
 "use client";
 
 import { toggleSaved, useSaved, type Saved } from "@/lib/visitor";
+import { track } from "@/lib/analytics";
 
 function Heart({ filled }: { filled: boolean }) {
   return (
@@ -30,6 +31,7 @@ export function SaveButton({
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!on) track("save_item", { kind, id: id.slice(0, 100) });
     toggleSaved(kind, id);
   };
   const aria = on ? `Remove ${label} from saved` : `Save ${label}`;
