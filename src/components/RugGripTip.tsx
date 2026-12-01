@@ -1,4 +1,4 @@
-import { SITE_TAG, TOOL_TAG } from "@/lib/affiliate";
+import { SITE_TAG, TOOL_TAG, cartUrl } from "@/lib/affiliate";
 
 // Creator Connections campaign (Gorilla Grip rug corners, accepted 2026-12-01, ends 2027-04-01).
 // Checked 2026-12-01: in stock, well reviewed. Shown as a tip, not as a room product: it is not visible in room photos.
@@ -24,6 +24,15 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
         className="mt-3 inline-block py-2 px-4 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface-2 transition-colors"
       >
         See the reusable rug grippers on Amazon
+      </a>
+      <a
+        href={cartUrl([ASIN])}
+        target="_blank"
+        rel="noopener noreferrer nofollow sponsored"
+        data-cta="rug_grip_cart"
+        className="mt-3 ml-2 inline-block py-2 px-4 rounded-full border border-line text-ink font-semibold text-sm hover:bg-surface-2 transition-colors"
+      >
+        + Cart
       </a>
     </aside>
   );
