@@ -25,6 +25,12 @@ def main() -> int:
         for code in sorted({m.group(1), str(int(m.group(1)))}):
             for tail in ("", "/"):
                 short.append({"source": f"/r/{code}{tail}", "destination": f"/room/{room['slug']}/", "permanent": False})
+    # Unknown codes (a typo, or a room that is gone) land on the room list instead of a 404.
+    # Vercel checks redirects in order, so these catch-alls must stay last.
+    short += [
+        {"source": "/r/:code", "destination": "/?notfound=:code#rooms", "permanent": False},
+        {"source": "/r/:code/", "destination": "/?notfound=:code#rooms", "permanent": False},
+    ]
     cfg["redirects"] = kept + short
     new = json.dumps(cfg, indent=2) + "\n"
     if path.read_text(encoding="utf-8") != new:

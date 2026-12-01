@@ -48,7 +48,8 @@ export default function DisclosurePage() {
           <p className="text-ink-2 leading-relaxed">
             We choose every piece for how it looks in the room and check each listing by hand: the exact color or
             size shown, in stock and well reviewed when we picked it. Room photos are styled with AI so you can see
-            the pieces together; the white-background photos show the products themselves. Nobody pays us to
+            the pieces together, and the white-background images are our own renders of each product. The Amazon
+            listing behind each link always has the seller&apos;s current photos and details. Nobody pays us to
             include a product.
           </p>
         </section>

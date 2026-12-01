@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 // Our own link-in-bio page (instead of Linktree): room code search first, because most visitors
 // arrive from a video that says "room 04".
 export default function LinksPage() {
-  const newest = [...roomsData.rooms].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 5);
+  const newest = [...roomsData.rooms].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 4);
   return (
     <div className="max-w-md mx-auto px-4 py-10 space-y-8">
       <header className="text-center">
         <p className="font-display text-3xl text-ink">Daily Decor Inspo</p>
         <p className="mt-2 text-sm text-ink-2 leading-relaxed">
-          Cozy rooms you can shop piece by piece. Every item in the video is linked on its room page.
+          Shop curated Amazon rooms piece by piece.
         </p>
       </header>
 
@@ -40,19 +40,32 @@ export default function LinksPage() {
               >
                 <img src={r.roomImage} alt="" loading="lazy" className="w-14 h-20 rounded-xl object-cover shrink-0" />
                 <span className="min-w-0">
-                  <span className="block font-medium text-ink leading-snug">{r.title}</span>
-                  <span className="block text-xs text-muted mt-0.5">
-                    {categoryLabel(r.category)} · Room {roomCode(r.slug)}
-                  </span>
+                  <span className="inline-block rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-ink-2">Room #{roomCode(r.slug)}</span>
+                  <span className="block font-medium text-ink leading-snug mt-1">{r.title}</span>
+                  <span className="block text-xs text-muted mt-0.5">{categoryLabel(r.category)}</span>
                 </span>
               </a>
             </li>
           ))}
         </ul>
-        <a href="/#rooms" className="mt-3 block text-center text-sm text-ink-2 underline underline-offset-2 hover:text-ink">
-          See all {roomsData.rooms.length} rooms
-        </a>
       </section>
+
+      <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-2">
+        {[
+          { href: "/#rooms", label: `Browse all ${roomsData.rooms.length} rooms` },
+          { href: "#planner", label: "Free room planner" },
+          { href: "/#shop-by-piece", label: "Shop by piece" },
+          { href: "/guides/", label: "Size guides" },
+        ].map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            className="flex items-center justify-center text-center rounded-2xl border border-line bg-surface px-3 py-3 text-sm font-medium text-ink hover:border-muted transition-colors"
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
 
       {GIFT_GUIDES.length > 0 && (
         <a
@@ -80,7 +93,9 @@ export default function LinksPage() {
         </div>
       </section>
 
-      <EmailSignup compact />
+      <div id="planner" className="scroll-mt-20">
+        <EmailSignup compact />
+      </div>
 
       <p className="text-xs text-muted text-center leading-relaxed">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}

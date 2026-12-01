@@ -1,0 +1,55 @@
+import roomsData from "@/data/rooms.json";
+import palettes from "@/data/palettes.json";
+import { categoryLabel } from "@/lib/categories";
+import { lookTier } from "@/lib/price";
+import { roomCode } from "@/lib/site";
+import type { Product } from "@/components/ProductCard";
+
+type Room = (typeof roomsData.rooms)[number];
+
+const moodsOf = (slug: string) => (palettes as Record<string, { moods?: string[] }>)[slug]?.moods ?? [];
+
+/** Three other rooms with the closest look: shared palette moods first, then the same room type,
+ *  newest first on a tie. Server-rendered, so it adds no JavaScript. */
+export function RelatedRooms({ room }: { room: Room }) {
+  const moods = moodsOf(room.slug);
+  const picks = roomsData.rooms
+    .filter((r) => r.slug !== room.slug)
+    .map((r) => ({
+      r,
+      score: moodsOf(r.slug).filter((m) => moods.includes(m)).length * 2 + (r.category === room.category ? 1 : 0),
+    }))
+    .sort((a, b) => b.score - a.score || Date.parse(b.r.createdAt) - Date.parse(a.r.createdAt))
+    .slice(0, 3)
+    .map((x) => x.r);
+
+  return (
+    <section className="max-w-6xl mx-auto px-4 pb-16" aria-labelledby="related-rooms">
+      <h2 id="related-rooms" className="font-display text-3xl font-medium text-ink tracking-tight mb-6">
+        More rooms with this palette
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {picks.map((r) => (
+          <a
+            key={r.slug}
+            href={`/room/${r.slug}/`}
+            className="group flex sm:block gap-4 rounded-2xl border border-line bg-surface overflow-hidden hover:border-muted transition-colors"
+          >
+            <div className="relative w-28 sm:w-full shrink-0 aspect-[2/3] sm:aspect-[4/5] overflow-hidden">
+              <img src={r.roomImage} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+              <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#2b1d14]">
+                Room #{roomCode(r.slug)}
+              </span>
+            </div>
+            <div className="py-3 pr-4 sm:p-4">
+              <p className="font-display text-lg text-ink leading-snug">{r.title}</p>
+              <p className="text-xs text-muted mt-1">
+                {categoryLabel(r.category)} · {lookTier(r.products as Product[])}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

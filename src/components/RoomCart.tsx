@@ -73,7 +73,7 @@ export function RoomCart({ items, allLabel }: { items: CartItem[]; allLabel: str
         </div>
       </details>
       <p className="text-xs text-muted leading-relaxed">
-        Tip: items in your Amazon cart stay saved, so you can come back and decide later.
+        Tip: add pieces to your Amazon cart now to save the look, then come back and decide later.
       </p>
     </div>
   );

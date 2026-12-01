@@ -383,6 +383,16 @@
       "source": "/r/24/",
       "destination": "/room/classic-red-velvet-christmas-mantel-24/",
       "permanent": false
+    },
+    {
+      "source": "/r/:code",
+      "destination": "/?notfound=:code#rooms",
+      "permanent": false
+    },
+    {
+      "source": "/r/:code/",
+      "destination": "/?notfound=:code#rooms",
+      "permanent": false
     }
   ]
 }

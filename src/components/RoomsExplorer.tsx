@@ -32,10 +32,14 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedMood, setSelectedMood] = useState("all");
   const [query, setQuery] = useState("");
+  const [notFound, setNotFound] = useState("");
   // /?q=... (from the /links page search) pre-fills the box
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("q");
     if (fromUrl) setQuery(fromUrl);
+    // /r/<code> with an unknown code redirects here with ?notfound=<code>
+    const missing = new URLSearchParams(window.location.search).get("notfound");
+    if (missing) setNotFound(missing.slice(0, 20));
   }, []);
 
   // Six broad tabs instead of one per category (16 chips with one room each were hard to scan).
@@ -104,6 +108,11 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
             />
           </label>
         </div>
+        {notFound && (
+          <p role="status" className="mb-4 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm text-ink-2">
+            We couldn&apos;t find room &quot;{notFound}&quot;. Here are all our rooms: search by name or code above.
+          </p>
+        )}
         {/* Wraps onto several lines, so every category stays visible on every screen width */}
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter rooms by type">
           {tabs.map((cat) => {

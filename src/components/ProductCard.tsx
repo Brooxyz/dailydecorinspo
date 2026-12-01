@@ -1,5 +1,6 @@
 import { SaveButton } from "@/components/SaveButton";
 import { priceLabel } from "@/lib/price";
+import { SITE_TAG } from "@/lib/affiliate";
 
 export type Product = {
   number: number;
@@ -16,11 +17,23 @@ export type Product = {
   shopUrl?: string;
   /** Position of the product in the room hero image, in % of width/height */
   hotspot?: { x: number; y: number };
+  /** false when the listing is out of stock: the card points to `backup` instead (default: in stock) */
+  inStock?: boolean;
+  /** A similar in-stock pick or a cheaper swap, shown as a second link */
+  backup?: ProductBackup;
+  /** Amazon's own image URL once the Creators API is connected; our packshot stays the fallback */
+  apiImageUrl?: string;
 };
+
+export type ProductBackup = { name: string; asin: string; note?: string };
+
+const backupUrl = (b: ProductBackup) => `https://www.amazon.com/dp/${b.asin}?tag=${SITE_TAG}`;
 
 export function ProductCard({ product }: { product: Product }) {
   const isEtsy = product.store === "etsy";
-  const href = isEtsy ? product.shopUrl : product.amazonUrl;
+  const soldOut = !isEtsy && product.inStock === false;
+  const backup = isEtsy ? undefined : product.backup;
+  const href = isEtsy ? product.shopUrl : soldOut && backup ? backupUrl(backup) : product.amazonUrl;
   return (
     <div
       id={`product-${product.number}`}
@@ -29,7 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
       {/* Product photo well: packshots are pure white, the well stays light in dark mode too */}
       <div className="relative overflow-hidden aspect-square bg-well">
         <img
-          src={product.image}
+          src={product.apiImageUrl || product.image}
           alt={product.name}
           decoding="async"
           className="w-full h-full object-contain p-5 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
@@ -62,9 +75,25 @@ export function ProductCard({ product }: { product: Product }) {
             rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
             className="py-2.5 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
           >
-            {isEtsy ? "Shop on Etsy" : "See price on Amazon"}
+            {isEtsy ? "Shop on Etsy" : soldOut && backup ? "See a similar pick" : "See price on Amazon"}
           </a>
         </div>
+        {soldOut && backup && (
+          <p className="-mt-2 text-xs text-ink-2">
+            This one is out of stock right now. Similar pick: {backup.name}
+            {backup.note ? ` (${backup.note})` : ""}.
+          </p>
+        )}
+        {!soldOut && backup && (
+          <a
+            href={backupUrl(backup)}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            className="-mt-2 text-xs text-ink-2 underline underline-offset-2 hover:text-ink"
+          >
+            Looking for a budget swap? Try {backup.name}
+          </a>
+        )}
       </div>
     </div>
   );

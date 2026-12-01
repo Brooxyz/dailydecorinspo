@@ -10,6 +10,7 @@ import { lookTier } from "@/lib/price";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 import { RoomCart } from "@/components/RoomCart";
+import { RelatedRooms } from "@/components/RelatedRooms";
 import { cartUrl as buildCartUrl } from "@/lib/affiliate";
 import { roomCode } from "@/lib/site";
 import { SITE_URL } from "@/lib/site";
@@ -77,10 +78,13 @@ export default async function RoomPage({
   // into the shopper's cart in one tap, attributed to our tag.
   const cartAsins = (room.products as Product[])
     // ASIN from the /dp/ link; older amzn.to short links carry it in an "asin" field instead
+    // out-of-stock items would fail in the cart form, so they are left out
+    .filter((p) => p.inStock !== false)
     .map((p) => (p.store === "etsy" ? undefined : p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1]))
     .filter((a): a is string => Boolean(a));
   const cartUrl = buildCartUrl(cartAsins);
   const cartItems = (room.products as Product[])
+    .filter((p) => p.inStock !== false)
     .map((p) => ({ number: p.number, name: p.name, asin: p.store === "etsy" ? "" : p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "" }))
     .filter((i) => i.asin);
 
@@ -199,8 +203,8 @@ export default async function RoomPage({
 
             <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
               <strong className="text-ink">About this room:</strong> the room photo is AI-styled so you can see
-              how the pieces look together; the white-background photos below show the real products. Every one
-              is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by hand: the exact
+              how the pieces look together, and the white-background images below are our own renders of each
+              piece. Every one is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by hand: the exact
               variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
@@ -300,6 +304,8 @@ export default async function RoomPage({
           </p>
         </div>
       </section>
+
+      <RelatedRooms room={room} />
 
       <EmailSignup />
 
