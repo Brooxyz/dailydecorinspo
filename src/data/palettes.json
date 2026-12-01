@@ -2210,5 +2210,182 @@
    "warm-wood",
    "greenery"
   ]
+ },
+ "no-drill-boutique-hotel-bedroom-25": {
+  "colors": [
+   {
+    "lab": [
+     63.7,
+     7.0,
+     19.4
+    ],
+    "hex": "#b39578",
+    "share": 50,
+    "L": 64,
+    "C": 21,
+    "h": 70,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     73.1,
+     3.4,
+     10.9
+    ],
+    "hex": "#c2b1a0",
+    "share": 14,
+    "L": 73,
+    "C": 11,
+    "h": 73,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     44.5,
+     6.8,
+     16.6
+    ],
+    "hex": "#7e644e",
+    "share": 13,
+    "L": 44,
+    "C": 18,
+    "h": 68,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     85.9,
+     1.3,
+     6.9
+    ],
+    "hex": "#dfd5ca",
+    "share": 11,
+    "L": 86,
+    "C": 7,
+    "h": 79,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     24.3,
+     6.5,
+     15.2
+    ],
+    "hex": "#4a3623",
+    "share": 9,
+    "L": 24,
+    "C": 17,
+    "h": 67,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   50,
+   14,
+   13
+  ],
+  "lightnessRange": 62,
+  "avgChroma": 17.5,
+  "neutralShare": 22,
+  "warmShare": 78,
+  "coolShare": 0,
+  "hueSpread": 3,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "high",
+  "moods": [
+   "warm-wood"
+  ]
+ },
+ "moody-designer-living-room-corner-26": {
+  "colors": [
+   {
+    "lab": [
+     38.1,
+     7.2,
+     16.7
+    ],
+    "hex": "#6e553f",
+    "share": 52,
+    "L": 38,
+    "C": 18,
+    "h": 67,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     4.3,
+     3.6,
+     4.1
+    ],
+    "hex": "#180c06",
+    "share": 12,
+    "L": 4,
+    "C": 5,
+    "h": 48,
+    "name": "black"
+   },
+   {
+    "lab": [
+     12.0,
+     8.2,
+     12.1
+    ],
+    "hex": "#2f1b0e",
+    "share": 11,
+    "L": 12,
+    "C": 15,
+    "h": 56,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     22.6,
+     11.4,
+     18.2
+    ],
+    "hex": "#4d2f1b",
+    "share": 10,
+    "L": 23,
+    "C": 21,
+    "h": 58,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     36.1,
+     15.7,
+     26.6
+    ],
+    "hex": "#774a2b",
+    "share": 7,
+    "L": 36,
+    "C": 31,
+    "h": 59,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   52,
+   12,
+   11
+  ],
+  "lightnessRange": 34,
+  "avgChroma": 18.4,
+  "neutralShare": 15,
+  "warmShare": 85,
+  "coolShare": 0,
+  "hueSpread": 11,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "low",
+  "moods": [
+   "moody",
+   "warm-wood"
+  ]
  }
 }

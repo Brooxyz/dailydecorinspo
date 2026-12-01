@@ -2245,6 +2245,172 @@
           "rating": 4.6
         }
       ]
+    },
+    {
+      "id": "no-drill-boutique-hotel-bedroom-25",
+      "slug": "no-drill-boutique-hotel-bedroom-25",
+      "title": "No-Drill Boutique Hotel Bedroom Corner",
+      "subtitle": "Rechargeable wall sconces, pinch-pleat linen curtains and warm neutral textures, with no wiring and no drilling",
+      "category": "bedroom",
+      "tags": ["hotel bedroom look", "renter friendly bedroom", "wireless wall sconces", "neutral bedroom decor", "amazon bedroom finds"],
+      "roomImage": "/images/rooms/room-25.jpg",
+      "createdAt": "2026-12-01",
+      "totalPrice": "$242-267",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 43.9, "y": 37.4},
+          "name": "Rechargeable Brass Wall Sconces with Linen Shades and Remote, Set of 2",
+          "description": "Battery-powered plug-in-free sconces with a slim brass rod, cream linen shades and dimming remote",
+          "image": "/images/products/room-25/sconces.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BXNHKBPD?tag=dailydecorins-20",
+          "priceRange": "$60-66",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 10.0, "y": 9.6},
+          "name": "No-Drill Adhesive Curtain Rod Brackets, 4 Pack (Black)",
+          "description": "Stick-on black brackets that hold a curtain rod up to 20 lb with no holes in the wall",
+          "image": "/images/products/room-25/brackets.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DC655Q71?tag=dailydecorins-20",
+          "priceRange": "$13-15",
+          "rating": 4.3
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 75.7, "y": 53.7},
+          "name": "Cotton Waffle Weave Pillow Covers, 18 x 18 in, Set of 2 (Beige)",
+          "description": "Soft waffle-textured cotton covers in a warm beige",
+          "image": "/images/products/room-25/pillow-covers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FLPB3P59?tag=dailydecorins-20",
+          "priceRange": "$15-17",
+          "rating": 4.6
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 80.0, "y": 74.8},
+          "name": "Lightweight Textured Quilt Set with 2 Shams, Queen (Almond Oatmeal)",
+          "description": "Soft neutral quilted coverlet that makes the bed look hotel-made in seconds",
+          "image": "/images/products/room-25/quilt.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0G427G54V?tag=dailydecorins-20",
+          "priceRange": "$48-52",
+          "rating": 4.5
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 14.3, "y": 48.0},
+          "name": "Pinch Pleat Linen Blackout Curtains (Natural)",
+          "description": "Floor-length pinch-pleat panels in a natural linen look that block light",
+          "image": "/images/products/room-25/curtains.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CSSDGWVT?tag=dailydecorins-20",
+          "priceRange": "$37-40",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 44.3, "y": 63.3},
+          "name": "Fluted Wood Nightstand with Drawer (Natural)",
+          "description": "Small light-wood bedside table with a grooved drawer front and tapered legs",
+          "image": "/images/products/room-25/nightstand.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0GRZJQ2Y1?tag=dailydecorins-20",
+          "priceRange": "$34-38",
+          "rating": 4.4
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 42.9, "y": 89.2},
+          "name": "Washable Vintage Area Rug, 5 x 7 ft (Beige)",
+          "description": "Low-pile beige and ivory rug with a soft faded vintage pattern, machine washable",
+          "image": "/images/products/room-25/rug.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0GHY1D4P1?tag=dailydecorins-20",
+          "priceRange": "$35-39",
+          "rating": 4.6
+        }
+      ]
+    },
+    {
+      "id": "moody-designer-living-room-corner-26",
+      "slug": "moody-designer-living-room-corner-26",
+      "title": "Moody Designer Living Room Corner",
+      "subtitle": "Antique brass, rich walnut and warm candlelight, a designer look for less built from Amazon finds",
+      "category": "living-room",
+      "tags": ["moody living room", "designer look for less", "antique brass decor", "arched floor mirror", "amazon living room finds"],
+      "roomImage": "/images/rooms/room-26.jpg",
+      "createdAt": "2026-12-01",
+      "totalPrice": "$422-464",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 39.5, "y": 49.5},
+          "name": "Gold Candle Warmer Lamp with Timer and Dimmer",
+          "description": "Height-adjustable brass candle warmer lamp that melts jar candles cleanly with warm dimming light",
+          "image": "/images/products/room-26/candle-warmer.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DZFW1QS1?tag=dailydecorins-20",
+          "priceRange": "$17-20",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 92.0, "y": 63.0},
+          "name": "Cordless Rechargeable Brushed Gold Mushroom Table Lamp",
+          "description": "Portable stepless-dimming metal mushroom lamp with brushed gold finish for wire-free ambient glow",
+          "image": "/images/products/room-26/mushroom-lamp.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0HHJ95764?tag=dailydecorins-20",
+          "priceRange": "$25-28",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 78.0, "y": 56.5},
+          "name": "Olive Green Velvet Throw Pillow Covers, 18 x 18 in, Set of 2",
+          "description": "Rich olive-green velvet square pillow covers that bring moody depth to a sofa corner",
+          "image": "/images/products/room-26/pillows.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0F6XRMGKS?tag=dailydecorins-20",
+          "priceRange": "$9-12",
+          "rating": 4.5
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 52.5, "y": 55.0},
+          "name": "Rustic Textured Matte Ceramic Vase, 7.4 in",
+          "description": "Distressed stone-look matte ceramic vase that adds organic warmth to dark wood surfaces",
+          "image": "/images/products/room-26/vase.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DYNNJWG1?tag=dailydecorins-20",
+          "priceRange": "$27-31",
+          "rating": 4.7
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 15.0, "y": 36.0},
+          "name": "Ornate Antique Gold Arched Full-Length Floor Mirror, 71 x 32 in",
+          "description": "Baroque-inspired antiqued gold arched leaner mirror that doubles the warm light in a dark corner",
+          "image": "/images/products/room-26/mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DP9247C5?tag=dailydecorins-20",
+          "priceRange": "$190-205",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 45.0, "y": 71.0},
+          "name": "Dark Walnut Fluted Narrow End Table with 3 Drawers",
+          "description": "Slim 13-inch fluted dark walnut side table with three drawers and gold-tone pulls",
+          "image": "/images/products/room-26/side-table.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0HGX9L3QK?tag=dailydecorins-20",
+          "priceRange": "$115-125",
+          "rating": 4.3
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 78.0, "y": 75.5},
+          "name": "Cream Chunky Knit Throw Blanket, 50 x 60 in",
+          "description": "Thick hand-knit cream throw blanket that softens dark wood and moody tones",
+          "image": "/images/products/room-26/throw.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CN8ZL7JS?tag=dailydecorins-20",
+          "priceRange": "$39-43",
+          "rating": 4.5
+        }
+      ]
     }
   ]
 }
