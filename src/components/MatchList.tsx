@@ -3,11 +3,11 @@ import { priceTier } from "@/lib/price";
 
 /** Compact product cards under a calculator or the palette checker. `badges` marks cards (by key). */
 export function MatchList({
-  title, note, items, badges = {}, limit = 6,
-}: { title: string; note?: string; items: Match[]; badges?: Record<string, string>; limit?: number }) {
+  title, note, items, badges = {}, limit = 6, cta = "size_guide_embed",
+}: { title: string; note?: string; items: Match[]; badges?: Record<string, string>; limit?: number; cta?: string }) {
   if (!items.length) return null;
   return (
-    <div className="mt-6">
+    <div className="mt-6" data-cta={cta}>
       <p className="font-display text-xl text-ink">{title}</p>
       {note && <p className="text-sm text-ink-2 mt-1 leading-relaxed">{note}</p>}
       <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">

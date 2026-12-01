@@ -35,3 +35,8 @@ export function cartUrl(asins: string[]): string {
     asins.map((a, i) => `ASIN.${i + 1}=${a}&Quantity.${i + 1}=1`).join("&")
   );
 }
+
+/** Amazon link for a product's in-stock backup pick (ChannelTag swaps the tag for social visitors) */
+export function backupUrl(asin: string): string {
+  return `https://www.amazon.com/dp/${asin}?tag=${SITE_TAG}`;
+}

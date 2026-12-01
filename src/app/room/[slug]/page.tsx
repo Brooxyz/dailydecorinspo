@@ -11,6 +11,8 @@ import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 import { RoomCart } from "@/components/RoomCart";
 import { RelatedRooms } from "@/components/RelatedRooms";
+import { StickyRoomBar } from "@/components/StickyRoomBar";
+import { ShareRoom } from "@/components/ShareRoom";
 import { cartUrl as buildCartUrl } from "@/lib/affiliate";
 import { roomCode } from "@/lib/site";
 import { SITE_URL } from "@/lib/site";
@@ -145,7 +147,7 @@ export default async function RoomPage({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Room Image with shoppable hotspots */}
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
-          <div className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
+          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
             <img src={room.roomImage} alt={room.title} className="w-full aspect-[2/3] object-cover rounded-2xl" loading="eager" />
 
             <RoomHotspots products={room.products as Product[]} />
@@ -175,6 +177,12 @@ export default async function RoomPage({
                 {room.title}
               </h1>
               <p className="text-ink-2 mt-3 text-lg leading-relaxed">{room.subtitle}</p>
+              <ShareRoom
+                pageUrl={pageUrl}
+                imageUrl={`${SITE_URL}${room.roomImage}`}
+                title={`${room.title}: shop every piece on Amazon`}
+                shortUrl={`${SITE_URL}/r/${roomCode(room.slug)}/`}
+              />
             </div>
 
             <dl className="grid grid-cols-2 rounded-2xl border border-line bg-surface divide-x divide-line">
@@ -313,17 +321,12 @@ export default async function RoomPage({
         <>
           {/* spacer so the fixed bar never covers the last lines of the page */}
           <div className="h-20 lg:hidden" aria-hidden="true" />
-          <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-canvas/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-            <a
-              href={cartUrl}
-              target="_blank"
-              rel="noopener noreferrer nofollow sponsored"
-              className="block w-full text-center py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
-            >
-              {hasEtsy ? "Add all Amazon items to your cart" : "Add the whole room to your Amazon cart"}
-            </a>
-            <p className="mt-1.5 text-center text-[11px] text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>
-          </div>
+          <StickyRoomBar
+            code={roomCode(room.slug)}
+            pieces={cartAsins.length}
+            href={cartUrl}
+            label={hasEtsy ? "Add all Amazon items to cart" : "Add all to cart"}
+          />
         </>
       )}
     </>

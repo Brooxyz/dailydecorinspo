@@ -5,17 +5,11 @@ import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
 import palettes from "@/data/palettes.json";
 import { KeepHandy } from "@/components/KeepHandy";
+import { ROOM_GROUPS } from "@/lib/groups";
 
 type Room = (typeof roomsData.rooms)[number];
 
-const GROUPS = [
-  { id: "bedrooms", label: "Bedrooms", cats: ["bedroom", "dorm-room"] },
-  { id: "living", label: "Living & Reading", cats: ["living-room", "reading-nook", "entryway"] },
-  { id: "kitchen", label: "Kitchen & Dining", cats: ["kitchen", "dining-nook", "coffee-bar", "home-bar"] },
-  { id: "bath", label: "Bath & Laundry", cats: ["bathroom", "vanity", "laundry-room"] },
-  { id: "work", label: "Work & Fitness", cats: ["desktop-setup", "home-gym"] },
-  { id: "kids", label: "Kids & Nursery", cats: ["kids-room", "nursery"] },
-];
+const GROUPS = ROOM_GROUPS;
 
 // Palette moods measured from each room photo (scripts/extract_palettes.py); swatches are representative
 const MOODS = [

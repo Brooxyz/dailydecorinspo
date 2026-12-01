@@ -188,6 +188,8 @@ def main() -> int:
 
     room_reports: list[dict] = []
     online_tasks: list[tuple[str, int, str, str]] = []
+    notes_path = STOREFRONT_ROOT / "src" / "data" / "room-notes.json"
+    room_notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
     critical_issues: list[str] = []
     warnings: list[str] = []
 
@@ -298,6 +300,13 @@ def main() -> int:
             warnings.append(
                 f"Room #{room_num} totalPrice {room.get('totalPrice')} != sum of items {expected_total}"
             )
+
+        # Editorial notes: every room page shows "Why this room works" + styling tips (src/data/room-notes.json)
+        note = room_notes.get(room.get("slug", ""))
+        if not note:
+            warnings.append(f"Room #{room_num} has no entry in src/data/room-notes.json (why + tips)")
+        elif not str(note.get("why", "")).strip() or not [t for t in note.get("tips", []) if str(t).strip()]:
+            warnings.append(f"Room #{room_num} room-notes.json entry needs both 'why' and at least one tip")
 
         # Structure rules: max 10 products per page, every product placed on the photo, known category
         products = room.get("products", [])

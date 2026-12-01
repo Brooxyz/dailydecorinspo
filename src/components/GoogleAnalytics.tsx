@@ -31,6 +31,8 @@ function visitSource(): string {
 
 /** Where on the page the Amazon link sits, for the cta_type event field */
 function ctaType(a: HTMLAnchorElement): string {
+  const marked = a.closest("[data-cta]")?.getAttribute("data-cta");
+  if (marked) return marked;
   if (a.href.includes("/gp/aws/cart/add")) return a.closest("details") ? "selected_cart" : "add_all_cart";
   if (a.closest("[data-hotspot-card]")) return "hotspot";
   if (a.closest('[id^="product-"]')) return "product_card";

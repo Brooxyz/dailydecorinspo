@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/components/ProductCard";
+import { backupUrl } from "@/lib/affiliate";
 import { priceLabel } from "@/lib/price";
 
 /** Numbered dots on the room photo. Clicking one opens a small card beside it (it may reach past the
@@ -62,7 +63,9 @@ export function RoomHotspots({ products }: { products: Product[] }) {
 
 function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
   const isEtsy = p.store === "etsy";
-  const href = isEtsy ? p.shopUrl : p.amazonUrl;
+  // Same rule as the product card: a sold-out item points to its backup pick
+  const soldOut = !isEtsy && p.inStock === false;
+  const href = isEtsy ? p.shopUrl : soldOut && p.backup ? backupUrl(p.backup.asin) : p.amazonUrl;
   const { x, y } = p.hotspot!;
   // Phones: dock to the bottom of the photo. Larger screens: beside the dot, on the side with more
   // room, vertically centred on it but kept inside the photo.
@@ -114,15 +117,20 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
           <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">{priceLabel(p)}</span>
         )}
       </div>
+      {soldOut && (
+        <p className="mt-2 text-xs text-ink-2">
+          {p.backup ? `Out of stock right now. Similar pick: ${p.backup.name}.` : "Out of stock right now; check back soon."}
+        </p>
+      )}
       <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="text-xs text-muted">{isEtsy ? p.priceRange : "Today's price on Amazon"}</span>
+        <span className="text-xs text-muted">{isEtsy ? p.priceRange : soldOut && p.backup ? "Similar in-stock pick" : "Today's price on Amazon"}</span>
         <a
           href={href}
           target="_blank"
           rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
           className="py-2 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
-          {isEtsy ? "Shop on Etsy" : "See price on Amazon"}
+          {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "See price on Amazon"}
         </a>
       </div>
       <a href={`#product-${p.number}`} onClick={onClose} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">

@@ -56,6 +56,8 @@ export default function LinksPage() {
           { href: "#planner", label: "Free room planner" },
           { href: "/#shop-by-piece", label: "Shop by piece" },
           { href: "/guides/", label: "Size guides" },
+          { href: "/budget-finds/", label: "Budget finds" },
+          { href: "/quiz/", label: "Find your room style" },
         ].map((l) => (
           <a
             key={l.href}

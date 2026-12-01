@@ -168,6 +168,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
         note="Matched by the main color of each product photo. Tap a color above to change the matches."
         items={picks}
         badges={badges}
+        cta="palette_checker"
       />
     </div>
   );

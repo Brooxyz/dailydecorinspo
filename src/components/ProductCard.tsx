@@ -1,6 +1,6 @@
 import { SaveButton } from "@/components/SaveButton";
 import { priceLabel } from "@/lib/price";
-import { SITE_TAG } from "@/lib/affiliate";
+import { backupUrl as backupLink } from "@/lib/affiliate";
 
 export type Product = {
   number: number;
@@ -27,7 +27,7 @@ export type Product = {
 
 export type ProductBackup = { name: string; asin: string; note?: string };
 
-const backupUrl = (b: ProductBackup) => `https://www.amazon.com/dp/${b.asin}?tag=${SITE_TAG}`;
+const backupUrl = (b: ProductBackup) => backupLink(b.asin);
 
 export function ProductCard({ product }: { product: Product }) {
   const isEtsy = product.store === "etsy";

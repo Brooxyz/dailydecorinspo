@@ -6,6 +6,7 @@ import { ProductCard, type Product } from "@/components/ProductCard";
 import { KeepHandy } from "@/components/KeepHandy";
 import { EmailSignup } from "@/components/EmailSignup";
 import { useSaved } from "@/lib/visitor";
+import { cartUrl } from "@/lib/affiliate";
 
 const rooms = roomsData.rooms;
 
@@ -50,6 +51,35 @@ export function SavedList() {
       )}
       {savedProducts.length > 0 && (
         <section>
+          {(() => {
+            // Every saved Amazon piece that is in stock, in one Amazon cart (dailydecorcart-20; ChannelTag
+            // swaps in a social channel's tag for visitors who came from a bio link)
+            const asins = [
+              ...new Set(
+                savedProducts
+                  .filter(({ p }) => p.store !== "etsy" && p.inStock !== false)
+                  .map(({ p }) => p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1])
+                  .filter((a): a is string => Boolean(a))
+              ),
+            ];
+            if (!asins.length) return null;
+            return (
+              <div data-cta="saved_multi_cart" className="mb-8 rounded-2xl border border-line bg-surface-2 p-5 max-w-xl">
+                <a
+                  href={cartUrl(asins)}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow sponsored"
+                  className="block w-full text-center py-3 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+                >
+                  Add all saved items to Amazon cart ({asins.length} {asins.length === 1 ? "item" : "items"})
+                </a>
+                <p className="mt-2 text-xs text-muted leading-relaxed">
+                  Tip: add your saved picks to your Amazon cart to keep them in one place and decide later.
+                </p>
+                <p className="mt-1 text-[11px] text-muted">#ad As an Amazon Associate, I earn from qualifying purchases.</p>
+              </div>
+            );
+          })()}
           <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Pieces <span className="text-muted text-lg">{savedProducts.length}</span></h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {savedProducts.map(({ p, room }) => (
