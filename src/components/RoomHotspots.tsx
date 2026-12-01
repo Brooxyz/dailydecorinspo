@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/components/ProductCard";
 import { backupUrl } from "@/lib/affiliate";
 import { priceLabel, priceTier } from "@/lib/price";
+import { RUG_GRIP, wantsRugGrip } from "@/lib/addons";
 
 /** Numbered dots on the room photo. Clicking one opens a small card beside it (it may reach past the
  *  photo's edge and sits on top of the page) with the product's
@@ -117,6 +118,20 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
           <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">Handmade, our Etsy shop</span>
         ) : (
           <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">{priceLabel(p)}</span>
+        )}
+        {!isEtsy && wantsRugGrip(p.name) && (
+          <a
+            href={RUG_GRIP.url}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            data-cta="rug_grip_hotspot"
+            title="Rug grippers keep the corners flat (Amazon)"
+            className="ml-auto flex items-center gap-1.5 rounded-full border border-line bg-white pl-0.5 pr-2.5 py-0.5 font-semibold text-[#2b1d14] hover:border-muted transition-colors"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={RUG_GRIP.image} alt="" width={18} height={18} className="w-[18px] h-[18px] rounded-full object-contain" />
+            Add rug grippers?
+          </a>
         )}
       </div>
       {soldOut && (
