@@ -54,7 +54,8 @@
         "priceRange": "$17-20",
         "rating": 4.6
       }
-    ]
+    ],
+    "group": "person"
   },
   {
     "slug": "gifts-for-the-home-cook",
@@ -111,7 +112,8 @@
         "priceRange": "$10-13",
         "rating": 4.6
       }
-    ]
+    ],
+    "group": "person"
   },
   {
     "slug": "cozy-stocking-stuffers",
@@ -160,7 +162,8 @@
         "priceRange": "$12-15",
         "rating": 4.6
       }
-    ]
+    ],
+    "group": "type"
   },
   {
     "slug": "gifts-for-the-coffee-lover",
@@ -229,7 +232,8 @@
         "room": "warm-neutral-kitchen-counter-22",
         "roomTitle": "Warm Neutral Kitchen Counter"
       }
-    ]
+    ],
+    "group": "person"
   },
   {
     "slug": "gifts-for-book-lovers",
@@ -298,7 +302,8 @@
         "room": "cozy-winter-reading-nook-23",
         "roomTitle": "Cozy Winter Reading Nook"
       }
-    ]
+    ],
+    "group": "person"
   },
   {
     "slug": "housewarming-gifts",
@@ -387,7 +392,8 @@
         "room": "cozy-sage-coffee-bar-10",
         "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
       }
-    ]
+    ],
+    "group": "type"
   },
   {
     "slug": "gifts-for-the-host",
@@ -456,7 +462,8 @@
         "room": "festive-gold-home-bar-cart-19",
         "roomTitle": "Festive Gold Home Bar Cart Corner"
       }
-    ]
+    ],
+    "group": "person"
   },
   {
     "slug": "christmas-decor-gifts",
@@ -524,6 +531,507 @@
         "rating": 4.7,
         "room": "cozy-neutral-christmas-corner-18",
         "roomTitle": "Cozy Neutral Christmas Living Room Corner"
+      }
+    ],
+    "group": "type"
+  },
+  {
+    "slug": "gifts-for-the-home-office",
+    "title": "Gifts for the Work-From-Home Desk",
+    "group": "person",
+    "kicker": "From our desk setups",
+    "intro": "Desk upgrades for anyone who works from home: a swing-arm lamp, a monitor light bar, a leather desk pad and a monitor stand that clears the clutter.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B08V5HM1VR",
+        "name": "TEEM 24\" Swing-Arm Architect Desk Lamp",
+        "description": "Matte black metal articulated swing-arm architect desk lamp with round weighted base & optional clamp",
+        "image": "/images/products/room-04/lamp.jpg",
+        "priceRange": "$24-30",
+        "rating": 4.7,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B08DKQ3JG1",
+        "name": "Quntis Eye-Care Computer Monitor Light Bar",
+        "description": "Touch-control dimmable horizontal screen bar providing glare-free warm downward ambient light",
+        "image": "/images/products/room-04/lightbar.jpg",
+        "priceRange": "$30-45",
+        "rating": 4.6,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B082F5CMGG",
+        "name": "Aothia Vegan Leather Desk Pad (Brown)",
+        "description": "Waterproof saddle-tan brown PU leather desk blotter mat (31.5\" x 15.7\") with non-slip backing",
+        "image": "/images/products/room-04/pad.jpg",
+        "priceRange": "$12-16",
+        "rating": 4.6,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B08P1V75GB",
+        "name": "Aothia 43\" Black Walnut Dual Monitor Stand",
+        "description": "43-inch dark walnut finish dual-monitor stand riser with natural cork legs & open keyboard storage",
+        "image": "/images/products/room-04/riser.jpg",
+        "priceRange": "$50-60",
+        "rating": 4.5,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B081QFYRVF",
+        "name": "ODOXIA Matte Black Wire Wall Grid Panel Set",
+        "description": "2-pack matte black metal wire grid wall organizer panels with wooden clips, S-hooks & hanging display",
+        "image": "/images/products/room-04/grid.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.7,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B0BXH1M3C3",
+        "name": "CEWOR Faux Pothos Plant in White Pot",
+        "description": "Trailing artificial pothos in a matte white ceramic pot, zero care",
+        "image": "/images/products/room-04/pothos.jpg",
+        "priceRange": "$18-22",
+        "rating": 4.4,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B09HBHQ7KG",
+        "name": "LED Desk Lamp with USB Charging Ports (Black)",
+        "description": "Dimmable desk lamp with outlets and USB ports in the base",
+        "image": "/images/products/room-21/desk-lamp.jpg",
+        "priceRange": "$21-23",
+        "rating": 4.5,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      }
+    ]
+  },
+  {
+    "slug": "spa-night-gifts",
+    "title": "Spa Night Gifts for Her",
+    "group": "person",
+    "kicker": "From our spa bathrooms",
+    "intro": "Turn her bathroom into a little spa: amber and fluted glass dispensers, apothecary jars, plush bath mats and Turkish waffle towels.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0DPGJQDN2",
+        "name": "Amber Glass Soap Dispenser Set with Silicone Tray",
+        "description": "Two 16.8oz dark amber glass pump bottles with matte black stainless pumps on a matte black silicone tray",
+        "image": "/images/products/room-06/dispenser.jpg",
+        "priceRange": "$28-34",
+        "rating": 4.6,
+        "room": "small-bathroom-hacks-spa-06",
+        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B0DDQ31HTJ",
+        "name": "JASAI Fluted Glass Soap Dispensers (2-Pack)",
+        "description": "18oz clear ribbed glass pump bottles with rust-proof gold pumps",
+        "image": "/images/products/room-07/soap.jpg",
+        "priceRange": "$14-17",
+        "rating": 4.6,
+        "room": "calacatta-viola-marble-powder-room-07",
+        "roomTitle": "Calacatta Viola Marble Powder Room"
+      },
+      {
+        "asin": "B09LCDLPJW",
+        "name": "Tbestmax 4-Pack Acrylic Apothecary Jars with Bamboo Lids",
+        "description": "Set of 4 clear 10oz cylindrical organizer canisters with round knobbed bamboo lids for swabs & cotton rounds",
+        "image": "/images/products/room-06/jars.jpg",
+        "priceRange": "$11-15",
+        "rating": 4.4,
+        "room": "small-bathroom-hacks-spa-06",
+        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B0HCJ86PL5",
+        "name": "PÜSKÜL Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
+        "description": "Raw-undyed cream 100% Turkish cotton 32x16 honeycomb waffle-weave spa hand towel set",
+        "image": "/images/products/room-06/towels.jpg",
+        "priceRange": "$28-32",
+        "rating": 4.4,
+        "room": "small-bathroom-hacks-spa-06",
+        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B06XD5LYNR",
+        "name": "Yimobra White Chenille Bath Mat",
+        "description": "Ultra-soft 32x20 noodle bath rug, non-slip and machine washable",
+        "image": "/images/products/room-08/mat.jpg",
+        "priceRange": "$16-19",
+        "rating": 4.5,
+        "room": "nero-marquina-black-marble-bathroom-08",
+        "roomTitle": "Black Marble & Warm Oak Bathroom"
+      },
+      {
+        "asin": "B0DGBSZKCL",
+        "name": "LUMI Plush Non-Slip Microfiber Bath Mat Rug",
+        "description": "Soft neutral beige 16x24 absorbent microfiber bathroom floor rug with subtle ribbed border frame",
+        "image": "/images/products/room-06/rug.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.4,
+        "room": "small-bathroom-hacks-spa-06",
+        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-new-parents",
+    "title": "Gifts for New Parents",
+    "group": "person",
+    "kicker": "From our nursery corner",
+    "intro": "Soft, calm gifts for a new baby's room: a felt cloud mobile, muslin crib sheets, woodland art and a mushroom night light for late feeds.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0B58WG12H",
+        "name": "Felt Cloud Baby Mobile for Crib",
+        "description": "Wooden ring with six fluffy cream felt clouds, neutral boho style",
+        "image": "/images/products/room-14/mobile.jpg",
+        "priceRange": "$16-20",
+        "rating": 4.6,
+        "room": "sage-woodland-nursery-14",
+        "roomTitle": "Sage Woodland Nursery Corner"
+      },
+      {
+        "asin": "B0DSBFXXCL",
+        "name": "Konssy Muslin Crib Sheets (2-Pack, Sage & Floral)",
+        "description": "Breathable cotton muslin fitted sheets for standard crib mattresses",
+        "image": "/images/products/room-14/sheets.jpg",
+        "priceRange": "$26-30",
+        "rating": 4.8,
+        "room": "sage-woodland-nursery-14",
+        "roomTitle": "Sage Woodland Nursery Corner"
+      },
+      {
+        "asin": "B0FX9WDRZ2",
+        "name": "Framed Woodland Nursery Wall Art (Set of 3)",
+        "description": "Watercolor deer, bear & fox forest prints in natural wood frames",
+        "image": "/images/products/room-14/art.jpg",
+        "priceRange": "$32-36",
+        "rating": 4.8,
+        "room": "sage-woodland-nursery-14",
+        "roomTitle": "Sage Woodland Nursery Corner"
+      },
+      {
+        "asin": "B0DSLCR6G9",
+        "name": "Wooden Mushroom Night Light Lamp",
+        "description": "Rechargeable touch lamp with a walnut-tone dotted cap & warm glow",
+        "image": "/images/products/room-14/nightlight.jpg",
+        "priceRange": "$17-21",
+        "rating": 4.5,
+        "room": "sage-woodland-nursery-14",
+        "roomTitle": "Sage Woodland Nursery Corner"
+      },
+      {
+        "asin": "B0C6T957TW",
+        "name": "Fixwal Nursery Book Ledges, Set of 3 (Natural)",
+        "description": "16.5\" floating wood shelves with front lip for face-out picture books",
+        "image": "/images/products/room-11/shelves.jpg",
+        "priceRange": "$19-26",
+        "rating": 4.5,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      },
+      {
+        "asin": "B0BP7KDDYL",
+        "name": "SONGMICS Wicker Laundry Hamper with Lid",
+        "description": "Handwoven synthetic rattan hamper with removable liner & handles",
+        "image": "/images/products/room-14/hamper.jpg",
+        "priceRange": "$28-34",
+        "rating": 4.6,
+        "room": "sage-woodland-nursery-14",
+        "roomTitle": "Sage Woodland Nursery Corner"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-kids-rooms",
+    "title": "Cozy Gifts for Kids' Rooms",
+    "group": "person",
+    "kicker": "From our kids' reading nook",
+    "intro": "Gifts that turn a corner into a kid's favorite spot: a pom pom canopy, a bean bag chair, star string lights and rainbow wall art.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B07DR6B7LZ",
+        "name": "OldPAPA Pom Pom Hanging Canopy (White)",
+        "description": "Cotton canopy tent with pom pom trim, 98\" tall, hangs from one ceiling hook",
+        "image": "/images/products/room-11/canopy.jpg",
+        "priceRange": "$35-42",
+        "rating": 4.7,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      },
+      {
+        "asin": "B0DNZBR2DJ",
+        "name": "MAXYOYO 3-in-1 Kids Bean Bag Chair (Beige)",
+        "description": "Foam-filled floor sofa that folds out into a lounger, removable cover",
+        "image": "/images/products/room-11/beanbag.jpg",
+        "priceRange": "$51-58",
+        "rating": 4.4,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      },
+      {
+        "asin": "B0CRKCYNZX",
+        "name": "Minetom 50 LED Star String Lights",
+        "description": "17 ft warm white battery fairy lights with timer, soft star glow",
+        "image": "/images/products/room-11/lights.jpg",
+        "priceRange": "$9-13",
+        "rating": 4.4,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      },
+      {
+        "asin": "B0BZKH62S1",
+        "name": "Boho Arch & Rainbow Canvas Wall Art, Set of 3",
+        "description": "Mid-century arch prints in terracotta, black & sage",
+        "image": "/images/products/room-11/art.jpg",
+        "priceRange": "$29-35",
+        "rating": 4.7,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      },
+      {
+        "asin": "B085HFHW42",
+        "name": "INDRESSME XXXL Woven Rope Basket",
+        "description": "90L cotton rope basket for plush toys & blankets, with handles",
+        "image": "/images/products/room-11/basket.jpg",
+        "priceRange": "$18-24",
+        "rating": 4.8,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      },
+      {
+        "asin": "B0DC64M2YN",
+        "name": "Lahome Sylvie 4 ft Round Boho Floral Rug",
+        "description": "Washable pastel floral medallion rug with non-slip backing",
+        "image": "/images/products/room-11/rug.jpg",
+        "priceRange": "$26-32",
+        "rating": 4.6,
+        "room": "boho-kids-reading-nook-11",
+        "roomTitle": "Dreamy Boho Kids Reading Nook"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-fitness-lovers",
+    "title": "Gifts for the Home Workout Fan",
+    "group": "person",
+    "kicker": "From our home gym corner",
+    "intro": "Home workout gifts that look good enough to leave out: a cork yoga mat, resistance bands, a foam roller and a dumbbell set with its stand.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B079W4FX8B",
+        "name": "Gaiam Cork Yoga Mat, 5mm",
+        "description": "Natural cork top with a grippy black base; non-slip even when you sweat",
+        "image": "/images/products/room-16/yoga-mat.jpg",
+        "priceRange": "$27-30",
+        "rating": 4.4,
+        "room": "minimal-home-workout-corner-16",
+        "roomTitle": "Calm Minimal Home Workout Corner"
+      },
+      {
+        "asin": "B088396TM2",
+        "name": "Fabric Resistance Bands, Set of 4",
+        "description": "Non-slip booty bands in four strengths: aqua, pink, grey & black",
+        "image": "/images/products/room-16/bands.jpg",
+        "priceRange": "$19-21",
+        "rating": 4.8,
+        "room": "minimal-home-workout-corner-16",
+        "roomTitle": "Calm Minimal Home Workout Corner"
+      },
+      {
+        "asin": "B072J37MQF",
+        "name": "Amazon Basics High Density Foam Roller",
+        "description": "Firm black speckled roller for stretching & muscle recovery",
+        "image": "/images/products/room-16/foam-roller.jpg",
+        "priceRange": "$17-19",
+        "rating": 4.6,
+        "room": "minimal-home-workout-corner-16",
+        "roomTitle": "Calm Minimal Home Workout Corner"
+      },
+      {
+        "asin": "B01LR5SM74",
+        "name": "Amazon Basics Neoprene Dumbbell Set with Stand",
+        "description": "3, 5 & 8 lb pairs in purple, lime & yellow on a compact rack",
+        "image": "/images/products/room-16/dumbbells.jpg",
+        "priceRange": "$42-46",
+        "rating": 4.7,
+        "room": "minimal-home-workout-corner-16",
+        "roomTitle": "Calm Minimal Home Workout Corner"
+      },
+      {
+        "asin": "B07QRGMX2L",
+        "name": "Large Cotton Rope Storage Basket with Handles",
+        "description": "Tan & black woven basket with leather-tab handles to hide mats & bands",
+        "image": "/images/products/room-16/basket.jpg",
+        "priceRange": "$27-30",
+        "rating": 4.6,
+        "room": "minimal-home-workout-corner-16",
+        "roomTitle": "Calm Minimal Home Workout Corner"
+      }
+    ]
+  },
+  {
+    "slug": "dorm-gifts-for-college-students",
+    "title": "Dorm Gifts for College Students",
+    "group": "person",
+    "kicker": "From our dorm room",
+    "intro": "Practical, cozy dorm gifts: a reading pillow for studying in bed, photo string lights, a clip-on bedside shelf and a desk lamp with USB ports.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0CXY131X1",
+        "name": "Sasttie Reading Pillow with Arms (Dark Grey)",
+        "description": "Plush backrest pillow with arms for studying in bed",
+        "image": "/images/products/room-21/reading-pillow.jpg",
+        "priceRange": "$26-28",
+        "rating": 4.4,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B07MQ5D79Q",
+        "name": "Photo Clip String Lights, 17 ft (Warm White)",
+        "description": "Warm white fairy lights with clips for photos and notes",
+        "image": "/images/products/room-21/string-lights.jpg",
+        "priceRange": "$8-10",
+        "rating": 4.4,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B09XLWZ1T1",
+        "name": "BedShelfie Clip-On Bedside Shelf (Black)",
+        "description": "Clip-on shelf with a cable catch for a phone, glasses and a drink",
+        "image": "/images/products/room-21/bedside-shelf.jpg",
+        "priceRange": "$20-22",
+        "rating": 4.5,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B09HBHQ7KG",
+        "name": "LED Desk Lamp with USB Charging Ports (Black)",
+        "description": "Dimmable desk lamp with outlets and USB ports in the base",
+        "image": "/images/products/room-21/desk-lamp.jpg",
+        "priceRange": "$21-23",
+        "rating": 4.5,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B0FKH9LY3F",
+        "name": "Fabric Storage Bins with Lids, Set of 6 (Beige)",
+        "description": "Lidded beige cubes with leather handles for under-bed storage",
+        "image": "/images/products/room-21/bins.jpg",
+        "priceRange": "$26-29",
+        "rating": 4.5,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B0C1YFF81V",
+        "name": "MIULEE Chenille Throw Pillow Covers 18x18, Set of 2 (Sage Green)",
+        "description": "Soft textured sage pillow covers that tie the bedding together",
+        "image": "/images/products/room-21/pillows.jpg",
+        "priceRange": "$9-10",
+        "rating": 4.6,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B0D1YCK29S",
+        "name": "OLANLY Round Fluffy Shag Rug, 4 ft (Ivory)",
+        "description": "Soft ivory shag circle that warms up a cold dorm floor",
+        "image": "/images/products/room-21/rug.jpg",
+        "priceRange": "$20-22",
+        "rating": 4.4,
+        "room": "sage-cozy-dorm-room-21",
+        "roomTitle": "Sage & Cozy Dorm Room"
+      }
+    ]
+  },
+  {
+    "slug": "vanity-gifts-for-her",
+    "title": "Vanity Gifts for the Beauty Lover",
+    "group": "person",
+    "kicker": "From our makeup vanity corner",
+    "intro": "For the friend with the best makeup collection: a lighted Hollywood mirror, a clear drawer organizer, a gold mirrored tray and faux tulips.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0CD7C162B",
+        "name": "Hollywood Vanity Mirror with Lights, 23 x 18 (White)",
+        "description": "Tabletop mirror ringed with dimmable bulbs plus a 10x magnifier and USB charging",
+        "image": "/images/products/room-17/mirror.jpg",
+        "priceRange": "$43-47",
+        "rating": 4.4,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
+      },
+      {
+        "asin": "B0D3KNHBZV",
+        "name": "Vtopmart 3 Tier Clear Makeup Organizer with Drawers",
+        "description": "Clear acrylic caddy for brushes and lipsticks with two pull-out drawers",
+        "image": "/images/products/room-17/organizer.jpg",
+        "priceRange": "$17-19",
+        "rating": 4.8,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
+      },
+      {
+        "asin": "B07T4GDPPW",
+        "name": "Gold Mirrored Glass Vanity Tray",
+        "description": "Octagon perfume tray with a gold frame and mirror base",
+        "image": "/images/products/room-17/tray.jpg",
+        "priceRange": "$18-20",
+        "rating": 4.7,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
+      },
+      {
+        "asin": "B0D2MFQJ2S",
+        "name": "Faux White Tulips in Glass Vase",
+        "description": "Real-touch white tulip bouquet already arranged in a tall clear vase",
+        "image": "/images/products/room-17/tulips.jpg",
+        "priceRange": "$30-33",
+        "rating": 4.6,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
+      },
+      {
+        "asin": "B0BDRWCYM6",
+        "name": "Pink Velvet Vanity Stool with Gold Legs",
+        "description": "Round padded velvet stool on gold hairpin legs",
+        "image": "/images/products/room-17/stool.jpg",
+        "priceRange": "$29-32",
+        "rating": 4.6,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
+      },
+      {
+        "asin": "B085C9H5LX",
+        "name": "Round Ivory Fuzzy Area Rug, 4 ft",
+        "description": "Soft cream shag circle rug that warms up the floor under the stool",
+        "image": "/images/products/room-17/rug.jpg",
+        "priceRange": "$19-21",
+        "rating": 4.5,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
       }
     ]
   }

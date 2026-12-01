@@ -17,7 +17,8 @@ type RawItem = {
   roomTitle?: string;
   amazonUrl?: string;
 };
-export type GiftGuide = { slug: string; title: string; kicker: string; intro: string; board: string; items: RawItem[] };
+// group: "person" (gifts for someone) or "type" (stocking stuffers, housewarming, decor); the /gifts/ index shows two sections
+export type GiftGuide = { slug: string; title: string; group: "person" | "type"; kicker: string; intro: string; board: string; items: RawItem[] };
 export type GiftItem = Product & { room?: string; roomTitle?: string };
 
 export const GIFT_GUIDES: GiftGuide[] = gifts as GiftGuide[];

@@ -11,7 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = GIFT_GUIDES.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    title: `${g.title} (Amazon Best-Sellers) — Daily Decor Inspo`,
+    // "Best-Sellers" only where every pick was checked on a best-seller list; room-based guides say "Amazon Finds"
+    title: `${g.title} (${g.items.some((p) => p.room) ? "Amazon Finds" : "Amazon Best-Sellers"}) — Daily Decor Inspo`,
     description: g.intro,
     alternates: { canonical: `/gifts/${g.slug}/` },
     openGraph: { images: [{ url: `/images/pins/gifts/${g.slug}.jpg` }] },

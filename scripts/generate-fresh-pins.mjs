@@ -122,7 +122,9 @@ if (process.argv[2] === 'gifts') {
   const dir = path.join(PUB, 'images/pins/gifts');
   fs.mkdirSync(dir, { recursive: true });
   for (const g of GIFTS) {
-    const room = { title: g.title, products: g.items };
+    // even number of tiles (max 8) so the 2-column grid has no empty slot; the button still says the full count
+    const shown = Math.min(8, g.items.length - (g.items.length % 2));
+    const room = { title: g.title, products: g.items.slice(0, shown) };
     const { svg, under, comps } = await finds(room, { kicker: g.kicker, bottom: `See all ${g.items.length} gift picks` });
     const base = await sharp({ create: { width: W, height: H, channels: 3, background: C.linen } }).png().toBuffer();
     const layer = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg}</svg>`);
