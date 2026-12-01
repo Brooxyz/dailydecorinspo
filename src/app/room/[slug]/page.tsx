@@ -2,6 +2,7 @@ import { RoomHotspots } from "@/components/RoomHotspots";
 import { SaveButton } from "@/components/SaveButton";
 import { EmailSignup } from "@/components/EmailSignup";
 import roomsData from "@/data/rooms.json";
+import roomNotes from "@/data/room-notes.json";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { notFound } from "next/navigation";
 import { categoryLabel } from "@/lib/categories";
@@ -63,6 +64,7 @@ export default async function RoomPage({
   if (!room) notFound();
   const hasEtsy = (room.products as Product[]).some((p) => p.store === "etsy");
   const palette = paletteOf(room.slug);
+  const notes = (roomNotes as unknown as Record<string, { why: string; tips: string[] } | undefined>)[room.slug];
   // Link the how-to guides that match what is in this room
   const has = (re: RegExp, not?: RegExp) => room.products.some((p) => re.test(p.name) && !(not && not.test(p.name)));
   const roomGuides = [
@@ -202,6 +204,23 @@ export default async function RoomPage({
               variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
             </p>
+
+            {notes && (
+              <div className="rounded-2xl border border-line bg-surface p-5">
+                <h2 className="font-display text-xl text-ink">Why this room works</h2>
+                <p className="mt-2 text-sm text-ink-2 leading-relaxed">{notes.why}</p>
+                {notes.tips.length > 0 && (
+                  <>
+                    <h3 className="mt-4 text-sm font-semibold text-ink">Styling tips</h3>
+                    <ul className="mt-2 space-y-1.5 text-sm text-ink-2 leading-relaxed list-disc pl-5 marker:text-muted">
+                      {notes.tips.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
 
             {palette && (
               <div className="rounded-2xl border border-line bg-surface p-4">
