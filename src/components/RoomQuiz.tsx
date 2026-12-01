@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ROOM_GROUPS } from "@/lib/groups";
 import { EmailSignup } from "@/components/EmailSignup";
 
@@ -25,6 +25,16 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
   const [vibe, setVibe] = useState<string | null>(null);
   const [budget, setBudget] = useState<string | null>(null);
   const step = !space ? 1 : !vibe ? 2 : !budget ? 3 : 4;
+
+  // Answers can come in the URL (?space=kitchen&vibe=warm-wood&budget=mid), so a result can be shared
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const sp = q.get("space"), vb = q.get("vibe"), bd = q.get("budget");
+    if (sp && ROOM_GROUPS.some((g) => g.id === sp)) setSpace(sp);
+    if (vb && VIBES.some((v) => v.id === vb)) setVibe(vb);
+    const b = BUDGETS.find((x) => x.id.toLowerCase().startsWith((bd || "").toLowerCase()) && bd);
+    if (b) setBudget(b.id);
+  }, []);
 
   const results =
     step === 4
