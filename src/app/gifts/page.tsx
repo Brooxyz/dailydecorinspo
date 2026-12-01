@@ -3,7 +3,7 @@ import { GIFT_GUIDES, type GiftGuide } from "@/lib/gifts";
 export const metadata = {
   title: "Christmas Gift Guides — Daily Decor Inspo",
   description:
-    "Cozy Christmas gift ideas for everyone on your list: her, the home cook, coffee and book lovers, new parents, kids, college students, plus stocking stuffers and housewarming gifts.",
+    "Cozy Christmas gift ideas for everyone on your list: home cooks, coffee and book lovers, new parents, kids, students, plus stocking stuffers and housewarming gifts.",
   alternates: { canonical: "/gifts/" },
 };
 

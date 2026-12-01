@@ -20,7 +20,7 @@ const W = 1080, H = 1920, FPS = 30;
 const C = { bg: '#f3ebe0', linen: '#faf6f0', tile: '#ffffff', ink: '#2b1d14', ink2: '#5e4636', muted: '#8a7261', walnut: '#7a4a2b', sage: '#5f7357', amber: '#e2aa6c', night: '#2b1d14' };
 // UI safe zone shared with the tour videos (TikTok/Reels cover the top bar and the right/bottom edges)
 const SAFE = { x0: 60, x1: 920, y0: 260, y1: 1450 };
-const CX = (SAFE.x0 + SAFE.x1) / 2;
+const CX = W / 2; // true center of the frame; widths stay inside the safe zone width
 const INTRO = 1.8, ITEM = 1.25, OUT = 2.6, XF = 0.28; // seconds; XF = crossfade between cards
 const TILE = 680, TILE_Y = 440;
 const INTRO_Y = 530; // top of the title block, so title + thumbnails sit in the middle of the safe zone

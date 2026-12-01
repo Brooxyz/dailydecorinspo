@@ -1,10 +1,10 @@
 [
   {
-    "slug": "cozy-gifts-for-her",
-    "title": "Cozy Gifts for Her",
+    "slug": "cozy-gifts",
+    "title": "Cozy Winter Gifts",
     "group": "person",
-    "kicker": "Best-sellers and vanity favorites",
-    "intro": "Warm, calm gifts she will use all winter: a sherpa throw, a candle warmer, a Christmas-tree candle, plus a lighted vanity mirror and a pretty spa corner.",
+    "kicker": "Best-sellers and home favorites",
+    "intro": "Warm, calm gifts for anyone on your list who loves a cozy night in: a sherpa throw, a candle warmer, a Christmas-tree candle, a lighted vanity mirror and spa touches for the bathroom.",
     "board": "Christmas Gift Ideas",
     "items": [
       {
@@ -89,7 +89,7 @@
       },
       {
         "asin": "B0HCJ86PL5",
-        "name": "PÜSKÜL Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
+        "name": "Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
         "description": "Raw-undyed cream 100% Turkish cotton 32x16 honeycomb waffle-weave spa hand towel set",
         "image": "/images/products/room-06/towels.jpg",
         "priceRange": "$28-32",
@@ -670,7 +670,7 @@
       },
       {
         "asin": "B0HCJ86PL5",
-        "name": "PÜSKÜL Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
+        "name": "Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
         "description": "Raw-undyed cream 100% Turkish cotton 32x16 honeycomb waffle-weave spa hand towel set",
         "image": "/images/products/room-06/towels.jpg",
         "priceRange": "$28-32",

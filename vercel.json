@@ -4,14 +4,55 @@
     "deploymentEnabled": false
   },
   "redirects": [
-    { "source": "/gifts/gifts-for-the-coffee-lover/", "destination": "/gifts/gifts-for-the-home-cook/", "permanent": true },
-    { "source": "/gifts/gifts-for-the-host/", "destination": "/gifts/gifts-for-the-home-cook/", "permanent": true },
-    { "source": "/gifts/vanity-gifts-for-her/", "destination": "/gifts/cozy-gifts-for-her/", "permanent": true },
-    { "source": "/gifts/spa-night-gifts/", "destination": "/gifts/self-care-gifts/", "permanent": true },
-    { "source": "/gifts/gifts-for-fitness-lovers/", "destination": "/gifts/self-care-gifts/", "permanent": true },
-    { "source": "/gifts/gifts-for-the-home-office/", "destination": "/gifts/desk-and-dorm-gifts/", "permanent": true },
-    { "source": "/gifts/dorm-gifts-for-college-students/", "destination": "/gifts/desk-and-dorm-gifts/", "permanent": true },
-    { "source": "/gifts/gifts-for-new-parents/", "destination": "/gifts/gifts-for-kids-and-new-parents/", "permanent": true },
-    { "source": "/gifts/gifts-for-kids-rooms/", "destination": "/gifts/gifts-for-kids-and-new-parents/", "permanent": true }
+    {
+      "source": "/gifts/cozy-gifts-for-her/",
+      "destination": "/gifts/cozy-gifts/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/gifts-for-the-coffee-lover/",
+      "destination": "/gifts/gifts-for-the-home-cook/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/gifts-for-the-host/",
+      "destination": "/gifts/gifts-for-the-home-cook/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/vanity-gifts-for-her/",
+      "destination": "/gifts/cozy-gifts/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/spa-night-gifts/",
+      "destination": "/gifts/self-care-gifts/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/gifts-for-fitness-lovers/",
+      "destination": "/gifts/self-care-gifts/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/gifts-for-the-home-office/",
+      "destination": "/gifts/desk-and-dorm-gifts/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/dorm-gifts-for-college-students/",
+      "destination": "/gifts/desk-and-dorm-gifts/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/gifts-for-new-parents/",
+      "destination": "/gifts/gifts-for-kids-and-new-parents/",
+      "permanent": true
+    },
+    {
+      "source": "/gifts/gifts-for-kids-rooms/",
+      "destination": "/gifts/gifts-for-kids-and-new-parents/",
+      "permanent": true
+    }
   ]
 }
