@@ -2652,5 +2652,93 @@
   "moods": [
    "warm-wood"
   ]
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30": {
+  "colors": [
+   {
+    "lab": [
+     86.9,
+     2.0,
+     9.3
+    ],
+    "hex": "#e5d8c8",
+    "share": 31,
+    "L": 87,
+    "C": 9,
+    "h": 78,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     71.7,
+     4.5,
+     15.8
+    ],
+    "hex": "#c3ac93",
+    "share": 16,
+    "L": 72,
+    "C": 16,
+    "h": 74,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     57.3,
+     7.0,
+     20.5
+    ],
+    "hex": "#a28466",
+    "share": 15,
+    "L": 57,
+    "C": 22,
+    "h": 71,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     43.8,
+     7.9,
+     18.9
+    ],
+    "hex": "#7f6249",
+    "share": 13,
+    "L": 44,
+    "C": 21,
+    "h": 67,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     25.3,
+     10.2,
+     16.6
+    ],
+    "hex": "#523623",
+    "share": 12,
+    "L": 25,
+    "C": 19,
+    "h": 59,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   31,
+   16,
+   15
+  ],
+  "lightnessRange": 62,
+  "avgChroma": 17.7,
+  "neutralShare": 32,
+  "warmShare": 68,
+  "coolShare": 0,
+  "hueSpread": 15,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "high",
+  "moods": [
+   "warm-wood"
+  ]
  }
 }

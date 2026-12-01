@@ -435,6 +435,16 @@
       "permanent": false
     },
     {
+      "source": "/r/30",
+      "destination": "/room/cozy-winter-hot-cocoa-coffee-station-30/",
+      "permanent": false
+    },
+    {
+      "source": "/r/30/",
+      "destination": "/room/cozy-winter-hot-cocoa-coffee-station-30/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

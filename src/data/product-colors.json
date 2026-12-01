@@ -2023,5 +2023,68 @@
    22.3
   ],
   "share": 0.37
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#1": {
+  "hex": "#363636",
+  "lab": [
+   22.8,
+   0.1,
+   0.0
+  ],
+  "share": 0.63
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#2": {
+  "hex": "#a06a3d",
+  "lab": [
+   49.6,
+   16.7,
+   33.7
+  ],
+  "share": 0.44
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#3": {
+  "hex": "#7a5a47",
+  "lab": [
+   41.2,
+   10.4,
+   16.2
+  ],
+  "share": 0.59
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#4": {
+  "hex": "#dac4ab",
+  "lab": [
+   80.3,
+   4.1,
+   15.2
+  ],
+  "share": 0.47
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#5": {
+  "hex": "#c6c4c1",
+  "lab": [
+   79.2,
+   0.2,
+   1.9
+  ],
+  "share": 0.58
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#6": {
+  "hex": "#463e3a",
+  "lab": [
+   26.9,
+   2.5,
+   3.5
+  ],
+  "share": 0.49
+ },
+ "cozy-winter-hot-cocoa-coffee-station-30#7": {
+  "hex": "#d49a5b",
+  "lab": [
+   67.9,
+   14.8,
+   41.3
+  ],
+  "share": 0.59
  }
 }

@@ -2660,6 +2660,89 @@
           "rating": 4.7
         }
       ]
+    },
+    {
+      "id": "cozy-winter-hot-cocoa-coffee-station-30",
+      "slug": "cozy-winter-hot-cocoa-coffee-station-30",
+      "title": "Cozy Winter Hot Cocoa & Coffee Station",
+      "subtitle": "Glass syrup pumps, a handheld milk frother, speckled stoneware mugs and bamboo jars for a warm winter drink bar",
+      "category": "coffee-bar",
+      "tags": ["hot cocoa bar", "winter coffee station", "coffee bar organization", "milk frother", "amazon coffee bar finds"],
+      "roomImage": "/images/rooms/room-30.jpg",
+      "createdAt": "2026-12-02",
+      "totalPrice": "$162-196",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 9.5, "y": 56},
+          "name": "Electric Handheld Milk Frother Wand with Stand (Matte Black)",
+          "description": "Ergonomic matte-black handheld milk frother with stainless steel whisk and circular wire counter stand",
+          "image": "/images/products/room-30/milk-frother.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B074ZL35DH?tag=dailydecorins-20",
+          "priceRange": "$24-29",
+          "rating": 4.4
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 73, "y": 45},
+          "name": "Glass Coffee Syrup Dispenser Set with Gold Pumps & Bamboo Tray (2-Pack)",
+          "description": "Two 16.9 oz clear glass syrup bottles with brushed gold pumps, minimalist labels and a rounded bamboo tray",
+          "image": "/images/products/room-30/syrup-dispensers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BZJ1C172?tag=dailydecorins-20",
+          "priceRange": "$20-25",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 46, "y": 33},
+          "name": "2-Tier Wooden Countertop Coffee Station Organizer (Rustic Brown)",
+          "description": "Compact 2-tier rustic warm brown wood tray shelf with matte-black side metal frame for coffee bar counters",
+          "image": "/images/products/room-30/coffee-shelf.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D1YN96V1?tag=dailydecorins-20",
+          "priceRange": "$25-30",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 24, "y": 26},
+          "name": "32 oz Glass Storage Canisters with Airtight Bamboo Lids (4-Pack)",
+          "description": "Set of four clear borosilicate glass canisters with flat rounded bamboo lids for cocoa, marshmallows and beans",
+          "image": "/images/products/room-30/cocoa-jars.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D6LZ7PBZ?tag=dailydecorins-20",
+          "priceRange": "$24-28",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 39, "y": 46},
+          "name": "14 oz Speckled White Ceramic Campfire Coffee Mugs (Set of 4)",
+          "description": "Thick-walled speckled warm white stoneware mugs with fine black speckles, black lip rim and chunky handles",
+          "image": "/images/products/room-30/coffee-mugs.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08TF5CTQW?tag=dailydecorins-20",
+          "priceRange": "$25-30",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 49, "y": 86},
+          "name": "Electric Coffee Mug Warmer Pad with Auto Shut-Off (Wood Grain)",
+          "description": "Low-profile square dark walnut wood-grain mug warmer with round black heating plate and temperature display",
+          "image": "/images/products/room-30/mug-warmer.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CCP46DK9?tag=dailydecorins-20",
+          "priceRange": "$18-22",
+          "rating": 4.7
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 68, "y": 71},
+          "name": "Hand-Woven Natural Rattan Rectangular Serving Tray with Handles",
+          "description": "Warm tan 14.5 x 10.2 inch woven rattan serving tray with raised edges and integrated side handles",
+          "image": "/images/products/room-30/serving-tray.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07H7FZ3FX?tag=dailydecorins-20",
+          "priceRange": "$26-32",
+          "rating": 4.5
+        }
+      ]
     }
   ]
 }
