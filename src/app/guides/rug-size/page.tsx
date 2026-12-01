@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
 import { GuideList } from "@/components/GuideParts";
+import { RugGripTip } from "@/components/RugGripTip";
 import { rugMatches } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
 import { RugLivingDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
@@ -149,6 +150,8 @@ export default function RugSizeGuide() {
         <li>A dining rug where the back chair legs fall off the edge.</li>
         <li>No rug pad: rugs slide, corners curl and the floor can scratch.</li>
       </ul>
+
+      <RugGripTip where="guide" />
 
       {RUG_ROOMS.length > 0 && (
         <>

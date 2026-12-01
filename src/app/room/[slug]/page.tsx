@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { categoryLabel } from "@/lib/categories";
 import { lookTier, maxPrice } from "@/lib/price";
 import { BountyCard } from "@/components/BountyCard";
+import { RugGripTip } from "@/components/RugGripTip";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 import { RoomCart } from "@/components/RoomCart";
@@ -74,6 +75,7 @@ export default async function RoomPage({
   const starterNumber = notes?.starter ?? (starterTip ? Number(starterTip.match(/#(\d+)/)?.[1] ?? 1) : 1);
   // Link the how-to guides that match what is in this room
   const has = (re: RegExp, not?: RegExp) => room.products.some((p) => re.test(p.name) && !(not && not.test(p.name)));
+  const hasRug = has(/\b(rug|runner)\b/i, /bath mat|rug grip/i);
   const roomGuides = [
     has(/\b(rug|runner)\b/i, /bath mat/i) && { href: "/guides/rug-size/", title: "Which rug size fits your space?", sub: "Rug size guide with a calculator" },
     has(/curtain/i) && { href: "/guides/curtain-size/", title: "How high and wide to hang curtains", sub: "Rod height, width and panel length calculator" },
@@ -338,6 +340,7 @@ export default async function RoomPage({
         <div className="lg:hidden mt-10 space-y-6">{extras}</div>
 
         <BountyCard category={room.category} />
+        {hasRug && <RugGripTip />}
         {READING_CATEGORIES.includes(room.category) && <ReadingPerks category={room.category} />}
 
         {/* Disclosure */}
