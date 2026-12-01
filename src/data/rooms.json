@@ -2494,6 +2494,89 @@
           "rating": 4.8
         }
       ]
+    },
+    {
+      "id": "clutter-free-small-entryway-28",
+      "slug": "clutter-free-small-entryway-28",
+      "title": "Clutter-Free Small Entryway & Hidden-Cable Zone",
+      "subtitle": "Slim rattan shoe storage, a hidden Wi-Fi cable box and warm wood hooks for narrow apartment entryways",
+      "category": "entryway",
+      "tags": ["small entryway organization", "narrow entryway ideas", "rattan shoe cabinet", "hidden cable box", "amazon entryway finds"],
+      "roomImage": "/images/rooms/room-28.jpg",
+      "createdAt": "2026-12-01",
+      "totalPrice": "$273-307",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 21.5, "y": 77},
+          "name": "Handmade Rattan Cable Management Box with Lid (Natural)",
+          "description": "Woven rattan cord organizer box with hinged lid and side slots to hide Wi-Fi routers and power strips",
+          "image": "/images/products/room-28/cable-box.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CMLQNX3V?tag=dailydecorins-20",
+          "priceRange": "$20-24",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 12, "y": 24},
+          "name": "Adhesive Wood & Black Wall Hooks, 4-Pack (Carbon Brown)",
+          "description": "No-drill heavy-duty adhesive dark walnut wood wall hooks with matte black hooks for bags and coats",
+          "image": "/images/products/room-28/wall-hooks.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FHVXZRBT?tag=dailydecorins-20",
+          "priceRange": "$16-20",
+          "rating": 4.4
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 80.5, "y": 31},
+          "name": "Wall-Mounted Wood Mail & Key Organizer with Drawer (Brown)",
+          "description": "Compact warm brown wood wall mail slot with small storage drawer and six key hooks",
+          "image": "/images/products/room-28/key-shelf.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DRCFNJFT?tag=dailydecorins-20",
+          "priceRange": "$24-28",
+          "rating": 4.5
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 53, "y": 85},
+          "name": "Washable Vintage Hallway Runner Rug, 2 x 6 ft (Sage & Beige)",
+          "description": "Non-slip low-pile washable runner rug in muted sage green and warm beige for narrow hallways",
+          "image": "/images/products/room-28/runner.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D7V24YVG?tag=dailydecorins-20",
+          "priceRange": "$35-39",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 51.5, "y": 58},
+          "name": "Narrow Rattan Flip-Drawer Shoe Storage Cabinet (Rustic Oak)",
+          "description": "Slim rustic-oak entryway cabinet with two woven rattan flip shoe drawers and two top storage drawers",
+          "image": "/images/products/room-28/shoe-cabinet.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DSTBKNB1?tag=dailydecorins-20",
+          "priceRange": "$135-145",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 51.5, "y": 30},
+          "name": "Arched Thin-Frame Black Wall Mirror, 20 x 30 in",
+          "description": "Slim matte-black arched wall mirror that bounces light and opens up narrow entry hallways",
+          "image": "/images/products/room-28/mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0HNN2XWW7?tag=dailydecorins-20",
+          "priceRange": "$23-27",
+          "rating": 4.7
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 41.5, "y": 42},
+          "name": "Lidded Woven Seagrass Storage Baskets, Set of 2 (Natural)",
+          "description": "Two nested natural hand-woven seagrass rectangular boxes with fitted lids for small entry clutter",
+          "image": "/images/products/room-28/baskets.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CZCL3XQ6?tag=dailydecorins-20",
+          "priceRange": "$20-24",
+          "rating": 4.6
+        }
+      ]
     }
   ]
 }

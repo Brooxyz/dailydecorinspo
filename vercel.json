@@ -415,6 +415,16 @@
       "permanent": false
     },
     {
+      "source": "/r/28",
+      "destination": "/room/clutter-free-small-entryway-28/",
+      "permanent": false
+    },
+    {
+      "source": "/r/28/",
+      "destination": "/room/clutter-free-small-entryway-28/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

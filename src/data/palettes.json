@@ -2475,5 +2475,94 @@
   "moods": [
    "warm-wood"
   ]
+ },
+ "clutter-free-small-entryway-28": {
+  "colors": [
+   {
+    "lab": [
+     89.3,
+     1.7,
+     8.9
+    ],
+    "hex": "#ebdfd0",
+    "share": 43,
+    "L": 89,
+    "C": 9,
+    "h": 79,
+    "name": "white"
+   },
+   {
+    "lab": [
+     60.0,
+     3.7,
+     16.4
+    ],
+    "hex": "#a28e74",
+    "share": 13,
+    "L": 60,
+    "C": 17,
+    "h": 77,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     73.3,
+     3.4,
+     15.2
+    ],
+    "hex": "#c5b198",
+    "share": 13,
+    "L": 73,
+    "C": 16,
+    "h": 77,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     57.7,
+     15.0,
+     33.0
+    ],
+    "hex": "#b48051",
+    "share": 12,
+    "L": 58,
+    "C": 36,
+    "h": 66,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     45.7,
+     14.1,
+     27.9
+    ],
+    "hex": "#8f623e",
+    "share": 10,
+    "L": 46,
+    "C": 31,
+    "h": 63,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   43,
+   13,
+   13
+  ],
+  "lightnessRange": 43,
+  "avgChroma": 18.0,
+  "neutralShare": 33,
+  "warmShare": 67,
+  "coolShare": 0,
+  "hueSpread": 14,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium",
+  "moods": [
+   "light-airy",
+   "warm-wood"
+  ]
  }
 }
