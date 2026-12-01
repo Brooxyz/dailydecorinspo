@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/components/ProductCard";
 import { backupUrl } from "@/lib/affiliate";
-import { priceLabel } from "@/lib/price";
+import { priceLabel, priceTier } from "@/lib/price";
 
 /** Numbered dots on the room photo. Clicking one opens a small card beside it (it may reach past the
  *  photo's edge and sits on top of the page) with the product's
@@ -87,6 +87,8 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
 
   return (
     <div data-hotspot-card
+      data-asin={isEtsy ? undefined : p.asin || p.amazonUrl?.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}
+      data-tier={isEtsy ? "etsy" : priceTier(p.priceRange)}
       id="hotspot-card"
       role="dialog"
       aria-label={p.name}

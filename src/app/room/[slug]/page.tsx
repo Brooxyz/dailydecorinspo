@@ -105,7 +105,7 @@ export default async function RoomPage({
   const about = (
             <p className="text-sm text-ink-2 leading-relaxed border-l-2 border-line pl-3">
               <strong className="text-ink">About this room:</strong> the room photo is AI-styled so you can see
-              how the pieces look together, and the white-background images below are our own renders of each
+              how the pieces look together, and the white-background images shown here are our own renders of each
               piece. Every one is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by hand: the exact
               variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
               {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
@@ -258,7 +258,7 @@ export default async function RoomPage({
               <a key={p.number} href={`#product-${p.number}`} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.image} alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
-                <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-ink text-canvas text-[10px] font-semibold leading-4 text-center">{p.number}</span>
+                <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-[#2b1d14] text-white text-[10px] font-semibold leading-4 text-center">{p.number}</span>
               </a>
             ))}
           </nav>
