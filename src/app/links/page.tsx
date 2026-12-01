@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import roomsData from "@/data/rooms.json";
+import { RoomCodeSearch } from "@/components/RoomCodeSearch";
+import { EmailSignup } from "@/components/EmailSignup";
+import { GIFT_GUIDES } from "@/lib/gifts";
+import { SOCIAL_LINKS, roomCode } from "@/lib/site";
+import { categoryLabel } from "@/lib/categories";
+
+export const metadata: Metadata = {
+  title: "Links — Daily Decor Inspo",
+  description: "Find any room from our videos by its code, the newest rooms, gift guides and all our social channels.",
+  alternates: { canonical: "/links/" },
+};
+
+// Our own link-in-bio page (instead of Linktree): room code search first, because most visitors
+// arrive from a video that says "room 04".
+export default function LinksPage() {
+  const newest = [...roomsData.rooms].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 5);
+  return (
+    <div className="max-w-md mx-auto px-4 py-10 space-y-8">
+      <header className="text-center">
+        <p className="font-display text-3xl text-ink">Daily Decor Inspo</p>
+        <p className="mt-2 text-sm text-ink-2 leading-relaxed">
+          Cozy rooms you can shop piece by piece. Every item in the video is linked on its room page.
+        </p>
+      </header>
+
+      <section aria-label="Find a room">
+        <RoomCodeSearch />
+      </section>
+
+      <section aria-labelledby="newest">
+        <h2 id="newest" className="text-sm font-semibold text-ink mb-3">Newest rooms</h2>
+        <ul className="space-y-3">
+          {newest.map((r) => (
+            <li key={r.slug}>
+              <a
+                href={`/room/${r.slug}/`}
+                className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-2.5 pr-4 hover:border-muted transition-colors"
+              >
+                <img src={r.roomImage} alt="" loading="lazy" className="w-14 h-20 rounded-xl object-cover shrink-0" />
+                <span className="min-w-0">
+                  <span className="block font-medium text-ink leading-snug">{r.title}</span>
+                  <span className="block text-xs text-muted mt-0.5">
+                    {categoryLabel(r.category)} · Room {roomCode(r.slug)}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/#rooms" className="mt-3 block text-center text-sm text-ink-2 underline underline-offset-2 hover:text-ink">
+          See all {roomsData.rooms.length} rooms
+        </a>
+      </section>
+
+      {GIFT_GUIDES.length > 0 && (
+        <a
+          href="/gifts/"
+          className="block text-center rounded-full bg-accent text-accent-ink py-3 font-semibold text-sm hover:bg-accent-hover transition-colors"
+        >
+          Christmas gift guides
+        </a>
+      )}
+
+      <section aria-labelledby="follow">
+        <h2 id="follow" className="text-sm font-semibold text-ink mb-3">Follow us</h2>
+        <div className="grid grid-cols-2 gap-2">
+          {SOCIAL_LINKS.map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center rounded-full border border-line bg-surface py-2.5 text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
+            >
+              {s.name}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <EmailSignup compact />
+
+      <p className="text-xs text-muted text-center leading-relaxed">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
+        <a href="/disclosure/" className="underline underline-offset-2">Disclosure</a>
+      </p>
+    </div>
+  );
+}

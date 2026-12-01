@@ -8,6 +8,10 @@ import { categoryLabel } from "@/lib/categories";
 import { lookTier } from "@/lib/price";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
+import { RoomCart } from "@/components/RoomCart";
+import { cartUrl as buildCartUrl } from "@/lib/affiliate";
+import { roomCode } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -32,7 +36,8 @@ export async function generateMetadata({
   if (!room) return {};
 
   return {
-    title: `${room.title} — Daily Decor Inspo`,
+    title: `${room.title} — Shop the Amazon Look | Daily Decor Inspo`,
+    alternates: { canonical: `/room/${room.slug}/` },
     description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. ${lookTier(room.products as Product[])}.`,
     // Article metadata: Pinterest uses it for rich pins (site name, bold title and description on the pin)
     openGraph: {
@@ -72,23 +77,48 @@ export default async function RoomPage({
     // ASIN from the /dp/ link; older amzn.to short links carry it in an "asin" field instead
     .map((p) => (p.store === "etsy" ? undefined : p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1]))
     .filter((a): a is string => Boolean(a));
-  const cartUrl =
-    // dailydecorcart-20 = separate Associates tracking ID so cart-button sales show up on their own
-    "https://www.amazon.com/gp/aws/cart/add.html?AssociateTag=dailydecorcart-20&tag=dailydecorcart-20&" +
-    cartAsins.map((a, i) => `ASIN.${i + 1}=${a}&Quantity.${i + 1}=1`).join("&");
+  const cartUrl = buildCartUrl(cartAsins);
+  const cartItems = (room.products as Product[])
+    .map((p) => ({ number: p.number, name: p.name, asin: p.store === "etsy" ? "" : p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "" }))
+    .filter((i) => i.asin);
 
+  const pageUrl = `${SITE_URL}/room/${room.slug}/`;
+  // CollectionPage + breadcrumbs + the item list. No Offer/price: we show no Amazon prices.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `${room.title}: shop the look`,
-    image: `https://dailydecorinspo.vercel.app${room.roomImage}`,
-    itemListElement: (room.products as Product[]).map((p) => ({
-      "@type": "ListItem",
-      position: p.number,
-      name: p.name,
-      image: `https://dailydecorinspo.vercel.app${p.image}`,
-      url: `https://dailydecorinspo.vercel.app/room/${room.slug}/#product-${p.number}`,
-    })),
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": pageUrl,
+        url: pageUrl,
+        name: `${room.title}: shop the look`,
+        description: room.subtitle,
+        image: `${SITE_URL}${room.roomImage}`,
+        datePublished: room.createdAt,
+        isPartOf: { "@type": "WebSite", name: "Daily Decor Inspo", url: `${SITE_URL}/` },
+        mainEntity: { "@id": `${pageUrl}#items` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Rooms", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: categoryLabel(room.category), item: `${SITE_URL}/#rooms` },
+          { "@type": "ListItem", position: 3, name: room.title, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#items`,
+        name: `${room.title}: every piece`,
+        itemListElement: (room.products as Product[]).map((p) => ({
+          "@type": "ListItem",
+          position: p.number,
+          name: p.name,
+          image: `${SITE_URL}${p.image}`,
+          url: `${pageUrl}#product-${p.number}`,
+        })),
+      },
+    ],
   };
 
   return (
@@ -160,15 +190,8 @@ export default async function RoomPage({
                 Tap a number on the photo or scroll down: every item is linked to{" "}
                 {hasEtsy ? "Amazon or our Etsy shop" : "Amazon"}.
               </p>
-              {cartAsins.length >= 2 && (
-                <a
-                  href={cartUrl}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow sponsored"
-                  className="mt-4 block w-full text-center py-3 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
-                >
-                  {hasEtsy ? "Add all Amazon items to your cart" : "Add all items to your Amazon cart"}
-                </a>
+              {cartItems.length >= 2 && (
+                <RoomCart items={cartItems} allLabel={hasEtsy ? "Add all Amazon items to your cart" : "Add all items to your Amazon cart"} />
               )}
             </div>
 
@@ -229,7 +252,13 @@ export default async function RoomPage({
 
       {/* Products Grid */}
       <section id="shop-items" className="max-w-6xl mx-auto px-4 pb-16 scroll-mt-20">
-        <h2 className="font-display text-3xl font-medium text-ink tracking-tight mb-6">Shop every item</h2>
+        <h2 className="font-display text-3xl font-medium text-ink tracking-tight">Shop every item</h2>
+        {/* Disclosure right above the product links (FTC: clear and close to the links) */}
+        <p className="mt-2 mb-6 text-xs text-muted">
+          <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
+          <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
+          {roomCode(room.slug) && <span className="ml-2">Room code {roomCode(room.slug)}</span>}
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {room.products.map((product) => (

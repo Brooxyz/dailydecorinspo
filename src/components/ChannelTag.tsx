@@ -10,7 +10,11 @@ const KEY = "channelTag";
 const DAY = 24 * 60 * 60 * 1000;
 
 function currentTag(): string | null {
-  const src = new URLSearchParams(window.location.search).get("src")?.toLowerCase() || "";
+  // ?src=tiktok (bio links), ?utm_source=tiktok or ?ref=tt all mean the same channel.
+  // Pinterest visitors keep the site tag on purpose: dailydecorpin-20 is only for pins that link straight to Amazon.
+  const q = new URLSearchParams(window.location.search);
+  const raw = (q.get("src") || q.get("utm_source") || q.get("ref") || "").toLowerCase();
+  const src = ({ tt: "tiktok", yt: "youtube", ig: "instagram" } as Record<string, string>)[raw] || raw;
   const fresh = CHANNEL_TAGS[src];
   try {
     if (fresh) {
@@ -42,7 +46,8 @@ export function ChannelTag() {
     if (!tag) return;
     retag(document, tag);
     const obs = new MutationObserver(() => retag(document, tag));
-    obs.observe(document.body, { childList: true, subtree: true });
+    // href too: React rewrites a link's href when state changes (the "choose items" cart link)
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
     return () => obs.disconnect();
   }, []);
   return null;

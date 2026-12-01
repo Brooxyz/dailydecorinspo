@@ -4,9 +4,10 @@ import { liveFindTypes } from "@/lib/finds";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { GIFT_GUIDES } from "@/lib/gifts";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
-const BASE = "https://dailydecorinspo.vercel.app";
+const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const rooms = roomsData.rooms.map((r) => ({
@@ -40,5 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/gifts/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
     ...GIFT_GUIDES.map((g) => ({ url: `${BASE}/gifts/${g.slug}/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
   ];
-  return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 }, ...gifts, ...rooms, ...finds, ...guides, ...picks];
+  return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE}/links/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.5 },
+    { url: `${BASE}/disclosure/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 }, ...gifts, ...rooms, ...finds, ...guides, ...picks];
 }

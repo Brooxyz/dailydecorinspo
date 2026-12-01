@@ -95,6 +95,10 @@ def main() -> int:
     if run_step("2f/4 Extract Product Colors", [py, "scripts/extract_product_colors.py"]) != 0:
         return 1
 
+    # Short room links /r/<code> in vercel.json for new rooms
+    if run_step("2g/4 Sync Short Room Links", [py, "scripts/sync_room_redirects.py"]) != 0:
+        return 1
+
     if run_step("3/4 Generate Pinterest RSS & CSV", [py, "scripts/generate_pinterest_feeds.py"]) != 0:
         return 1
 

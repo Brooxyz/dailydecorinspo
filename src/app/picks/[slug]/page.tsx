@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { ROUNDUPS, roundupItems } from "@/lib/roundups";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return ROUNDUPS.map((r) => ({ slug: r.slug }));
@@ -32,8 +33,8 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
       "@type": "ListItem",
       position: i + 1,
       name: p.name,
-      url: `https://dailydecorinspo.vercel.app/room/${p.roomSlug}/`,
-      image: `https://dailydecorinspo.vercel.app${p.image}`,
+      url: `${SITE_URL}/room/${p.roomSlug}/`,
+      image: `${SITE_URL}${p.image}`,
     })),
   };
   return (

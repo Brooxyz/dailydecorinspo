@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
 import palettes from "@/data/palettes.json";
@@ -31,6 +31,12 @@ const MID_AFTER = 12; // cards before the mid-list slot (email signup); 12 fills
 export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[]; midSlot?: ReactNode }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedMood, setSelectedMood] = useState("all");
+  const [query, setQuery] = useState("");
+  // /?q=... (from the /links page search) pre-fills the box
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (fromUrl) setQuery(fromUrl);
+  }, []);
 
   // Six broad tabs instead of one per category (16 chips with one room each were hard to scan).
   // Each card still shows its exact category. A category missing from GROUPS lands in "More rooms".
@@ -60,17 +66,43 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
   const moodOf = (slug: string) => (palettes as Record<string, { moods?: string[] }>)[slug]?.moods ?? [];
   const moodCounts = MOODS.map((m) => ({ ...m, count: initialRooms.filter((r) => moodOf(r.slug).includes(m.id)).length })).filter((m) => m.count);
 
-  const filteredRooms = initialRooms.filter(
-    (room) =>
-      (selectedCategory === "all" || groupOf(room.category) === selectedCategory) &&
-      (selectedMood === "all" || moodOf(room.slug).includes(selectedMood))
-  );
+  // Quick find: a room code from a video ("04", "room 4", "ROOM04") or words from the title
+  const q = query.trim().toLowerCase();
+  const codeQ = q.match(/^(?:room\s*)?#?0*(\d{1,3})$/)?.[1];
+  const matchesQuery = (room: Room) => {
+    if (!q) return true;
+    if (codeQ) return Number(room.slug.match(/-(\d+)$/)?.[1]) === Number(codeQ);
+    const hay = `${room.title} ${room.subtitle} ${room.category} ${room.tags.join(" ")}`.toLowerCase();
+    return q.split(/\s+/).every((w) => hay.includes(w));
+  };
+  // A search looks through every room, ignoring the type and palette filters
+  const filteredRooms = q
+    ? initialRooms.filter(matchesQuery)
+    : initialRooms.filter(
+        (room) =>
+          (selectedCategory === "all" || groupOf(room.category) === selectedCategory) &&
+          (selectedMood === "all" || moodOf(room.slug).includes(selectedMood))
+      );
 
   return (
     <>
       <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-4 pb-6">
-        <div className="flex items-end justify-between gap-4 mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5">
           <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">The rooms</h2>
+          <label className="relative w-full sm:max-w-[16rem]">
+            <span className="sr-only">Find a room by code or name</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Room code or name"
+              className="w-full rounded-full border border-line bg-surface pl-10 pr-4 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-muted"
+            />
+          </label>
         </div>
         {/* Wraps onto several lines, so every category stays visible on every screen width */}
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter rooms by type">
@@ -121,7 +153,15 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
             );
           })}
         </div>
-        {filteredRooms.length === 0 && (
+        {q && filteredRooms.length === 0 && (
+          <p className="mt-4 text-sm text-ink-2">
+            No room matches &quot;{query}&quot;.{" "}
+            <button type="button" className="underline underline-offset-2" onClick={() => setQuery("")}>
+              Show all rooms
+            </button>
+          </p>
+        )}
+        {!q && filteredRooms.length === 0 && (
           <p className="mt-4 text-sm text-ink-2">
             No room in this type has that palette yet.{" "}
             <button type="button" className="underline underline-offset-2" onClick={() => setSelectedMood("all")}>

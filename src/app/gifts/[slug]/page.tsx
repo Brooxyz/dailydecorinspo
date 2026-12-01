@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return GIFT_GUIDES.map((g) => ({ slug: g.slug }));
@@ -33,7 +34,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       position: i + 1,
       name: p.name,
       url: p.amazonUrl,
-      image: `https://dailydecorinspo.vercel.app${p.image}`,
+      image: `${SITE_URL}${p.image}`,
     })),
   };
   return (

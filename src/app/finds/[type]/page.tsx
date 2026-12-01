@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { findsBySlug, liveFindTypes } from "@/lib/finds";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return liveFindTypes().map((t) => ({ type: t.slug }));
@@ -31,8 +32,8 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
       "@type": "ListItem",
       position: i + 1,
       name: p.name,
-      url: `https://dailydecorinspo.vercel.app/room/${p.roomSlug}/`,
-      image: `https://dailydecorinspo.vercel.app${p.image}`,
+      url: `${SITE_URL}/room/${p.roomSlug}/`,
+      image: `${SITE_URL}${p.image}`,
     })),
   };
   return (

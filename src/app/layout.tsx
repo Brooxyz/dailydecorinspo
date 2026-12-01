@@ -7,9 +7,10 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { SavedLink } from "@/components/SaveButton";
 import { KeepHandy } from "@/components/KeepHandy";
 import { ChannelTag } from "@/components/ChannelTag";
+import { SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dailydecorinspo.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Daily Decor Inspo — Shop the Room",
   description:
     "Curated room designs with budget-friendly Amazon finds. Shop the exact items from our styled rooms.",
@@ -64,7 +65,7 @@ export default function RootLayout({
           rel="alternate"
           type="application/rss+xml"
           title="Daily Decor Inspo RSS Feed"
-          href="https://dailydecorinspo.vercel.app/feed.xml"
+          href={`${SITE_URL}/feed.xml`}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -233,6 +234,9 @@ function Footer() {
             <a href="/guides/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Decorating guides
             </a>
+<a href="/disclosure/" className="hover:text-ink underline underline-offset-2 transition-colors">
+              Affiliate disclosure
+            </a>
             <a href="/privacy/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Privacy Policy
             </a>
@@ -244,12 +248,8 @@ function Footer() {
   );
 }
 
-const SOCIALS = [
-  { name: "Pinterest", href: "https://pinterest.com/dailydecorinspo_", Icon: PinterestIcon },
-  { name: "Instagram", href: "https://www.instagram.com/dailydecorinspo0/", Icon: InstagramIcon },
-  { name: "TikTok", href: "https://www.tiktok.com/@dailydecorinspoo", Icon: TikTokIcon },
-  { name: "YouTube", href: "https://www.youtube.com/@dailydecorinspo", Icon: YouTubeIcon },
-];
+const ICONS = { Pinterest: PinterestIcon, Instagram: InstagramIcon, TikTok: TikTokIcon, YouTube: YouTubeIcon };
+const SOCIALS = SOCIAL_LINKS.map((s) => ({ ...s, Icon: ICONS[s.name] }));
 
 function InstagramIcon() {
   return (

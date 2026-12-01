@@ -53,6 +53,336 @@
       "source": "/gifts/gifts-for-kids-rooms/",
       "destination": "/gifts/gifts-for-kids-and-new-parents/",
       "permanent": true
+    },
+    {
+      "source": "/r/01",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/r/01/",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/r/1",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/r/1/",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/r/02",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/r/02/",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/r/2",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/r/2/",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/r/03",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/r/03/",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/r/3",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/r/3/",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/r/04",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/r/04/",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/r/4",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/r/4/",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/r/05",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/r/05/",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/r/5",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/r/5/",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/r/06",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/r/06/",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/r/6",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/r/6/",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/r/07",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/r/07/",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/r/7",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/r/7/",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/r/08",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/r/08/",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/r/8",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/r/8/",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/r/09",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/r/09/",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/r/9",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/r/9/",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/r/10",
+      "destination": "/room/cozy-sage-coffee-bar-10/",
+      "permanent": false
+    },
+    {
+      "source": "/r/10/",
+      "destination": "/room/cozy-sage-coffee-bar-10/",
+      "permanent": false
+    },
+    {
+      "source": "/r/11",
+      "destination": "/room/boho-kids-reading-nook-11/",
+      "permanent": false
+    },
+    {
+      "source": "/r/11/",
+      "destination": "/room/boho-kids-reading-nook-11/",
+      "permanent": false
+    },
+    {
+      "source": "/r/12",
+      "destination": "/room/warm-cafe-dining-nook-12/",
+      "permanent": false
+    },
+    {
+      "source": "/r/12/",
+      "destination": "/room/warm-cafe-dining-nook-12/",
+      "permanent": false
+    },
+    {
+      "source": "/r/13",
+      "destination": "/room/welcoming-neutral-guest-room-13/",
+      "permanent": false
+    },
+    {
+      "source": "/r/13/",
+      "destination": "/room/welcoming-neutral-guest-room-13/",
+      "permanent": false
+    },
+    {
+      "source": "/r/14",
+      "destination": "/room/sage-woodland-nursery-14/",
+      "permanent": false
+    },
+    {
+      "source": "/r/14/",
+      "destination": "/room/sage-woodland-nursery-14/",
+      "permanent": false
+    },
+    {
+      "source": "/r/15",
+      "destination": "/room/japandi-home-office-corner-15/",
+      "permanent": false
+    },
+    {
+      "source": "/r/15/",
+      "destination": "/room/japandi-home-office-corner-15/",
+      "permanent": false
+    },
+    {
+      "source": "/r/16",
+      "destination": "/room/minimal-home-workout-corner-16/",
+      "permanent": false
+    },
+    {
+      "source": "/r/16/",
+      "destination": "/room/minimal-home-workout-corner-16/",
+      "permanent": false
+    },
+    {
+      "source": "/r/17",
+      "destination": "/room/soft-pink-makeup-vanity-17/",
+      "permanent": false
+    },
+    {
+      "source": "/r/17/",
+      "destination": "/room/soft-pink-makeup-vanity-17/",
+      "permanent": false
+    },
+    {
+      "source": "/r/18",
+      "destination": "/room/cozy-neutral-christmas-corner-18/",
+      "permanent": false
+    },
+    {
+      "source": "/r/18/",
+      "destination": "/room/cozy-neutral-christmas-corner-18/",
+      "permanent": false
+    },
+    {
+      "source": "/r/19",
+      "destination": "/room/festive-gold-home-bar-cart-19/",
+      "permanent": false
+    },
+    {
+      "source": "/r/19/",
+      "destination": "/room/festive-gold-home-bar-cart-19/",
+      "permanent": false
+    },
+    {
+      "source": "/r/20",
+      "destination": "/room/bright-organized-laundry-room-20/",
+      "permanent": false
+    },
+    {
+      "source": "/r/20/",
+      "destination": "/room/bright-organized-laundry-room-20/",
+      "permanent": false
+    },
+    {
+      "source": "/r/21",
+      "destination": "/room/sage-cozy-dorm-room-21/",
+      "permanent": false
+    },
+    {
+      "source": "/r/21/",
+      "destination": "/room/sage-cozy-dorm-room-21/",
+      "permanent": false
+    },
+    {
+      "source": "/r/22",
+      "destination": "/room/warm-neutral-kitchen-counter-22/",
+      "permanent": false
+    },
+    {
+      "source": "/r/22/",
+      "destination": "/room/warm-neutral-kitchen-counter-22/",
+      "permanent": false
+    },
+    {
+      "source": "/r/23",
+      "destination": "/room/cozy-winter-reading-nook-23/",
+      "permanent": false
+    },
+    {
+      "source": "/r/23/",
+      "destination": "/room/cozy-winter-reading-nook-23/",
+      "permanent": false
+    },
+    {
+      "source": "/r/24",
+      "destination": "/room/classic-red-velvet-christmas-mantel-24/",
+      "permanent": false
+    },
+    {
+      "source": "/r/24/",
+      "destination": "/room/classic-red-velvet-christmas-mantel-24/",
+      "permanent": false
     }
   ]
 }

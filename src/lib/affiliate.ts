@@ -23,3 +23,15 @@ export function withTag(url: string | undefined, tag: string = TOOL_TAG): string
   u.searchParams.set("tag", tag);
   return u.toString();
 }
+
+// dailydecorcart-20 = separate Associates tracking ID so cart-button sales show up on their own.
+// ChannelTag.tsx swaps both tag params for a social channel's tag when the visitor came from a bio link.
+export const CART_TAG = "dailydecorcart-20";
+
+/** Amazon's documented add-to-cart form URL for several ASINs, one of each */
+export function cartUrl(asins: string[]): string {
+  return (
+    `https://www.amazon.com/gp/aws/cart/add.html?AssociateTag=${CART_TAG}&tag=${CART_TAG}&` +
+    asins.map((a, i) => `ASIN.${i + 1}=${a}&Quantity.${i + 1}=1`).join("&")
+  );
+}
