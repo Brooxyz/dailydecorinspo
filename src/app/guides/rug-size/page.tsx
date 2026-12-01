@@ -78,6 +78,7 @@ export default function RugSizeGuide() {
 
       <div className="mt-8">
         <RugCalculator rugs={rugMatches()} />
+        <RugGripTip where="guide" />
       </div>
 
       <h2 className="font-display text-3xl text-ink mt-12">Rug size chart</h2>
@@ -150,8 +151,6 @@ export default function RugSizeGuide() {
         <li>A dining rug where the back chair legs fall off the edge.</li>
         <li>No rug pad: rugs slide, corners curl and the floor can scratch.</li>
       </ul>
-
-      <RugGripTip where="guide" />
 
       {RUG_ROOMS.length > 0 && (
         <>

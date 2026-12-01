@@ -335,12 +335,13 @@ export default async function RoomPage({
           ))}
         </div>
 
+        {hasRug && <RugGripTip />}
+
         <div className="mt-8">{about}</div>
 
         <div className="lg:hidden mt-10 space-y-6">{extras}</div>
 
         <BountyCard category={room.category} />
-        {hasRug && <RugGripTip />}
         {READING_CATEGORIES.includes(room.category) && <ReadingPerks category={room.category} />}
 
         {/* Disclosure */}
