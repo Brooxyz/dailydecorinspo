@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "stocking-stuffers-not-junk",
+    "guide": "cozy-stocking-stuffers",
+    "hook": ["Stocking stuffers", "that aren't junk"],
+    "items": [
+      { "name": "Fluffy Fuzzy Slipper Socks", "why": "Five pairs of plush socks, easy to split between stockings" },
+      { "name": "Gritin 9 LED", "why": "Clip-on and rechargeable, for reading in bed without waking anyone" },
+      { "name": "Rechargeable Hand Warmers", "why": "Pocket warmers you recharge, for cold walks and game nights" },
+      { "name": "Burt's Bees", "why": "The classic: four tubes of the original beeswax balm" },
+      { "name": "YFONG Weighted", "why": "Gently weighted and contoured, so it blocks light without pressing" }
+    ]
+  },
+  {
+    "slug": "gifts-that-look-expensive",
+    "guide": "cozy-gifts",
+    "hook": ["Gifts that look", "more expensive", "than they are"],
+    "items": [
+      { "name": "Gold Mirrored Glass Vanity Tray", "why": "Gold and mirror glass turn perfume bottles into decor" },
+      { "name": "Amber Glass Soap Dispenser Set", "why": "Amber glass on a tray: an instant spa-hotel bathroom" },
+      { "name": "GODONLIF", "why": "Melts the candle from the top: no flame, and the scent lasts longer" },
+      { "name": "Natural Turkish Cotton", "why": "Waffle-weave cotton towels that feel like a boutique hotel" },
+      { "name": "Hollywood Vanity Mirror", "why": "A lighted vanity mirror for the makeup lover" }
+    ]
+  },
+  {
+    "slug": "gifts-for-coffee-lovers",
+    "guide": "gifts-for-the-home-cook",
+    "hook": ["Gifts for the friend", "who lives on coffee"],
+    "items": [
+      { "name": "Ava Nord", "why": "Stoneware mugs in soft sage, a set of four" },
+      { "name": "Zulay Kitchen", "why": "Coffee-shop foam for lattes at home, in seconds" },
+      { "name": "Glass Coffee Canisters", "why": "Glass canisters on a wood stand keep the beans on display" },
+      { "name": "Cuisinart 14-Cup", "why": "Programmable, so the coffee is ready when they wake up" }
+    ]
+  }
+]
