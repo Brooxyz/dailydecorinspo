@@ -425,6 +425,16 @@
       "permanent": false
     },
     {
+      "source": "/r/29",
+      "destination": "/room/15-minute-spa-rental-bathroom-29/",
+      "permanent": false
+    },
+    {
+      "source": "/r/29/",
+      "destination": "/room/15-minute-spa-rental-bathroom-29/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

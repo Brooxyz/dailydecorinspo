@@ -2564,5 +2564,93 @@
    "light-airy",
    "warm-wood"
   ]
+ },
+ "15-minute-spa-rental-bathroom-29": {
+  "colors": [
+   {
+    "lab": [
+     68.5,
+     4.4,
+     18.0
+    ],
+    "hex": "#bba387",
+    "share": 46,
+    "L": 69,
+    "C": 18,
+    "h": 76,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     89.5,
+     1.1,
+     7.6
+    ],
+    "hex": "#e9e0d3",
+    "share": 15,
+    "L": 89,
+    "C": 8,
+    "h": 82,
+    "name": "white"
+   },
+   {
+    "lab": [
+     58.8,
+     9.4,
+     29.1
+    ],
+    "hex": "#ad865b",
+    "share": 14,
+    "L": 59,
+    "C": 31,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     82.4,
+     5.2,
+     23.3
+    ],
+    "hex": "#e7c8a2",
+    "share": 12,
+    "L": 82,
+    "C": 24,
+    "h": 78,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     49.4,
+     6.1,
+     20.3
+    ],
+    "hex": "#8b7153",
+    "share": 7,
+    "L": 49,
+    "C": 21,
+    "h": 73,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   46,
+   15,
+   14
+  ],
+  "lightnessRange": 40,
+  "avgChroma": 20.6,
+  "neutralShare": 19,
+  "warmShare": 81,
+  "coolShare": 0,
+  "hueSpread": 6,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "medium",
+  "moods": [
+   "warm-wood"
+  ]
  }
 }

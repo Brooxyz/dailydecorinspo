@@ -2577,6 +2577,89 @@
           "rating": 4.6
         }
       ]
+    },
+    {
+      "id": "15-minute-spa-rental-bathroom-29",
+      "slug": "15-minute-spa-rental-bathroom-29",
+      "title": "15-Minute Spa Rental Bathroom Refresh",
+      "subtitle": "Organic spa textures, a tool-free filtered showerhead and zero-tool upgrades for basic rental bathrooms",
+      "category": "bathroom",
+      "tags": ["rental bathroom makeover", "spa bathroom ideas", "filtered shower head", "waffle shower curtain", "amazon bathroom finds"],
+      "roomImage": "/images/rooms/room-29.jpg",
+      "createdAt": "2026-12-02",
+      "totalPrice": "$340-397",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 71, "y": 30},
+          "name": "Filtered 12-Inch Rain Showerhead & Handheld Combo (Brushed Nickel)",
+          "description": "Tool-free high-pressure 12-inch square rainfall showerhead with docked handheld wand and built-in water filter",
+          "image": "/images/products/room-29/showerhead.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0H73QYD4P?tag=dailydecorins-20",
+          "priceRange": "$65-75",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 62, "y": 11},
+          "name": "Curved No-Drill Tension Shower Curtain Rod (Brushed Nickel)",
+          "description": "Adjustable curved brushed-nickel tension rod that adds elbow room in rental tubs with zero drilling",
+          "image": "/images/products/room-29/tension-rod.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0845HDBJ2?tag=dailydecorins-20",
+          "priceRange": "$90-100",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 16, "y": 47},
+          "name": "No-Hook Waffle-Weave Shower Curtain with Snap-In Liner (Ivory)",
+          "description": "Hotel-style warm ivory 72x72 waffle-weave fabric shower curtain with built-in rings and removable snap-in liner",
+          "image": "/images/products/room-29/shower-curtain.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DZGWLF8J?tag=dailydecorins-20",
+          "priceRange": "$25-32",
+          "rating": 4.6
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 65.5, "y": 39},
+          "name": "Clear Adhesive Corner Shower Caddies, 2-Pack (No Drill)",
+          "description": "Two-tier clear rustproof acrylic corner shower shelves with strong no-drill adhesive strips and side hooks",
+          "image": "/images/products/room-29/shower-caddies.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DBZWJM5V?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 37, "y": 87},
+          "name": "Oiled Teak Wood Crisscross Slatted Bath Mat (32 x 20 in)",
+          "description": "Water-resistant natural teak wood bath mat with alternating crisscross slats and non-slip pads for spa warmth",
+          "image": "/images/products/room-29/bath-mat.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BFPNB7GZ?tag=dailydecorins-20",
+          "priceRange": "$75-85",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 84, "y": 57},
+          "name": "Cotton Waffle-Weave Bath Towel Set, 6-Piece (Sage Green)",
+          "description": "Soft 600 GSM 100% cotton honeycomb waffle-weave bath towels, hand towels and washcloths in muted sage green",
+          "image": "/images/products/room-29/waffle-towels.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0H35WJVMN?tag=dailydecorins-20",
+          "priceRange": "$45-55",
+          "rating": 4.3
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 91, "y": 67},
+          "name": "Bamboo Vanity Tray & Glass Apothecary Jar Set (2 Jars)",
+          "description": "Rounded natural bamboo bathroom countertop tray with two clear glass cotton-swab jars and fitted bamboo lids",
+          "image": "/images/products/room-29/vanity-tray.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08PL5H3B3?tag=dailydecorins-20",
+          "priceRange": "$18-22",
+          "rating": 4.7
+        }
+      ]
     }
   ]
 }
