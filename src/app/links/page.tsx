@@ -74,7 +74,7 @@ export default function LinksPage() {
           href="/gifts/"
           className="block text-center rounded-full bg-accent text-accent-ink py-3 font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
-          Christmas gift guides
+          Gift guides
         </a>
       )}
 

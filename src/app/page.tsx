@@ -10,6 +10,7 @@ import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { PrintableCard } from "@/components/GuideParts";
 import { GIFT_GUIDES } from "@/lib/gifts";
+import { GiftFinderStrip } from "@/components/GiftFinder";
 
 export default function HomePage() {
   const rooms = roomsData.rooms;
@@ -114,33 +115,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Seasonal: Christmas gift guides (December). Remove after the holidays. */}
-      <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-10">
-        <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-          <div className="flex-1">
-            <p className="text-sm font-semibold text-sage">Christmas gift guides</p>
-            <p className="font-display text-2xl text-ink mt-1 leading-snug">Cozy gifts, picked from best-sellers and our rooms</p>
-            <p className="text-sm text-ink-2 mt-1">Checked in stock, in the exact version shown.</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {GIFT_GUIDES.slice(0, 4).map((g) => (
-              <a
-                key={g.slug}
-                href={`/gifts/${g.slug}/`}
-                className="px-4 py-2 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:bg-accent-hover transition-colors"
-              >
-                {g.title.replace(/^Christmas /, "").replace(/^Cozy Christmas /, "Cozy ")}
-              </a>
-            ))}
-            <a
-              href="/gifts/"
-              className="px-4 py-2 rounded-full border border-line text-ink text-sm font-semibold hover:border-muted transition-colors"
-            >
-              All {GIFT_GUIDES.length} gift guides
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Gift finder: one tile per gift guide (who it is for) */}
+      <GiftFinderStrip guides={GIFT_GUIDES} />
 
       {/* Returning visitors: what was added since they last came */}
       <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />

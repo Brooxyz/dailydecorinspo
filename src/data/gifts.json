@@ -97,7 +97,8 @@
         "room": "small-bathroom-hacks-spa-06",
         "roomTitle": "Small Bathroom Hacks & Spa Inspo"
       }
-    ]
+    ],
+    "label": "Cozy homebody"
   },
   {
     "slug": "gifts-for-the-home-cook",
@@ -199,7 +200,8 @@
         "room": "festive-gold-home-bar-cart-19",
         "roomTitle": "Festive Gold Home Bar Cart Corner"
       }
-    ]
+    ],
+    "label": "Cook & coffee lover"
   },
   {
     "slug": "cozy-stocking-stuffers",
@@ -249,7 +251,8 @@
         "rating": 4.6
       }
     ],
-    "group": "type"
+    "group": "type",
+    "label": "Stocking stuffers"
   },
   {
     "slug": "gifts-for-book-lovers",
@@ -319,7 +322,8 @@
         "roomTitle": "Cozy Winter Reading Nook"
       }
     ],
-    "group": "person"
+    "group": "person",
+    "label": "Book lover"
   },
   {
     "slug": "self-care-gifts",
@@ -409,7 +413,8 @@
         "room": "small-bathroom-hacks-spa-06",
         "roomTitle": "Small Bathroom Hacks & Spa Inspo"
       }
-    ]
+    ],
+    "label": "Self-care fan"
   },
   {
     "slug": "desk-and-dorm-gifts",
@@ -509,7 +514,8 @@
         "room": "sage-cozy-dorm-room-21",
         "roomTitle": "Sage & Cozy Dorm Room"
       }
-    ]
+    ],
+    "label": "Student & desk worker"
   },
   {
     "slug": "gifts-for-kids-and-new-parents",
@@ -599,7 +605,8 @@
         "room": "boho-kids-reading-nook-11",
         "roomTitle": "Dreamy Boho Kids Reading Nook"
       }
-    ]
+    ],
+    "label": "Kids & new parents"
   },
   {
     "slug": "housewarming-gifts",
@@ -689,7 +696,8 @@
         "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
       }
     ],
-    "group": "type"
+    "group": "type",
+    "label": "New homeowner"
   },
   {
     "slug": "christmas-decor-gifts",
@@ -759,6 +767,7 @@
         "roomTitle": "Cozy Neutral Christmas Living Room Corner"
       }
     ],
-    "group": "type"
+    "group": "type",
+    "label": "Holiday decorator"
   }
 ]

@@ -105,7 +105,7 @@ function Header() {
         </a>
 
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
-          {/* Seasonal (December): gift guides first and in the accent color */}
+          {/* Gift guides first and in the accent color */}
           <a href="/gifts/" className="whitespace-nowrap text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
             Gifts
           </a>
@@ -127,7 +127,7 @@ function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3 sm:gap-5">
-          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors" aria-label="Christmas gift guides" title="Gifts">
+          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors" aria-label="Gift guides" title="Gifts">
             {/* gift box */}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="8" width="18" height="4" rx="1" />
