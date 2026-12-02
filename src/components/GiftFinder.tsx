@@ -1,7 +1,7 @@
 import type { GiftGuide } from "@/lib/gifts";
 
 // "Who is it for?" tiles: one per gift guide, showing the guide's first packshots. Used on the home page (compact row)
-// and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, so the image well is white in both themes.
+// and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, on the cream well like the room product cards.
 export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" }) {
   const pics = g.items.slice(0, size === "lg" ? 4 : 1);
   return (
@@ -10,14 +10,14 @@ export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" 
       data-cta={size === "sm" ? "gift_tile_home" : "gift_tile"}
       className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-2.5 hover:border-muted transition-colors focus-visible:outline-2 focus-visible:outline-accent"
     >
-      <div className={`rounded-xl bg-white overflow-hidden aspect-square ${size === "lg" ? "grid grid-cols-2 grid-rows-2" : ""}`}>
+      <div className={`rounded-xl bg-well overflow-hidden aspect-square ${size === "lg" ? "grid grid-cols-2 grid-rows-2" : ""}`}>
         {pics.map((p) => (
           <img
             key={p.image}
             src={p.image}
             alt=""
             loading="lazy"
-            className="w-full h-full object-contain p-2 group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none"
+            className="w-full h-full object-contain p-2 mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none"
           />
         ))}
       </div>
