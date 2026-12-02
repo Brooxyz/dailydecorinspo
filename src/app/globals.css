@@ -6,24 +6,53 @@
 
 /* Semantic tokens. Light = a sunlit linen room; dark = the same room in the evening, lamp on. */
 :root {
-  --canvas: #f7f1e8;      /* linen page (a shade deeper than white so cards stand out) */
-  --surface: #ffffff;     /* cards */
-  --surface-2: #f3ebe0;   /* oatmeal panels, chips */
-  --ink: #2b1d14;         /* walnut: headings */
-  --ink-2: #5e4636;       /* body text */
-  --muted: #75604f;       /* secondary text (5.2:1 on the page, AA for small text) */
-  --line: #dccbb5;        /* borders */
-  --accent: #7a4a2b;      /* walnut buttons */
-  --accent-hover: #643a20;
-  --accent-ink: #fff8f0;  /* text on accent */
-  --sage: #5f7357;        /* ratings, small positives */
-  --well: #f5efe6;        /* product photo well: soft cream; packshots are pure white and multiply into it */
+  /* Three layers, light to front: linen page < white cards and header < walnut buttons.
+     Anything clickable gets a visible edge (--line-strong) and a hover lift; plain panels stay flat. */
+  --canvas: #f6f0e7;      /* linen page */
+  --surface: #ffffff;     /* cards, header */
+  --surface-2: #f1e8dc;   /* oatmeal panels, chips */
+  --ink: #2a1c13;         /* walnut: headings, menu */
+  --ink-2: #574131;       /* body text (7.8:1) */
+  --muted: #735e4d;       /* secondary text (5:1 on oatmeal, AA) */
+  --line: #dccbb5;        /* quiet borders: panels, dividers */
+  --line-strong: #b39a7e; /* borders of things you can click */
+  --accent: #7a4a2b;      /* walnut buttons and links */
+  --accent-hover: #5e3418;
+  --accent-ink: #fff8f0;  /* text on accent (7:1) */
+  --sage: #4f6447;        /* small positives (5.7:1) */
+  --well: #ffffff;        /* product photo well: packshots are pure white, so they sit seamless on white cards */
   color-scheme: light;
 }
 
 /* Light only: white cards get a soft warm shadow so they lift off the linen page (dark mode keeps flat cards) */
 :root:not(.dark) .rounded-2xl.border.bg-surface {
   box-shadow: 0 1px 2px rgb(60 35 20 / 0.05), 0 6px 16px -8px rgb(60 35 20 / 0.14);
+}
+/* Light only, clickability: card links lift on hover, outlined pill buttons get a visible edge and turn walnut
+   on hover, walnut buttons carry a small shadow so they read as buttons, not labels. */
+:root:not(.dark) a.rounded-2xl.border.bg-surface {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  :root:not(.dark) a.rounded-2xl.border.bg-surface:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 4px rgb(60 35 20 / 0.06), 0 14px 28px -12px rgb(60 35 20 / 0.24);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.dark) a.rounded-2xl.border.bg-surface:hover { transform: none; }
+}
+:root:not(.dark) :is(a, button).rounded-full.border-line {
+  border-color: var(--line-strong);
+  background-color: var(--surface);
+}
+:root:not(.dark) :is(a, button).rounded-full.border-line:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+:root:not(.dark) :is(a, button).bg-accent {
+  box-shadow: 0 1px 2px rgb(60 35 20 / 0.18), 0 6px 14px -6px rgb(122 74 43 / 0.5);
 }
 
 .dark {
@@ -34,6 +63,7 @@
   --ink-2: #d4c2ae;
   --muted: #a08c79;
   --line: #3b2f26;
+  --line-strong: #5a4a3d;
   --accent: #e2aa6c;      /* lamp glow */
   --accent-hover: #ecbd88;
   --accent-ink: #1e140d;
@@ -50,6 +80,7 @@
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
