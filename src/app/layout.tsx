@@ -109,19 +109,19 @@ function Header() {
           <a href="/gifts/" className="whitespace-nowrap text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
             Gifts
           </a>
-          <a href="/#rooms" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/#rooms" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Rooms
           </a>
-          <a href="/#shop-by-piece" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/#shop-by-piece" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Shop by piece
           </a>
-          <a href="/guides/" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/guides/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Size guides
           </a>
-          <a href="/budget-finds/" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/budget-finds/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Budget finds
           </a>
-          <a href="/quiz/" className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink transition-colors">
+          <a href="/quiz/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Style quiz
           </a>
         </nav>

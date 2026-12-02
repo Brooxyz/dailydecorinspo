@@ -151,7 +151,7 @@ export default function HomePage() {
                 href={`/finds/${t.slug}/`}
                 className="group rounded-2xl border border-line bg-surface p-3 hover:border-muted transition-colors"
               >
-                <div className="aspect-square rounded-xl bg-well overflow-hidden flex items-center justify-center">
+                <div className="aspect-square rounded-xl bg-white dark:bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
                     <img
                       src={cover.image}
