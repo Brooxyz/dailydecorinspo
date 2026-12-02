@@ -76,7 +76,7 @@ async function main() {
       .slice(0, 5)
       .map(p => `${p.number}. ${p.name}`)
       .join('\n');
-    description = `Shop the Look Room #${roomNum}! Every numbered item is a well-reviewed Amazon find:\n\n${productList}\n\n👉 Tap the pin to get direct Amazon links and today's prices on Amazon!\n\n#shopthelook #amazonhome #affiliate ${categoryTags}\n\n#ad As an Amazon Associate, I earn from qualifying purchases.`;
+    description = `Shop the Look Room #${roomNum}! Every numbered item is a well-reviewed Amazon find:\n\n${productList}\n\n👉 Tap the pin to shop every piece with direct Amazon links!\n\n#shopthelook #amazonhome #affiliate ${categoryTags}\n\n#ad As an Amazon Associate, I earn from qualifying purchases.`;
   }
 
   if (!fs.existsSync(imageFile)) {
