@@ -6,19 +6,24 @@
 
 /* Semantic tokens. Light = a sunlit linen room; dark = the same room in the evening, lamp on. */
 :root {
-  --canvas: #faf6f0;      /* linen page */
+  --canvas: #f7f1e8;      /* linen page (a shade deeper than white so cards stand out) */
   --surface: #ffffff;     /* cards */
   --surface-2: #f3ebe0;   /* oatmeal panels, chips */
   --ink: #2b1d14;         /* walnut: headings */
   --ink-2: #5e4636;       /* body text */
-  --muted: #8a7261;       /* secondary text */
-  --line: #e6d8c6;        /* borders */
+  --muted: #75604f;       /* secondary text (5.2:1 on the page, AA for small text) */
+  --line: #dccbb5;        /* borders */
   --accent: #7a4a2b;      /* walnut buttons */
   --accent-hover: #643a20;
   --accent-ink: #fff8f0;  /* text on accent */
   --sage: #5f7357;        /* ratings, small positives */
   --well: #f5efe6;        /* product photo well: soft cream; packshots are pure white and multiply into it */
   color-scheme: light;
+}
+
+/* Light only: white cards get a soft warm shadow so they lift off the linen page (dark mode keeps flat cards) */
+:root:not(.dark) .rounded-2xl.border.bg-surface {
+  box-shadow: 0 1px 2px rgb(60 35 20 / 0.05), 0 6px 16px -8px rgb(60 35 20 / 0.14);
 }
 
 .dark {
