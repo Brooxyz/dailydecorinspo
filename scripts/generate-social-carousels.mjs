@@ -54,7 +54,6 @@ async function render(room, num, fmtName) {
   const prods = room.products.filter((p) => p.hotspot);
   const isEtsy = room.products.some((p) => p.store === 'etsy');
   const label = (cats[room.category]?.label || 'room').toLowerCase();
-  const low = (room.totalPrice.match(/\$\d[\d,]*/) || [room.totalPrice])[0];
   const fx = prods.reduce((s, p) => s + p.hotspot.x, 0) / prods.length / 100;
   const { buf, map } = await roomBase(room, W, H, fx);
   const dir = path.join(OUT, `room-${String(num).padStart(2, '0')}`, fmtName);

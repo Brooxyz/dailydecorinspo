@@ -89,7 +89,6 @@ async function renderRoom(room, num) {
   const prods = room.products.filter((p) => p.hotspot);
   const isEtsy = room.products.some((p) => p.store === 'etsy');
   const label = (cats[room.category]?.label || 'room').toLowerCase();
-  const low = (room.totalPrice.match(/\$\d[\d,]*/) || [room.totalPrice])[0];
 
   // 9:16 crop of the 2:3 room photo, centred on the products
   const SW = Math.round(H * 2 / 3);
