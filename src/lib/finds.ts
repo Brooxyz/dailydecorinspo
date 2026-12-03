@@ -11,15 +11,15 @@ export const FIND_TYPES = [
   { slug: "lighting", label: "Lighting", title: "Best Amazon Lamps, Pendants & Cozy Lighting", re: /lamp|\blight(s|ing)?\b(?! (greige|gr[ae]y|blue|pink|wood|beige))|sconce|pendant|lantern|candle/i },
   { slug: "furniture", label: "Furniture", title: "Best Budget Amazon Furniture for Small Rooms", re: /desk(?! pad)|chair|table|bench|nightstand|crib|headboard|sofa|rocker|bean bag|stool|cabinet|ladder|rack|luggage/i },
   { slug: "bedding-throws", label: "Bedding & Throws", title: "Best Amazon Bedding, Throws & Pillows", re: /comforter|duvet|sheet|blanket|throw|pillow|quilt|bedding/i },
-  { slug: "storage", label: "Shelves & Storage", title: "Best Amazon Shelves, Baskets & Storage", re: /shel|basket|hamper|ledge|organizer|canister|jar|holder|tree holder|caddy|\bbox\b|hook|riser|crock|dispenser|storage|\bbins?\b/i },
+  { slug: "storage", label: "Shelves & Storage", title: "Best Amazon Shelves, Baskets & Storage", re: /shel|basket|hamper|ledge|organizer|canister|jar|holder|tree holder|caddy|\bbox\b|hook|riser|crock|dispenser|storage|\bbins?\b|pantry label/i },
   { slug: "plants-vases", label: "Plants & Vases", title: "Best Amazon Faux Plants & Vases", re: /plant|tree|eucalyptus|vase|branch|pampas|olive|pothos/i },
   // added 2026-12-02 so bath, kitchen, holiday, bar, fitness and desk pieces get a roundup too (kitchen before bath: "kitchen towels")
-  { slug: "kitchen-coffee", label: "Kitchen & Coffee", title: "Best Amazon Kitchen & Coffee Bar Finds", re: /\bmugs?\b|coffee|cutting board|fruit bowl|kitchen|cookbook|backsplash|utensil|frother|serving tray|mug warmer|cocoa/i },
+  { slug: "kitchen-coffee", label: "Kitchen & Coffee", title: "Best Amazon Kitchen & Coffee Bar Finds", re: /\bmugs?\b|coffee|cutting board|fruit bowl|kitchen|cookbook|backsplash|utensil|frother|serving tray|mug warmer|cocoa|dinner plate|dinnerware|salad plate/i },
   { slug: "bath", label: "Bath", title: "Best Amazon Bathroom Upgrades: Faucets, Towels & Mats", re: /faucet|towel|bath mat|shower/i },
   { slug: "christmas-decor", label: "Christmas Decor", title: "Best Amazon Christmas Decor: Garlands, Ornaments & Stockings", re: /christmas|ornament|garland|stocking|ribbon bow/i },
   { slug: "bar-entertaining", label: "Bar & Entertaining", title: "Best Amazon Bar Cart & Entertaining Finds", re: /cocktail|decanter|ice bucket|whiskey|\bwine\b|coupe/i },
   { slug: "home-gym", label: "Home Gym", title: "Best Amazon Home Gym Basics for Small Spaces", re: /resistance band|yoga|foam roller|dumbbell|kettlebell/i },
-  { slug: "desk-accessories", label: "Desk Accessories", title: "Best Amazon Desk Accessories for a Calm Workspace", re: /monitor|desk pad|bulletin|wall grid|keyboard/i },
+  { slug: "desk-accessories", label: "Desk Accessories", title: "Best Amazon Desk Accessories for a Calm Workspace", re: /monitor|desk pad|bulletin|wall grid|keyboard|echo dot|smart speaker|cable tray/i },
 ] as const;
 
 export type FindItem = Product & { roomTitle: string; roomSlug: string };

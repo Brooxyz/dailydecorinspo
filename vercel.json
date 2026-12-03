@@ -445,6 +445,26 @@
       "permanent": false
     },
     {
+      "source": "/r/31",
+      "destination": "/room/new-year-organized-pantry-shelf-31/",
+      "permanent": false
+    },
+    {
+      "source": "/r/31/",
+      "destination": "/room/new-year-organized-pantry-shelf-31/",
+      "permanent": false
+    },
+    {
+      "source": "/r/32",
+      "destination": "/room/romantic-valentines-date-night-dining-32/",
+      "permanent": false
+    },
+    {
+      "source": "/r/32/",
+      "destination": "/room/romantic-valentines-date-night-dining-32/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

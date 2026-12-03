@@ -37,6 +37,27 @@ HTTP_HEADERS = {
 }
 
 
+FINDS_PATH = STOREFRONT_ROOT / "src" / "lib" / "finds.ts"
+
+
+def load_find_types(path: Path = FINDS_PATH) -> list[tuple[str, "re.Pattern[str]"]]:
+    """Read FIND_TYPES (slug + /regex/flags) from src/lib/finds.ts so Python matches products exactly like the site.
+    The JS patterns use only word boundaries, groups, alternation and (?! ) lookahead, which Python's re reads the same way."""
+    text = path.read_text(encoding="utf-8")
+    out = []
+    for slug, pat, flags in re.findall(r'slug:\s*"([^"]+)".*?\bre:\s*/((?:\\/|[^/\n])+)/([a-z]*)', text):
+        out.append((slug, re.compile(pat.replace("\\/", "/"), re.I if "i" in flags else 0)))
+    return out
+
+
+def find_type_of(name: str, types: list) -> str | None:
+    """Same as typeOf() in finds.ts: the first roundup whose pattern matches the product name."""
+    for slug, rx in types:
+        if rx.search(name or ""):
+            return slug
+    return None
+
+
 def sha256_file(path: Path) -> str:
     """Compute SHA-256 hex digest for duplicate-image detection."""
     h = hashlib.sha256()
@@ -192,6 +213,7 @@ def main() -> int:
     room_notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
     critical_issues: list[str] = []
     warnings: list[str] = []
+    find_types = load_find_types()
 
     if not disclosures["layout"]["ok"]:
         critical_issues.append("Homepage layout.tsx missing #ad or disclosure text")
@@ -307,6 +329,13 @@ def main() -> int:
             warnings.append(f"Room #{room_num} has no entry in src/data/room-notes.json (why + tips)")
         elif not str(note.get("why", "")).strip() or not [t for t in note.get("tips", []) if str(t).strip()]:
             warnings.append(f"Room #{room_num} room-notes.json entry needs both 'why' and at least one tip")
+
+        # Roundup coverage: every Amazon product should land on a /finds roundup (same patterns as src/lib/finds.ts)
+        for p in room.get("products", []):
+            if p.get("store") == "etsy" or not p.get("amazonUrl"):
+                continue
+            if not find_type_of(p.get("name", ""), find_types):
+                warnings.append(f"Room #{room_num} #{p.get('number')} matches 0 roundups in finds.ts ({p.get('name')})")
 
         # Structure rules: max 10 products per page, every product placed on the photo, known category
         products = room.get("products", [])

@@ -2743,6 +2743,162 @@
           "rating": 4.5
         }
       ]
+    },
+    {
+      "id": "new-year-organized-pantry-shelf-31",
+      "slug": "new-year-organized-pantry-shelf-31",
+      "title": "New Year Organized Pantry Shelf",
+      "subtitle": "Airtight clear canisters, bamboo turntables and woven baskets for a calm January pantry reset",
+      "category": "kitchen",
+      "tags": ["pantry organization", "new year pantry reset", "airtight food containers", "bamboo lazy susan", "amazon pantry finds"],
+      "roomImage": "/images/rooms/room-31.jpg",
+      "createdAt": "2026-12-03",
+      "totalPrice": "$185-227",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 60, "y": 25},
+          "name": "Airtight Clear Pantry Storage Containers with White Lids (6-Pack)",
+          "description": "Six uniform 1-liter clear rectangular BPA-free airtight pantry canisters with matte-white flip-locking lids",
+          "image": "/images/products/room-31/canisters.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07N7M4JVX?tag=dailydecorins-20",
+          "priceRange": "$40-48",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 22, "y": 49},
+          "name": "Natural Bamboo Lazy Susan Turntable Organizers, 9-Inch (2-Pack)",
+          "description": "Set of two 9-inch round natural bamboo spinning turntables with raised rims for pantry oils and condiments",
+          "image": "/images/products/room-31/turntables.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08K3QYVJX?tag=dailydecorins-20",
+          "priceRange": "$26-32",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 40, "y": 72},
+          "name": "Clear Stackable Pantry Organizer Bins with Handles (4-Pack)",
+          "description": "Four transparent rectangular open-top stackable pantry bins with oval cutout handles and ribbed bases",
+          "image": "/images/products/room-31/pantry-bins.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DPJ9Z5XM?tag=dailydecorins-20",
+          "priceRange": "$27-33",
+          "rating": 4.8
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 73, "y": 47},
+          "name": "3-Tier Expandable Bamboo Spice Rack Step Shelf Organizer",
+          "description": "Adjustable 3-tier natural bamboo tiered pantry shelf with curved side rails for spices and jars",
+          "image": "/images/products/room-31/spice-rack.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07R4H5J2C?tag=dailydecorins-20",
+          "priceRange": "$18-24",
+          "rating": 4.7
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 33, "y": 85},
+          "name": "Woven Water-Hyacinth Pantry Baskets with Wood Handles (Set of 2)",
+          "description": "Set of two chunky braided natural water-hyacinth rectangular storage baskets with smooth wood side handles",
+          "image": "/images/products/room-31/woven-baskets.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D5B9F5PW?tag=dailydecorins-20",
+          "priceRange": "$32-38",
+          "rating": 4.8
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 32, "y": 23},
+          "name": "Minimalist White Square Waterproof Pantry Labels (180-Pack)",
+          "description": "Preprinted 2.5 x 2.5 inch waterproof white vinyl pantry stickers with crisp black uppercase typography",
+          "image": "/images/products/room-31/pantry-labels.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B098NCZNLG?tag=dailydecorins-20",
+          "priceRange": "$22-27",
+          "rating": 4.7
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 70, "y": 59},
+          "name": "Matte Black Slide-In Under-Shelf Wire Storage Baskets (2-Pack)",
+          "description": "Two no-drill matte-black metal grid hanging baskets that slide cleanly onto pantry shelves for extra storage",
+          "image": "/images/products/room-31/under-shelf-basket.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07CZG3314?tag=dailydecorins-20",
+          "priceRange": "$20-25",
+          "rating": 4.6
+        }
+      ]
+    },
+    {
+      "id": "romantic-valentines-date-night-dining-32",
+      "slug": "romantic-valentines-date-night-dining-32",
+      "title": "Romantic Valentine's Date-Night Dining Nook",
+      "subtitle": "Warm brass tapers, oatmeal linen, ribbed coupe glasses and soft candlelight for an effortless dinner at home",
+      "category": "dining-nook",
+      "tags": ["valentines dinner table", "date night dining nook", "cordless brass table lamp", "ribbed coupe glasses", "amazon dining decor"],
+      "roomImage": "/images/rooms/room-32.jpg",
+      "createdAt": "2026-12-03",
+      "totalPrice": "$117-152",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 42, "y": 63},
+          "name": "Brushed Brass Metal Taper Candle Holders (Set of 3)",
+          "description": "Three staggered-height slender brushed brass-gold candlestick holders with flared conical bases",
+          "image": "/images/products/room-32/candle-holders.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DSJ13CGX?tag=dailydecorins-20",
+          "priceRange": "$9-14",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 52, "y": 33},
+          "name": "10-Inch Dripless Unscented Taper Candles, 4-Pack (Rose Pink)",
+          "description": "Set of four smooth dusty rose-pink 10-inch dripless wax taper candles for warm dining ambiance",
+          "image": "/images/products/room-32/taper-candles.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CPGPP6V8?tag=dailydecorins-20",
+          "priceRange": "$9-13",
+          "rating": 4.4
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 40, "y": 80},
+          "name": "Textured Cotton-Linen Tablecloth with Tassels, 60 x 84 in (Beige)",
+          "description": "Water-resistant warm oatmeal-beige woven rectangular tablecloth finished with soft knotted ivory fringe tassels",
+          "image": "/images/products/room-32/tablecloth.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BRKKG59X?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.6
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 84, "y": 55},
+          "name": "10 oz Ribbed Crystal Coupe Cocktail Glasses (Set of 4)",
+          "description": "Four clear vertically fluted wide-bowl coupe champagne glasses with tall slender stems",
+          "image": "/images/products/room-32/coupe-glasses.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0F48HS3LR?tag=dailydecorins-20",
+          "priceRange": "$27-33",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 80, "y": 67},
+          "name": "Glazed Stoneware Dinner Plates, 10.5-Inch, Set of 4 (Ivory)",
+          "description": "Set of four modern warm ivory-cream glazed ceramic stoneware dinner plates with clean raised rims",
+          "image": "/images/products/room-32/dinner-plates.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0F4JV7PPT?tag=dailydecorins-20",
+          "priceRange": "$25-32",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 69, "y": 58},
+          "name": "7.5-Inch Clear Ribbed Two-Tier Glass Flower Vase",
+          "description": "Low-profile clear vertically fluted stepped cylinder glass centerpiece vase that stays below eye level",
+          "image": "/images/products/room-32/centerpiece-vase.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BL3HHP2D?tag=dailydecorins-20",
+          "priceRange": "$25-32",
+          "rating": 4.7
+        }
+      ]
     }
   ]
 }

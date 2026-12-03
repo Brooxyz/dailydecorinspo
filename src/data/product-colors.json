@@ -2086,5 +2086,122 @@
    41.3
   ],
   "share": 0.59
+ },
+ "new-year-organized-pantry-shelf-31#1": {
+  "hex": "#c8bbab",
+  "lab": [
+   76.4,
+   2.2,
+   9.6
+  ],
+  "share": 0.49
+ },
+ "new-year-organized-pantry-shelf-31#2": {
+  "hex": "#eacda9",
+  "lab": [
+   83.9,
+   5.0,
+   21.6
+  ],
+  "share": 0.41
+ },
+ "new-year-organized-pantry-shelf-31#3": {
+  "hex": "#b3b3b3",
+  "lab": [
+   73.0,
+   0.0,
+   0.0
+  ],
+  "share": 0.27
+ },
+ "new-year-organized-pantry-shelf-31#4": {
+  "hex": "#d3a673",
+  "lab": [
+   71.2,
+   9.7,
+   32.6
+  ],
+  "share": 0.54
+ },
+ "new-year-organized-pantry-shelf-31#5": {
+  "hex": "#b37f50",
+  "lab": [
+   57.5,
+   14.5,
+   33.5
+  ],
+  "share": 0.46
+ },
+ "new-year-organized-pantry-shelf-31#6": {
+  "hex": "#b3b3b3",
+  "lab": [
+   73.0,
+   0.0,
+   0.0
+  ],
+  "share": 0.38
+ },
+ "new-year-organized-pantry-shelf-31#7": {
+  "hex": "#696969",
+  "lab": [
+   44.4,
+   0.0,
+   0.0
+  ],
+  "share": 0.43
+ },
+ "romantic-valentines-date-night-dining-32#1": {
+  "hex": "#ac9771",
+  "lab": [
+   63.5,
+   1.8,
+   23.2
+  ],
+  "share": 0.39
+ },
+ "romantic-valentines-date-night-dining-32#2": {
+  "hex": "#a0605f",
+  "lab": [
+   47.9,
+   25.8,
+   11.9
+  ],
+  "share": 0.44
+ },
+ "romantic-valentines-date-night-dining-32#3": {
+  "hex": "#d7cdbc",
+  "lab": [
+   82.7,
+   0.6,
+   9.5
+  ],
+  "share": 0.65
+ },
+ "romantic-valentines-date-night-dining-32#4": {
+  "hex": "#aaaaab",
+  "lab": [
+   69.8,
+   0.0,
+   -0.4
+  ],
+  "share": 0.33
+ },
+ "romantic-valentines-date-night-dining-32#5": {
+  "hex": "#dfd8c4",
+  "lab": [
+   86.3,
+   -1.0,
+   10.6
+  ],
+  "share": 0.76
+ },
+ "romantic-valentines-date-night-dining-32#6": {
+  "hex": "#b6b6b6",
+  "lab": [
+   74.0,
+   0.0,
+   0.0
+  ],
+  "share": 0.4
  }
 }
