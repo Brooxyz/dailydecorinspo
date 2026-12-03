@@ -2924,5 +2924,181 @@
    "moody",
    "warm-wood"
   ]
+ },
+ "tiny-apartment-closet-office-cloffice-33": {
+  "colors": [
+   {
+    "lab": [
+     85.0,
+     1.8,
+     7.1
+    ],
+    "hex": "#ded3c7",
+    "share": 51,
+    "L": 85,
+    "C": 7,
+    "h": 75,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     71.2,
+     3.5,
+     12.2
+    ],
+    "hex": "#beab98",
+    "share": 14,
+    "L": 71,
+    "C": 13,
+    "h": 74,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     55.3,
+     13.0,
+     32.4
+    ],
+    "hex": "#aa7b4d",
+    "share": 8,
+    "L": 55,
+    "C": 35,
+    "h": 68,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     35.7,
+     13.6,
+     23.0
+    ],
+    "hex": "#724b30",
+    "share": 8,
+    "L": 36,
+    "C": 27,
+    "h": 59,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     50.0,
+     4.8,
+     12.6
+    ],
+    "hex": "#877362",
+    "share": 7,
+    "L": 50,
+    "C": 13,
+    "h": 69,
+    "name": "walnut"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   51,
+   14,
+   8
+  ],
+  "lightnessRange": 49,
+  "avgChroma": 13.5,
+  "neutralShare": 62,
+  "warmShare": 38,
+  "coolShare": 1,
+  "hueSpread": 15,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium",
+  "moods": [
+   "light-airy"
+  ]
+ },
+ "small-bathroom-vanity-refresh-34": {
+  "colors": [
+   {
+    "lab": [
+     73.5,
+     3.8,
+     15.1
+    ],
+    "hex": "#c7b199",
+    "share": 52,
+    "L": 74,
+    "C": 16,
+    "h": 76,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     87.1,
+     2.1,
+     11.7
+    ],
+    "hex": "#e7d8c4",
+    "share": 31,
+    "L": 87,
+    "C": 12,
+    "h": 80,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     15.1,
+     9.7,
+     15.4
+    ],
+    "hex": "#382010",
+    "share": 6,
+    "L": 15,
+    "C": 18,
+    "h": 58,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     43.5,
+     12.2,
+     23.2
+    ],
+    "hex": "#855e41",
+    "share": 5,
+    "L": 43,
+    "C": 26,
+    "h": 62,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     59.2,
+     12.7,
+     33.7
+    ],
+    "hex": "#b58554",
+    "share": 5,
+    "L": 59,
+    "C": 36,
+    "h": 69,
+    "name": "tan"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   52,
+   31,
+   6
+  ],
+  "lightnessRange": 72,
+  "avgChroma": 16.3,
+  "neutralShare": 32,
+  "warmShare": 68,
+  "coolShare": 0,
+  "hueSpread": 22,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "high",
+  "moods": [
+   "warm-neutral"
+  ]
  }
 }

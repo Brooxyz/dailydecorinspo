@@ -465,6 +465,26 @@
       "permanent": false
     },
     {
+      "source": "/r/33",
+      "destination": "/room/tiny-apartment-closet-office-cloffice-33/",
+      "permanent": false
+    },
+    {
+      "source": "/r/33/",
+      "destination": "/room/tiny-apartment-closet-office-cloffice-33/",
+      "permanent": false
+    },
+    {
+      "source": "/r/34",
+      "destination": "/room/small-bathroom-vanity-refresh-34/",
+      "permanent": false
+    },
+    {
+      "source": "/r/34/",
+      "destination": "/room/small-bathroom-vanity-refresh-34/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

@@ -2899,6 +2899,142 @@
           "rating": 4.7
         }
       ]
+    },
+    {
+      "id": "tiny-apartment-closet-office-cloffice-33",
+      "slug": "tiny-apartment-closet-office-cloffice-33",
+      "title": "Tiny Apartment Closet Office (Cloffice)",
+      "subtitle": "Compact walnut desk, white wall pegboard, monitor light bar and Echo Dot for a calm work-from-home nook",
+      "category": "desktop-setup",
+      "tags": ["closet office ideas", "cloffice setup", "small space desk setup", "monitor light bar", "amazon home office finds"],
+      "roomImage": "/images/rooms/room-33.jpg",
+      "createdAt": "2026-12-03",
+      "totalPrice": "$167-201",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 50, "y": 41},
+          "name": "Asymmetric LED Monitor Light Bar with Wireless Dimmer (Matte Black)",
+          "description": "No-glare matte-black cylindrical LED screen light bar with weighted monitor clip and round wireless rotary dimmer puck",
+          "image": "/images/products/room-33/monitor-light.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CLNGTPLW?tag=dailydecorins-20",
+          "priceRange": "$30-36",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 38, "y": 30},
+          "name": "White Wall Pegboard Organizer Kit with 4 Panels & 20 Accessories",
+          "description": "Modular 25.2 x 25.2 inch matte-white 4-panel wall pegboard with matching white shelves, storage bins and hooks",
+          "image": "/images/products/room-33/pegboard.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D4YSWNFT?tag=dailydecorins-20",
+          "priceRange": "$36-44",
+          "rating": 4.3
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 30, "y": 67},
+          "name": "No-Drill Clamp-On Under-Desk Steel Cable Management Tray (Black)",
+          "description": "Matte-black 15.7-inch open-wire steel under-desk cord tray with dual thumb-screw C-clamps for zero-drill cable hiding",
+          "image": "/images/products/room-33/cable-tray.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09L62NFJ2?tag=dailydecorins-20",
+          "priceRange": "$15-20",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 77, "y": 55},
+          "name": "Amazon Echo Dot (5th Gen) Smart Speaker (Glacier White)",
+          "description": "Compact spherical Glacier White fabric smart speaker with hands-free timers, music and focus routines for small desks",
+          "image": "/images/products/room-33/echo-dot.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09B94RL1R?tag=dailydecorins-20",
+          "priceRange": "$75-85",
+          "rating": 4.7
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 35, "y": 59},
+          "name": "Vegan Leather Office Desk Pad Mat, 15.7 x 31.5 in (Sandstone Beige)",
+          "description": "Smooth matte sandstone-beige waterproof vegan leather desk mat with softly rounded corners",
+          "image": "/images/products/room-33/desk-pad.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CKLSG5M8?tag=dailydecorins-20",
+          "priceRange": "$11-16",
+          "rating": 4.8
+        }
+      ]
+    },
+    {
+      "id": "small-bathroom-vanity-refresh-34",
+      "slug": "small-bathroom-vanity-refresh-34",
+      "title": "Small Bathroom Vanity Counter Refresh",
+      "subtitle": "Arched gold vanity mirror, fluted glass jars and a 2-tier wood-and-gold organizer for calm morning routines",
+      "category": "bathroom",
+      "tags": ["small bathroom vanity", "bathroom counter organization", "arched gold mirror", "fluted glass apothecary jars", "amazon bathroom finds"],
+      "roomImage": "/images/rooms/room-34.jpg",
+      "createdAt": "2026-12-03",
+      "totalPrice": "$147-184",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 50, "y": 25},
+          "name": "20 x 30 Inch Arched Brushed-Gold Metal Wall Vanity Mirror",
+          "description": "Vertical 20 x 30 inch arched shatter-proof vanity wall mirror with a slim brushed-gold metal frame",
+          "image": "/images/products/room-34/vanity-mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C7L1F76C?tag=dailydecorins-20",
+          "priceRange": "$65-75",
+          "rating": 4.7
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 80, "y": 59},
+          "name": "Fluted Clear Glass Apothecary Jars with Gold Lids (3-Pack)",
+          "description": "Three vertically ribbed clear glass vanity canisters with matte brushed-gold knob lids for cotton balls and swabs",
+          "image": "/images/products/room-34/fluted-jars.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FM75VQJV?tag=dailydecorins-20",
+          "priceRange": "$14-19",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 62, "y": 58},
+          "name": "16 oz Fluted Amber Glass Hand Soap Dispenser (Brushed Gold Pump)",
+          "description": "Vertically striped warm amber glass apothecary soap bottle topped with a rustproof brushed-gold pump",
+          "image": "/images/products/room-34/soap-dispenser.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FBWF53DF?tag=dailydecorins-20",
+          "priceRange": "$12-17",
+          "rating": 4.5
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 86, "y": 28},
+          "name": "Self-Adhesive Oval Stainless Hand Towel Ring (Brushed Gold)",
+          "description": "Modern no-drill pill-plate brushed-gold oval towel holder that mounts cleanly beside rental bathroom sinks",
+          "image": "/images/products/room-34/towel-ring.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08DHW3TQV?tag=dailydecorins-20",
+          "priceRange": "$13-18",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 86, "y": 42},
+          "name": "100% Cotton Waffle-Weave Hand Towels, Set of 2 (Cream)",
+          "description": "Quick-dry warm cream cotton honeycomb waffle hand towels with neat flat woven borders",
+          "image": "/images/products/room-34/hand-towels.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B084617LPL?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.4
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 50, "y": 85},
+          "name": "Plush Non-Slip Washable Microfiber Bath Mat, 32 x 20 in (Pure Beige)",
+          "description": "Soft high-pile solid oatmeal-beige washable microfiber bath rug with rounded corners",
+          "image": "/images/products/room-34/bath-mat.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B5QX9WM5?tag=dailydecorins-20",
+          "priceRange": "$21-27",
+          "rating": 4.6
+        }
+      ]
     }
   ]
 }
