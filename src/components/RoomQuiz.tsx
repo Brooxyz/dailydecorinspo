@@ -13,6 +13,7 @@ const VIBES = [
   { id: "greenery", label: "Greenery & sage" },
   { id: "moody", label: "Moody & dark" },
   { id: "warm-neutral", label: "Warm neutral" },
+  { id: "festive", label: "Festive & holiday" },
 ];
 const BUDGETS = [
   { id: "Budget-friendly look", label: "Budget-friendly" },

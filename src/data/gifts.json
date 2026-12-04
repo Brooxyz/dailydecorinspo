@@ -96,6 +96,16 @@
         "rating": 4.4,
         "room": "small-bathroom-hacks-spa-06",
         "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B0CJBY1Z3S",
+        "name": "Real-Wax Flickering Flameless LED Pillar Candles with Remote, Set of 3 (Ivory)",
+        "description": "Three staggered smooth ivory real-wax battery pillar candles with melted rims, warm flickering LED flames and remote",
+        "image": "/images/products/room-35/flameless-candles.jpg",
+        "priceRange": "$25-31",
+        "rating": 4.7,
+        "room": "cozy-christmas-bedroom-retreat-35",
+        "roomTitle": "Cozy Christmas Bedroom Retreat"
       }
     ],
     "label": "Cozy homebody"
@@ -207,7 +217,7 @@
     "slug": "cozy-stocking-stuffers",
     "title": "Cozy Stocking Stuffers",
     "kicker": "Small gifts, big best-sellers",
-    "intro": "Little gifts that fit in a stocking and still feel thoughtful: fuzzy socks, a book light for late-night reading, hand warmers and more, all well-loved on Amazon.",
+    "intro": "Little gifts that fit in a stocking and still feel thoughtful: fuzzy socks, a book light for late-night reading, hand warmers, warm fairy lights and more, all well-loved on Amazon.",
     "board": "Christmas Gift Ideas",
     "items": [
       {
@@ -249,6 +259,16 @@
         "image": "/images/gifts/sleep-mask.jpg",
         "priceRange": "$12-15",
         "rating": 4.6
+      },
+      {
+        "asin": "B07GN7F516",
+        "name": "33-Ft 100-LED Warm White Copper-Wire Fairy String Lights with Remote",
+        "description": "Battery-operated dimmable warm-white micro-LED copper fairy string lights with timer and remote for garlands",
+        "image": "/images/products/room-35/fairy-lights.jpg",
+        "priceRange": "$11-15",
+        "rating": 4.4,
+        "room": "cozy-christmas-bedroom-retreat-35",
+        "roomTitle": "Cozy Christmas Bedroom Retreat"
       }
     ],
     "group": "type",
@@ -412,6 +432,16 @@
         "rating": 4.4,
         "room": "small-bathroom-hacks-spa-06",
         "roomTitle": "Small Bathroom Hacks & Spa Inspo"
+      },
+      {
+        "asin": "B084617LPL",
+        "name": "100% Cotton Waffle-Weave Hand Towels, Set of 2 (Cream)",
+        "description": "Quick-dry warm cream cotton honeycomb waffle hand towels with neat flat woven borders",
+        "image": "/images/products/room-34/hand-towels.jpg",
+        "priceRange": "$22-28",
+        "rating": 4.4,
+        "room": "small-bathroom-vanity-refresh-34",
+        "roomTitle": "Small Bathroom Vanity Counter Refresh"
       }
     ],
     "label": "Self-care fan"
@@ -513,6 +543,26 @@
         "rating": 4.6,
         "room": "sage-cozy-dorm-room-21",
         "roomTitle": "Sage & Cozy Dorm Room"
+      },
+      {
+        "asin": "B0CLNGTPLW",
+        "name": "Asymmetric LED Monitor Light Bar with Wireless Dimmer (Matte Black)",
+        "description": "No-glare matte-black cylindrical LED screen light bar with weighted monitor clip and round wireless rotary dimmer puck",
+        "image": "/images/products/room-33/monitor-light.jpg",
+        "priceRange": "$30-36",
+        "rating": 4.5,
+        "room": "tiny-apartment-closet-office-cloffice-33",
+        "roomTitle": "Tiny Apartment Closet Office (Cloffice)"
+      },
+      {
+        "asin": "B0CKLSG5M8",
+        "name": "Vegan Leather Office Desk Pad Mat, 15.7 x 31.5 in (Sandstone Beige)",
+        "description": "Smooth matte sandstone-beige waterproof vegan leather desk mat with softly rounded corners",
+        "image": "/images/products/room-33/desk-pad.jpg",
+        "priceRange": "$11-16",
+        "rating": 4.8,
+        "room": "tiny-apartment-closet-office-cloffice-33",
+        "roomTitle": "Tiny Apartment Closet Office (Cloffice)"
       }
     ],
     "label": "Student & desk worker"
@@ -612,7 +662,7 @@
     "slug": "housewarming-gifts",
     "title": "Housewarming Gifts They Will Use",
     "kicker": "From our styled rooms",
-    "intro": "Gifts for a new home that look good on day one: candles, vases, a wood fruit bowl and a cutting board pretty enough to leave out, all from rooms we styled.",
+    "intro": "Gifts for a new home that look good on day one: candles, vases, a wood fruit bowl, crystal wine glasses and a cutting board pretty enough to leave out, all from rooms we styled.",
     "board": "Christmas Gift Ideas",
     "items": [
       {
@@ -694,6 +744,36 @@
         "rating": 4.8,
         "room": "cozy-sage-coffee-bar-10",
         "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      },
+      {
+        "asin": "B078JTHSQN",
+        "name": "17 oz Clear Crystal Stemmed Red Wine Glasses (Set of 4)",
+        "description": "Four clear European crystal red wine goblets with crisp angled tulip bowls and slender pulled stems",
+        "image": "/images/products/room-36/wine-glasses.jpg",
+        "priceRange": "$26-33",
+        "rating": 4.6,
+        "room": "festive-christmas-dining-table-36",
+        "roomTitle": "Festive Candlelit Christmas Dining Table"
+      },
+      {
+        "asin": "B0BL3HHP2D",
+        "name": "7.5-Inch Clear Ribbed Two-Tier Glass Flower Vase",
+        "description": "Low-profile clear vertically fluted stepped cylinder glass centerpiece vase that stays below eye level",
+        "image": "/images/products/room-32/centerpiece-vase.jpg",
+        "priceRange": "$25-32",
+        "rating": 4.7,
+        "room": "romantic-valentines-date-night-dining-32",
+        "roomTitle": "Romantic Valentine's Date-Night Dining Nook"
+      },
+      {
+        "asin": "B08SCHZB81",
+        "name": "Brushed Gold Metal Taper Candle Holders, 3 Heights (Set of 6)",
+        "description": "Six minimalist brushed-gold candlestick holders in three staggered heights with flat round bases and goblet cups",
+        "image": "/images/products/room-36/candle-holders.jpg",
+        "priceRange": "$11-16",
+        "rating": 4.5,
+        "room": "festive-christmas-dining-table-36",
+        "roomTitle": "Festive Candlelit Christmas Dining Table"
       }
     ],
     "group": "type",
@@ -703,7 +783,7 @@
     "slug": "christmas-decor-gifts",
     "title": "Christmas Decor Gifts",
     "kicker": "From our Christmas rooms",
-    "intro": "Decor gifts for someone who loves to deck the halls: a plaid throw, knit stockings, wooden nutcrackers and candlelight, all from our two Christmas rooms.",
+    "intro": "Decor gifts for someone who loves to deck the halls: a plaid throw, knit stockings, wooden nutcrackers, a pre-lit tabletop tree, a berry garland for the table and candlelight, all from our Christmas rooms.",
     "board": "Christmas Gift Ideas",
     "items": [
       {
@@ -765,6 +845,66 @@
         "rating": 4.7,
         "room": "cozy-neutral-christmas-corner-18",
         "roomTitle": "Cozy Neutral Christmas Living Room Corner"
+      },
+      {
+        "asin": "B00ED79PDY",
+        "name": "24-Inch Pre-Lit Mini Christmas Tree with Red Bag Base (Warm Lights)",
+        "description": "Classic conical 24-inch green fir tabletop tree pre-lit with warm clear mini lights in a red cloth base with gold bow",
+        "image": "/images/products/room-35/tabletop-tree.jpg",
+        "priceRange": "$20-26",
+        "rating": 4.4,
+        "room": "cozy-christmas-bedroom-retreat-35",
+        "roomTitle": "Cozy Christmas Bedroom Retreat"
+      },
+      {
+        "asin": "B0FFFQZ659",
+        "name": "Real-Touch Artificial Norfolk Pine Christmas Garland, 6-Ft (2-Pack)",
+        "description": "Two lush 6-foot cascading green real-touch Norfolk pine garland strands for draping across headboards or mantels",
+        "image": "/images/products/room-35/pine-garland.jpg",
+        "priceRange": "$27-33",
+        "rating": 4.5,
+        "room": "cozy-christmas-bedroom-retreat-35",
+        "roomTitle": "Cozy Christmas Bedroom Retreat"
+      },
+      {
+        "asin": "B0BBVB8B2D",
+        "name": "6-Ft Pre-Lit Christmas Pine & Red Berry Garland with Pinecones (60 LEDs)",
+        "description": "Battery-operated 6-foot artificial pine garland with red berry clusters, small pinecones and 60 warm-white LED lights",
+        "image": "/images/products/room-36/table-garland.jpg",
+        "priceRange": "$16-21",
+        "rating": 4.3,
+        "room": "festive-christmas-dining-table-36",
+        "roomTitle": "Festive Candlelit Christmas Dining Table"
+      },
+      {
+        "asin": "B09F9QC4G8",
+        "name": "Classic Christmas Tartan Plaid Cotton Tablecloth, 60 x 84 in (Red & Green)",
+        "description": "100% cotton woven rectangular holiday tablecloth in classic crimson red and forest-green tartan plaid",
+        "image": "/images/products/room-36/tablecloth.jpg",
+        "priceRange": "$13-18",
+        "rating": 4.6,
+        "room": "festive-christmas-dining-table-36",
+        "roomTitle": "Festive Candlelit Christmas Dining Table"
+      },
+      {
+        "asin": "B0B5W95PTR",
+        "name": "Mini Frosted Bottle-Brush Christmas Trees with Wood Bases, 4-In (10-Pack)",
+        "description": "Ten 4-inch green sisal bottle-brush tabletop mini Christmas trees dusted with snow frost on round wooden bases",
+        "image": "/images/products/room-36/bottle-brush-trees.jpg",
+        "priceRange": "$9-13",
+        "rating": 4.5,
+        "room": "festive-christmas-dining-table-36",
+        "roomTitle": "Festive Candlelit Christmas Dining Table"
+      },
+      {
+        "asin": "B08T1YL6SM",
+        "name": "13-Inch Round Beaded Gold Christmas Charger Plates (Set of 6)",
+        "description": "Six satin foil-gold 13-inch round dinner charger plates with raised beaded rims for festive place settings",
+        "image": "/images/products/room-36/charger-plates.jpg",
+        "priceRange": "$31-38",
+        "rating": 4.5,
+        "room": "festive-christmas-dining-table-36",
+        "roomTitle": "Festive Candlelit Christmas Dining Table"
       }
     ],
     "group": "type",

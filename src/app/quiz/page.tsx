@@ -3,7 +3,7 @@ import roomsData from "@/data/rooms.json";
 import palettes from "@/data/palettes.json";
 import type { Product } from "@/components/ProductCard";
 import { lookTier } from "@/lib/price";
-import { groupOf } from "@/lib/groups";
+import { groupOf, isSeasonal } from "@/lib/groups";
 import { roomCode } from "@/lib/site";
 import { categoryLabel } from "@/lib/categories";
 import { RoomQuiz, type QuizRoom } from "@/components/RoomQuiz";
@@ -21,7 +21,8 @@ export default function QuizPage() {
     image: r.roomImage,
     code: roomCode(r.slug),
     group: groupOf(r.category),
-    moods: (palettes as Record<string, { moods?: string[] }>)[r.slug]?.moods ?? [],
+    // "festive" is not a palette mood: every Christmas / holiday room gets it, so new ones join the quiz on their own
+    moods: [...((palettes as Record<string, { moods?: string[] }>)[r.slug]?.moods ?? []), ...(isSeasonal(r) ? ["festive"] : [])],
     tier: lookTier(r.products as Product[]),
     category: categoryLabel(r.category),
   }));
