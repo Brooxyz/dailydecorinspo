@@ -2302,5 +2302,122 @@
    14.5
   ],
   "share": 0.52
+ },
+ "cozy-christmas-bedroom-retreat-35#1": {
+  "hex": "#4d4e23",
+  "lab": [
+   32.2,
+   -7.3,
+   25.2
+  ],
+  "share": 0.64
+ },
+ "cozy-christmas-bedroom-retreat-35#2": {
+  "hex": "#192c1f",
+  "lab": [
+   16.0,
+   -11.1,
+   5.9
+  ],
+  "share": 0.57
+ },
+ "cozy-christmas-bedroom-retreat-35#3": {
+  "hex": "#440b17",
+  "lab": [
+   12.8,
+   27.5,
+   8.4
+  ],
+  "share": 0.75
+ },
+ "cozy-christmas-bedroom-retreat-35#4": {
+  "hex": "#46562a",
+  "lab": [
+   34.1,
+   -14.3,
+   23.3
+  ],
+  "share": 0.6
+ },
+ "cozy-christmas-bedroom-retreat-35#5": {
+  "hex": "#cf9b50",
+  "lab": [
+   67.4,
+   11.6,
+   46.3
+  ],
+  "share": 0.41
+ },
+ "cozy-christmas-bedroom-retreat-35#6": {
+  "hex": "#d9c7aa",
+  "lab": [
+   81.0,
+   1.6,
+   16.5
+  ],
+  "share": 0.53
+ },
+ "festive-christmas-dining-table-36#1": {
+  "hex": "#424729",
+  "lab": [
+   29.0,
+   -8.0,
+   17.5
+  ],
+  "share": 0.68
+ },
+ "festive-christmas-dining-table-36#2": {
+  "hex": "#6b3031",
+  "lab": [
+   28.0,
+   26.3,
+   12.1
+  ],
+  "share": 0.47
+ },
+ "festive-christmas-dining-table-36#3": {
+  "hex": "#b39870",
+  "lab": [
+   64.3,
+   4.2,
+   24.6
+  ],
+  "share": 0.63
+ },
+ "festive-christmas-dining-table-36#4": {
+  "hex": "#e5d5b1",
+  "lab": [
+   85.8,
+   0.0,
+   20.0
+  ],
+  "share": 0.36
+ },
+ "festive-christmas-dining-table-36#5": {
+  "hex": "#415f56",
+  "lab": [
+   37.6,
+   -13.0,
+   1.4
+  ],
+  "share": 0.54
+ },
+ "festive-christmas-dining-table-36#6": {
+  "hex": "#a68453",
+  "lab": [
+   57.2,
+   6.8,
+   31.2
+  ],
+  "share": 0.68
+ },
+ "festive-christmas-dining-table-36#7": {
+  "hex": "#9d9d9d",
+  "lab": [
+   64.7,
+   0.0,
+   0.0
+  ],
+  "share": 0.31
  }
 }

@@ -485,6 +485,26 @@
       "permanent": false
     },
     {
+      "source": "/r/35",
+      "destination": "/room/cozy-christmas-bedroom-retreat-35/",
+      "permanent": false
+    },
+    {
+      "source": "/r/35/",
+      "destination": "/room/cozy-christmas-bedroom-retreat-35/",
+      "permanent": false
+    },
+    {
+      "source": "/r/36",
+      "destination": "/room/festive-christmas-dining-table-36/",
+      "permanent": false
+    },
+    {
+      "source": "/r/36/",
+      "destination": "/room/festive-christmas-dining-table-36/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

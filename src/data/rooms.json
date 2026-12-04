@@ -3035,6 +3035,162 @@
           "rating": 4.6
         }
       ]
+    },
+    {
+      "id": "cozy-christmas-bedroom-retreat-35",
+      "slug": "cozy-christmas-bedroom-retreat-35",
+      "title": "Cozy Christmas Bedroom Retreat",
+      "subtitle": "Forest green bedding, a pre-lit tabletop fir tree, pine garland and warm candlelight for a holiday bedroom",
+      "category": "bedroom",
+      "tags": ["christmas bedroom decor", "cozy holiday bedroom", "mini christmas tree", "norfolk pine garland", "amazon christmas decor"],
+      "roomImage": "/images/rooms/room-35.jpg",
+      "createdAt": "2026-12-04",
+      "totalPrice": "$116-148",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 8, "y": 42},
+          "name": "24-Inch Pre-Lit Mini Christmas Tree with Red Bag Base (Warm Lights)",
+          "description": "Classic conical 24-inch green fir tabletop tree pre-lit with warm clear mini lights in a red cloth base with gold bow",
+          "image": "/images/products/room-35/tabletop-tree.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B00ED79PDY?tag=dailydecorins-20",
+          "priceRange": "$20-26",
+          "rating": 4.4
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 20, "y": 74},
+          "name": "Washed Microfiber Duvet Cover Set, Queen (Dark Forest Green)",
+          "description": "Soft solid matte deep forest-green 3-piece washed microfiber queen duvet cover and two matching pillow shams",
+          "image": "/images/products/room-35/duvet-cover.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B38FNXZ8?tag=dailydecorins-20",
+          "priceRange": "$21-27",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 62, "y": 52},
+          "name": "Plush Velvet Throw Pillow Covers, 18 x 18 in, Set of 2 (Wine Red)",
+          "description": "Pair of rich matte wine-red burgundy velvet square pillow covers that add classic holiday warmth",
+          "image": "/images/products/room-35/velvet-pillows.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08BG275CZ?tag=dailydecorins-20",
+          "priceRange": "$12-16",
+          "rating": 4.6
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 42, "y": 35},
+          "name": "Real-Touch Artificial Norfolk Pine Christmas Garland, 6-Ft (2-Pack)",
+          "description": "Two lush 6-foot cascading green real-touch Norfolk pine garland strands for draping across headboards or mantels",
+          "image": "/images/products/room-35/pine-garland.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FFFQZ659?tag=dailydecorins-20",
+          "priceRange": "$27-33",
+          "rating": 4.5
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 88, "y": 34},
+          "name": "33-Ft 100-LED Warm White Copper-Wire Fairy String Lights with Remote",
+          "description": "Battery-operated dimmable warm-white micro-LED copper fairy string lights with timer and remote for garlands",
+          "image": "/images/products/room-35/fairy-lights.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07GN7F516?tag=dailydecorins-20",
+          "priceRange": "$11-15",
+          "rating": 4.4
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 21, "y": 56},
+          "name": "Real-Wax Flickering Flameless LED Pillar Candles with Remote, Set of 3 (Ivory)",
+          "description": "Three staggered smooth ivory real-wax battery pillar candles with melted rims, warm flickering LED flames and remote",
+          "image": "/images/products/room-35/flameless-candles.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CJBY1Z3S?tag=dailydecorins-20",
+          "priceRange": "$25-31",
+          "rating": 4.7
+        }
+      ]
+    },
+    {
+      "id": "festive-christmas-dining-table-36",
+      "slug": "festive-christmas-dining-table-36",
+      "title": "Festive Candlelit Christmas Dining Table",
+      "subtitle": "Tartan plaid linen, a pre-lit pine berry garland, beaded gold chargers and candlelight for holiday dinners",
+      "category": "dining-nook",
+      "tags": ["christmas dining table", "holiday tablescape ideas", "christmas garland centerpiece", "gold charger plates", "amazon christmas decor"],
+      "roomImage": "/images/rooms/room-36.jpg",
+      "createdAt": "2026-12-04",
+      "totalPrice": "$120-158",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 58, "y": 55},
+          "name": "6-Ft Pre-Lit Christmas Pine & Red Berry Garland with Pinecones (60 LEDs)",
+          "description": "Battery-operated 6-foot artificial pine garland with red berry clusters, small pinecones and 60 warm-white LED lights",
+          "image": "/images/products/room-36/table-garland.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BBVB8B2D?tag=dailydecorins-20",
+          "priceRange": "$16-21",
+          "rating": 4.3
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 50, "y": 80},
+          "name": "Classic Christmas Tartan Plaid Cotton Tablecloth, 60 x 84 in (Red & Green)",
+          "description": "100% cotton woven rectangular holiday tablecloth in classic crimson red and forest-green tartan plaid",
+          "image": "/images/products/room-36/tablecloth.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09F9QC4G8?tag=dailydecorins-20",
+          "priceRange": "$13-18",
+          "rating": 4.6
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 30, "y": 50},
+          "name": "Brushed Gold Metal Taper Candle Holders, 3 Heights (Set of 6)",
+          "description": "Six minimalist brushed-gold candlestick holders in three staggered heights with flat round bases and goblet cups",
+          "image": "/images/products/room-36/candle-holders.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08SCHZB81?tag=dailydecorins-20",
+          "priceRange": "$11-16",
+          "rating": 4.5
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 49, "y": 30},
+          "name": "10-Inch Dripless Unscented Wax Taper Candles, 12-Pack (Ivory)",
+          "description": "Twelve smooth hand-poured 10-inch warm ivory dripless dinner taper candles with 8-hour burn time",
+          "image": "/images/products/room-36/taper-candles.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C3J6H3P2?tag=dailydecorins-20",
+          "priceRange": "$14-19",
+          "rating": 4.3
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 36, "y": 64},
+          "name": "Mini Frosted Bottle-Brush Christmas Trees with Wood Bases, 4-In (10-Pack)",
+          "description": "Ten 4-inch green sisal bottle-brush tabletop mini Christmas trees dusted with snow frost on round wooden bases",
+          "image": "/images/products/room-36/bottle-brush-trees.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B5W95PTR?tag=dailydecorins-20",
+          "priceRange": "$9-13",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 75, "y": 68},
+          "name": "13-Inch Round Beaded Gold Christmas Charger Plates (Set of 6)",
+          "description": "Six satin foil-gold 13-inch round dinner charger plates with raised beaded rims for festive place settings",
+          "image": "/images/products/room-36/charger-plates.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08T1YL6SM?tag=dailydecorins-20",
+          "priceRange": "$31-38",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 15, "y": 52},
+          "name": "17 oz Clear Crystal Stemmed Red Wine Glasses (Set of 4)",
+          "description": "Four clear European crystal red wine goblets with crisp angled tulip bowls and slender pulled stems",
+          "image": "/images/products/room-36/wine-glasses.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B078JTHSQN?tag=dailydecorins-20",
+          "priceRange": "$26-33",
+          "rating": 4.6
+        }
+      ]
     }
   ]
 }

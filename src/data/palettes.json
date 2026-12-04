@@ -3100,5 +3100,199 @@
   "moods": [
    "warm-neutral"
   ]
+ },
+ "cozy-christmas-bedroom-retreat-35": {
+  "colors": [
+   {
+    "lab": [
+     63.0,
+     4.7,
+     14.1
+    ],
+    "hex": "#aa9580",
+    "share": 23,
+    "L": 63,
+    "C": 15,
+    "h": 72,
+    "name": "tan"
+   },
+   {
+    "lab": [
+     77.7,
+     3.0,
+     14.2
+    ],
+    "hex": "#d0bda6",
+    "share": 22,
+    "L": 78,
+    "C": 14,
+    "h": 78,
+    "name": "warm beige"
+   },
+   {
+    "lab": [
+     12.8,
+     -1.3,
+     6.8
+    ],
+    "hex": "#232118",
+    "share": 16,
+    "L": 13,
+    "C": 7,
+    "h": 101,
+    "name": "black"
+   },
+   {
+    "lab": [
+     48.3,
+     8.1,
+     20.1
+    ],
+    "hex": "#8b6d51",
+    "share": 11,
+    "L": 48,
+    "C": 22,
+    "h": 68,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     18.7,
+     23.0,
+     17.8
+    ],
+    "hex": "#501e15",
+    "share": 9,
+    "L": 19,
+    "C": 29,
+    "h": 38,
+    "name": "terracotta"
+   }
+  ],
+  "accent": {
+   "hex": "#3c483a",
+   "share": 9,
+   "L": 29,
+   "C": 10,
+   "h": 139,
+   "name": "sage"
+  },
+  "top3": [
+   23,
+   22,
+   16
+  ],
+  "lightnessRange": 65,
+  "avgChroma": 18.2,
+  "neutralShare": 24,
+  "warmShare": 73,
+  "coolShare": 3,
+  "hueSpread": 40,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "soft",
+  "contrast": "high",
+  "moods": [
+   "moody",
+   "warm-wood",
+   "greenery"
+  ]
+ },
+ "festive-christmas-dining-table-36": {
+  "colors": [
+   {
+    "lab": [
+     44.2,
+     16.9,
+     29.2
+    ],
+    "hex": "#905d38",
+    "share": 25,
+    "L": 44,
+    "C": 34,
+    "h": 60,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     6.7,
+     6.0,
+     6.0
+    ],
+    "hex": "#20120a",
+    "share": 14,
+    "L": 7,
+    "C": 8,
+    "h": 45,
+    "name": "black"
+   },
+   {
+    "lab": [
+     15.5,
+     25.1,
+     17.3
+    ],
+    "hex": "#4a140f",
+    "share": 13,
+    "L": 15,
+    "C": 31,
+    "h": 35,
+    "name": "terracotta"
+   },
+   {
+    "lab": [
+     26.5,
+     6.5,
+     17.0
+    ],
+    "hex": "#503a25",
+    "share": 13,
+    "L": 26,
+    "C": 18,
+    "h": 69,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     64.9,
+     10.8,
+     26.7
+    ],
+    "hex": "#c0956e",
+    "share": 12,
+    "L": 65,
+    "C": 29,
+    "h": 68,
+    "name": "tan"
+   }
+  ],
+  "accent": {
+   "hex": "#3f3b30",
+   "share": 3,
+   "L": 25,
+   "C": 7,
+   "h": 94,
+   "name": "olive"
+  },
+  "top3": [
+   25,
+   14,
+   13
+  ],
+  "lightnessRange": 58,
+  "avgChroma": 27.1,
+  "neutralShare": 15,
+  "warmShare": 83,
+  "coolShare": 2,
+  "hueSpread": 34,
+  "scheme": "related hues",
+  "temperature": "warm",
+  "saturation": "rich",
+  "contrast": "medium",
+  "moods": [
+   "moody",
+   "warm-wood",
+   "greenery"
+  ]
  }
 }
