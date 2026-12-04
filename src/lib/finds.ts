@@ -16,7 +16,7 @@ export const FIND_TYPES = [
   { slug: "storage", label: "Shelves & Storage", title: "Best Amazon Shelves, Baskets & Storage", re: /shel|basket|hamper|ledge|organizer|canister|jar|holder|tree holder|caddy|\bbox\b|hook|riser|crock|dispenser|storage|\bbins?\b|pantry label/i },
   { slug: "plants-vases", label: "Plants & Vases", title: "Best Amazon Faux Plants & Vases", re: /plant|tree|eucalyptus|vase|branch|pampas|olive|pothos/i },
   // added 2026-12-02 so bath, kitchen, holiday, bar, fitness and desk pieces get a roundup too (kitchen before bath: "kitchen towels")
-  { slug: "kitchen-coffee", label: "Kitchen & Coffee", title: "Best Amazon Kitchen & Coffee Bar Finds", re: /\bmugs?\b|coffee|cutting board|fruit bowl|kitchen|cookbook|backsplash|utensil|frother|serving tray|mug warmer|cocoa|dinner plate|dinnerware|salad plate|tablecloth|table runner|placemat|napkin/i },
+  { slug: "kitchen-coffee", label: "Kitchen & Coffee", title: "Best Amazon Kitchen & Coffee Bar Finds", re: /\bmugs?\b|coffee|cutting board|fruit bowl|kitchen|cookbook|backsplash|utensil|frother|serving tray|mug warmer|cocoa|dinner plate|dinnerware|salad plate|tablecloth|table runner|placemat|napkin|charger plate/i },
   { slug: "bath", label: "Bath", title: "Best Amazon Bathroom Upgrades: Faucets, Towels & Mats", re: /faucet|towel|bath mat|shower/i },
   { slug: "bar-entertaining", label: "Bar & Entertaining", title: "Best Amazon Bar Cart & Entertaining Finds", re: /cocktail|decanter|ice bucket|whiskey|\bwine\b|coupe/i },
   { slug: "home-gym", label: "Home Gym", title: "Best Amazon Home Gym Basics for Small Spaces", re: /resistance band|yoga|foam roller|dumbbell|kettlebell/i },
