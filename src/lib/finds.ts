@@ -12,8 +12,8 @@ export const FIND_TYPES = [
   { slug: "wall-art", label: "Wall Art", title: "Best Amazon Wall Art Sets for a Styled Look", re: /wall art|wall decor|\bart\b|print|canvas|painting|poster|still life/i },
   { slug: "lighting", label: "Lighting", title: "Best Amazon Lamps, Pendants & Cozy Lighting", re: /lamp|\blight(s|ing)?\b(?! (greige|gr[ae]y|blue|pink|wood|beige))|sconce|pendant|lantern|candle/i },
   { slug: "furniture", label: "Furniture", title: "Best Budget Amazon Furniture for Small Rooms", re: /desk(?! pad)|chair|table(?!cloth| runner)|bench|nightstand|crib|headboard|sofa|rocker|bean bag|stool|cabinet|ladder|rack|luggage/i },
-  { slug: "bedding-throws", label: "Bedding & Throws", title: "Best Amazon Bedding, Throws & Pillows", re: /comforter|duvet|sheet|blanket|throw|pillow|quilt|bedding/i },
-  { slug: "storage", label: "Shelves & Storage", title: "Best Amazon Shelves, Baskets & Storage", re: /shel|basket|hamper|ledge|organizer|canister|jar|holder|tree holder|caddy|\bbox\b|hook|riser|crock|dispenser|storage|\bbins?\b|pantry label/i },
+  { slug: "bedding-throws", label: "Bedding & Throws", title: "Best Amazon Bedding, Throws & Pillows", re: /comforter|duvet|sheet|blanket|throw|pillow|quilt|bedding|canopy/i },
+  { slug: "storage", label: "Shelves & Storage", title: "Best Amazon Shelves, Baskets & Storage", re: /shel|basket|hamper|ledge|organizer|canister|jar|holder|tree holder|caddy|\bbox\b|hook|riser|crock|dispenser|storage|\bbins?\b|pantry label|clothes rod/i },
   { slug: "plants-vases", label: "Plants & Vases", title: "Best Amazon Faux Plants & Vases", re: /plant|tree|eucalyptus|vase|branch|pampas|olive|pothos/i },
   // added 2026-12-02 so bath, kitchen, holiday, bar, fitness and desk pieces get a roundup too (kitchen before bath: "kitchen towels")
   { slug: "kitchen-coffee", label: "Kitchen & Coffee", title: "Best Amazon Kitchen & Coffee Bar Finds", re: /\bmugs?\b|coffee|cutting board|fruit bowl|kitchen|cookbook|backsplash|utensil|frother|serving tray|mug warmer|cocoa|dinner plate|dinnerware|salad plate|tablecloth|table runner|placemat|napkin|charger plate/i },
