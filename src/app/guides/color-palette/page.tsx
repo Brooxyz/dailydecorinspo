@@ -32,8 +32,10 @@ function trio(p: PaletteData): [string, string, string] {
   return [main, second, accent];
 }
 
-// Rooms offered as starting points in the checker: a spread of light/dark, warm/cool-accent and muted/rich palettes
-const EXAMPLES: PaletteExample[] = ["13", "02", "04", "03", "15", "14", "05", "22", "18", "21"].map((n) => {
+// Rooms offered as starting points in the checker, picked 2026-12-06 so no two look alike (from palettes.json):
+// light airy (15), greys + navy (02), dark moody (26), rich warm wood (27), red holiday (24), blue accent (11),
+// plum accent (16), cool greys (20), sage (10), pink accent (31), black marble (08), terracotta + olive (36)
+const EXAMPLES: PaletteExample[] = ["15", "02", "26", "27", "24", "11", "16", "20", "10", "31", "08", "36"].map((n) => {
   const r = roomBy(n);
   const p = paletteOf(r.slug)!;
   return {
