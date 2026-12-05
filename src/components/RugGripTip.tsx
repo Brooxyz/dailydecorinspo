@@ -41,7 +41,7 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
             <svg width="56" height="56" viewBox="0 0 48 48" fill="none" aria-hidden="true" >
               {/* rug corner held flat by a gripper pad */}
               <path d="M8 40V14c0-3 3-6 6-6h26" stroke="#c39a74" strokeWidth="5" strokeLinecap="round" />
-              <rect x="6" y="6" width="14" height="14" rx="3" fill="#2b1d14" />
+              <rect x="6" y="6" width="14" height="14" rx="3" fill="#14232b" />
             </svg>
           )}
         </a>

@@ -42,7 +42,7 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             {open === null && <span className="absolute inset-0 rounded-full bg-white/70 animate-ping opacity-50 motion-reduce:hidden" />}
             <span
               className={`relative w-9 h-9 rounded-full ring-[3px] ring-white flex items-center justify-center text-sm font-semibold shadow-lg group-hover/hs:scale-110 transition-transform ${
-                open === p.number ? "bg-white text-[#7a4a2b] scale-110" : "bg-[#7a4a2b] text-white"
+                open === p.number ? "bg-white text-[#1f5260] scale-110" : "bg-[#1f5260] text-white"
               }`}
             >
               {p.number}
@@ -97,7 +97,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
       className="hero-tag absolute z-30 rounded-2xl bg-surface border border-line shadow-2xl p-4 text-left"
     >
       <div className="flex items-start gap-3">
-        <span className="w-7 h-7 shrink-0 rounded-full bg-[#7a4a2b] text-white text-xs font-semibold flex items-center justify-center">
+        <span className="w-7 h-7 shrink-0 rounded-full bg-[#1f5260] text-white text-xs font-semibold flex items-center justify-center">
           {p.number}
         </span>
         <h3 className="flex-1 font-semibold text-ink text-sm leading-snug">{p.name}</h3>
@@ -126,7 +126,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
             rel="noopener noreferrer nofollow sponsored"
             data-cta="rug_grip_hotspot"
             title="Rug grippers keep the corners flat (Amazon)"
-            className="ml-auto flex items-center gap-1.5 rounded-full border border-line bg-white pl-0.5 pr-2.5 py-0.5 font-semibold text-[#2b1d14] hover:border-muted transition-colors"
+            className="ml-auto flex items-center gap-1.5 rounded-full border border-line bg-white pl-0.5 pr-2.5 py-0.5 font-semibold text-[#14232b] hover:border-muted transition-colors"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={RUG_GRIP.image} alt="" width={18} height={18} className="w-[18px] h-[18px] rounded-full object-contain" />

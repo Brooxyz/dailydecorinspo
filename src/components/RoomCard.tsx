@@ -23,7 +23,7 @@ export function RoomCard({ room, isNew = false }: { room: Room; isNew?: boolean 
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-transparent" />
 
           <div className="absolute top-3 left-3 flex gap-1.5">
-            <span className="px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-[#2b1d14]">
+            <span className="px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-[#14232b]">
               {categoryLabel(room.category)}
             </span>
             {isNew && (

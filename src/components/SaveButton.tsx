@@ -60,7 +60,7 @@ export function SaveButton({
       aria-label={aria}
       title={on ? "Saved" : "Save"}
       className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-colors ${
-        on ? "bg-accent text-accent-ink" : "bg-white/90 text-[#2b1d14] hover:bg-white"
+        on ? "bg-accent text-accent-ink" : "bg-white/90 text-[#14232b] hover:bg-white"
       } ${className}`}
     >
       <Heart filled={on} />

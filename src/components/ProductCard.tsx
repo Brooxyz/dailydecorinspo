@@ -62,7 +62,7 @@ export function ProductCard({ product, starter = false }: { product: Product; st
           />
         </a>
         <div className="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
-          <span className="w-8 h-8 rounded-full bg-[#2b1d14] flex items-center justify-center text-white text-sm font-semibold">
+          <span className="w-8 h-8 rounded-full bg-[#14232b] flex items-center justify-center text-white text-sm font-semibold">
             {product.number}
           </span>
           {starter && (
@@ -76,7 +76,7 @@ export function ProductCard({ product, starter = false }: { product: Product; st
             rel="noopener noreferrer nofollow sponsored"
             data-cta="rug_grip_badge"
             title="Rug grippers keep the corners flat (Amazon)"
-            className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-black/10 pl-1 pr-2.5 py-1 text-[11px] font-semibold text-[#2b1d14] shadow-sm hover:bg-white transition-colors"
+            className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-black/10 pl-1 pr-2.5 py-1 text-[11px] font-semibold text-[#14232b] shadow-sm hover:bg-white transition-colors"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={RUG_GRIP.image} alt="" width={20} height={20} className="w-5 h-5 rounded-full bg-white object-contain" />
@@ -84,7 +84,7 @@ export function ProductCard({ product, starter = false }: { product: Product; st
           </a>
         )}
         {isEtsy ? (
-          <span className="absolute top-3 right-3 rounded-full px-2.5 py-1 bg-white/90 text-xs font-semibold text-[#2b1d14]">
+          <span className="absolute top-3 right-3 rounded-full px-2.5 py-1 bg-white/90 text-xs font-semibold text-[#14232b]">
             Handmade
           </span>
         ) : null}

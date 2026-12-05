@@ -107,7 +107,7 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
               <div key={r.slug} className="rounded-2xl border border-line bg-surface overflow-hidden flex flex-col">
                 <a href={`/room/${r.slug}/`} className="relative block aspect-[4/5] overflow-hidden">
                   <img src={r.image} alt={r.title} className="w-full h-full object-cover" />
-                  <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#2b1d14]">Room #{r.code}</span>
+                  <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#14232b]">Room #{r.code}</span>
                 </a>
                 <div className="p-4 flex flex-col flex-1">
                   <p className="font-display text-lg text-ink leading-snug">{r.title}</p>

@@ -6,27 +6,29 @@
 
 /* Semantic tokens. Light = a sunlit linen room; dark = the same room in the evening, lamp on. */
 :root {
-  /* Three layers, light to front: linen page < white cards and header < walnut buttons.
+  /* 2026-12-06 redesign: away from the cream + serif + terracotta look that reads as AI-made.
+     Light = a gallery wall: cool stone page so the warm room photos stand out, deep petrol-blue ink and buttons.
+     Three layers, light to front: stone page < white cards and header < petrol buttons.
      Anything clickable gets a visible edge (--line-strong) and a hover lift; plain panels stay flat. */
-  --canvas: #f6f0e7;      /* linen page */
+  --canvas: #eef0ec;      /* cool stone page */
   --surface: #ffffff;     /* cards, header */
-  --surface-2: #f1e8dc;   /* oatmeal panels, chips */
-  --ink: #2a1c13;         /* walnut: headings, menu */
-  --ink-2: #574131;       /* body text (7.8:1) */
-  --muted: #735e4d;       /* secondary text (5:1 on oatmeal, AA) */
-  --line: #dccbb5;        /* quiet borders: panels, dividers */
-  --line-strong: #b39a7e; /* borders of things you can click */
-  --accent: #7a4a2b;      /* walnut buttons and links */
-  --accent-hover: #5e3418;
-  --accent-ink: #fff8f0;  /* text on accent (7:1) */
-  --sage: #4f6447;        /* small positives (5.7:1) */
+  --surface-2: #e3e8e4;   /* pale sage-grey panels, chips */
+  --ink: #14232b;         /* deep blue ink: headings, menu */
+  --ink-2: #33434c;       /* body text */
+  --muted: #55646c;       /* secondary text (AA on panels) */
+  --line: #d2d9d4;        /* quiet borders: panels, dividers */
+  --line-strong: #93a29e; /* borders of things you can click */
+  --accent: #1f5260;      /* petrol buttons and links */
+  --accent-hover: #153c47;
+  --accent-ink: #f3f8f7;  /* text on accent */
+  --sage: #3d6a4e;        /* small positives */
   --well: #ffffff;        /* product photo well: packshots are pure white, so they sit seamless on white cards */
   color-scheme: light;
 }
 
 /* Light only: white cards get a soft warm shadow so they lift off the linen page (dark mode keeps flat cards) */
 :root:not(.dark) .rounded-2xl.border.bg-surface {
-  box-shadow: 0 1px 2px rgb(60 35 20 / 0.05), 0 6px 16px -8px rgb(60 35 20 / 0.14);
+  box-shadow: 0 1px 2px rgb(16 34 42 / 0.05), 0 6px 16px -8px rgb(16 34 42 / 0.14);
 }
 /* Light only, clickability: card links lift on hover, outlined pill buttons get a visible edge and turn walnut
    on hover, walnut buttons carry a small shadow so they read as buttons, not labels. */
@@ -37,7 +39,7 @@
   :root:not(.dark) a.rounded-2xl.border.bg-surface:hover {
     transform: translateY(-2px);
     border-color: var(--line-strong);
-    box-shadow: 0 2px 4px rgb(60 35 20 / 0.06), 0 14px 28px -12px rgb(60 35 20 / 0.24);
+    box-shadow: 0 2px 4px rgb(16 34 42 / 0.06), 0 14px 28px -12px rgb(16 34 42 / 0.24);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -52,23 +54,25 @@
   color: var(--accent);
 }
 :root:not(.dark) :is(a, button).bg-accent {
-  box-shadow: 0 1px 2px rgb(60 35 20 / 0.18), 0 6px 14px -6px rgb(122 74 43 / 0.5);
+  box-shadow: 0 1px 2px rgb(16 34 42 / 0.18), 0 6px 14px -6px rgb(31 82 96 / 0.45);
 }
 
 .dark {
-  --canvas: #17120f;
-  --surface: #221a15;
-  --surface-2: #2c231c;
-  --ink: #f3e9dc;
-  --ink-2: #d4c2ae;
-  --muted: #a08c79;
-  --line: #3b2f26;
-  --line-strong: #5a4a3d;
-  --accent: #e2aa6c;      /* lamp glow */
-  --accent-hover: #ecbd88;
-  --accent-ink: #1e140d;
-  --sage: #a9bc9b;
-  --well: #d9cdbd;        /* night: warm sand tile; packshots use mix-blend-multiply, so their white becomes this tone */
+  /* Dark = the same gallery at night: blue-slate, never pure black; lighter surfaces sit closer;
+     accent is a light, low-saturation sea-glass so it reads by lightness, not by glare. */
+  --canvas: #11181c;
+  --surface: #182227;
+  --surface-2: #1f2b31;
+  --ink: #e6edef;
+  --ink-2: #bfcbd0;
+  --muted: #8d9ca3;
+  --line: #29373e;
+  --line-strong: #44565f;
+  --accent: #8fcfc5;      /* sea glass */
+  --accent-hover: #ace0d8;
+  --accent-ink: #0c1a1c;
+  --sage: #a2c7a9;
+  --well: #dde3e0;        /* night: pale stone tile; packshots use mix-blend-multiply, so their white becomes this tone */
   color-scheme: dark;
 }
 
@@ -101,8 +105,15 @@
   --color-warm-800: #834c2d;
   --color-warm-900: #6b3f28;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+}
+
+/* One family, two widths: headings in wide Archivo (architectural, catalog-like), body at normal width */
+.font-display {
+  font-stretch: 116%;
+  font-weight: 620;
+  letter-spacing: -0.018em;
 }
 
 body {
