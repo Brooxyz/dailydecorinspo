@@ -2419,5 +2419,122 @@
    0.0
   ],
   "share": 0.31
+ },
+ "new-years-eve-hosting-bar-37#1": {
+  "hex": "#303132",
+  "lab": [
+   20.3,
+   -0.2,
+   -0.7
+  ],
+  "share": 0.37
+ },
+ "new-years-eve-hosting-bar-37#2": {
+  "hex": "#a3a3a3",
+  "lab": [
+   66.9,
+   -0.0,
+   0.1
+  ],
+  "share": 0.36
+ },
+ "new-years-eve-hosting-bar-37#3": {
+  "hex": "#232221",
+  "lab": [
+   13.4,
+   0.2,
+   1.1
+  ],
+  "share": 0.45
+ },
+ "new-years-eve-hosting-bar-37#4": {
+  "hex": "#272624",
+  "lab": [
+   15.0,
+   0.1,
+   1.6
+  ],
+  "share": 0.47
+ },
+ "new-years-eve-hosting-bar-37#5": {
+  "hex": "#2d2c2c",
+  "lab": [
+   18.2,
+   0.0,
+   0.6
+  ],
+  "share": 0.85
+ },
+ "new-years-eve-hosting-bar-37#6": {
+  "hex": "#201f1f",
+  "lab": [
+   12.0,
+   0.0,
+   0.4
+  ],
+  "share": 0.52
+ },
+ "new-years-eve-hosting-bar-37#7": {
+  "hex": "#423f3b",
+  "lab": [
+   26.8,
+   0.3,
+   3.2
+  ],
+  "share": 0.35
+ },
+ "holiday-guest-room-refresh-38#1": {
+  "hex": "#d5d5d2",
+  "lab": [
+   85.2,
+   -0.6,
+   1.5
+  ],
+  "share": 0.77
+ },
+ "holiday-guest-room-refresh-38#2": {
+  "hex": "#6a7b8b",
+  "lab": [
+   50.9,
+   -2.5,
+   -10.7
+  ],
+  "share": 0.42
+ },
+ "holiday-guest-room-refresh-38#3": {
+  "hex": "#c6c6c5",
+  "lab": [
+   79.8,
+   -0.1,
+   0.4
+  ],
+  "share": 0.53
+ },
+ "holiday-guest-room-refresh-38#4": {
+  "hex": "#a5b4c1",
+  "lab": [
+   72.6,
+   -2.6,
+   -8.6
+  ],
+  "share": 0.47
+ },
+ "holiday-guest-room-refresh-38#5": {
+  "hex": "#adaead",
+  "lab": [
+   70.9,
+   -0.1,
+   0.1
+  ],
+  "share": 0.31
+ },
+ "holiday-guest-room-refresh-38#6": {
+  "hex": "#c6c6c6",
+  "lab": [
+   79.8,
+   -0.0,
+   0.1
+  ],
+  "share": 0.47
  }
 }

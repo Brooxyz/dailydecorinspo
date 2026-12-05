@@ -106,6 +106,16 @@
         "rating": 4.7,
         "room": "cozy-christmas-bedroom-retreat-35",
         "roomTitle": "Cozy Christmas Bedroom Retreat"
+      },
+      {
+        "asin": "B099B7RYV6",
+        "name": "100% Cotton Waffle-Weave Throw Blanket, 50 x 60 in (Dusty Blue)",
+        "description": "Lightweight breathable soft dusty-blue cotton honeycomb waffle-weave throw blanket with stitched hem",
+        "image": "/images/products/room-38/throw-blanket.jpg",
+        "priceRange": "$27-34",
+        "rating": 4.5,
+        "room": "holiday-guest-room-refresh-38",
+        "roomTitle": "Holiday Guest Room Ready in an Hour"
       }
     ],
     "label": "Cozy homebody"
@@ -442,6 +452,16 @@
         "rating": 4.4,
         "room": "small-bathroom-vanity-refresh-34",
         "roomTitle": "Small Bathroom Vanity Counter Refresh"
+      },
+      {
+        "asin": "B0D361XBY8",
+        "name": "6-Piece Hotel Combed Cotton Bath & Hand Towel Set (White)",
+        "description": "Crisp pure-white 500 GSM cotton towel set with two bath towels, two hand towels and two washcloths",
+        "image": "/images/products/room-38/guest-towels.jpg",
+        "priceRange": "$21-27",
+        "rating": 4.3,
+        "room": "holiday-guest-room-refresh-38",
+        "roomTitle": "Holiday Guest Room Ready in an Hour"
       }
     ],
     "label": "Self-care fan"
@@ -774,6 +794,36 @@
         "rating": 4.5,
         "room": "festive-christmas-dining-table-36",
         "roomTitle": "Festive Candlelit Christmas Dining Table"
+      },
+      {
+        "asin": "B09FHNXQHY",
+        "name": "Hand-Blown Clear Crystal Champagne & Sparkling Wine Flutes, 7.5 oz (Set of 6)",
+        "description": "Six tall slender clear crystal stemmed champagne flute glasses with thin rims and flat circular bases",
+        "image": "/images/products/room-37/champagne-flutes.jpg",
+        "priceRange": "$24-30",
+        "rating": 4.7,
+        "room": "new-years-eve-hosting-bar-37",
+        "roomTitle": "New Year's Eve Hosting Bar Corner"
+      },
+      {
+        "asin": "B09JNBZ5QD",
+        "name": "11-Piece Matte Black Stainless Cocktail Shaker Set with Bamboo Stand",
+        "description": "Matte-black 25 oz stainless cobbler cocktail shaker and bartender tools displayed on a compact bamboo stand",
+        "image": "/images/products/room-37/cocktail-shaker.jpg",
+        "priceRange": "$39-47",
+        "rating": 4.4,
+        "room": "new-years-eve-hosting-bar-37",
+        "roomTitle": "New Year's Eve Hosting Bar Corner"
+      },
+      {
+        "asin": "B09B7989F4",
+        "name": "30 oz Clear Glass Bedside Water Carafe & Decanter Glass Set",
+        "description": "Minimalist tapered clear borosilicate glass nightstand water carafe topped with an inverted matching tumbler",
+        "image": "/images/products/room-38/bedside-carafe.jpg",
+        "priceRange": "$18-23",
+        "rating": 4.7,
+        "room": "holiday-guest-room-refresh-38",
+        "roomTitle": "Holiday Guest Room Ready in an Hour"
       }
     ],
     "group": "type",
