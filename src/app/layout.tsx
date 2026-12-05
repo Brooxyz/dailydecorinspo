@@ -95,7 +95,7 @@ export default function RootLayout({
 /* ─── Header ─── */
 function Header() {
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-surface/90 dark:bg-canvas/85 border-b border-line">
+    <header className="sticky top-0 z-50 bg-surface dark:bg-canvas border-b border-line">
       {/* Full-width bar: brand + main links on the left, tools on the far right */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-10">
         <a href="/" className="shrink-0" aria-label="Daily Decor Inspo home">

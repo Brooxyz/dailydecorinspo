@@ -93,18 +93,6 @@
 }
 
 @theme {
-  /* legacy brand scale (still used by a few one-off accents) */
-  --color-warm-50: #fdf8f3;
-  --color-warm-100: #f9efe4;
-  --color-warm-200: #f2dcc5;
-  --color-warm-300: #e8c49e;
-  --color-warm-400: #dca672;
-  --color-warm-500: #d18b4e;
-  --color-warm-600: #c37539;
-  --color-warm-700: #a35e30;
-  --color-warm-800: #834c2d;
-  --color-warm-900: #6b3f28;
-
   --font-display: "Archivo", system-ui, sans-serif;
   --font-body: "Archivo", system-ui, sans-serif;
 }
@@ -177,9 +165,11 @@ body {
   from { translate: 0 0; }
   to { translate: 0 -8px; }
 }
-.hero-breathe { animation: hero-breathe 9s ease-in-out infinite alternate; }
-.hero-float-a { animation: hero-float 5.5s ease-in-out infinite alternate; }
-.hero-float-b { animation: hero-float 7s ease-in-out 1.2s infinite alternate-reverse; }
+/* Endless drift removed 2026-12-06 (DESIGN_RESEARCH.md: moving, attractive distractors slow visual search;
+   lower visual complexity helps first impressions). Classes kept so markup needs no change. */
+.hero-breathe, .hero-float-a, .hero-float-b { animation: none; }
+/* Hotspot pulse: a hint, not a loop (3 pulses, then still) */
+.animate-ping { animation-iteration-count: 3; }
 /* Hover (mouse only): the side cards fan out a little so more of the next/previous room shows, the main card
    lifts. `transform` is free here: the float uses `translate`, the tilt uses `rotate`, centering uses `translate`. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

@@ -31,7 +31,7 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
       data-cta="sticky_mobile_bar"
       data-room={code || undefined}
       aria-hidden={!show}
-      className={`lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-canvas/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 motion-reduce:transition-none ${
+      className={`lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 motion-reduce:transition-none ${
         show ? "translate-y-0" : "translate-y-full pointer-events-none"
       }`}
     >

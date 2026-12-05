@@ -49,7 +49,7 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             </span>
             {/* Mouse hover: just the product name. Touch screens skip this and open the card on tap. */}
             {open !== p.number && (
-              <span className="pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2 hidden pointer-fine:block opacity-0 group-hover/hs:opacity-100 transition-opacity whitespace-nowrap max-w-[16rem] truncate rounded-lg bg-surface/95 backdrop-blur px-3 py-1.5 text-xs font-semibold text-ink shadow-lg ring-1 ring-line">
+              <span className="pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2 hidden pointer-fine:block opacity-0 group-hover/hs:opacity-100 transition-opacity whitespace-nowrap max-w-[16rem] truncate rounded-lg bg-surface/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-lg ring-1 ring-line">
                 {p.name}
               </span>
             )}
