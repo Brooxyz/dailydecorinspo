@@ -53,7 +53,7 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
           {label} ({pieces})
         </a>
       </div>
-      <p className="mt-1.5 text-center text-[11px] text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>
+      <p className="mt-1.5 text-center text-xs text-muted">#ad · As an Amazon Associate, I earn from qualifying purchases.</p>
     </div>
   );
 }

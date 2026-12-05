@@ -76,7 +76,7 @@ export function SavedList() {
                 <p className="mt-2 text-xs text-muted leading-relaxed">
                   Tip: add your saved picks to your Amazon cart to keep them in one place and decide later.
                 </p>
-                <p className="mt-1 text-[11px] text-muted">#ad As an Amazon Associate, I earn from qualifying purchases.</p>
+                <p className="mt-1 text-xs text-muted">#ad As an Amazon Associate, I earn from qualifying purchases.</p>
               </div>
             );
           })()}

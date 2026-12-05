@@ -40,7 +40,7 @@ export default function LinksPage() {
               >
                 <img src={r.roomImage} alt="" loading="lazy" className="w-14 h-20 rounded-xl object-cover shrink-0" />
                 <span className="min-w-0">
-                  <span className="inline-block rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-ink-2">Room #{roomCode(r.slug)}</span>
+                  <span className="inline-block rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-ink-2">Room #{roomCode(r.slug)}</span>
                   <span className="block font-medium text-ink leading-snug mt-1">{r.title}</span>
                   <span className="block text-xs text-muted mt-0.5">{categoryLabel(r.category)}</span>
                 </span>

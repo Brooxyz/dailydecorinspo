@@ -16,7 +16,7 @@ export function MatchList({
             <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block relative rounded-lg bg-well overflow-hidden aspect-square">
               <img src={m.image} alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 mix-blend-multiply" />
               {badges[m.key] && (
-                <span className="absolute top-1.5 left-1.5 rounded-full bg-accent text-accent-ink text-[11px] font-semibold px-2 py-0.5">
+                <span className="absolute top-1.5 left-1.5 rounded-full bg-accent text-accent-ink text-xs font-semibold px-2 py-0.5">
                   {badges[m.key]}
                 </span>
               )}
@@ -28,13 +28,13 @@ export function MatchList({
             <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="mt-2 text-xs font-semibold text-accent underline underline-offset-2">
               See it on Amazon
             </a>
-            <a href={`/room/${m.roomSlug}/`} className="mt-1 text-[11px] text-muted underline underline-offset-2 line-clamp-1">
+            <a href={`/room/${m.roomSlug}/`} className="mt-1 text-xs text-muted underline underline-offset-2 line-clamp-1">
               Styled in: {m.roomTitle}
             </a>
           </div>
         ))}
       </div>
-      <p className="text-[11px] text-muted mt-2">#ad: As an Amazon Associate, I earn from qualifying purchases.</p>
+      <p className="text-xs text-muted mt-2">#ad: As an Amazon Associate, I earn from qualifying purchases.</p>
     </div>
   );
 }

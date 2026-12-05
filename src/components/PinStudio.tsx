@@ -245,7 +245,7 @@ export function PinStudio({ rooms, siteUrl }: { rooms: StudioRoom[]; siteUrl: st
                     key={k}
                     type="button"
                     onClick={() => copy(`${t.id}-${k}`, v)}
-                    className="rounded-full border border-line py-1.5 text-[11px] font-semibold text-ink-2 hover:text-ink"
+                    className="rounded-full border border-line py-1.5 text-xs font-semibold text-ink-2 hover:text-ink"
                   >
                     {copied === `${t.id}-${k}` ? "Copied" : `Copy ${k.toLowerCase()}`}
                   </button>

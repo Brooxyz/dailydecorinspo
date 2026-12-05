@@ -109,11 +109,26 @@
   --font-body: "Archivo", system-ui, sans-serif;
 }
 
-/* One family, two widths: headings in wide Archivo (architectural, catalog-like), body at normal width */
+/* One family, two widths (DESIGN_RESEARCH.md): wide Archivo only for big headings (>= ~24px); smaller headings stay
+   near normal width with no negative tracking, since width and tight spacing help display type but not small text. */
 .font-display {
+  font-stretch: 104%;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+h1.font-display,
+.font-display:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-7xl"]) {
   font-stretch: 116%;
   font-weight: 620;
   letter-spacing: -0.018em;
+}
+
+/* Long reading text: cap the measure near 70 characters (8.1px average Archivo glyph at 18px); full-width blocks
+   such as calculators and grids are divs, so only running text is narrowed. */
+article.max-w-3xl > :is(p, ul, ol),
+article.max-w-3xl section > :is(p, ul, ol),
+.max-w-3xl > p {
+  max-width: 32em;
 }
 
 body {

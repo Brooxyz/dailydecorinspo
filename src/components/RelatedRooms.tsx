@@ -45,7 +45,7 @@ export function RelatedRooms({ room }: { room: Room }) {
           >
             <div className="relative w-28 sm:w-full shrink-0 aspect-[2/3] sm:aspect-[4/5] overflow-hidden">
               <img src={r.roomImage} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
-              <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#14232b]">
+              <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-[#14232b]">
                 Room #{roomCode(r.slug)}
               </span>
             </div>
