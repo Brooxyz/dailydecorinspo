@@ -214,7 +214,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
                 : `Only ${colorHits || "a few"} close match${colorHits === 1 ? "" : "es"} in that color, so we added the best picks in other colors too.`}
             </p>
           )}
-          <div className="mt-5 grid gap-4 grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((p, i) => (
               <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} />
             ))}
