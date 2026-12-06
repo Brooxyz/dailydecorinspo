@@ -1,0 +1,123 @@
+// Voiced short videos (CRO_PLAN 2026-12-06, agreed with Antigravity): one video engine, voice added on top.
+// Antigravity writes a voice pack, the existing generators (generate-tour-videos.mjs --voice <id>) use it.
+//
+// Voice pack: c:/amazon-pinterest/tools/out/voice/<id>/
+//   meta.json   { id, room, shortUrl, voice, script, scenes?, music? }
+//               scenes: [{ product: <number on the site>, cue: "<first word that names it>" | startMs }, ...,
+//                        { endCard: true, cue | startMs }]   order = tour order; cue = first matching word in
+//                        words.json after the previous scene (case-insensitive). No scenes: even pacing.
+//               music:  optional file name inside the pack folder; ducked under the voice.
+//   voice.mp3   edge-tts output (US English)
+//   words.json  [{ word, startMs, endMs }] from edge-tts WordBoundary events
+//
+// Audio: voice (+ ducked music) is normalized in two passes to -14 LUFS integrated, -1 dBTP true peak.
+import fs from 'fs';
+import path from 'path';
+import { spawn } from 'child_process';
+import { fileURLToPath } from 'url';
+import ffmpegPath from 'ffmpeg-static';
+import { text, measure } from './pin-text.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const VOICE_DIR = path.join(ROOT, '..', 'tools', 'out', 'voice');
+
+export function loadPack(id) {
+  const dir = fs.existsSync(id) ? id : path.join(VOICE_DIR, id);
+  for (const f of ['meta.json', 'voice.mp3', 'words.json'])
+    if (!fs.existsSync(path.join(dir, f))) throw new Error(`voice pack ${dir}: ${f} missing`);
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+  const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8'))
+    .map((w) => ({ word: String(w.word), s: w.startMs / 1000, e: w.endMs / 1000 }));
+  if (!words.length) throw new Error(`voice pack ${dir}: words.json is empty`);
+  if (!meta.shortUrl) throw new Error(`voice pack ${dir}: meta.shortUrl missing`);
+  const music = meta.music ? path.join(dir, meta.music) : null;
+  if (music && !fs.existsSync(music)) throw new Error(`voice pack ${dir}: music file ${meta.music} missing`);
+  return { dir, meta, words, mp3: path.join(dir, 'voice.mp3'), music, end: words[words.length - 1].e };
+}
+
+/** scenes -> [{ product?, endCard?, t (seconds) }] in order */
+export function sceneTimes(pack) {
+  const out = [];
+  let from = 0;
+  for (const sc of pack.meta.scenes || []) {
+    let t;
+    if (typeof sc.startMs === 'number') t = sc.startMs / 1000;
+    else if (sc.cue) {
+      const cue = sc.cue.toLowerCase();
+      const i = pack.words.findIndex((w, k) => k >= from && w.word.toLowerCase().replace(/[^a-z0-9-]/g, '').startsWith(cue.replace(/[^a-z0-9-]/g, '')));
+      if (i < 0) throw new Error(`voice pack: cue "${sc.cue}" not found after word ${from}`);
+      from = i + 1;
+      t = pack.words[i].s;
+    } else throw new Error('voice pack: every scene needs cue or startMs');
+    out.push({ ...sc, t });
+  }
+  return out;
+}
+
+/** Short caption chunks (max 3 words / ~20 letters, new chunk after a pause) */
+export function captionChunks(words) {
+  const chunks = [];
+  let cur = [];
+  const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
+  words.forEach((w, i) => {
+    const prev = words[i - 1];
+    const len = cur.reduce((n, x) => n + x.word.length + 1, 0) + w.word.length;
+    if (cur.length && (cur.length >= 3 || len > 20 || (prev && w.s - prev.e > 0.18))) flush();
+    cur.push(w);
+  });
+  flush();
+  // a chunk stays up until the next one starts (at most 0.6 s after its last word)
+  return chunks.map((ws, i) => {
+    const last = ws[ws.length - 1].e;
+    return { ws, s: ws[0].s, e: chunks[i + 1] ? Math.min(chunks[i + 1][0].s, last + 0.6) : last + 0.6 };
+  });
+}
+
+/** SVG for the caption shown at time tt: words on a dark pill, the spoken word in amber */
+export function captionSvg(chunks, tt, { cx, y, maxWidth, size = 54, ink = '#ffffff', hi = '#e2aa6c', pill = '#1d1612' }) {
+  const c = chunks.find((k) => tt >= k.s && tt < k.e);
+  if (!c) return '';
+  let s = size;
+  const gap = () => measure(' ', 'sansBold', s);
+  const width = () => c.ws.reduce((n, w) => n + measure(w.word, 'sansBold', s), 0) + gap() * (c.ws.length - 1);
+  while (width() > maxWidth && s > 28) s -= 2;
+  const w = width();
+  let x = cx - w / 2;
+  const parts = c.ws.map((wd) => {
+    const on = tt >= wd.s && tt < Math.max(wd.e, wd.s + 0.12);
+    const p = text(wd.word, { font: 'sansBold', size: s, x, y, fill: on ? hi : ink });
+    x += measure(wd.word, 'sansBold', s) + gap();
+    return p;
+  });
+  const pad = s * 0.45;
+  return `<rect x="${(cx - w / 2 - pad).toFixed(1)}" y="${(y - s * 0.95).toFixed(1)}" width="${(w + pad * 2).toFixed(1)}" height="${(s * 1.35).toFixed(1)}" rx="${(s * 0.3).toFixed(1)}" fill="${pill}" fill-opacity="0.72"/>${parts.join('')}`;
+}
+
+function run(args) {
+  return new Promise((res, rej) => {
+    const p = spawn(ffmpegPath, args);
+    let err = '';
+    p.stderr.on('data', (d) => (err += d));
+    p.on('close', (c) => (c === 0 ? res(err) : rej(new Error('ffmpeg exit ' + c + '\n' + err.slice(-1500)))));
+  });
+}
+
+/** silent video + pack audio -> outFile; two-pass loudnorm to -14 LUFS / -1 dBTP; music ducked under the voice */
+export async function muxVoice(silent, pack, outFile) {
+  const inputs = ['-i', pack.mp3, ...(pack.music ? ['-stream_loop', '-1', '-i', pack.music] : [])];
+  const F = 'aformat=sample_rates=48000:channel_layouts=stereo';
+  // o = index of the voice input (0 when measuring audio alone, 1 when the video is input 0)
+  const graph = (o) => pack.music
+    ? `[${o}:a]${F},asplit=2[v1][v2];[${o + 1}:a]${F},volume=0.35[m];` +
+      '[m][v1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450[duck];' +
+      '[v2][duck]amix=inputs=2:duration=first:normalize=0[mix]'
+    : `[${o}:a]${F}[mix]`;
+  const LN = 'I=-14:TP=-1:LRA=11';
+  const log = await run(['-hide_banner', '-nostats', ...inputs, '-filter_complex', `${graph(0)};[mix]loudnorm=${LN}:print_format=json[out]`, '-map', '[out]', '-f', 'null', '-']);
+  const m = JSON.parse(log.slice(log.lastIndexOf('{'), log.lastIndexOf('}') + 1));
+  const second = `loudnorm=${LN}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  await run(['-y', '-hide_banner', '-loglevel', 'error', '-i', silent, ...inputs,
+    '-filter_complex', `${graph(1)};[mix]${second},aresample=48000,apad[out]`,
+    '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outFile]);
+  return { inputLUFS: Number(m.input_i), outputLUFS: Number(m.output_i), truePeak: Number(m.output_tp) };
+}

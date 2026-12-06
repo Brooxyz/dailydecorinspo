@@ -16,21 +16,33 @@ def main() -> int:
     rooms = json.loads((ROOT / "src/data/rooms.json").read_text(encoding="utf-8"))["rooms"]
     path = ROOT / "vercel.json"
     cfg = json.loads(path.read_text(encoding="utf-8"))
-    kept = [r for r in cfg.get("redirects", []) if not r["source"].startswith("/r/")]
-    short = []
+    ours = lambda r: r["source"].startswith("/r/") or re.match(r"^/(\d+|:code\(.*?\))/?$", r["source"])
+    kept = [r for r in cfg.get("redirects", []) if not ours(r)]
+    short, spoken = [], []
     for room in rooms:
         m = re.search(r"-(\d+)$", room["slug"])
         if not m:
             continue
+        dest = f"/room/{room['slug']}/"
         for code in sorted({m.group(1), str(int(m.group(1)))}):
             for tail in ("", "/"):
-                short.append({"source": f"/r/{code}{tail}", "destination": f"/room/{room['slug']}/", "permanent": False})
+                short.append({"source": f"/r/{code}{tail}", "destination": dest, "permanent": False})
+                # Spoken short URL (voiced videos say "dailydecorinspo dot vercel dot app slash 41"; CRO_PLAN 2026-12-06).
+                # Typed visits get ?src=shorturl so GA4 can count them; a link that already has ?src= keeps its own.
+                spoken.append({"source": f"/{code}{tail}", "missing": [{"type": "query", "key": "src"}],
+                               "destination": f"{dest}?src=shorturl", "permanent": False})
+                spoken.append({"source": f"/{code}{tail}", "destination": dest, "permanent": False})
     # Unknown codes (a typo, or a room that is gone) land on the room list instead of a 404.
     # Vercel checks redirects in order, so these catch-alls must stay last.
     short += [
         {"source": "/r/:code", "destination": "/?notfound=:code#rooms", "permanent": False},
         {"source": "/r/:code/", "destination": "/?notfound=:code#rooms", "permanent": False},
     ]
+    spoken += [
+        {"source": "/:code(\\d{1,3})", "destination": "/?notfound=:code#rooms", "permanent": False},
+        {"source": "/:code(\\d{1,3})/", "destination": "/?notfound=:code#rooms", "permanent": False},
+    ]
+    short += spoken
     cfg["redirects"] = kept + short
     new = json.dumps(cfg, indent=2) + "\n"
     if path.read_text(encoding="utf-8") != new:

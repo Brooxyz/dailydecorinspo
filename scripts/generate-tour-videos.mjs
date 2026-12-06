@@ -12,8 +12,12 @@
 //                           text stays inside the apps' UI safe zone.
 //
 //   bio    same as social with "Every link in bio" (Instagram Reels / YouTube Shorts, where the profile link is clickable)
+//   voice  9:16 with a spoken voice pack (scripts/voice.mjs): word-synced captions, #ad on screen from frame one,
+//          the camera follows the pack's scenes, the end card shows the spoken short URL; audio at -14 LUFS.
+//          social/tours-voice/room-NN.mp4. The silent formats stay as the fallback.
 //
 // usage: node scripts/generate-tour-videos.mjs [roomNumber ...] [--format pin|social|bio|both|all] [--force]
+//        node scripts/generate-tour-videos.mjs --voice <pack id> [roomNumber]   (room defaults to meta.room)
 //   default: every room, both formats; existing files are skipped unless --force
 import fs from 'fs';
 import path from 'path';
@@ -23,6 +27,7 @@ import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
 import { priceLabel, lookTier, aLook } from './price-labels.mjs';
+import { loadPack, sceneTimes, captionChunks, captionSvg, muxVoice } from './voice.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
@@ -45,13 +50,22 @@ const FORMATS = {
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
     cta: 'Every link in bio', note: '#ad  ·  Room photo is AI-generated; the products are real',
   },
+  voice: {
+    W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
+    dir: path.join(ROOT, 'social', 'tours-voice'),
+    pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
+    cta: '', note: '#ad  ·  Room photo is AI-generated; the products are real',
+  },
 };
 
 const args = process.argv.slice(2);
 const fmtIdx = args.indexOf('--format');
-const fmtArg = fmtIdx >= 0 ? args[fmtIdx + 1] : 'both';
+const voiceIdx = args.indexOf('--voice');
+const PACK = voiceIdx >= 0 ? loadPack(args[voiceIdx + 1]) : null;
+const fmtArg = PACK ? 'voice' : fmtIdx >= 0 ? args[fmtIdx + 1] : 'both';
 const formats = fmtArg === 'both' ? ['pin', 'social'] : fmtArg === 'all' ? ['pin', 'social', 'bio'] : [fmtArg];
-const wanted = args.filter((a, i) => /^\d+$/.test(a) && args[i - 1] !== '--format').map(Number);
+let wanted = args.filter((a, i) => /^\d+$/.test(a) && !['--format', '--voice'].includes(args[i - 1])).map(Number);
+if (PACK && !wanted.length) wanted = [Number(PACK.meta.room)];
 const FORCE = args.includes('--force');
 
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -69,9 +83,10 @@ function starPath(cx, cy, r) {
   return `<polygon points="${pts.join(' ')}" fill="${C.amber}"/>`;
 }
 
-async function renderRoom(room, num, fmt) {
-  const { W, H, safe, crf, dir, cta, note, hook } = FORMATS[fmt];
-  const { TITLE, HOLD } = FORMATS[fmt].pace;
+async function renderRoom(room, num, fmt, pack = null) {
+  const { W, H, safe, crf, dir, note, hook } = FORMATS[fmt];
+  const cta = pack ? pack.meta.shortUrl : FORMATS[fmt].cta;
+  let { TITLE, HOLD } = FORMATS[fmt].pace;
   const nn = String(num).padStart(2, '0');
   const full = path.join(ROOT, '..', 'gemini-images', `room-${nn}`, 'hero', `r${nn}-hero.jpg`);
   const src = fs.existsSync(full) ? full : path.join(ROOT, 'public', room.roomImage);
@@ -90,9 +105,22 @@ async function renderRoom(room, num, fmt) {
   // tour order: three bands (top of the photo, the middle surface, the floor), left to right inside a band,
   // so the camera sweeps instead of zigzagging
   const band = (y) => (y < 38 ? 0 : y < 60 ? 1 : 2);
-  const prods = room.products.filter((p) => p.hotspot)
+  let prods = room.products.filter((p) => p.hotspot)
     .map((p) => ({ ...p, px: (p.hotspot.x / 100) * pw, py: oy + (p.hotspot.y / 100) * ph }))
     .sort((a, b) => band(a.hotspot.y) - band(b.hotspot.y) || a.px - b.px);
+  // voice pack with scenes: the tour follows the narration (scene order and times)
+  const scenes = pack ? sceneTimes(pack) : [];
+  const prodScenes = scenes.filter((s) => s.product != null);
+  if (prodScenes.length) {
+    prods = prodScenes.map((s) => {
+      const p = prods.find((q) => q.number === s.product);
+      if (!p) throw new Error(`voice pack: room ${num} has no product ${s.product} with a hotspot`);
+      return p;
+    });
+  } else if (pack) {
+    // no scenes: stretch the holds so the tour lasts as long as the voice
+    HOLD = Math.max(HOLD, (pack.end - TITLE - OUTRO - END + 0.8) / prods.length - MOVE);
+  }
   const packs = await Promise.all(prods.map(async (p) =>
     'data:image/jpeg;base64,' + (await sharp(path.join(ROOT, 'public', p.image)).resize(190, 190, { fit: 'contain', background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer()).toString('base64')));
 
@@ -107,12 +135,26 @@ async function renderRoom(room, num, fmt) {
   };
   const wide = { x: W / 2, y: H / 2, z: 1 };
   const stops = prods.map((p) => clampCam({ x: p.px + (W / 2 - tx) / ZOOM, y: p.py + (H / 2 - ty) / ZOOM, z: ZOOM }));
+  // arrive[i]: the camera is on product i; leave[i]: it starts moving on
+  let arrive, leave, endStart, DUR;
+  if (prodScenes.length) {
+    arrive = prodScenes.map((s) => Math.max(s.t, MOVE + 0.6));
+    const endScene = scenes.find((s) => s.endCard);
+    const endT = endScene ? endScene.t : arrive[arrive.length - 1] + 2.5;
+    leave = arrive.map((a, i) => (i + 1 < arrive.length ? arrive[i + 1] - MOVE : endT - OUTRO * 0.6));
+    TITLE = arrive[0] - MOVE;
+    endStart = endT;
+  } else {
+    arrive = prods.map((_, i) => TITLE + i * (MOVE + HOLD) + MOVE);
+    leave = arrive.map((a) => a + HOLD);
+  }
   const keys = [{ t: 0, cam: wide }, { t: TITLE, cam: clampCam({ x: W / 2, y: H / 2, z: 1.06 }) }];
-  let t = TITLE;
-  stops.forEach((cam) => { keys.push({ t: t + MOVE, cam }); keys.push({ t: t + MOVE + HOLD, cam }); t += MOVE + HOLD; });
+  stops.forEach((cam, i) => { keys.push({ t: arrive[i], cam }); keys.push({ t: leave[i], cam }); });
+  const t = leave[leave.length - 1];
   keys.push({ t: t + OUTRO, cam: wide });
-  const endStart = t + OUTRO * 0.6;
-  const DUR = t + OUTRO + END;
+  if (!prodScenes.length) endStart = t + OUTRO * 0.6;
+  DUR = Math.max(t + OUTRO + END, endStart + END, pack ? pack.end + 0.8 : 0);
+  const chunks = pack ? captionChunks(pack.words) : [];
 
   const camAt = (tt) => {
     for (let i = 1; i < keys.length; i++) {
@@ -131,7 +173,8 @@ async function renderRoom(room, num, fmt) {
   const isEtsy = room.products.some((p) => p.store === 'etsy');
 
   fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, `room-${nn}.mp4`);
+  const out = path.join(dir, `room-${nn}.mp4`);
+  const file = pack ? out.replace(/\.mp4$/, '.silent.mp4') : out;
   const ff = spawn(ffmpegPath, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file]);
   const done = new Promise((res, rej) => { ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))); });
@@ -149,11 +192,10 @@ async function renderRoom(room, num, fmt) {
     // product card: visible from late in its move until the next move begins
     let cards = '';
     prods.forEach((p, i) => {
-      const arrive = TITLE + i * (MOVE + HOLD) + MOVE;
-      const a = fade(tt, arrive - 0.25, 0.3) * (1 - fade(tt, arrive + HOLD - 0.05, 0.22));
+      const a = fade(tt, arrive[i] - 0.25, 0.3) * (1 - fade(tt, leave[i] - 0.05, 0.22));
       if (a <= 0.001) return;
       const [sx, sy] = toScreen(p.px, p.py);
-      const pulse = 1 + 0.18 * Math.sin(Math.min(1, (tt - arrive + 0.25) / 0.6) * Math.PI);
+      const pulse = 1 + 0.18 * Math.sin(Math.min(1, (tt - arrive[i] + 0.25) / 0.6) * Math.PI);
       const lines = wrap(p.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), { font: 'sansBold', size: 34, maxWidth: cardW - 300, maxLines: 2 });
       const y0 = cardY + (1 - a) * 50, tx0 = cardX + 260;
       const py0 = y0 + 90 + lines.length * 42 + 20;
@@ -180,7 +222,7 @@ async function renderRoom(room, num, fmt) {
         <rect x="${cardX + 20}" y="${tY}" width="${cardW - 40}" height="${tH}" rx="26" fill="${C.linen}" fill-opacity="0.97"/>
         ${hook
           // short-form hook: count + look label from frame one (TikTok/Reels judge the first 2-3 seconds)
-          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${aLook(room.products)}`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - 116 })
+          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${aLook(room.products)}`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - (pack ? 200 : 116) })
           : text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
         ${titleLines.map((l, i) => text(l, { font: 'display', size: 56, x: cardX + 56, y: tY + 116 + i * 62, fill: C.ink })).join('')}
       </g>
@@ -192,6 +234,8 @@ async function renderRoom(room, num, fmt) {
         ${text(cta, { font: 'sansBold', size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
         ${note ? text(note, { font: 'sans', size: 22, x: CX, y: e + 28, anchor: 'middle', fill: '#e9dccb', maxWidth: cardW }) : ''}
       </g>
+      ${pack ? `<g opacity="${titleA.toFixed(3)}">${text('#ad', { font: 'sansBold', size: 30, x: cardX + cardW - 58, y: tY + 54, anchor: 'end', fill: C.walnut })}</g>
+        ${captionSvg(chunks, tt, { cx: CX, y: tt >= endStart - 0.2 ? safe.y0 + 140 : cardY - 70, maxWidth: cardW - 40 })}` : ''}
     </svg>`;
 
     const frame = await sharp(base)
@@ -202,12 +246,18 @@ async function renderRoom(room, num, fmt) {
       .raw()
       .toBuffer();
     await write(frame);
-    if (f === Math.round(FPS * (TITLE + MOVE + HOLD / 2))) cover = frame;
+    if (f === Math.round(FPS * (arrive[0] + 0.4))) cover = frame;
   }
   ff.stdin.end();
   await done;
-  await sharp(cover, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 88 }).toFile(file.replace(/\.mp4$/, '-cover.jpg'));
-  return [path.relative(ROOT, file), DUR.toFixed(1) + ' s', (fs.statSync(file).size / 1e6).toFixed(1) + ' MB'];
+  await sharp(cover, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 88 }).toFile(out.replace(/\.mp4$/, '-cover.jpg'));
+  let loud = '';
+  if (pack) {
+    const m = await muxVoice(file, pack, out);
+    fs.unlinkSync(file);
+    loud = `${m.outputLUFS} LUFS, peak ${m.truePeak} dBTP`;
+  }
+  return [path.relative(ROOT, out), DUR.toFixed(1) + ' s', (fs.statSync(out).size / 1e6).toFixed(1) + ' MB', loud];
 }
 
 const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'rooms.json'), 'utf8')).rooms;
@@ -217,7 +267,7 @@ for (const n of list) {
   if (!r) { console.log(`room ${n} not found`); continue; }
   for (const fmt of formats) {
     const target = path.join(FORMATS[fmt].dir, `room-${String(n).padStart(2, '0')}.mp4`);
-    if (!FORCE && fs.existsSync(target)) continue;
-    console.log('tour', fmt, ...(await renderRoom(r, n, fmt)));
+    if (!FORCE && !PACK && fs.existsSync(target)) continue;
+    console.log('tour', fmt, ...(await renderRoom(r, n, fmt, PACK)));
   }
 }

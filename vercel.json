@@ -553,6 +553,1584 @@
       "source": "/r/:code/",
       "destination": "/?notfound=:code#rooms",
       "permanent": false
+    },
+    {
+      "source": "/01",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-minimalist-bedroom-01/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/01",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/01/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-minimalist-bedroom-01/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/01/",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/1",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-minimalist-bedroom-01/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/1",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/1/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-minimalist-bedroom-01/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/1/",
+      "destination": "/room/cozy-minimalist-bedroom-01/",
+      "permanent": false
+    },
+    {
+      "source": "/02",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/moody-earth-tone-bedroom-02/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/02",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/02/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/moody-earth-tone-bedroom-02/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/02/",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/2",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/moody-earth-tone-bedroom-02/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/2",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/2/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/moody-earth-tone-bedroom-02/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/2/",
+      "destination": "/room/moody-earth-tone-bedroom-02/",
+      "permanent": false
+    },
+    {
+      "source": "/03",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-boucle-reading-nook-03/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/03",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/03/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-boucle-reading-nook-03/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/03/",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/3",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-boucle-reading-nook-03/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/3",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/3/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-boucle-reading-nook-03/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/3/",
+      "destination": "/room/cozy-boucle-reading-nook-03/",
+      "permanent": false
+    },
+    {
+      "source": "/04",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/04",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/04/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/04/",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/4",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/4",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/4/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/4/",
+      "destination": "/room/warm-aesthetic-wfh-desk-setup-04/",
+      "permanent": false
+    },
+    {
+      "source": "/05",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-fall-living-room-05/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/05",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/05/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-fall-living-room-05/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/05/",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/5",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-fall-living-room-05/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/5",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/5/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-fall-living-room-05/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/5/",
+      "destination": "/room/cozy-fall-living-room-05/",
+      "permanent": false
+    },
+    {
+      "source": "/06",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/small-bathroom-hacks-spa-06/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/06",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/06/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/small-bathroom-hacks-spa-06/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/06/",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/6",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/small-bathroom-hacks-spa-06/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/6",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/6/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/small-bathroom-hacks-spa-06/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/6/",
+      "destination": "/room/small-bathroom-hacks-spa-06/",
+      "permanent": false
+    },
+    {
+      "source": "/07",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/calacatta-viola-marble-powder-room-07/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/07",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/07/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/calacatta-viola-marble-powder-room-07/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/07/",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/7",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/calacatta-viola-marble-powder-room-07/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/7",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/7/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/calacatta-viola-marble-powder-room-07/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/7/",
+      "destination": "/room/calacatta-viola-marble-powder-room-07/",
+      "permanent": false
+    },
+    {
+      "source": "/08",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/08",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/08/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/08/",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/8",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/8",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/8/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/8/",
+      "destination": "/room/nero-marquina-black-marble-bathroom-08/",
+      "permanent": false
+    },
+    {
+      "source": "/09",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-farmhouse-entryway-09/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/09",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/09/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-farmhouse-entryway-09/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/09/",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/9",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-farmhouse-entryway-09/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/9",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/9/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-farmhouse-entryway-09/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/9/",
+      "destination": "/room/warm-farmhouse-entryway-09/",
+      "permanent": false
+    },
+    {
+      "source": "/10",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-sage-coffee-bar-10/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/10",
+      "destination": "/room/cozy-sage-coffee-bar-10/",
+      "permanent": false
+    },
+    {
+      "source": "/10/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-sage-coffee-bar-10/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/10/",
+      "destination": "/room/cozy-sage-coffee-bar-10/",
+      "permanent": false
+    },
+    {
+      "source": "/11",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/boho-kids-reading-nook-11/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/11",
+      "destination": "/room/boho-kids-reading-nook-11/",
+      "permanent": false
+    },
+    {
+      "source": "/11/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/boho-kids-reading-nook-11/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/11/",
+      "destination": "/room/boho-kids-reading-nook-11/",
+      "permanent": false
+    },
+    {
+      "source": "/12",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-cafe-dining-nook-12/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/12",
+      "destination": "/room/warm-cafe-dining-nook-12/",
+      "permanent": false
+    },
+    {
+      "source": "/12/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-cafe-dining-nook-12/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/12/",
+      "destination": "/room/warm-cafe-dining-nook-12/",
+      "permanent": false
+    },
+    {
+      "source": "/13",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/welcoming-neutral-guest-room-13/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/13",
+      "destination": "/room/welcoming-neutral-guest-room-13/",
+      "permanent": false
+    },
+    {
+      "source": "/13/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/welcoming-neutral-guest-room-13/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/13/",
+      "destination": "/room/welcoming-neutral-guest-room-13/",
+      "permanent": false
+    },
+    {
+      "source": "/14",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/sage-woodland-nursery-14/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/14",
+      "destination": "/room/sage-woodland-nursery-14/",
+      "permanent": false
+    },
+    {
+      "source": "/14/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/sage-woodland-nursery-14/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/14/",
+      "destination": "/room/sage-woodland-nursery-14/",
+      "permanent": false
+    },
+    {
+      "source": "/15",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/japandi-home-office-corner-15/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/15",
+      "destination": "/room/japandi-home-office-corner-15/",
+      "permanent": false
+    },
+    {
+      "source": "/15/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/japandi-home-office-corner-15/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/15/",
+      "destination": "/room/japandi-home-office-corner-15/",
+      "permanent": false
+    },
+    {
+      "source": "/16",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/minimal-home-workout-corner-16/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/16",
+      "destination": "/room/minimal-home-workout-corner-16/",
+      "permanent": false
+    },
+    {
+      "source": "/16/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/minimal-home-workout-corner-16/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/16/",
+      "destination": "/room/minimal-home-workout-corner-16/",
+      "permanent": false
+    },
+    {
+      "source": "/17",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/soft-pink-makeup-vanity-17/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/17",
+      "destination": "/room/soft-pink-makeup-vanity-17/",
+      "permanent": false
+    },
+    {
+      "source": "/17/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/soft-pink-makeup-vanity-17/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/17/",
+      "destination": "/room/soft-pink-makeup-vanity-17/",
+      "permanent": false
+    },
+    {
+      "source": "/18",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-neutral-christmas-corner-18/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/18",
+      "destination": "/room/cozy-neutral-christmas-corner-18/",
+      "permanent": false
+    },
+    {
+      "source": "/18/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-neutral-christmas-corner-18/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/18/",
+      "destination": "/room/cozy-neutral-christmas-corner-18/",
+      "permanent": false
+    },
+    {
+      "source": "/19",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/festive-gold-home-bar-cart-19/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/19",
+      "destination": "/room/festive-gold-home-bar-cart-19/",
+      "permanent": false
+    },
+    {
+      "source": "/19/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/festive-gold-home-bar-cart-19/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/19/",
+      "destination": "/room/festive-gold-home-bar-cart-19/",
+      "permanent": false
+    },
+    {
+      "source": "/20",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/bright-organized-laundry-room-20/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/20",
+      "destination": "/room/bright-organized-laundry-room-20/",
+      "permanent": false
+    },
+    {
+      "source": "/20/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/bright-organized-laundry-room-20/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/20/",
+      "destination": "/room/bright-organized-laundry-room-20/",
+      "permanent": false
+    },
+    {
+      "source": "/21",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/sage-cozy-dorm-room-21/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/21",
+      "destination": "/room/sage-cozy-dorm-room-21/",
+      "permanent": false
+    },
+    {
+      "source": "/21/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/sage-cozy-dorm-room-21/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/21/",
+      "destination": "/room/sage-cozy-dorm-room-21/",
+      "permanent": false
+    },
+    {
+      "source": "/22",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-neutral-kitchen-counter-22/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/22",
+      "destination": "/room/warm-neutral-kitchen-counter-22/",
+      "permanent": false
+    },
+    {
+      "source": "/22/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/warm-neutral-kitchen-counter-22/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/22/",
+      "destination": "/room/warm-neutral-kitchen-counter-22/",
+      "permanent": false
+    },
+    {
+      "source": "/23",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-winter-reading-nook-23/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/23",
+      "destination": "/room/cozy-winter-reading-nook-23/",
+      "permanent": false
+    },
+    {
+      "source": "/23/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-winter-reading-nook-23/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/23/",
+      "destination": "/room/cozy-winter-reading-nook-23/",
+      "permanent": false
+    },
+    {
+      "source": "/24",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/classic-red-velvet-christmas-mantel-24/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/24",
+      "destination": "/room/classic-red-velvet-christmas-mantel-24/",
+      "permanent": false
+    },
+    {
+      "source": "/24/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/classic-red-velvet-christmas-mantel-24/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/24/",
+      "destination": "/room/classic-red-velvet-christmas-mantel-24/",
+      "permanent": false
+    },
+    {
+      "source": "/25",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/no-drill-boutique-hotel-bedroom-25/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/25",
+      "destination": "/room/no-drill-boutique-hotel-bedroom-25/",
+      "permanent": false
+    },
+    {
+      "source": "/25/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/no-drill-boutique-hotel-bedroom-25/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/25/",
+      "destination": "/room/no-drill-boutique-hotel-bedroom-25/",
+      "permanent": false
+    },
+    {
+      "source": "/26",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/moody-designer-living-room-corner-26/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/26",
+      "destination": "/room/moody-designer-living-room-corner-26/",
+      "permanent": false
+    },
+    {
+      "source": "/26/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/moody-designer-living-room-corner-26/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/26/",
+      "destination": "/room/moody-designer-living-room-corner-26/",
+      "permanent": false
+    },
+    {
+      "source": "/27",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/renter-friendly-warm-kitchen-counter-27/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/27",
+      "destination": "/room/renter-friendly-warm-kitchen-counter-27/",
+      "permanent": false
+    },
+    {
+      "source": "/27/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/renter-friendly-warm-kitchen-counter-27/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/27/",
+      "destination": "/room/renter-friendly-warm-kitchen-counter-27/",
+      "permanent": false
+    },
+    {
+      "source": "/28",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/clutter-free-small-entryway-28/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/28",
+      "destination": "/room/clutter-free-small-entryway-28/",
+      "permanent": false
+    },
+    {
+      "source": "/28/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/clutter-free-small-entryway-28/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/28/",
+      "destination": "/room/clutter-free-small-entryway-28/",
+      "permanent": false
+    },
+    {
+      "source": "/29",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/15-minute-spa-rental-bathroom-29/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/29",
+      "destination": "/room/15-minute-spa-rental-bathroom-29/",
+      "permanent": false
+    },
+    {
+      "source": "/29/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/15-minute-spa-rental-bathroom-29/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/29/",
+      "destination": "/room/15-minute-spa-rental-bathroom-29/",
+      "permanent": false
+    },
+    {
+      "source": "/30",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-winter-hot-cocoa-coffee-station-30/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/30",
+      "destination": "/room/cozy-winter-hot-cocoa-coffee-station-30/",
+      "permanent": false
+    },
+    {
+      "source": "/30/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-winter-hot-cocoa-coffee-station-30/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/30/",
+      "destination": "/room/cozy-winter-hot-cocoa-coffee-station-30/",
+      "permanent": false
+    },
+    {
+      "source": "/31",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/new-year-organized-pantry-shelf-31/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/31",
+      "destination": "/room/new-year-organized-pantry-shelf-31/",
+      "permanent": false
+    },
+    {
+      "source": "/31/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/new-year-organized-pantry-shelf-31/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/31/",
+      "destination": "/room/new-year-organized-pantry-shelf-31/",
+      "permanent": false
+    },
+    {
+      "source": "/32",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/romantic-valentines-date-night-dining-32/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/32",
+      "destination": "/room/romantic-valentines-date-night-dining-32/",
+      "permanent": false
+    },
+    {
+      "source": "/32/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/romantic-valentines-date-night-dining-32/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/32/",
+      "destination": "/room/romantic-valentines-date-night-dining-32/",
+      "permanent": false
+    },
+    {
+      "source": "/33",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/tiny-apartment-closet-office-cloffice-33/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/33",
+      "destination": "/room/tiny-apartment-closet-office-cloffice-33/",
+      "permanent": false
+    },
+    {
+      "source": "/33/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/tiny-apartment-closet-office-cloffice-33/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/33/",
+      "destination": "/room/tiny-apartment-closet-office-cloffice-33/",
+      "permanent": false
+    },
+    {
+      "source": "/34",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/small-bathroom-vanity-refresh-34/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/34",
+      "destination": "/room/small-bathroom-vanity-refresh-34/",
+      "permanent": false
+    },
+    {
+      "source": "/34/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/small-bathroom-vanity-refresh-34/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/34/",
+      "destination": "/room/small-bathroom-vanity-refresh-34/",
+      "permanent": false
+    },
+    {
+      "source": "/35",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-christmas-bedroom-retreat-35/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/35",
+      "destination": "/room/cozy-christmas-bedroom-retreat-35/",
+      "permanent": false
+    },
+    {
+      "source": "/35/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/cozy-christmas-bedroom-retreat-35/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/35/",
+      "destination": "/room/cozy-christmas-bedroom-retreat-35/",
+      "permanent": false
+    },
+    {
+      "source": "/36",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/festive-christmas-dining-table-36/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/36",
+      "destination": "/room/festive-christmas-dining-table-36/",
+      "permanent": false
+    },
+    {
+      "source": "/36/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/festive-christmas-dining-table-36/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/36/",
+      "destination": "/room/festive-christmas-dining-table-36/",
+      "permanent": false
+    },
+    {
+      "source": "/37",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/new-years-eve-hosting-bar-37/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/37",
+      "destination": "/room/new-years-eve-hosting-bar-37/",
+      "permanent": false
+    },
+    {
+      "source": "/37/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/new-years-eve-hosting-bar-37/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/37/",
+      "destination": "/room/new-years-eve-hosting-bar-37/",
+      "permanent": false
+    },
+    {
+      "source": "/38",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/holiday-guest-room-refresh-38/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/38",
+      "destination": "/room/holiday-guest-room-refresh-38/",
+      "permanent": false
+    },
+    {
+      "source": "/38/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/holiday-guest-room-refresh-38/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/38/",
+      "destination": "/room/holiday-guest-room-refresh-38/",
+      "permanent": false
+    },
+    {
+      "source": "/39",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/january-reset-under-bed-closet-storage-39/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/39",
+      "destination": "/room/january-reset-under-bed-closet-storage-39/",
+      "permanent": false
+    },
+    {
+      "source": "/39/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/january-reset-under-bed-closet-storage-39/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/39/",
+      "destination": "/room/january-reset-under-bed-closet-storage-39/",
+      "permanent": false
+    },
+    {
+      "source": "/40",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/smart-kitchen-counter-echo-spot-40/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/40",
+      "destination": "/room/smart-kitchen-counter-echo-spot-40/",
+      "permanent": false
+    },
+    {
+      "source": "/40/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/smart-kitchen-counter-echo-spot-40/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/40/",
+      "destination": "/room/smart-kitchen-counter-echo-spot-40/",
+      "permanent": false
+    },
+    {
+      "source": "/:code(\\d{1,3})",
+      "destination": "/?notfound=:code#rooms",
+      "permanent": false
+    },
+    {
+      "source": "/:code(\\d{1,3})/",
+      "destination": "/?notfound=:code#rooms",
+      "permanent": false
     }
   ]
 }
