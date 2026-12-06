@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { liveFindTypes } from "@/lib/finds";
 import { ROUNDUPS } from "@/lib/roundups";
@@ -46,6 +47,10 @@ export const viewport: Viewport = {
   ],
 };
 
+// Self-hosted at build time (2026-12-06, Modern Web Guidance): no Google Fonts request on page load, and Next adds a
+// size-matched fallback so text does not jump when the font arrives. Width axis kept for the wide headings.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
+
 // Runs before paint: saved choice wins, otherwise follow the system setting (no light flash at night).
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
@@ -55,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <meta
@@ -67,16 +72,6 @@ export default function RootLayout({
           type="application/rss+xml"
           title="Daily Decor Inspo RSS Feed"
           href={`${SITE_URL}/feed.xml`}
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap"
-          rel="stylesheet"
         />
       </head>
       <body className="bg-canvas text-ink-2 font-body antialiased">

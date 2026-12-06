@@ -240,7 +240,7 @@ export default async function RoomPage({
           {/* Room Image with shoppable hotspots */}
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
           <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
-            <img src={room.roomImage} alt={room.title} className="w-full aspect-[2/3] object-cover rounded-2xl" loading="eager" />
+            <img src={room.roomImage} alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
 
             <RoomHotspots products={room.products as Product[]} />
           </div>

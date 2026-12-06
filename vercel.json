@@ -505,6 +505,26 @@
       "permanent": false
     },
     {
+      "source": "/r/37",
+      "destination": "/room/new-years-eve-hosting-bar-37/",
+      "permanent": false
+    },
+    {
+      "source": "/r/37/",
+      "destination": "/room/new-years-eve-hosting-bar-37/",
+      "permanent": false
+    },
+    {
+      "source": "/r/38",
+      "destination": "/room/holiday-guest-room-refresh-38/",
+      "permanent": false
+    },
+    {
+      "source": "/r/38/",
+      "destination": "/room/holiday-guest-room-refresh-38/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

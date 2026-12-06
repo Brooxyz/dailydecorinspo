@@ -66,7 +66,7 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
           aria-hidden="true"
           className="hero-float-a hero-side hero-side-l absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
-          <img key={prev.slug} src={prev.roomImage} alt="" className="hero-in w-full h-full object-cover" />
+          <img key={prev.slug} src={prev.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />
         </button>
         <button
           type="button"
@@ -75,7 +75,7 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
           aria-hidden="true"
           className="hero-float-b hero-side hero-side-r absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
-          <img key={next.slug} src={next.roomImage} alt="" className="hero-in w-full h-full object-cover" />
+          <img key={next.slug} src={next.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />
         </button>
 
         <div className="hero-main absolute left-1/2 -translate-x-1/2 top-0 h-full aspect-[2/3] max-w-[72%] sm:max-w-none">
@@ -91,7 +91,9 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
               alt={current.title}
               className="hero-breathe w-full h-full object-cover"
               style={{ transformOrigin: tag ? `${tag.x}% ${tag.y}%` : "50% 50%" }}
-              loading="eager"
+              width={1000}
+              height={1500}
+              fetchPriority="high"
             />
           </a>
           {tag && (

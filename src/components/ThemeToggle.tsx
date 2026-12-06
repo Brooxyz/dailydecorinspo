@@ -14,8 +14,12 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
+    // Modern Web Guidance (2026-12-06): picking the scheme the system already uses means "undo my override",
+    // so the saved choice is cleared and the site follows the system again (e.g. auto dark mode at night).
     try {
-      localStorage.setItem("theme", next ? "dark" : "light");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (next === systemDark) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next ? "dark" : "light");
     } catch {}
     setDark(next);
   };

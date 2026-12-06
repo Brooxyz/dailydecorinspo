@@ -93,8 +93,8 @@
 }
 
 @theme {
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-body: "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-body: var(--font-archivo), "Archivo", system-ui, sans-serif;
 }
 
 /* One family, two widths (DESIGN_RESEARCH.md): wide Archivo only for big headings (>= ~24px); smaller headings stay
@@ -131,6 +131,11 @@ body {
   border-radius: 6px;
 }
 
+/* standard scrollbar styling (Firefox, Chrome 121+); the ::-webkit rules stay for older Safari */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--canvas);
+}
 ::-webkit-scrollbar {
   width: 6px;
 }
