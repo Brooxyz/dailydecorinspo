@@ -7,8 +7,8 @@
 //                        { endCard: true, cue | startMs }]   order = tour order; cue = first matching word in
 //                        words.json after the previous scene (case-insensitive). No scenes: even pacing.
 //               music:  optional file name inside the pack folder; ducked under the voice.
-//   voice.mp3   edge-tts output (US English)
-//   words.json  [{ word, startMs, endMs }] from edge-tts WordBoundary events
+//   voice.wav   Kokoro af_heart (default, tools/voice_pack.py) or voice.mp3 from edge-tts (US English)
+//   words.json  [{ word, startMs, endMs, br? }] (br: punctuation after the word, the caption breaks there) (Kokoro token timestamps or edge-tts WordBoundary events)
 //
 // Audio: voice (+ ducked music) is normalized in two passes to -16 LUFS integrated (meta.lufs overrides), -1.5 dBTP.
 import fs from 'fs';
@@ -23,16 +23,19 @@ export const VOICE_DIR = path.join(ROOT, '..', 'tools', 'out', 'voice');
 
 export function loadPack(id) {
   const dir = fs.existsSync(id) ? id : path.join(VOICE_DIR, id);
-  for (const f of ['meta.json', 'voice.mp3', 'words.json'])
+  for (const f of ['meta.json', 'words.json'])
     if (!fs.existsSync(path.join(dir, f))) throw new Error(`voice pack ${dir}: ${f} missing`);
+  // voice.wav (Kokoro, default since 2026-12-07) or voice.mp3 (edge-tts)
+  const audio = ['voice.wav', 'voice.mp3'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
+  if (!audio) throw new Error(`voice pack ${dir}: voice.wav / voice.mp3 missing`);
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
   const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8'))
-    .map((w) => ({ word: String(w.word), s: w.startMs / 1000, e: w.endMs / 1000 }));
+    .map((w) => ({ word: String(w.word), s: w.startMs / 1000, e: w.endMs / 1000, br: !!w.br }));
   if (!words.length) throw new Error(`voice pack ${dir}: words.json is empty`);
   if (!meta.shortUrl) throw new Error(`voice pack ${dir}: meta.shortUrl missing`);
   const music = meta.music ? path.join(dir, meta.music) : null;
   if (music && !fs.existsSync(music)) throw new Error(`voice pack ${dir}: music file ${meta.music} missing`);
-  return { dir, meta, words, mp3: path.join(dir, 'voice.mp3'), music, end: words[words.length - 1].e };
+  return { dir, meta, words, mp3: audio, music, end: words[words.length - 1].e };
 }
 
 /** scenes -> [{ product?, endCard?, t (seconds) }] in order */
@@ -62,7 +65,7 @@ export function captionChunks(words) {
   words.forEach((w, i) => {
     const prev = words[i - 1];
     const len = cur.reduce((n, x) => n + x.word.length + 1, 0) + w.word.length;
-    if (cur.length && (cur.length >= 3 || len > 20 || (prev && w.s - prev.e > 0.18))) flush();
+    if (cur.length && (cur.length >= 3 || len > 20 || (prev && (prev.br || w.s - prev.e > 0.18)))) flush();
     cur.push(w);
   });
   flush();
