@@ -6,7 +6,7 @@ import { GiftQuiz, type QuizGift } from "@/components/GiftQuiz";
 export const metadata: Metadata = {
   title: "Gift Finder Quiz: What Should I Buy Them? — Daily Decor Inspo",
   description:
-    "Four quick taps (who it's for, what they love, gift size and an optional favorite color) and we pick gifts from our hand-checked Amazon gift guides.",
+    "Three quick taps (who it's for, what they love, gift size), an optional color filter, and we pick gifts from our hand-checked Amazon gift guides.",
   alternates: { canonical: "/gift-quiz/" },
 };
 

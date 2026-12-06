@@ -49,7 +49,7 @@ export function GiftQuizCard({ className = "" }: { className?: string }) {
       </svg>
       <span className="flex-1">
         <span className="block font-semibold text-ink">Not sure what to get them?</span>
-        <span className="block text-ink-2">Take the 4-question gift quiz</span>
+        <span className="block text-ink-2">Take the 3-question gift quiz</span>
       </span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-muted"><path d="M9 18l6-6-6-6" /></svg>
     </a>

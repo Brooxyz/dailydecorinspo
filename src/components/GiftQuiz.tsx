@@ -47,20 +47,14 @@ export const COLORS: { id: string; label: string; swatch: string }[] = [
 ];
 const SIZE_ORDER = ["Budget find", "Mid-range", "Investment piece"];
 
-/** Gift finder: who, what they love, gift size, then an optional color step. Runs fully in the browser. */
+/** Gift finder: who, what they love, gift size. A color filter on the results narrows them (optional). Runs fully in the browser. */
 export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
   const [who, setWho] = useState<string | null>(null);
   const [love, setLove] = useState<string | null>(null);
   const [size, setSize] = useState<string | null>(null);
   const [colors, setColors] = useState<string[]>([]);
-  const [colorDone, setColorDone] = useState(false);
-  const step = !who ? 1 : !love ? 2 : !size ? 3 : !colorDone ? 4 : 5;
-
-  // Only offer colors that at least 3 gifts come in, so a pick never ends in an empty list
-  const colorChoices = useMemo(
-    () => COLORS.filter((c) => gifts.filter((g) => g.colors.includes(c.id)).length >= 3),
-    [gifts]
-  );
+  const [colorOpen, setColorOpen] = useState(false);
+  const step = !who ? 1 : !love ? 2 : !size ? 3 : 4;
 
   // Answers can come in the URL (?who=parent&love=cook&size=mid&color=green,white), so a result can be shared
   useEffect(() => {
@@ -70,22 +64,21 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
     if (l && LOVES.some((x) => x.id === l)) setLove(l);
     const sz = SIZES.find((x) => s && x.id.toLowerCase().startsWith(s.toLowerCase()));
     if (sz) setSize(sz.id);
-    if (w && l && sz) {
-      setColors((c || "").split(",").filter((id) => COLORS.some((x) => x.id === id)));
-      setColorDone(true);
-    }
+    const cs = (c || "").split(",").filter((id) => COLORS.some((x) => x.id === id));
+    if (cs.length) { setColors(cs); setColorOpen(true); }
   }, []);
 
   useEffect(() => {
-    if (step === 5) track("gift_quiz_complete", { who: who!, love: love!, size: size!, color: colors.join(",") || "any" });
+    if (step === 4) track("gift_quiz_complete", { who: who!, love: love!, size: size! });
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const { results, colorHits } = useMemo(() => {
-    if (step !== 5) return { results: [] as QuizGift[], colorHits: 0 };
+  // Every gift ranked for the answers (each product once)
+  const ranked = useMemo(() => {
+    if (step !== 4) return [] as QuizGift[];
     const whoGuides = WHO.find((x) => x.id === who)!.guides;
     const loveGuide = LOVES.find((x) => x.id === love)!.guide;
     const seen = new Set<string>();
-    const scored = gifts
+    return gifts
       .filter((g) => {
         const k = g.asin || g.image;
         if (seen.has(k)) return false;
@@ -96,30 +89,37 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
         const tier = priceTier(g.priceRange);
         const d = size === "any" ? 0 : Math.abs(SIZE_ORDER.indexOf(tier) - SIZE_ORDER.indexOf(size!));
         const whoRank = whoGuides.findIndex((s) => g.guides.includes(s));
-        const colorMatch = colors.length > 0 && g.colors.some((c) => colors.includes(c));
         return {
           g,
-          colorMatch,
           i,
           score:
             (loveGuide && g.guides.includes(loveGuide) ? 6 : 0) +
             (whoRank === -1 ? 0 : 4 - Math.min(whoRank, 3)) +
-            (size === "any" ? 0 : d === 0 ? 4 : d === 1 ? 1 : -3) +
-            (colorMatch ? 5 : 0),
+            (size === "any" ? 0 : d === 0 ? 4 : d === 1 ? 1 : -3),
         };
       })
-      .sort((a, b) => b.score - a.score || a.i - b.i);
-    const top = scored.slice(0, 6);
-    return { results: top.map((x) => x.g), colorHits: top.filter((x) => x.colorMatch).length };
-  }, [step, gifts, who, love, size, colors]);
+      .sort((a, b) => b.score - a.score || a.i - b.i)
+      .map((x) => x.g);
+  }, [step, gifts, who, love, size]);
+
+  // Color filter: only colors that 3+ of the top 24 come in, so a tap never empties the list
+  const pool = ranked.slice(0, 24);
+  const colorChoices = COLORS.filter((c) => pool.filter((g) => g.colors.includes(c.id)).length >= 3);
+  const inColor = colors.length ? pool.filter((g) => g.colors.some((c) => colors.includes(c))) : [];
+  const results = colors.length && inColor.length ? inColor.slice(0, 6) : ranked.slice(0, 6);
+  const toggleColor = (id: string) => {
+    const next = colors.includes(id) ? colors.filter((x) => x !== id) : [...colors, id];
+    setColors(next);
+    if (next.length) track("gift_quiz_color", { color: next.join(",") });
+  };
 
   const option = "w-full text-left rounded-2xl border border-line bg-surface px-5 py-4 font-medium text-ink-2 hover:border-muted hover:text-ink transition-colors";
-  const restart = () => { setWho(null); setLove(null); setSize(null); setColors([]); setColorDone(false); };
-  const back = () => (step === 4 ? setSize(null) : step === 3 ? setLove(null) : setWho(null));
+  const restart = () => { setWho(null); setLove(null); setSize(null); setColors([]); setColorOpen(false); };
+  const back = () => (step === 3 ? setLove(null) : setWho(null));
 
   return (
     <div>
-      <p className="text-sm text-muted">{step < 4 ? `Question ${step} of 4` : step === 4 ? "Question 4 of 4 (optional)" : "Gift ideas"}</p>
+      <p className="text-sm text-muted">{step < 4 ? `Question ${step} of 3` : "Gift ideas"}</p>
 
       {step === 1 && (
         <fieldset className="mt-3">
@@ -158,65 +158,65 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
       )}
 
       {step === 4 && (
-        <fieldset className="mt-3">
-          <legend className="font-display text-2xl text-ink">Do they have a favorite color?</legend>
-          <p className="mt-2 text-sm text-ink-2 leading-relaxed">
-            Optional. Pick a color only if it matters for this gift, and we&apos;ll put gifts in that color first.
-            You can pick more than one.
-          </p>
-          <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {colorChoices.map((c) => {
-              const on = colors.includes(c.id);
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setColors((cs) => (on ? cs.filter((x) => x !== c.id) : [...cs, c.id]))}
-                  className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium text-left transition-colors ${
-                    on ? "border-accent bg-surface-2 text-ink ring-1 ring-accent" : "border-line bg-surface text-ink-2 hover:border-muted hover:text-ink"
-                  }`}
-                >
-                  <span className="w-6 h-6 shrink-0 rounded-full ring-1 ring-line-strong" style={{ background: c.swatch }} aria-hidden="true" />
-                  {c.label}
-                </button>
-              );
-            })}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => setColorDone(true)}
-              className="px-6 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
-            >
-              {colors.length ? "Show gifts in these colors" : "Show gifts"}
-            </button>
-            {colors.length > 0 && (
-              <button
-                type="button"
-                onClick={() => { setColors([]); setColorDone(true); }}
-                className="px-6 py-3 rounded-full border border-line text-ink font-semibold text-sm hover:border-muted transition-colors"
-              >
-                Color doesn&apos;t matter
-              </button>
-            )}
-          </div>
-        </fieldset>
-      )}
-
-      {step === 5 && (
         <>
           <h2 className="mt-3 font-display text-2xl text-ink">Gifts they&apos;ll actually use</h2>
-          {colors.length > 0 && (
-            <p className="mt-2 text-sm text-ink-2">
-              {colorHits >= 3
-                ? `Gifts in ${colors.map((c) => COLORS.find((x) => x.id === c)!.label.toLowerCase()).join(" or ")} come first.`
-                : colorHits === 0
-                  ? "None of the best matches come in that color yet, so here are the top picks in other colors."
-                  : `Only ${colorHits} of these come${colorHits === 1 ? "s" : ""} in that color (shown first), so we added the best picks in other colors too.`}
-            </p>
-          )}
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+          {/* Optional color filter: closed by default, so it never reads as a required question */}
+          <div className="mt-4 rounded-2xl border border-line bg-surface">
+            <button
+              type="button"
+              aria-expanded={colorOpen}
+              aria-controls="gift-color-filter"
+              onClick={() => setColorOpen((o) => !o)}
+              className="w-full flex items-center gap-3 px-4 py-3 text-left text-sm"
+            >
+              <span className="flex -space-x-1.5 shrink-0" aria-hidden="true">
+                {["#e8dcc6", "#5f7d5a", "#c46a72"].map((c) => (
+                  <span key={c} className="w-4 h-4 rounded-full ring-2 ring-surface" style={{ background: c }} />
+                ))}
+              </span>
+              <span className="flex-1">
+                <span className="font-semibold text-ink">Want a certain color?</span>{" "}
+                <span className="text-muted">Optional</span>
+                {colors.length > 0 && <span className="block text-ink-2 mt-0.5">Showing: {colors.map((c) => COLORS.find((x) => x.id === c)!.label).join(", ")}</span>}
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`shrink-0 text-muted transition-transform ${colorOpen ? "rotate-180" : ""}`}><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            {colorOpen && (
+              <div id="gift-color-filter" className="px-4 pb-4">
+                <p className="text-sm text-ink-2 leading-relaxed">If color matters for this gift, tap one or more to narrow the list.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {colorChoices.map((c) => {
+                    const on = colors.includes(c.id);
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => toggleColor(c.id)}
+                        className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+                          on ? "border-accent bg-surface-2 text-ink ring-1 ring-accent" : "border-line bg-surface text-ink-2 hover:border-muted hover:text-ink"
+                        }`}
+                      >
+                        <span className="w-4 h-4 shrink-0 rounded-full ring-1 ring-line-strong" style={{ background: c.swatch }} aria-hidden="true" />
+                        {c.label}
+                      </button>
+                    );
+                  })}
+                  {colors.length > 0 && (
+                    <button type="button" onClick={() => setColors([])} className="px-3 py-1.5 text-sm text-ink-2 underline underline-offset-2 hover:text-ink">
+                      Clear
+                    </button>
+                  )}
+                </div>
+                {colors.length > 0 && inColor.length === 0 && (
+                  <p className="mt-3 text-sm text-ink-2">No close matches in that color yet, so these are the top picks in any color.</p>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
             {results.map((p, i) => (
               <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} />
             ))}
@@ -224,9 +224,6 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             <button type="button" onClick={restart} className="text-ink-2 underline underline-offset-2 hover:text-ink">
               Start over
-            </button>
-            <button type="button" onClick={() => setColorDone(false)} className="text-ink-2 underline underline-offset-2 hover:text-ink">
-              Change color
             </button>
             <a href="/gifts/" className="font-semibold text-accent hover:text-accent-hover underline underline-offset-4">
               Browse all gift guides
@@ -238,7 +235,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
         </>
       )}
 
-      {step > 1 && step < 5 && (
+      {step > 1 && step < 4 && (
         <button type="button" onClick={back} className="mt-6 text-sm text-ink-2 underline underline-offset-2 hover:text-ink">
           Back
         </button>
