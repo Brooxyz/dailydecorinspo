@@ -12,6 +12,10 @@ export const FONTS = {
   sans: fontkit.openSync(path.join(DIR, 'InstrumentSans-500.woff')),
   sansBold: fontkit.openSync(path.join(DIR, 'InstrumentSans-600.woff')),
 };
+// Site font since 2026-12-06: Archivo (SIL OFL; the same latin file next/font serves on the site), variable wght
+const ARCHIVO = fontkit.openSync(path.join(DIR, 'Archivo-var.woff2'));
+FONTS.arch = ARCHIVO.getVariation({ wght: 500, wdth: 100 });
+FONTS.archBold = ARCHIVO.getVariation({ wght: 700, wdth: 100 });
 
 const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 

@@ -1,0 +1,2 @@
+Archivo (scripts/fonts/Archivo-var.woff2) by Omnibus-Type, SIL Open Font License 1.1: https://openfontlicense.org
+Same latin variable file next/font/google serves on the site.

@@ -31,7 +31,7 @@ import { loadPack, sceneTimes, captionChunks, captionSvg, muxVoice } from './voi
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
-const C = { linen: '#faf6f0', ink: '#2b1d14', ink2: '#5e4636', muted: '#8a7261', walnut: '#7a4a2b', amber: '#e2aa6c', night: '#1d1612' };
+const C0 = { linen: '#faf6f0', ink: '#2b1d14', ink2: '#5e4636', muted: '#8a7261', walnut: '#7a4a2b', amber: '#e2aa6c', night: '#1d1612' };
 
 const FORMATS = {
   pin: {
@@ -50,11 +50,14 @@ const FORMATS = {
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
     cta: 'Every link in bio', note: '#ad  ·  Room photo is AI-generated; the products are real',
   },
+  // voiced Shorts: centered layout (user 2026-12-06) and the site's current look (Archivo, stone + petrol, sea glass)
   voice: {
-    W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
+    W: 1080, H: 1920, safe: { x0: 110, x1: 970, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours-voice'),
-    pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
+    pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true, centered: true, progress: true,
     cta: '', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    theme: { linen: '#f6f7f4', ink: '#14232b', ink2: '#33434c', muted: '#55646c', walnut: '#1f5260', amber: '#8fcfc5', night: '#11181c', endInk: '#f3f8f7', endNote: '#cfd9dc' },
+    fonts: { display: 'archBold', sans: 'arch', sansBold: 'archBold' },
   },
 };
 
@@ -80,11 +83,13 @@ function starPath(cx, cy, r) {
     const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
     pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`);
   }
-  return `<polygon points="${pts.join(' ')}" fill="${C.amber}"/>`;
+  return `<polygon points="${pts.join(' ')}" fill="${C0.amber}"/>`;
 }
 
 async function renderRoom(room, num, fmt, pack = null) {
-  const { W, H, safe, crf, dir, note, hook } = FORMATS[fmt];
+  const { W, H, safe, crf, dir, note, hook, centered, progress } = FORMATS[fmt];
+  const C = FORMATS[fmt].theme || C0;
+  const FN = FORMATS[fmt].fonts || { display: 'display', sans: 'sans', sansBold: 'sansBold' };
   const cta = pack ? pack.meta.shortUrl : FORMATS[fmt].cta;
   let { TITLE, HOLD } = FORMATS[fmt].pace;
   const nn = String(num).padStart(2, '0');
@@ -169,7 +174,7 @@ async function renderRoom(room, num, fmt, pack = null) {
     return keys[keys.length - 1].cam;
   };
 
-  const titleLines = wrap(room.title, { font: 'display', size: 56, maxWidth: cardW - 80, maxLines: 2 });
+  const titleLines = wrap(room.title, { font: FN.display, size: 56, maxWidth: cardW - 80, maxLines: 2 });
   const isEtsy = room.products.some((p) => p.store === 'etsy');
 
   fs.mkdirSync(dir, { recursive: true });
@@ -196,24 +201,25 @@ async function renderRoom(room, num, fmt, pack = null) {
       if (a <= 0.001) return;
       const [sx, sy] = toScreen(p.px, p.py);
       const pulse = 1 + 0.18 * Math.sin(Math.min(1, (tt - arrive[i] + 0.25) / 0.6) * Math.PI);
-      const lines = wrap(p.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), { font: 'sansBold', size: 34, maxWidth: cardW - 300, maxLines: 2 });
+      const lines = wrap(p.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), { font: FN.sansBold, size: 34, maxWidth: cardW - 300, maxLines: 2 });
       const y0 = cardY + (1 - a) * 50, tx0 = cardX + 260;
       const py0 = y0 + 90 + lines.length * 42 + 20;
       cards += `<g opacity="${a.toFixed(3)}">
         <circle cx="${sx}" cy="${sy}" r="${(34 * pulse).toFixed(1)}" fill="#ffffff" fill-opacity="0.45"/>
         <circle cx="${sx}" cy="${sy}" r="26" fill="${C.walnut}" stroke="#ffffff" stroke-width="4"/>
-        ${text(String(p.number), { font: 'sansBold', size: 26, x: sx, y: sy + 9, anchor: 'middle', fill: '#ffffff' })}
+        ${text(String(p.number), { font: FN.sansBold, size: 26, x: sx, y: sy + 9, anchor: 'middle', fill: '#ffffff' })}
         <rect x="${cardX}" y="${y0}" width="${cardW}" height="${CARD_H}" rx="30" fill="${C.linen}" fill-opacity="0.98"/>
         <rect x="${cardX + 30}" y="${y0 + 28}" width="194" height="194" rx="18" fill="#ffffff"/>
         <image href="${packs[i]}" x="${cardX + 32}" y="${y0 + 30}" width="190" height="190"/>
-        ${lines.map((l, k) => text(l, { font: 'sansBold', size: 34, x: tx0, y: y0 + 80 + k * 42, fill: C.ink })).join('')}
-        ${text(priceLabel(p), { font: 'display', size: 40, x: tx0, y: py0, fill: C.walnut })}
+        ${lines.map((l, k) => text(l, { font: FN.sansBold, size: 34, x: tx0, y: y0 + 80 + k * 42, fill: C.ink })).join('')}
+        ${text(priceLabel(p), { font: FN.display, size: 40, x: tx0, y: py0, fill: C.walnut })}
       </g>`;
     });
 
     const titleA = 1 - fade(tt, TITLE - 0.35, 0.35);
     const endA = fade(tt, endStart, 0.5);
-    const tH = 70 + titleLines.length * 62, tY = safe.y0 + 10;
+    const tH = 70 + titleLines.length * 62 + (centered ? 44 : 0), tY = safe.y0 + 10;
+    const tx1 = centered ? CX : cardX + 58, tx2 = centered ? CX : cardX + 56, tAnchor = centered ? 'middle' : 'start';
     const e = safe.y1 - (note ? 40 : 0); // end card baseline
     const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.night}" stop-opacity="0"/><stop offset="0.35" stop-color="${C.night}" stop-opacity="0.78"/><stop offset="1" stop-color="${C.night}" stop-opacity="0.92"/></linearGradient></defs>
@@ -222,20 +228,27 @@ async function renderRoom(room, num, fmt, pack = null) {
         <rect x="${cardX + 20}" y="${tY}" width="${cardW - 40}" height="${tH}" rx="26" fill="${C.linen}" fill-opacity="0.97"/>
         ${hook
           // short-form hook: count + look label from frame one (TikTok/Reels judge the first 2-3 seconds)
-          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${aLook(room.products)}`, { font: 'sansBold', size: 30, x: cardX + 58, y: tY + 54, fill: C.walnut, maxWidth: cardW - (pack ? 200 : 116) })
-          : text(`Room ${num} by Daily Decor Inspo`, { font: 'sans', size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
-        ${titleLines.map((l, i) => text(l, { font: 'display', size: 56, x: cardX + 56, y: tY + 116 + i * 62, fill: C.ink })).join('')}
+          ? text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds, ${aLook(room.products)}`, { font: FN.sansBold, size: 30, x: tx1, y: tY + 54, anchor: tAnchor, fill: C.walnut, maxWidth: cardW - 116 })
+          : text(`Room ${num} by Daily Decor Inspo`, { font: FN.sans, size: 20, x: cardX + 58, y: tY + 52, fill: C.muted })}
+        ${titleLines.map((l, i) => text(l, { font: FN.display, size: 56, x: tx2, y: tY + 116 + i * 62, anchor: tAnchor, fill: C.ink })).join('')}
+        ${centered ? text('#ad', { font: FN.sansBold, size: 26, x: CX, y: tY + 116 + (titleLines.length - 1) * 62 + 46, anchor: 'middle', fill: C.muted }) : ''}
       </g>
       <g opacity="${endA.toFixed(3)}">
         <rect x="0" y="${e - 520}" width="${W}" height="${H - e + 520}" fill="url(#g)"/>
-        ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: 'sans', size: 30, x: CX, y: e - 230, anchor: 'middle', fill: C.amber })}
-        ${text(lookTier(room.products), { font: 'display', size: 64, x: CX, y: e - 150, anchor: 'middle', fill: '#f6eee3', maxWidth: cardW })}
+        ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: FN.sans, size: 30, x: CX, y: e - 230, anchor: 'middle', fill: C.amber })}
+        ${text(lookTier(room.products), { font: FN.display, size: 64, x: CX, y: e - 150, anchor: 'middle', fill: C.endInk || '#f6eee3', maxWidth: cardW })}
         <rect x="${CX - 270}" y="${e - 100}" width="540" height="80" rx="40" fill="${C.linen}"/>
-        ${text(cta, { font: 'sansBold', size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
-        ${note ? text(note, { font: 'sans', size: 22, x: CX, y: e + 28, anchor: 'middle', fill: '#e9dccb', maxWidth: cardW }) : ''}
+        ${text(cta, { font: FN.sansBold, size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
+        ${note ? text(note, { font: FN.sans, size: 22, x: CX, y: e + 28, anchor: 'middle', fill: C.endNote || '#e9dccb', maxWidth: cardW }) : ''}
       </g>
-      ${pack ? `<g opacity="${titleA.toFixed(3)}">${text('#ad', { font: 'sansBold', size: 30, x: cardX + cardW - 58, y: tY + 54, anchor: 'end', fill: C.walnut })}</g>
-        ${captionSvg(chunks, tt, { cx: CX, y: tt >= endStart - 0.2 ? safe.y0 + 140 : cardY - 70, maxWidth: cardW - 40 })}` : ''}
+      ${pack && !centered ? `<g opacity="${titleA.toFixed(3)}">${text('#ad', { font: FN.sansBold, size: 30, x: cardX + cardW - 58, y: tY + 54, anchor: 'end', fill: C.walnut })}</g>` : ''}
+      ${pack ? captionSvg(chunks, tt, { cx: CX, y: tt >= endStart - 0.2 ? safe.y0 + 140 : cardY - 70, maxWidth: cardW - 40, font: FN.sansBold, hi: C.amber, pill: C.night }) : ''}
+      ${progress ? (() => {
+        // how much is left: a thin bar over the whole video, one dot per product (lit once the camera got there)
+        const bx = cardX + 20, bw = cardW - 40, by = safe.y0 - 46;
+        const dots = arrive.map((a) => `<circle cx="${(bx + (bw * a) / DUR).toFixed(1)}" cy="${by + 4}" r="7" fill="${tt >= a ? C.amber : '#ffffff'}" fill-opacity="${tt >= a ? 1 : 0.7}"/>`).join('');
+        return `<rect x="${bx}" y="${by}" width="${bw}" height="8" rx="4" fill="#ffffff" fill-opacity="0.35"/><rect x="${bx}" y="${by}" width="${(bw * Math.min(1, tt / DUR)).toFixed(1)}" height="8" rx="4" fill="${C.amber}"/>${dots}`;
+      })() : ''}
     </svg>`;
 
     const frame = await sharp(base)

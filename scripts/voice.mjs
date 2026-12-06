@@ -10,7 +10,7 @@
 //   voice.mp3   edge-tts output (US English)
 //   words.json  [{ word, startMs, endMs }] from edge-tts WordBoundary events
 //
-// Audio: voice (+ ducked music) is normalized in two passes to -14 LUFS integrated, -1 dBTP true peak.
+// Audio: voice (+ ducked music) is normalized in two passes to -16 LUFS integrated (meta.lufs overrides), -1.5 dBTP.
 import fs from 'fs';
 import path from 'path';
 import { spawn } from 'child_process';
@@ -74,19 +74,19 @@ export function captionChunks(words) {
 }
 
 /** SVG for the caption shown at time tt: words on a dark pill, the spoken word in amber */
-export function captionSvg(chunks, tt, { cx, y, maxWidth, size = 54, ink = '#ffffff', hi = '#e2aa6c', pill = '#1d1612' }) {
+export function captionSvg(chunks, tt, { cx, y, maxWidth, size = 54, ink = '#ffffff', hi = '#e2aa6c', pill = '#1d1612', font = 'sansBold' }) {
   const c = chunks.find((k) => tt >= k.s && tt < k.e);
   if (!c) return '';
   let s = size;
-  const gap = () => measure(' ', 'sansBold', s);
-  const width = () => c.ws.reduce((n, w) => n + measure(w.word, 'sansBold', s), 0) + gap() * (c.ws.length - 1);
+  const gap = () => measure(' ', font, s);
+  const width = () => c.ws.reduce((n, w) => n + measure(w.word, font, s), 0) + gap() * (c.ws.length - 1);
   while (width() > maxWidth && s > 28) s -= 2;
   const w = width();
   let x = cx - w / 2;
   const parts = c.ws.map((wd) => {
     const on = tt >= wd.s && tt < Math.max(wd.e, wd.s + 0.12);
-    const p = text(wd.word, { font: 'sansBold', size: s, x, y, fill: on ? hi : ink });
-    x += measure(wd.word, 'sansBold', s) + gap();
+    const p = text(wd.word, { font, size: s, x, y, fill: on ? hi : ink });
+    x += measure(wd.word, font, s) + gap();
     return p;
   });
   const pad = s * 0.45;
@@ -102,7 +102,7 @@ function run(args) {
   });
 }
 
-/** silent video + pack audio -> outFile; two-pass loudnorm to -14 LUFS / -1 dBTP; music ducked under the voice */
+/** silent video + pack audio -> outFile; two-pass loudnorm (-16 LUFS default); music ducked under the voice */
 export async function muxVoice(silent, pack, outFile) {
   const inputs = ['-i', pack.mp3, ...(pack.music ? ['-stream_loop', '-1', '-i', pack.music] : [])];
   const F = 'aformat=sample_rates=48000:channel_layouts=stereo';
@@ -112,7 +112,8 @@ export async function muxVoice(silent, pack, outFile) {
       '[m][v1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450[duck];' +
       '[v2][duck]amix=inputs=2:duration=first:normalize=0[mix]'
     : `[${o}:a]${F}[mix]`;
-  const LN = 'I=-14:TP=-1:LRA=11';
+  // -16 LUFS by default (user 2026-12-06: -14 sounded too loud); meta.lufs overrides
+  const LN = `I=${Number(pack.meta.lufs) || -16}:TP=-1.5:LRA=11`;
   const log = await run(['-hide_banner', '-nostats', ...inputs, '-filter_complex', `${graph(0)};[mix]loudnorm=${LN}:print_format=json[out]`, '-map', '[out]', '-f', 'null', '-']);
   const m = JSON.parse(log.slice(log.lastIndexOf('{'), log.lastIndexOf('}') + 1));
   const second = `loudnorm=${LN}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
