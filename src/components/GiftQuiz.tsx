@@ -211,7 +211,9 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
             <p className="mt-2 text-sm text-ink-2">
               {colorHits >= 3
                 ? `Gifts in ${colors.map((c) => COLORS.find((x) => x.id === c)!.label.toLowerCase()).join(" or ")} come first.`
-                : `Only ${colorHits || "a few"} close match${colorHits === 1 ? "" : "es"} in that color, so we added the best picks in other colors too.`}
+                : colorHits === 0
+                  ? "None of the best matches come in that color yet, so here are the top picks in other colors."
+                  : `Only ${colorHits} of these come${colorHits === 1 ? "s" : ""} in that color (shown first), so we added the best picks in other colors too.`}
             </p>
           )}
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
