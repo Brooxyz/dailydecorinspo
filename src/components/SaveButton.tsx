@@ -73,8 +73,9 @@ export function SavedLink() {
   const saved = useSaved();
   const n = saved ? saved.rooms.length + saved.products.length : 0;
   return (
-    <a href="/saved/" className="relative text-sm font-medium text-ink-2 hover:text-ink transition-colors flex items-center gap-1.5" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
+    <a href="/saved/" className="relative text-sm font-medium text-ink-2 hover:text-ink transition-colors flex flex-col sm:flex-row items-center sm:gap-1.5" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
       <Heart filled={n > 0} />
+      <span className="sm:hidden text-xs leading-none mt-1">Saved</span>
       <span className="hidden lg:inline">Saved</span>
       {n > 0 && (
         <span className="absolute -top-1.5 -right-2 lg:static lg:ml-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-accent text-accent-ink text-xs font-bold flex items-center justify-center tabular-nums">

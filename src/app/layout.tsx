@@ -122,20 +122,22 @@ function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3 sm:gap-5">
-          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors" aria-label="Gift guides" title="Gifts">
+          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors flex flex-col items-center" aria-label="Gift guides" title="Gifts">
             {/* gift box */}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="8" width="18" height="4" rx="1" />
               <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
               <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
             </svg>
+            <span className="sm:hidden text-xs leading-none mt-1">Gifts</span>
           </a>
-          <a href="/guides/" className="lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Size guides and calculators" title="Size guides">
+          <a href="/guides/" className="lg:hidden text-ink-2 hover:text-ink transition-colors flex flex-col items-center" aria-label="Size guides and calculators" title="Size guides">
             {/* ruler */}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 17L17 3l4 4L7 21z" />
               <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
             </svg>
+            <span className="sm:hidden text-xs leading-none mt-1">Sizes</span>
           </a>
           {/* phones: no room for this icon next to Gifts; the email box is on the home page */}
           <a href="/#newsletter" className="hidden sm:inline lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
@@ -161,7 +163,8 @@ function Header() {
               </a>
             ))}
           </nav>
-          <ThemeToggle />
+          {/* phones: the toggle sits in the footer, so the header icons have room for their labels */}
+          <div className="hidden sm:block"><ThemeToggle /></div>
           <span className="hidden md:block w-px h-6 bg-line" aria-hidden="true" />
           <KeepHandy variant="header" />
         </div>
@@ -176,7 +179,10 @@ function Footer() {
     <footer className="bg-surface-2 border-t border-line mt-20">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
-          <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
+            <div className="sm:hidden flex items-center gap-2 text-sm text-ink-2">Theme <ThemeToggle /></div>
+          </div>
           <p className="text-sm text-ink-2 max-w-md leading-relaxed">
             Styled rooms built only from things you can buy today, each piece linked so you can
             copy the whole look or just the part you love.

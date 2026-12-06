@@ -17,7 +17,10 @@ const wrap = (i: number, n: number) => ((i % n) + n) % n;
  *  product tag, the previous and next rooms sit small behind it. Arrows, keyboard and swipe all page. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   // Random order on every visit. Shuffled after mount (not during render) so server and client HTML match.
+  // Until then the photo slots stay empty: rendering the server's first room and swapping it a moment later
+  // looked washed out on phones and downloaded a photo nobody sees.
   const [rooms, setRooms] = useState(given);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const a = [...given];
     for (let i = a.length - 1; i > 0; i--) {
@@ -25,6 +28,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       [a[i], a[j]] = [a[j], a[i]];
     }
     setRooms(a);
+    setReady(true);
   }, [given]);
   const n = rooms.length;
   const [index, setIndex] = useState(0);
@@ -38,16 +42,17 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
 
   // Warm the cache for the rooms one more step away, so paging never shows a blank photo
   useEffect(() => {
+    if (!ready) return;
     for (const d of [-2, 2]) {
       const img = new Image();
       img.src = rooms[wrap(index + d, n)].roomImage;
     }
-  }, [index, n, rooms]);
+  }, [index, n, rooms, ready]);
 
   const current = rooms[index];
   const prev = rooms[wrap(index - 1, n)];
   const next = rooms[wrap(index + 1, n)];
-  const tag = current.tags.length ? current.tags[visits % current.tags.length] : null;
+  const tag = ready && current.tags.length ? current.tags[visits % current.tags.length] : null;
 
   return (
     <div
@@ -74,29 +79,29 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
           onClick={() => go(-1)}
           tabIndex={-1}
           aria-hidden="true"
-          className="hero-float-a hero-side hero-side-l absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100"
+          className="hero-float-a hero-side hero-side-l absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden bg-surface-2 shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
-          <img key={prev.slug} src={prev.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />
+          {ready && <img key={prev.slug} src={prev.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />}
         </button>
         <button
           type="button"
           onClick={() => go(1)}
           tabIndex={-1}
           aria-hidden="true"
-          className="hero-float-b hero-side hero-side-r absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100"
+          className="hero-float-b hero-side hero-side-r absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden bg-surface-2 shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
-          <img key={next.slug} src={next.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />
+          {ready && <img key={next.slug} src={next.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />}
         </button>
 
         <div className="hero-main absolute left-1/2 -translate-x-1/2 top-0 h-full aspect-[2/3] max-w-[72%] sm:max-w-none">
           <a
             key={current.slug}
             href={`/room/${current.slug}/`}
-            className="hero-in block w-full h-full rounded-2xl overflow-hidden shadow-2xl ring-4 ring-canvas"
+            className="hero-in block w-full h-full rounded-2xl overflow-hidden bg-surface-2 shadow-2xl ring-4 ring-canvas"
             aria-label={current.title}
           >
             {/* slow zoom anchored on the tagged product, so the tag stays on its item */}
-            <img
+            {ready && <img
               src={current.roomImage}
               alt={current.title}
               className="hero-breathe w-full h-full object-cover"
@@ -104,7 +109,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
               width={1000}
               height={1500}
               fetchPriority="high"
-            />
+            />}
           </a>
           {tag && (
             <a
@@ -147,7 +152,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         </div>
       </div>
 
-      <p className="mt-5 text-center text-sm text-ink-2" aria-live="polite">
+      <p className={`mt-5 text-center text-sm text-ink-2 ${ready ? "" : "invisible"}`} aria-live="polite">
         <a href={`/room/${current.slug}/`} className="font-semibold text-ink hover:underline underline-offset-4">{current.title}</a>
       </p>
     </div>

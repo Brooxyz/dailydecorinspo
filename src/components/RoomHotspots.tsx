@@ -37,12 +37,13 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             aria-expanded={open === p.number}
             aria-controls="hotspot-card"
             style={{ left: `${p.hotspot.x}%`, top: `${p.hotspot.y}%`, pointerEvents: "auto" }}
-            className="group/hs absolute -translate-x-1/2 -translate-y-1/2 hover:z-20 focus-visible:z-20"
+            className="group/hs absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center hover:z-20 focus-visible:z-20"
           >
-            {open === null && <span className="absolute inset-0 rounded-full bg-white/70 animate-ping opacity-50 motion-reduce:hidden" />}
+            {/* Small dot so it covers less of the product; the 44px link around it keeps the tap target. */}
+            {open === null && <span className="absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/70 animate-ping opacity-50 motion-reduce:hidden" />}
             <span
-              className={`relative w-9 h-9 rounded-full ring-[3px] ring-white flex items-center justify-center text-sm font-semibold shadow-lg group-hover/hs:scale-110 transition-transform ${
-                open === p.number ? "bg-white text-[#1f5260] scale-110" : "bg-[#1f5260] text-white"
+              className={`relative w-7 h-7 sm:w-8 sm:h-8 rounded-full ring-2 ring-white flex items-center justify-center text-xs sm:text-sm font-semibold shadow-md group-hover/hs:scale-110 transition-transform ${
+                open === p.number ? "bg-white text-[#1f5260] scale-110" : "bg-[#1f5260]/85 text-white"
               }`}
             >
               {p.number}

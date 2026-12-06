@@ -29,14 +29,18 @@ export default function HomePage() {
       {/* Hero: a real room with a real, shoppable tag */}
       <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-5 pb-14 sm:pt-16 sm:pb-20 grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
         <div className="max-w-xl">
-          <h1 className="font-display text-[2.6rem] leading-[1.05] sm:text-6xl font-medium text-ink tracking-tight">
+          <h1 className="font-display text-[2.2rem] leading-[1.05] sm:text-6xl font-medium text-ink tracking-tight">
             Rooms you can buy, piece by piece.
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-ink-2 max-w-[34rem]">
-            Cozy, livable corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see exactly
-            what it is, then add one item or the whole room to your Amazon cart.
+          {/* Phones get the short line so the buttons sit closer to the photo */}
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[34rem]">
+            <span className="sm:hidden">Cozy corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see what it is.</span>
+            <span className="hidden sm:inline">
+              Cozy, livable corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see exactly
+              what it is, then add one item or the whole room to your Amazon cart.
+            </span>
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
             <a
               href="#rooms"
               className="px-6 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
