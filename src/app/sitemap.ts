@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/budget-finds/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${BASE}/quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${BASE}/gift-quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/links/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.5 },
     { url: `${BASE}/disclosure/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 }, ...gifts, ...rooms, ...finds, ...guides, ...picks];
 }

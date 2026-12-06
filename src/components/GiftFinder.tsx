@@ -34,6 +34,28 @@ export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" 
 }
 
 /** Home page strip: swipe row on phones, one row of tiles on desktop. */
+/** "Not sure what to get?" card that opens the gift quiz (home strip and /gifts/). */
+export function GiftQuizCard({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href="/gift-quiz/"
+      data-cta="gift_quiz_card"
+      className={`flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors ${className}`}
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
+        <rect x="3" y="8" width="18" height="4" rx="1" />
+        <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+        <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+      </svg>
+      <span className="flex-1">
+        <span className="block font-semibold text-ink">Not sure what to get them?</span>
+        <span className="block text-ink-2">Take the 4-question gift quiz</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-muted"><path d="M9 18l6-6-6-6" /></svg>
+    </a>
+  );
+}
+
 export function GiftFinderStrip({ guides }: { guides: GiftGuide[] }) {
   // people first, then occasions (stocking stuffers, housewarming, holiday decor)
   const ordered = [...guides.filter((g) => g.group === "person"), ...guides.filter((g) => g.group === "type")];
@@ -48,7 +70,8 @@ export function GiftFinderStrip({ guides }: { guides: GiftGuide[] }) {
           All gift guides
         </a>
       </div>
-      <div className="mt-5 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
+      <GiftQuizCard className="mt-5 sm:max-w-md" />
+      <div className="mt-4 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
         {ordered.map((g) => (
           <div key={g.slug} className="snap-start shrink-0 w-[38%] sm:w-[23%] lg:w-auto">
             <GiftTile g={g} size="sm" />

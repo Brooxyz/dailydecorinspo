@@ -1,5 +1,5 @@
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
-import { GiftTile } from "@/components/GiftFinder";
+import { GiftTile, GiftQuizCard } from "@/components/GiftFinder";
 import { BudgetGifts } from "@/components/GiftsBrowser";
 import { priceTier } from "@/lib/price";
 
@@ -36,7 +36,9 @@ export default function GiftsIndex() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
 
-      <nav aria-label="Jump to a section" className="mt-6 flex flex-wrap gap-2 text-sm">
+      <GiftQuizCard className="mt-6 sm:max-w-md" />
+
+      <nav aria-label="Jump to a section" className="mt-5 flex flex-wrap gap-2 text-sm">
         {JUMPS.map(([href, label]) => (
           <a
             key={href}

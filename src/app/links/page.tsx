@@ -58,6 +58,7 @@ export default function LinksPage() {
           { href: "/guides/", label: "Size guides" },
           { href: "/budget-finds/", label: "Budget finds" },
           { href: "/quiz/", label: "Find your room style" },
+          { href: "/gift-quiz/", label: "Gift finder quiz" },
         ].map((l) => (
           <a
             key={l.href}
