@@ -125,7 +125,7 @@
     "title": "Kitchen, Coffee & Bar Gifts",
     "group": "person",
     "kicker": "For cooks, coffee lovers and hosts",
-    "intro": "Gifts for whoever runs the kitchen, the coffee bar or the holiday party: a cast iron skillet, a milk frother, stoneware mugs, a coffee maker and a cocktail set.",
+    "intro": "Gifts for whoever runs the kitchen, the coffee bar or the holiday party: a cast iron skillet, a milk frother, stoneware mugs, a coffee maker, a cocktail set and a small Alexa kitchen display.",
     "board": "Christmas Gift Ideas",
     "items": [
       {
@@ -237,16 +237,6 @@
         "image": "/images/products/room-40/utensil-crock.jpg",
         "priceRange": "$19-25",
         "rating": 4.8,
-        "room": "smart-kitchen-counter-echo-spot-40",
-        "roomTitle": "Smart Kitchen Counter with Echo Spot"
-      },
-      {
-        "asin": "B0GYSVYP6T",
-        "name": "White Glass Kitchen Hand & Dish Soap Dispenser Set with Tray (Silver Pumps)",
-        "description": "Two 12 oz square-shouldered opaque white glass soap dispenser bottles with brushed silver stainless pumps on a rectangular matte white ceramic tray",
-        "image": "/images/products/room-40/soap-dispenser.jpg",
-        "priceRange": "$32-40",
-        "rating": 4.5,
         "room": "smart-kitchen-counter-echo-spot-40",
         "roomTitle": "Smart Kitchen Counter with Echo Spot"
       }
