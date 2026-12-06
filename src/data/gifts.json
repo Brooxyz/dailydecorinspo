@@ -219,6 +219,36 @@
         "rating": 4.7,
         "room": "festive-gold-home-bar-cart-19",
         "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B0BFCBKXWL",
+        "name": "Amazon Echo Spot Smart Kitchen Clock & Display (Glacier White)",
+        "description": "Compact rounded Glacier White Alexa smart display and kitchen timer with angled black circular touchscreen face",
+        "image": "/images/products/room-40/echo-show.jpg",
+        "priceRange": "$40-50",
+        "rating": 4.5,
+        "room": "smart-kitchen-counter-echo-spot-40",
+        "roomTitle": "Smart Kitchen Counter with Echo Spot"
+      },
+      {
+        "asin": "B0CKQNP26P",
+        "name": "2-Piece Ribbed Matte White Ceramic Kitchen Utensil Holder Set",
+        "description": "Nested pair of 7.3-inch and 5.4-inch matte crisp-white ceramic utensil crocks with subtle vertical ribbing",
+        "image": "/images/products/room-40/utensil-crock.jpg",
+        "priceRange": "$19-25",
+        "rating": 4.8,
+        "room": "smart-kitchen-counter-echo-spot-40",
+        "roomTitle": "Smart Kitchen Counter with Echo Spot"
+      },
+      {
+        "asin": "B0GYSVYP6T",
+        "name": "White Glass Kitchen Hand & Dish Soap Dispenser Set with Tray (Silver Pumps)",
+        "description": "Two 12 oz square-shouldered opaque white glass soap dispenser bottles with brushed silver stainless pumps on a rectangular matte white ceramic tray",
+        "image": "/images/products/room-40/soap-dispenser.jpg",
+        "priceRange": "$32-40",
+        "rating": 4.5,
+        "room": "smart-kitchen-counter-echo-spot-40",
+        "roomTitle": "Smart Kitchen Counter with Echo Spot"
       }
     ],
     "label": "Cook & coffee lover"

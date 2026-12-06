@@ -525,6 +525,26 @@
       "permanent": false
     },
     {
+      "source": "/r/39",
+      "destination": "/room/january-reset-under-bed-closet-storage-39/",
+      "permanent": false
+    },
+    {
+      "source": "/r/39/",
+      "destination": "/room/january-reset-under-bed-closet-storage-39/",
+      "permanent": false
+    },
+    {
+      "source": "/r/40",
+      "destination": "/room/smart-kitchen-counter-echo-spot-40/",
+      "permanent": false
+    },
+    {
+      "source": "/r/40/",
+      "destination": "/room/smart-kitchen-counter-echo-spot-40/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false

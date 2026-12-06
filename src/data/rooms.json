@@ -3347,6 +3347,172 @@
           "rating": 4.3
         }
       ]
+    },
+    {
+      "id": "january-reset-under-bed-closet-storage-39",
+      "slug": "january-reset-under-bed-closet-storage-39",
+      "title": "January Reset Under-Bed & Closet Storage",
+      "subtitle": "Crisp white and light grey closet organizers, under-bed bags, velvet hangers, clear shoe boxes and a fresh green pothos",
+      "category": "bedroom",
+      "tags": ["january reset", "closet organization", "under bed storage", "small bedroom storage", "white and grey closet", "amazon organization finds"],
+      "roomImage": "/images/rooms/room-39.jpg",
+      "createdAt": "2026-12-06",
+      "totalPrice": "$130-174",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 64, "y": 77},
+          "name": "Under-Bed Fabric Storage Bags with Clear Window, 2-Pack (Light Grey)",
+          "description": "Two stacked low-profile light-grey breathable fabric under-bed storage bags with clear zip-top windows and stitched front handles",
+          "image": "/images/products/room-39/underbed-bins.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07JGWSB8T?tag=dailydecorins-20",
+          "priceRange": "$10-15",
+          "rating": 4.3
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 15, "y": 43},
+          "name": "6-Shelf Hanging Closet Storage Organizer with Side Pockets (Grey)",
+          "description": "Tall rectangular 6-tier light-grey fabric hanging closet shelf organizer with two top chrome hooks and mesh side pockets",
+          "image": "/images/products/room-39/hanging-organizer.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07SYPLVTG?tag=dailydecorins-20",
+          "priceRange": "$13-19",
+          "rating": 4.5
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 33, "y": 29},
+          "name": "50-Pack Slim Non-Slip Velvet Closet Storage Hangers (Grey & Silver)",
+          "description": "Ultra-slim contoured light-grey flocked velvet clothes hangers with notched shoulders, pant bar and 360-degree silver hooks",
+          "image": "/images/products/room-39/velvet-hangers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0756D8W87?tag=dailydecorins-20",
+          "priceRange": "$25-33",
+          "rating": 4.8
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 25, "y": 20},
+          "name": "6-Pack Collapsible Fabric Cube Storage Bins (Light Grey)",
+          "description": "Set of six structured square light-grey fabric cube storage baskets with silver-rimmed oval cutout front handles",
+          "image": "/images/products/room-39/storage-cubes.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07TXL7CPQ?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.8
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 54, "y": 59},
+          "name": "6-Piece Foldable Fabric Drawer Storage Organizer Bins (Grey)",
+          "description": "Nested set of six heathered light-grey fabric drawer organizer dividers with dark-grey piped top edges in three sizes",
+          "image": "/images/products/room-39/drawer-organizers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0833YRXKT?tag=dailydecorins-20",
+          "priceRange": "$14-20",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 15, "y": 67},
+          "name": "6-Pack Clear Stackable Drop-Front Shoe Storage Boxes (White Frame)",
+          "description": "Six transparent stackable drop-front shoe storage boxes with crisp white plastic frames and clear magnetic front doors",
+          "image": "/images/products/room-39/shoe-boxes.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B42B6NZF?tag=dailydecorins-20",
+          "priceRange": "$32-40",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 55, "y": 47},
+          "name": "11-Inch Faux Green Pothos Plant in Matte White Ceramic Pot",
+          "description": "Compact upright artificial green heart-leaf pothos plant potted with white pebbles inside a smooth matte-white cylindrical ceramic planter",
+          "image": "/images/products/room-39/faux-plant.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08DG3SHFD?tag=dailydecorins-20",
+          "priceRange": "$14-19",
+          "rating": 4.4
+        }
+      ]
+    },
+    {
+      "id": "smart-kitchen-counter-echo-spot-40",
+      "slug": "smart-kitchen-counter-echo-spot-40",
+      "title": "Smart Kitchen Counter with Echo Spot",
+      "subtitle": "White quartz counters, sage green cabinets, a Glacier White Alexa smart display, tiered organizer, glass oil cruets and LED under-cabinet lighting",
+      "category": "kitchen",
+      "tags": ["smart kitchen counter", "sage green kitchen", "white quartz countertop", "kitchen organization", "amazon echo spot", "amazon kitchen finds"],
+      "roomImage": "/images/rooms/room-40.jpg",
+      "createdAt": "2026-12-06",
+      "totalPrice": "$170-219",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 60, "y": 68},
+          "name": "Amazon Echo Spot Smart Kitchen Clock & Display (Glacier White)",
+          "description": "Compact rounded Glacier White Alexa smart display and kitchen timer with angled black circular touchscreen face",
+          "image": "/images/products/room-40/echo-show.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BFCBKXWL?tag=dailydecorins-20",
+          "priceRange": "$40-50",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 36, "y": 55},
+          "name": "2-Tier White Wood & Metal Kitchen Countertop Organizer Shelf",
+          "description": "Clean two-tier powder-coated matte white metal countertop spice and jar organizer with perforated shelves",
+          "image": "/images/products/room-40/counter-organizer.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CH7THK5D?tag=dailydecorins-20",
+          "priceRange": "$26-34",
+          "rating": 4.7
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 52, "y": 60},
+          "name": "2-Pack 17 oz Clear Glass Olive Oil & Vinegar Dispenser Bottles",
+          "description": "Pair of tall square crystal-clear glass kitchen oil cruet bottles with brushed stainless-steel flap pour spouts",
+          "image": "/images/products/room-40/oil-dispenser.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08NDCYX5Z?tag=dailydecorins-20",
+          "priceRange": "$8-12",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 9, "y": 64},
+          "name": "2-Piece Ribbed Matte White Ceramic Kitchen Utensil Holder Set",
+          "description": "Nested pair of 7.3-inch and 5.4-inch matte crisp-white ceramic utensil crocks with subtle vertical ribbing",
+          "image": "/images/products/room-40/utensil-crock.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CKQNP26P?tag=dailydecorins-20",
+          "priceRange": "$19-25",
+          "rating": 4.8
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 66, "y": 59},
+          "name": "White Glass Kitchen Hand & Dish Soap Dispenser Set with Tray (Silver Pumps)",
+          "description": "Two 12 oz square-shouldered opaque white glass soap dispenser bottles with brushed silver stainless pumps on a rectangular matte white ceramic tray",
+          "image": "/images/products/room-40/soap-dispenser.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0GYSVYP6T?tag=dailydecorins-20",
+          "priceRange": "$32-40",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 32, "y": 32},
+          "name": "2-Pack 14.7-Inch Rechargeable Motion-Sensor LED Under-Cabinet Kitchen Lights (Silver)",
+          "description": "Two ultra-slim 14.7-inch brushed silver aluminum and frosted white dimmable magnetic LED under-cabinet light bars",
+          "image": "/images/products/room-40/under-cabinet-lights.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FFB5VJK5?tag=dailydecorins-20",
+          "priceRange": "$21-28",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 93, "y": 56},
+          "name": "9-Inch Faux Green Eucalyptus Herb Plant in White Ceramic Pot",
+          "description": "Compact tabletop artificial sage-green eucalyptus plant potted in a rounded matte-white geometric textured ceramic planter",
+          "image": "/images/products/room-40/herb-planter.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0919KS43J?tag=dailydecorins-20",
+          "priceRange": "$24-30",
+          "rating": 4.7
+        }
+      ]
     }
   ]
 }

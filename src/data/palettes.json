@@ -3477,5 +3477,189 @@
   "moods": [
    "light-airy"
   ]
+ },
+ "january-reset-under-bed-closet-storage-39": {
+  "colors": [
+   {
+    "lab": [
+     92.0,
+     -0.1,
+     -2.8
+    ],
+    "hex": "#e5e8ed",
+    "share": 41,
+    "L": 92,
+    "C": 3,
+    "h": 267,
+    "name": "white"
+   },
+   {
+    "lab": [
+     64.3,
+     -0.2,
+     -4.3
+    ],
+    "hex": "#989ca3",
+    "share": 39,
+    "L": 64,
+    "C": 4,
+    "h": 267,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     77.5,
+     -1.0,
+     -4.0
+    ],
+    "hex": "#bac0c7",
+    "share": 9,
+    "L": 78,
+    "C": 4,
+    "h": 256,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     45.6,
+     0.6,
+     -5.0
+    ],
+    "hex": "#696c74",
+    "share": 8,
+    "L": 46,
+    "C": 5,
+    "h": 277,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     26.1,
+     0.9,
+     -4.8
+    ],
+    "hex": "#3b3e45",
+    "share": 3,
+    "L": 26,
+    "C": 5,
+    "h": 280,
+    "name": "dark brown"
+   }
+  ],
+  "accent": {
+   "hex": "#6a825b",
+   "share": 1,
+   "L": 52,
+   "C": 24,
+   "h": 131,
+   "name": "sage"
+  },
+  "top3": [
+   41,
+   39,
+   9
+  ],
+  "lightnessRange": 66,
+  "avgChroma": 4.0,
+  "neutralShare": 100,
+  "warmShare": 0,
+  "coolShare": 0,
+  "hueSpread": 0,
+  "scheme": "neutral",
+  "temperature": "balanced",
+  "saturation": "muted",
+  "contrast": "high",
+  "moods": [
+   "light-airy",
+   "greenery"
+  ]
+ },
+ "smart-kitchen-counter-echo-spot-40": {
+  "colors": [
+   {
+    "lab": [
+     60.7,
+     -3.7,
+     5.6
+    ],
+    "hex": "#909488",
+    "share": 50,
+    "L": 61,
+    "C": 7,
+    "h": 124,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     87.2,
+     -0.3,
+     3.1
+    ],
+    "hex": "#dddad5",
+    "share": 36,
+    "L": 87,
+    "C": 3,
+    "h": 95,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     29.0,
+     -2.9,
+     6.8
+    ],
+    "hex": "#44453a",
+    "share": 12,
+    "L": 29,
+    "C": 7,
+    "h": 113,
+    "name": "dark brown"
+   },
+   {
+    "lab": [
+     64.7,
+     0.3,
+     19.7
+    ],
+    "hex": "#ab9c7a",
+    "share": 2,
+    "L": 65,
+    "C": 20,
+    "h": 89,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     62.3,
+     -4.3,
+     51.7
+    ],
+    "hex": "#a99635",
+    "share": 1,
+    "L": 62,
+    "C": 52,
+    "h": 95,
+    "name": "honey"
+   }
+  ],
+  "accent": null,
+  "top3": [
+   50,
+   36,
+   12
+  ],
+  "lightnessRange": 58,
+  "avgChroma": 6.5,
+  "neutralShare": 96,
+  "warmShare": 3,
+  "coolShare": 1,
+  "hueSpread": 6,
+  "scheme": "neutral",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium",
+  "moods": [
+   "warm-neutral"
+  ]
  }
 }

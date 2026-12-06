@@ -2536,5 +2536,131 @@
    0.1
   ],
   "share": 0.47
+ },
+ "january-reset-under-bed-closet-storage-39#1": {
+  "hex": "#9d9a9e",
+  "lab": [
+   64.0,
+   2.1,
+   -1.9
+  ],
+  "share": 0.74
+ },
+ "january-reset-under-bed-closet-storage-39#2": {
+  "hex": "#8c8b88",
+  "lab": [
+   57.7,
+   0.0,
+   1.2
+  ],
+  "share": 0.44
+ },
+ "january-reset-under-bed-closet-storage-39#3": {
+  "hex": "#8b8783",
+  "lab": [
+   56.6,
+   0.6,
+   2.6
+  ],
+  "share": 0.58
+ },
+ "january-reset-under-bed-closet-storage-39#4": {
+  "hex": "#939091",
+  "lab": [
+   59.9,
+   1.4,
+   -0.3
+  ],
+  "share": 0.45
+ },
+ "january-reset-under-bed-closet-storage-39#5": {
+  "hex": "#747474",
+  "lab": [
+   48.8,
+   0.3,
+   -0.0
+  ],
+  "share": 0.61
+ },
+ "january-reset-under-bed-closet-storage-39#6": {
+  "hex": "#c7c7c7",
+  "lab": [
+   80.2,
+   0.0,
+   -0.0
+  ],
+  "share": 0.32
+ },
+ "january-reset-under-bed-closet-storage-39#7": {
+  "hex": "#547128",
+  "lab": [
+   44.1,
+   -23.4,
+   36.1
+  ],
+  "share": 0.43
+ },
+ "smart-kitchen-counter-echo-spot-40#1": {
+  "hex": "#282828",
+  "lab": [
+   16.3,
+   0.1,
+   0.0
+  ],
+  "share": 0.27
+ },
+ "smart-kitchen-counter-echo-spot-40#2": {
+  "hex": "#d9d9dc",
+  "lab": [
+   86.8,
+   0.4,
+   -1.2
+  ],
+  "share": 0.65
+ },
+ "smart-kitchen-counter-echo-spot-40#3": {
+  "hex": "#ebd87d",
+  "lab": [
+   86.2,
+   -5.6,
+   47.1
+  ],
+  "share": 0.53
+ },
+ "smart-kitchen-counter-echo-spot-40#4": {
+  "hex": "#b4b4b2",
+  "lab": [
+   73.2,
+   -0.0,
+   0.8
+  ],
+  "share": 0.43
+ },
+ "smart-kitchen-counter-echo-spot-40#5": {
+  "hex": "#d8d6d6",
+  "lab": [
+   85.8,
+   0.4,
+   0.3
+  ],
+  "share": 0.61
+ },
+ "smart-kitchen-counter-echo-spot-40#6": {
+  "hex": "#fdefde",
+  "lab": [
+   95.2,
+   1.7,
+   10.2
+  ],
+  "share": 0.62
+ },
+ "smart-kitchen-counter-echo-spot-40#7": {
+  "hex": "#b9bdad",
+  "lab": [
+   75.9,
+   -4.1,
+   7.3
+  ],
+  "share": 0.36
  }
 }
