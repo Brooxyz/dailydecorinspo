@@ -15,7 +15,17 @@ const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
 /** Hero collage that pages through every room: the current room sits large in the middle with a live
  *  product tag, the previous and next rooms sit small behind it. Arrows, keyboard and swipe all page. */
-export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
+export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
+  // Random order on every visit. Shuffled after mount (not during render) so server and client HTML match.
+  const [rooms, setRooms] = useState(given);
+  useEffect(() => {
+    const a = [...given];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    setRooms(a);
+  }, [given]);
   const n = rooms.length;
   const [index, setIndex] = useState(0);
   const [visits, setVisits] = useState(0); // changes the tagged product on every step
@@ -83,7 +93,7 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
             key={current.slug}
             href={`/room/${current.slug}/`}
             className="hero-in block w-full h-full rounded-2xl overflow-hidden shadow-2xl ring-4 ring-canvas"
-            aria-label={`${current.title}, room ${index + 1} of ${n}`}
+            aria-label={current.title}
           >
             {/* slow zoom anchored on the tagged product, so the tag stays on its item */}
             <img
@@ -139,7 +149,6 @@ export function HeroCarousel({ rooms }: { rooms: HeroRoom[] }) {
 
       <p className="mt-5 text-center text-sm text-ink-2" aria-live="polite">
         <a href={`/room/${current.slug}/`} className="font-semibold text-ink hover:underline underline-offset-4">{current.title}</a>
-        <span className="text-muted ml-2 tabular-nums">{index + 1} / {n}</span>
       </p>
     </div>
   );
