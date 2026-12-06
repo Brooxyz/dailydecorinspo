@@ -163,10 +163,11 @@ function Header() {
               </a>
             ))}
           </nav>
-          {/* phones: the toggle sits in the footer, so the header icons have room for their labels */}
+          {/* phones: a labeled toggle in place of the home-screen button (that one is in the footer and the rooms list) */}
+          <div className="sm:hidden"><ThemeToggle variant="label" /></div>
           <div className="hidden sm:block"><ThemeToggle /></div>
           <span className="hidden md:block w-px h-6 bg-line" aria-hidden="true" />
-          <KeepHandy variant="header" />
+          <KeepHandy variant="header" className="hidden sm:block" />
         </div>
       </div>
     </header>
@@ -179,10 +180,7 @@ function Footer() {
     <footer className="bg-surface-2 border-t border-line mt-20">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
-          <div className="flex items-center justify-between gap-4">
-            <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
-            <div className="sm:hidden flex items-center gap-2 text-sm text-ink-2">Theme <ThemeToggle /></div>
-          </div>
+          <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
           <p className="text-sm text-ink-2 max-w-md leading-relaxed">
             Styled rooms built only from things you can buy today, each piece linked so you can
             copy the whole look or just the part you love.
