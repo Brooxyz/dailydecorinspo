@@ -2,6 +2,7 @@ import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
 import { GiftTile, GiftQuizCard } from "@/components/GiftFinder";
 import { BudgetGifts } from "@/components/GiftsBrowser";
 import { priceTier } from "@/lib/price";
+import { PrimeTrial } from "@/components/PrimeTrial";
 
 export const metadata = {
   title: "Gift Guides: Thoughtful Amazon Gift Ideas for Everyone — Daily Decor Inspo",
@@ -35,18 +36,7 @@ export default function GiftsIndex() {
       <p className="mt-3 text-xs text-muted">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
-      <p className="mt-2 text-sm text-ink-2" data-cta="prime_trial">
-        Shipping gifts this month?{" "}
-        <a
-          href="https://www.amazon.com/prime?tag=dailydecorguide-20"
-          target="_blank"
-          rel="sponsored nofollow noopener"
-          className="font-medium text-ink underline underline-offset-2 hover:text-accent"
-        >
-          Start a free Amazon Prime trial
-        </a>{" "}
-        for fast, free delivery on eligible items. <span className="text-xs text-muted">(#ad)</span>
-      </p>
+      <PrimeTrial where="gifts" className="mt-2" />
 
       <GiftQuizCard className="mt-6 sm:max-w-md" />
 

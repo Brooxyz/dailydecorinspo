@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { RoomCart } from "@/components/RoomCart";
-import { PrimeTrialCallout } from "@/components/BountyCard";
+import { PrimeTrial } from "@/components/PrimeTrial";
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
 import { SITE_URL } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
@@ -39,7 +39,6 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
   // Static site rebuilt daily: these seasonal lines drop out after Christmas Eve / December
   const now = new Date();
   const beforeChristmas = now.getUTCMonth() === 11 && now.getUTCDate() <= 24;
-  const december = now.getUTCMonth() === 11;
   const pickItems = items
     .filter((p) => p.asin && p.inStock !== false && p.store !== "etsy")
     .map((p, i) => ({ number: i + 1, name: p.name, asin: p.asin as string, image: p.image }));
@@ -71,6 +70,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       {beforeChristmas && (
         <p className="mt-2 text-sm text-ink-2">Tap any gift to check live Amazon price and Prime delivery before Christmas.</p>
       )}
+      <PrimeTrial where="guide" className="mt-2 max-w-2xl" />
       {pickItems.length >= 2 && (
         <div className="mt-6 max-w-xl">
           <RoomCart items={pickItems} mode="gift" />
@@ -94,7 +94,6 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
           reviewed when we checked; tap any item for today&apos;s price and delivery date.
         </p>
       </div>
-      {december && <PrimeTrialCallout />}
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More gift guides">
         {GIFT_GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
           <a key={x.slug} href={`/gifts/${x.slug}/`} className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">

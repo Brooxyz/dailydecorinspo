@@ -1,4 +1,5 @@
 import type { GiftGuide } from "@/lib/gifts";
+import { PrimeTrial } from "@/components/PrimeTrial";
 
 // "Who is it for?" tiles: one per gift guide, showing the guide's first packshots. Used on the home page (compact row)
 // and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, on the cream well like the room product cards.
@@ -70,6 +71,7 @@ export function GiftFinderStrip({ guides }: { guides: GiftGuide[] }) {
           All gift guides
         </a>
       </div>
+      <PrimeTrial where="home" className="mt-2" />
       <GiftQuizCard className="mt-5 sm:max-w-md" />
       <div className="mt-4 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
         {ordered.map((g) => (

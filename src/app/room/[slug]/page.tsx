@@ -12,6 +12,7 @@ import { RugGripTip } from "@/components/RugGripTip";
 import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 import { RoomCart } from "@/components/RoomCart";
+import { PrimeTrial } from "@/components/PrimeTrial";
 import { RelatedRooms } from "@/components/RelatedRooms";
 import { StickyRoomBar } from "@/components/StickyRoomBar";
 import { ShareRoom } from "@/components/ShareRoom";
@@ -313,6 +314,7 @@ export default async function RoomPage({
                   allLabel={hasEtsy ? "Add all Amazon items to your cart" : "Add all items to your Amazon cart"}
                 />
               )}
+              <PrimeTrial where="room" className="mt-3" />
             </div>
 
             <div className="hidden lg:block space-y-6">{extras}</div>

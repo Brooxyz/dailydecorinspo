@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ProductCard, type Product } from "@/components/ProductCard";
+import { PrimeTrial } from "@/components/PrimeTrial";
 import { EmailSignup } from "@/components/EmailSignup";
 import { track } from "@/lib/analytics";
 import { priceTier } from "@/lib/price";
@@ -221,6 +222,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
               <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} />
             ))}
           </div>
+          <PrimeTrial where="quiz" className="mt-5" />
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             <button type="button" onClick={restart} className="text-ink-2 underline underline-offset-2 hover:text-ink">
               Start over

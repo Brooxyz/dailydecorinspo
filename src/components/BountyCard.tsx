@@ -40,24 +40,3 @@ export function BountyCard({ category }: { category: string }) {
     </aside>
   );
 }
-
-/** December gift pages: Prime free trial for fast holiday delivery (guide tag, separate from room clicks). */
-export function PrimeTrialCallout() {
-  return (
-    <aside className="mt-8 rounded-2xl bg-surface-2 p-5" data-cta="bounty_prime_trial">
-      <p className="text-xs text-muted">
-        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases and sign-ups.
-      </p>
-      <p className="mt-2 font-display text-xl text-ink">Need fast holiday shipping?</p>
-      <p className="mt-1 text-sm text-ink-2">Try Amazon Prime free for 30 days and check delivery dates on each gift before you order.</p>
-      <a
-        href="https://www.amazon.com/tryprimefree?tag=dailydecorguide-20"
-        target="_blank"
-        rel="noopener noreferrer nofollow sponsored"
-        className="mt-3 inline-block py-2.5 px-5 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface hover:border-accent-hover transition-colors"
-      >
-        Try Prime free for 30 days
-      </a>
-    </aside>
-  );
-}
