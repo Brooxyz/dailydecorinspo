@@ -84,7 +84,10 @@ export function GoogleAnalytics() {
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
+        {/* Our own devices: open any page once with ?internal=1 and this browser stops sending GA4 data
+            (weekly review 2026-12-07: 24 of 33 users were us). ?internal=0 turns it back on. */}
+        {`try{var q=new URLSearchParams(location.search).get('internal');if(q==='1'){localStorage.setItem('ddi_internal','1');alert('This browser is now excluded from Daily Decor Inspo analytics.');}else if(q==='0'){localStorage.removeItem('ddi_internal');alert('Analytics is on again for this browser.');}if(localStorage.getItem('ddi_internal')==='1')window['ga-disable-${GA_MEASUREMENT_ID}']=true;}catch(e){}
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
       </Script>
     </>
   );
