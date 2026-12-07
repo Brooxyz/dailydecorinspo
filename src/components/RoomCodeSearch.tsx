@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 
 /** "Type the room code from the video": a number goes straight to /r/<code>, words search the room list */
 export function RoomCodeSearch() {
@@ -10,7 +11,10 @@ export function RoomCodeSearch() {
     const v = value.trim();
     if (!v) return;
     const code = v.toLowerCase().match(/^(?:room\s*)?#?0*(\d{1,3})$/)?.[1];
-    window.location.href = code ? `/r/${code.padStart(2, "0")}/${window.location.search}` : `/?q=${encodeURIComponent(v)}#rooms`;
+    // separates bio/video visitors who find their room from bounces (CRO_PLAN 2026-12-07)
+    track("room_code_search", { room_code: code ?? "", query_type: code ? "code" : "keyword", page: window.location.pathname });
+    const to = code ? `/r/${code.padStart(2, "0")}/${window.location.search}` : `/?q=${encodeURIComponent(v)}#rooms`;
+    setTimeout(() => { window.location.href = to; }, 150); // give the GA hit a moment before leaving
   };
   return (
     <form onSubmit={go} className="flex gap-2" role="search">
