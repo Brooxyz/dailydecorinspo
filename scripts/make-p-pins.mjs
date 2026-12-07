@@ -2,10 +2,11 @@
 //   P1  problem -> fix: keyword kicker + short teaser title, room photo with numbered markers, 3 product tiles -> room page
 //   P2  gift by person: 2x2 product grid with short labels -> that gift guide (variant B = dark look)
 //   P2b gift quiz: collage of picks from several guides -> /gift-quiz
+//   P4  cheat sheet: kicker + question, one product tile, 3 numbered tips, cta -> room page (p.url)
 // Teaser on the image (<= 8 words), never prices or ratings; #ad on the image and in every description.
 // spec: scripts/p-pins.json. Output: public/images/pins/p/<id>.jpg (deploy before upload) and
 // ../pinterest-uploads/p-pins.csv (bulk-create columns; add it with tools/pin_queue.py or upload directly).
-// usage: node scripts/make-p-pins.mjs [id ...]
+// usage: node scripts/make-p-pins.mjs [--spec scripts/other.json] [id ...]  (CSV is named after the spec)
 import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
@@ -21,11 +22,13 @@ const LIGHT = { bg: '#f6f7f4', ink: '#14232b', ink2: '#3d5560', accent: '#1f5260
 const DARK = { bg: '#11181c', ink: '#f3f8f7', ink2: '#cfd9dc', accent: '#8fcfc5', soft: '#1d2a30', pillInk: '#11181c', muted: '#9fb3ba' };
 const F = { display: 'archBold', sans: 'arch', bold: 'archBold' };
 
-const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'p-pins.json'), 'utf8'));
+const si = process.argv.indexOf('--spec');
+const SPEC = si > -1 ? path.resolve(process.argv[si + 1]) : path.join(ROOT, 'scripts', 'p-pins.json');
+const spec = JSON.parse(fs.readFileSync(SPEC, 'utf8'));
 const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'rooms.json'), 'utf8')).rooms;
 const gifts = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'gifts.json'), 'utf8'));
 const cats = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'categories.json'), 'utf8'));
-const only = process.argv.slice(2);
+const only = process.argv.slice(2).filter((a, i, all) => a !== '--spec' && all[i - 1] !== '--spec');
 const OUT = path.join(ROOT, 'public', 'images', 'pins', 'p');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -43,6 +46,11 @@ function head(p, c, y0 = 110) {
   if (words > 8) console.warn(`warning ${p.id}: on-image title has ${words} words (max 8)`);
   let s = text(p.kicker, { font: F.bold, size: 32, x: CX, y: y0, anchor: 'middle', fill: c.accent, maxWidth: 900 });
   const lines = wrap(p.onImage, { font: F.display, size: 76, maxWidth: 880, maxLines: 3 });
+  // keep a lone number with the words it counts ("3 zero-tool fixes", not "... 3 / zero-tool fixes")
+  for (let i = 0; i < lines.length - 1; i++) {
+    const m = lines[i].match(/^(.*\S)\s+(\d+)$/);
+    if (m) { lines[i] = m[1]; lines[i + 1] = `${m[2]} ${lines[i + 1]}`; }
+  }
   let y = y0 + 92;
   lines.forEach((l) => { s += text(l, { font: F.display, size: 76, x: CX, y, anchor: 'middle', fill: c.ink }); y += 86; });
   return [s, y - 86];
@@ -141,6 +149,34 @@ async function p2b(p) {
     link: '/gift-quiz/', board: 'Christmas Gift Ideas' };
 }
 
+async function p4(p) {
+  const c = p.variant === 'B' ? DARK : LIGHT, room = rooms[p.room - 1];
+  const prod = room.products.find((q) => q.number === p.product);
+  if (!prod) throw new Error(`${p.id}: room ${p.room} product ${p.product} missing`);
+  if (p.bullets?.length !== 3) throw new Error(`${p.id}: needs 3 bullets`);
+  const [hs, hy] = head(p, c);
+  let s = `<rect width="${W}" height="${H}" fill="${c.bg}"/>` + hs;
+  s += text(p.sub, { font: F.sans, size: 38, x: CX, y: hy + 74, anchor: 'middle', fill: c.ink2, maxWidth: 880 });
+  const ts = 340, ty = hy + 115;
+  s += `<rect x="${CX - ts / 2}" y="${ty}" width="${ts}" height="${ts}" rx="30" fill="#ffffff"/>`;
+  const layers = [{ input: await tile(prod.image, ts - 40), left: CX - ts / 2 + 20, top: ty + 20 }];
+  let over = '';
+  const bh = 140, bg = 24, bx = 70, bw = W - 140;
+  let by = ty + ts + 40;
+  p.bullets.forEach((b, i) => {
+    s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="26" fill="${c.soft}"/>`;
+    over += badge(bx + 62, by + bh / 2, i + 1, c);
+    const lines = wrap(b, { font: F.bold, size: 36, maxWidth: bw - 160, maxLines: 2 });
+    const ly = by + bh / 2 + 13 - (lines.length - 1) * 22;
+    lines.forEach((l, k) => { over += text(l, { font: F.bold, size: 36, x: bx + 120, y: ly + k * 44, fill: c.ink }); });
+    by += bh + bg;
+  });
+  over += text(p.cta, { font: F.sans, size: 32, x: CX, y: by + 26, anchor: 'middle', fill: c.ink2, maxWidth: 880 });
+  over += foot(p.url, c, Math.max(by + 60, 1340));
+  return { layers: [{ input: Buffer.from(svgDoc(s)), left: 0, top: 0 }, ...layers, { input: Buffer.from(svgDoc(over)), left: 0, top: 0 }],
+    link: `/room/${room.slug}/`, board: cats[room.category]?.board };
+}
+
 const svgDoc = (inner) => `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const publish = (p) => {
   const [hm, plus] = spec.slots[p.slot].split('+');
@@ -151,7 +187,7 @@ const publish = (p) => {
 
 const rows = [];
 for (const p of spec.pins.filter((x) => !only.length || only.includes(x.id))) {
-  const r = await (p.type === 'P1' ? p1(p) : p.type === 'P2' ? p2(p) : p2b(p));
+  const r = await ({ P1: p1, P2: p2, P2b: p2b, P4: p4 })[p.type](p);
   if (!r.board) throw new Error(`${p.id}: no board`);
   const file = path.join(OUT, `${p.id}.jpg`);
   await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } }).composite(r.layers).jpeg({ quality: 88 }).toFile(file);
@@ -165,6 +201,6 @@ for (const p of spec.pins.filter((x) => !only.length || only.includes(x.id))) {
 }
 const HEAD = ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'];
 const q = (v) => (/[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v);
-const csvFile = path.join(ROOT, '..', 'pinterest-uploads', 'p-pins.csv');
+const csvFile = path.join(ROOT, '..', 'pinterest-uploads', path.basename(SPEC, '.json') + '.csv');
 fs.writeFileSync(csvFile, [HEAD.join(','), ...rows.map((r) => HEAD.map((h) => q(r[h] ?? '')).join(','))].join('\n') + '\n');
 console.log(`${rows.length} pins -> public/images/pins/p/, ${path.relative(path.join(ROOT, '..'), csvFile)}`);

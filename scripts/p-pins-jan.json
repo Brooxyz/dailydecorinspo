@@ -1,0 +1,195 @@
+{
+ "_doc": "Dec 26+ January Reset Pin Batch Draft (P1 + P4 80/20 cheat-sheets, agreed with Claude Code 2026-12-07). On-image <= 8 words, keyword-first titles, descriptions <= 500 chars, 3-7d URL gap, zero prices/stars.",
+ "slots": {
+  "a": "13:30",
+  "b": "00:30+1"
+ },
+ "pins": [
+  {
+   "id": "p1-room-39-a",
+   "type": "P1",
+   "variant": "A",
+   "date": "2026-12-26",
+   "slot": "a",
+   "room": 39,
+   "kicker": "January reset checklist",
+   "onImage": "Small closet? 3 zero-tool fixes",
+   "products": [
+    [
+     2,
+     "Hanging organizer"
+    ],
+    [
+     6,
+     "Drop-front boxes"
+    ],
+    [
+     1,
+     "Under-bed bags"
+    ]
+   ],
+   "title": "Capsule Closet Organization Ideas: 3 Zero-Tool January Reset Fixes",
+   "description": "Tight small-bedroom closet? Add a 6-shelf hanging sweater organizer, clear stackable drop-front shoe boxes and low-profile under-bed storage bags. Tap for all 7 pieces and measurements.",
+   "hashtags": "#januaryreset #closetorganization #smallbedroom #underbedstorage #amazonfinds",
+   "keywords": "january reset checklist, capsule closet organization, small bedroom storage, closet organization ideas, amazon finds"
+  },
+  {
+   "id": "p1-room-31-a",
+   "type": "P1",
+   "variant": "A",
+   "date": "2026-12-26",
+   "slot": "b",
+   "room": 31,
+   "kicker": "Aesthetic pantry organization",
+   "onImage": "Messy pantry? 3 clear-bin fixes",
+   "products": [
+    [
+     1,
+     "Airtight canisters"
+    ],
+    [
+     2,
+     "Bamboo turntables"
+    ],
+    [
+     3,
+     "Stackable bins"
+    ]
+   ],
+   "title": "Aesthetic Pantry Organization Ideas: 3 Easy January Reset Fixes",
+   "description": "Ready for a post-holiday pantry reset? Pair clear airtight canisters, 9-inch bamboo lazy Susan turntables and stackable clear bins so nothing gets lost in back corners. Tap for the full 7-piece setup.",
+   "hashtags": "#pantryorganization #januaryreset #kitchenorganization #smallpantry #amazonfinds",
+   "keywords": "aesthetic pantry organization, january reset checklist, pantry storage ideas, small kitchen pantry, amazon finds"
+  },
+  {
+   "id": "p1-room-28-a",
+   "type": "P1",
+   "variant": "A",
+   "date": "2026-12-27",
+   "slot": "a",
+   "room": 28,
+   "kicker": "Drop zone entryway organization",
+   "onImage": "Tiny entryway? 3 drop-zone fixes",
+   "products": [
+    [
+     5,
+     "Slim shoe cabinet"
+    ],
+    [
+     3,
+     "Mail and key rack"
+    ],
+    [
+     2,
+     "Adhesive hooks"
+    ]
+   ],
+   "title": "Drop Zone Entryway Organization: 3 Small Hallway Storage Fixes",
+   "description": "Zero floor space by the front door? Try a narrow flip-drawer shoe cabinet, a compact mail and key organizer and no-drill adhesive coat hooks. Tap for all 7 small-entryway pieces.",
+   "hashtags": "#entrywayorganization #smallentryway #dropzone #renterfriendly #amazonfinds",
+   "keywords": "drop zone entryway organization, small entryway ideas, slim shoe storage, renter friendly hallway, amazon finds"
+  },
+  {
+   "id": "p4-underbed-fit-a",
+   "type": "P4",
+   "variant": "A",
+   "date": "2026-12-27",
+   "slot": "b",
+   "room": 39,
+   "url": "/39",
+   "kicker": "Under bed storage ideas",
+   "onImage": "Will under-bed bins fit your frame?",
+   "sub": "Quick clearance check before you buy",
+   "bullets": [
+    "Measure bed-rail to floor height first",
+    "Leave 1 inch clearance so lids glide",
+    "Pick clear zip tops to keep dust out"
+   ],
+   "cta": "See the exact low-profile bags at /39",
+   "title": "Under Bed Storage Ideas: What Actually Fits Under a Standard Bed Frame",
+   "description": "Buying under-bed containers that get stuck on the bed rail? Check this quick clearance rule first, then tap through for the exact low-profile bags and in-stock backup picks.",
+   "hashtags": "#underbedstorage #smallbedroom #bedroomorganization #januaryreset #amazonfinds",
+   "keywords": "under bed storage ideas, small bedroom organization, under bed storage guide, bedroom storage hacks, amazon finds",
+   "product": 1
+  },
+  {
+   "id": "p4-cabinet-led-a",
+   "type": "P4",
+   "variant": "A",
+   "date": "2026-12-28",
+   "slot": "a",
+   "room": 40,
+   "url": "/40",
+   "kicker": "Small kitchen organization ideas",
+   "onImage": "Which under-cabinet light size fits?",
+   "sub": "Quick cabinet-width cheat sheet",
+   "bullets": [
+    "Use one bar per 18 to 24 inch cabinet",
+    "Mount 2 inches back from the front lip",
+    "Magnetic strips mean zero drilling"
+   ],
+   "cta": "See the exact lights and counter setup at /40",
+   "title": "Small Kitchen Organization Ideas: How Long an Under-Cabinet LED Bar to Pick",
+   "description": "Don't guess LED bar lengths or drill into rental cabinets. Use this quick placement rule, then tap to see the exact rechargeable motion lights and full counter setup.",
+   "hashtags": "#smallkitchenideas #undercabinetlighting #renterfriendly #kitchenorganization #amazonfinds",
+   "keywords": "small kitchen organization ideas, under cabinet lighting, renter friendly kitchen, motion sensor lights, amazon finds",
+   "product": 6
+  },
+  {
+   "id": "p1-room-20-a",
+   "type": "P1",
+   "variant": "A",
+   "date": "2026-12-28",
+   "slot": "b",
+   "room": 20,
+   "kicker": "January reset checklist",
+   "onImage": "Tiny laundry room? 3 space savers",
+   "products": [
+    [
+     7,
+     "Slim rolling cart"
+    ],
+    [
+     6,
+     "Wall drying rack"
+    ],
+    [
+     4,
+     "3-section hamper"
+    ]
+   ],
+   "title": "Small Laundry Room Organization Ideas: 3 Easy January Reset Upgrades",
+   "description": "Tight utility closet or laundry nook? Slide a 7-inch rolling cart between appliances, fold flat with a wall-mounted drying rack and sort fast in a 3-section hamper. Tap for all 10 picks.",
+   "hashtags": "#laundryroomorganization #smallspaces #januaryreset #homeorganization #amazonfinds",
+   "keywords": "small laundry room organization, january reset checklist, narrow rolling cart, laundry storage ideas, amazon finds"
+  },
+  {
+   "id": "p1-room-39-b",
+   "type": "P1",
+   "variant": "A",
+   "date": "2026-12-30",
+   "slot": "a",
+   "room": 39,
+   "kicker": "Under bed storage ideas",
+   "onImage": "Hidden storage for tiny bedrooms",
+   "products": [
+    [
+     1,
+     "Under-bed bags"
+    ],
+    [
+     4,
+     "Fabric cubes"
+    ],
+    [
+     5,
+     "Drawer bins"
+    ]
+   ],
+   "title": "Under Bed Storage Ideas: Hidden Bedroom Organization for Small Spaces",
+   "description": "Maximize every inch without bulky furniture: clear-window under-bed bags, light-grey shelf cubes and nested drawer dividers. Tap for all 7 cool-white and grey pieces.",
+   "hashtags": "#underbedstorage #smallbedroomhacks #januaryreset #bedroomorganization #amazonfinds",
+   "keywords": "under bed storage ideas, small bedroom hacks, drawer organizer bins, closet cubes, amazon finds"
+  }
+ ]
+}
