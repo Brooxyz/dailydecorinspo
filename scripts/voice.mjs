@@ -20,6 +20,11 @@ import { text, measure } from './pin-text.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const VOICE_DIR = path.join(ROOT, '..', 'tools', 'out', 'voice');
+export const MUSIC_DIR = path.join(ROOT, '..', 'tools', 'out', 'music');
+const DEFAULT_MUSIC = null; // user 2026-12-07: music is added in each app's own library; bake in only with --music
+// --no-voice: same visuals without the voice (user 2026-12-07: not every video needs one); output <name>-novoice.mp4,
+// silent unless --music is given (then music is added in the app)
+export const NO_VOICE = process.argv.includes('--no-voice');
 
 export function loadPack(id) {
   const dir = fs.existsSync(id) ? id : path.join(VOICE_DIR, id);
@@ -34,8 +39,15 @@ export function loadPack(id) {
   if (!words.length) throw new Error(`voice pack ${dir}: words.json is empty`);
   // hub packs carry one URL per section instead
   if (!meta.shortUrl && meta.format !== 'HUB') throw new Error(`voice pack ${dir}: meta.shortUrl missing`);
-  const music = meta.music ? path.join(dir, meta.music) : null;
-  if (music && !fs.existsSync(music)) throw new Error(`voice pack ${dir}: music file ${meta.music} missing`);
+  // music (optional; default none, apps add their own): --music <name|none> > meta.music > DEFAULT_MUSIC.
+  // A name is looked up in the pack folder first, then tools/out/music/<name>.wav (tools/make_music.py, our own tracks).
+  const mi = process.argv.indexOf('--music');
+  const want = mi > -1 ? process.argv[mi + 1] : meta.music || DEFAULT_MUSIC;
+  let music = null;
+  if (want && want !== 'none') {
+    music = [path.join(dir, want), path.join(MUSIC_DIR, want), path.join(MUSIC_DIR, `${want}.wav`)].find((f) => fs.existsSync(f));
+    if (!music) throw new Error(`music ${want} not found in ${dir} or ${MUSIC_DIR} (run python tools/make_music.py)`);
+  }
   return { dir, meta, words, mp3: audio, music, end: words[words.length - 1].e };
 }
 
@@ -108,6 +120,7 @@ function run(args) {
 
 /** silent video + pack audio -> outFile; two-pass loudnorm (-16 LUFS default); music ducked under the voice */
 export async function muxVoice(silent, pack, outFile) {
+  if (NO_VOICE) return muxMusicOnly(silent, pack, outFile.replace(/\.mp4$/, '-novoice.mp4'));
   const inputs = ['-i', pack.mp3, ...(pack.music ? ['-stream_loop', '-1', '-i', pack.music] : [])];
   const F = 'aformat=sample_rates=48000:channel_layouts=stereo';
   // o = index of the voice input (0 when measuring audio alone, 1 when the video is input 0)
@@ -124,5 +137,27 @@ export async function muxVoice(silent, pack, outFile) {
   await run(['-y', '-hide_banner', '-loglevel', 'error', '-i', silent, ...inputs,
     '-filter_complex', `${graph(1)};[mix]${second},aresample=48000,apad[out]`,
     '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outFile]);
+  return { inputLUFS: Number(m.input_i), outputLUFS: Number(m.output_i), truePeak: Number(m.output_tp) };
+}
+
+/** silent video + looped music only, 1.5 s fade-out, -16 LUFS (two-pass) */
+export async function muxMusicOnly(silent, pack, outFile) {
+  if (!pack.music) {
+    await run(['-y', '-hide_banner', '-loglevel', 'error', '-i', silent, '-c', 'copy', '-an', '-movflags', '+faststart', outFile]);
+    console.log(`no-voice (silent, add music in the app) -> ${outFile}`);
+    return { inputLUFS: NaN, outputLUFS: NaN, truePeak: NaN };
+  }
+  const probe = await run(['-hide_banner', '-i', silent, '-f', 'null', '-']).catch((e) => e.message);
+  const d = probe.match(/Duration: (\d+):(\d+):([\d.]+)/);
+  const dur = d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 30;
+  const LN = `I=${Number(pack.meta.lufs) || -16}:TP=-1.5:LRA=11`;
+  const pre = `aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${dur.toFixed(2)},afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, dur - 1.5).toFixed(2)}:d=1.5`;
+  const log = await run(['-hide_banner', '-nostats', '-stream_loop', '-1', '-i', pack.music, '-filter_complex', `[0:a]${pre},loudnorm=${LN}:print_format=json[out]`, '-map', '[out]', '-f', 'null', '-']);
+  const m = JSON.parse(log.slice(log.lastIndexOf('{'), log.lastIndexOf('}') + 1));
+  const second = `loudnorm=${LN}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+  await run(['-y', '-hide_banner', '-loglevel', 'error', '-i', silent, '-stream_loop', '-1', '-i', pack.music,
+    '-filter_complex', `[1:a]${pre},${second},aresample=48000,aformat=channel_layouts=stereo[out]`,
+    '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outFile]);
+  console.log(`music-only -> ${outFile}`);
   return { inputLUFS: Number(m.input_i), outputLUFS: Number(m.output_i), truePeak: Number(m.output_tp) };
 }

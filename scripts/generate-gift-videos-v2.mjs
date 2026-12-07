@@ -40,7 +40,7 @@ const fmtArg = fi >= 0 ? args[fi + 1] : 'both';
 const vi = args.indexOf('--voice');
 const PACK = vi >= 0 ? loadPack(args[vi + 1]) : null;
 const formats = PACK ? ['voice'] : fmtArg === 'both' ? ['social', 'bio'] : [fmtArg];
-const only = args.filter((a, i) => !a.startsWith('--') && !['--format', '--voice'].includes(args[i - 1]));
+const only = args.filter((a, i) => !a.startsWith('--') && !['--format', '--voice', '--music'].includes(args[i - 1]));
 if (PACK) {
   // site look (same as the voiced tours): linen, ink, petrol, sea glass, night
   C = { onDark: '#f3f8f7', onDark2: '#cfd9dc', onDark3: '#9fb3ba', cream: '#f6f7f4', oat: '#e4ebe8', ink: '#14232b', ink2: '#3d5560', muted: '#6b7f88', walnut: '#1f5260', amber: '#8fcfc5', night: '#11181c', sage: '#5f7357' };

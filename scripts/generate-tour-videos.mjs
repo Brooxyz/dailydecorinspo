@@ -67,7 +67,7 @@ const voiceIdx = args.indexOf('--voice');
 const PACK = voiceIdx >= 0 ? loadPack(args[voiceIdx + 1]) : null;
 const fmtArg = PACK ? 'voice' : fmtIdx >= 0 ? args[fmtIdx + 1] : 'both';
 const formats = fmtArg === 'both' ? ['pin', 'social'] : fmtArg === 'all' ? ['pin', 'social', 'bio'] : [fmtArg];
-let wanted = args.filter((a, i) => /^\d+$/.test(a) && !['--format', '--voice'].includes(args[i - 1])).map(Number);
+let wanted = args.filter((a, i) => /^\d+$/.test(a) && !['--format', '--voice', '--music'].includes(args[i - 1])).map(Number);
 if (PACK && !wanted.length) wanted = [Number(PACK.meta.room)];
 const FORCE = args.includes('--force');
 
