@@ -43,7 +43,7 @@ const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const shortName = (n) => n.replace(/\s*\([^)]*\)/g, '').replace(/,.*$/, '').trim();
 const svg = (inner) => Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`);
-const link = (url, src) => `https://${HOST}${url}${url.includes('?') ? '&' : '?'}src=${src}`;
+const link = (url, src, content) => `https://${HOST}${url}${url.includes('?') ? '&' : '?'}src=${src}${content ? `&utm_content=${content}` : ''}`;
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 // ---- resolve sections and scenes against the site data
@@ -159,7 +159,13 @@ const ff = spawn(ffmpegPath, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pi
 const done = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
 const write = (b) => new Promise((res) => (ff.stdin.write(b) ? res() : ff.stdin.once('drain', res)));
 
-const titleLines = wrap(meta.title, { font: F.display, size: 64, maxWidth: RW - 140, maxLines: 4 });
+// title: largest size that fits in 4 lines without cutting
+let TS = 64, titleLines;
+for (; TS >= 44; TS -= 4) {
+  titleLines = wrap(meta.title, { font: F.display, size: TS, maxWidth: RW - 140, maxLines: 9 });
+  if (titleLines.length <= 4) break;
+}
+if (titleLines.length > 4) titleLines = wrap(meta.title, { font: F.display, size: TS, maxWidth: RW - 140, maxLines: 4 });
 const total = Math.round(DUR * FPS);
 let cover = null;
 for (let f = 0; f < total; f++) {
@@ -182,9 +188,9 @@ for (let f = 0; f < total; f++) {
     }
     s += `<rect x="${RX}" y="0" width="${RW}" height="${H}" fill="${e ? C.linen : C.night}"/>`;
     if (!e) {
-      let y = 330 - (titleLines.length - 1) * 36;
+      let y = 330 - (titleLines.length - 1) * (TS * 0.6);
       s += text('Amazon finds, room by room', { font: F.bold, size: 30, x: RCX, y: y - 80, anchor: 'middle', fill: C.glass });
-      titleLines.forEach((l) => { s += text(l, { font: F.display, size: 64, x: RCX, y, anchor: 'middle', fill: C.onDark }); y += 76; });
+      titleLines.forEach((l) => { s += text(l, { font: F.display, size: TS, x: RCX, y, anchor: 'middle', fill: C.onDark }); y += Math.round(TS * 1.18); });
       y += 30;
       sections.forEach((sc) => { s += text(`${sc.label}  ·  ${sc.screen}`, { font: F.sans, size: 28, x: RCX, y, anchor: 'middle', fill: C.onDark2, maxWidth: RW - 100 }); y += 46; });
       s += text('#ad  ·  Every link is in the description', { font: F.sans, size: 26, x: RCX, y: y + 30, anchor: 'middle', fill: C.onDark3 });
@@ -264,7 +270,7 @@ chapters[0].t = 0;
 const warn = [];
 if (chapters.length < 3) warn.push('YouTube needs 3+ chapters');
 chapters.forEach((c, i) => { const next = chapters[i + 1]?.t ?? DUR; if (next - c.t < 10) warn.push(`chapter "${c.label}" is under 10 s (YouTube drops chapters)`); });
-const linkLines = sections.map((sec) => `${sec.label}: ${link(sec.url, 'youtube')}`);
+const linkLines = sections.map((sec) => `${sec.label}: ${link(sec.url, 'youtube', id)}`);
 const yt = [
   'TITLE', meta.title, '',
   'DESCRIPTION',
