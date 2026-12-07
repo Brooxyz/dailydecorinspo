@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
+import { articleMeta, articleJsonLd } from "@/lib/article";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
 import { curtainMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
 import { CurtainHeightDiagram, CurtainWidthDiagram, CurtainLengthDiagram, CurtainFullnessDiagram } from "@/components/GuideDiagrams";
 
+const ART = {
+  path: "/guides/curtain-size/",
+  title: "How to Hang Curtains: Rod Height, Width & Length",
+  description: "Rod height, rod width, panel length and panel count for your window.",
+  image: "/images/guides/curtain-size-pin.jpg",
+  published: "2026-11-29",
+};
+
 export const metadata: Metadata = {
   title: "How to Hang Curtains: Rod Height, Width & Length Calculator — Daily Decor Inspo",
   description:
     "Hang curtains high and wide: rod height, rod width, which panel length to buy and how many panels, with a calculator for your window.",
-  openGraph: {
-    title: "How to Hang Curtains: Rod Height, Width & Length",
-    description: "Rod height, rod width, panel length and panel count for your window.",
-    images: [{ url: "/images/guides/curtain-size-pin.jpg" }],
-  },
+  ...articleMeta(ART),
 };
 
 const FAQ = [
@@ -37,6 +42,7 @@ const FAQ = [
 export default function CurtainGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>

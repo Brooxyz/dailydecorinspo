@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
+import { articleMeta, articleJsonLd } from "@/lib/article";
 import { ArtCalculator } from "@/components/ArtCalculator";
 import { MatchList } from "@/components/MatchList";
 import { artMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
 import { ArtHeightDiagram, ArtSizeDiagram, GalleryDiagram, MirrorDiagram } from "@/components/GuideDiagrams";
 
+const ART = {
+  path: "/guides/hang-art/",
+  title: "How High to Hang Art (Nail Height Calculator)",
+  description: "Eye level, above a sofa or bed, art size and gallery wall spacing.",
+  image: "/images/guides/hang-art-pin.jpg",
+  published: "2026-11-29",
+};
+
 export const metadata: Metadata = {
   title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing — Daily Decor Inspo",
   description:
     "Hang art at eye level (57-60 in or 145-152 cm to the center), 8 in (20 cm) above a sofa, at 2/3 of the furniture width. Nail height calculator and gallery wall spacing.",
-  openGraph: {
-    title: "How High to Hang Art (Nail Height Calculator)",
-    description: "Eye level, above a sofa or bed, art size and gallery wall spacing.",
-    images: [{ url: "/images/guides/hang-art-pin.jpg" }],
-  },
+  ...articleMeta(ART),
 };
 
 const FAQ = [
@@ -38,6 +43,7 @@ const FAQ = [
 export default function HangArtGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>

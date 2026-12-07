@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articleMeta, articleJsonLd } from "@/lib/article";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
 import { GuideList } from "@/components/GuideParts";
@@ -7,15 +8,19 @@ import { rugMatches } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
 import { RugLivingDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
 
+const ART = {
+  path: "/guides/rug-size/",
+  title: "Rug Size Guide + Calculator",
+  description: "Living room, bedroom, dining and hallway rug sizes in one place.",
+  image: "/images/guides/rug-size-pin.jpg",
+  published: "2026-11-29",
+};
+
 export const metadata: Metadata = {
   title: "What Size Rug Do I Need? Rug Size Guide + Calculator — Daily Decor Inspo",
   description:
     "Rug sizes for living rooms, bedrooms, dining rooms and hallways: how much floor to leave, where furniture legs go, and a calculator for your room.",
-  openGraph: {
-    title: "Rug Size Guide + Calculator",
-    description: "Living room, bedroom, dining and hallway rug sizes in one place.",
-    images: [{ url: "/images/guides/rug-size-pin.jpg" }],
-  },
+  ...articleMeta(ART),
 };
 
 const CHART: { space: string; size: string; rule: string }[] = [
@@ -64,6 +69,7 @@ export default function RugSizeGuide() {
 
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides

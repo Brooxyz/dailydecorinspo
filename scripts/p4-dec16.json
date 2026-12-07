@@ -1,0 +1,163 @@
+{
+  "_doc": "Dec 16-23 P4 cheat sheets (Antigravity draft tools/out/p4-dec16-draft.json, reviewed by Claude Code 2026-12-07: rules aligned with our own guides, boards for guide pins). Each pin replaces one List-B tour pin on the same day (12/16 entryway /09, 12/17 pink vanity /17, 12/18 coffee bar /10, 12/19 WFH desk /04, 12/20 boho kids /11, 12/23 guest bedroom /13). NOT queued: needs the user's OK at the Dec 14 review.",
+  "slots": {
+    "a": "13:30",
+    "b": "00:30+1"
+  },
+  "pins": [
+    {
+      "id": "p4-mirror-vanity-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-16",
+      "slot": "a",
+      "room": 34,
+      "product": 1,
+      "url": "/34",
+      "searchPhrase": "vanity mirror size guide",
+      "searchSource": "US Pinterest autocomplete (home decor / bathroom sizing)",
+      "kicker": "Vanity mirror size guide",
+      "onImage": "What mirror size fits your vanity?",
+      "sub": "Quick proportion check before ordering",
+      "bullets": [
+        "Pick a mirror 2/3 to 3/4 your vanity width",
+        "Leave 2 to 4 in margin from each edge",
+        "Hang bottom 6 to 10 in above the counter"
+      ],
+      "cta": "See the 20 x 30 arched gold mirror at /34",
+      "title": "Vanity Mirror Size Guide: What Mirror Size Fits Your Bathroom Vanity",
+      "description": "Vanity mirror size guide for a small bathroom: pick a mirror 2/3 to 3/4 of the vanity width and hang it 6 to 10 inches above the counter. Tap for the 20 x 30 arched gold mirror and the full vanity setup.",
+      "hashtags": "#vanitymirror #bathroommakeover #smallbathroom #homedecorguide #amazonfinds",
+      "keywords": "vanity mirror size guide, bathroom mirror size, small bathroom vanity ideas, arched gold mirror, bathroom decor"
+    },
+    {
+      "id": "p4-rug-calc-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-17",
+      "slot": "a",
+      "room": 25,
+      "product": 7,
+      "link": "/guides/rug-size/",
+      "url": "/guides/rug-size",
+      "searchPhrase": "what size rug do i need living room",
+      "searchSource": "US Pinterest autocomplete + our #1 impression pin topic",
+      "kicker": "Rug size cheat sheet",
+      "onImage": "Stop buying rugs too small",
+      "sub": "3 placement rules + free room calculator",
+      "bullets": [
+        "Put sofa front legs on the rug",
+        "Leave 12 to 18 in bare floor to walls",
+        "Extend dining rugs 24 in past table edges"
+      ],
+      "cta": "Enter your room size in our free rug calculator",
+      "title": "What Size Rug Do I Need? Living Room & Bedroom Rug Size Calculator",
+      "description": "What size rug do I need for a living room, bedroom or dining table? Follow these 3 placement rules, then tap to use our free rug size calculator and see matching Amazon rugs.",
+      "hashtags": "#rugsizeguide #livingroomrug #homedecortips #smallapartment #amazonfinds",
+      "keywords": "what size rug do i need living room, rug size guide, rug size chart, bedroom rug placement, washable area rug",
+      "board": "Cozy Fall Apartment Decor"
+    },
+    {
+      "id": "p4-art-height-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-18",
+      "slot": "a",
+      "room": 15,
+      "product": 7,
+      "link": "/guides/hang-art/",
+      "url": "/guides/hang-art",
+      "searchPhrase": "how high to hang pictures gallery wall",
+      "searchSource": "US Pinterest autocomplete (wall art placement)",
+      "kicker": "Wall art height guide",
+      "onImage": "Hanging wall art too high?",
+      "sub": "The 57-inch rule + free nail calculator",
+      "bullets": [
+        "Center frames 57 to 60 in off the floor",
+        "Hang art 6 to 10 in above a sofa or desk",
+        "Keep 2 to 3 in spacing in a gallery grid"
+      ],
+      "cta": "Get exact nail height in our free calculator",
+      "title": "How High to Hang Pictures & Gallery Walls: 57-Inch Rule + Calculator",
+      "description": "Not sure how high to hang pictures or space a gallery wall? Start with the 57-inch eye-level rule, then tap to enter your frame height in our free nail height calculator and browse framed wall art picks.",
+      "hashtags": "#howhighhangart #gallerywall #wallartideas #homedecorguide #amazonfinds",
+      "keywords": "how high to hang pictures gallery wall, picture hanging height, wall art placement guide, gallery wall spacing, neutral wall art",
+      "board": "Cozy Fall Apartment Decor"
+    },
+    {
+      "id": "p4-nightstand-height-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-19",
+      "slot": "a",
+      "room": 13,
+      "product": 4,
+      "url": "/13",
+      "searchPhrase": "nightstand height compared to bed",
+      "searchSource": "US Pinterest autocomplete (bedroom proportion guide)",
+      "kicker": "Nightstand size guide",
+      "onImage": "Nightstand too low for your bed?",
+      "sub": "Quick bedroom scale check before buying",
+      "bullets": [
+        "Match mattress top within 1 to 2 inches",
+        "Leave 2 to 3 in gap from the bed frame",
+        "Go 20 to 24 in wide next to a queen"
+      ],
+      "cta": "See the rattan nightstand & guest room at /13",
+      "title": "Nightstand Height Compared to Bed: Quick Bedroom Proportion Guide",
+      "description": "Checking nightstand height compared to bed before ordering? Match your mattress top within 2 inches and leave 2 to 3 inches of breathing room. Tap to see the rattan nightstand and full bedroom setup.",
+      "hashtags": "#nightstanddecor #bedroomlayout #smallbedroom #homedecorguide #amazonfinds",
+      "keywords": "nightstand height compared to bed, nightstand size guide, bedside table height, bedroom layout tips, rattan nightstand"
+    },
+    {
+      "id": "p4-curtain-height-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-20",
+      "slot": "a",
+      "room": 25,
+      "product": 5,
+      "url": "/25",
+      "searchPhrase": "how high to hang curtain rods",
+      "searchSource": "US Pinterest autocomplete + Trends (evergreen #2 cheat-sheet query)",
+      "kicker": "Curtain hanging guide",
+      "onImage": "Hanging curtains too low? Fix it",
+      "sub": "3 quick rules for taller-looking ceilings",
+      "bullets": [
+        "Mount the rod at least 4 in above the trim",
+        "Extend 8 to 12 in past each window edge",
+        "Let panels kiss or hover 1/2 in off floor"
+      ],
+      "cta": "See the no-drill brackets & linen curtains at /25",
+      "title": "How High to Hang Curtain Rods: Quick Height & Width Guide for Renters",
+      "description": "How high to hang curtain rods so ceilings look taller: at least 4 inches above the trim (higher if you can) and 8 to 12 inches past each side. Tap for the no-drill rod brackets and pinch-pleat linen curtains.",
+      "hashtags": "#curtainheight #howtocurtains #renterfriendly #bedroomideas #amazonfinds",
+      "keywords": "how high to hang curtain rods, curtain height guide, renter friendly curtains, no drill curtain brackets, linen blackout curtains"
+    },
+    {
+      "id": "p4-dining-pendant-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-23",
+      "slot": "a",
+      "room": 12,
+      "product": 3,
+      "url": "/12",
+      "searchPhrase": "how high to hang pendant light over dining table",
+      "searchSource": "US Pinterest autocomplete (lighting placement)",
+      "kicker": "Pendant light height guide",
+      "onImage": "How high to hang a dining pendant?",
+      "sub": "Quick height and scale cheat sheet",
+      "bullets": [
+        "Hang bottom 30 to 36 in above tabletop",
+        "Pick a shade 1/2 to 2/3 the table width",
+        "Plug-in cords skip hardwiring in rentals"
+      ],
+      "cta": "See the plug-in pendant & dining nook at /12",
+      "title": "How High to Hang a Pendant Light Over a Dining Table (Renter Guide)",
+      "description": "How high to hang a pendant light over a dining table: keep the bottom 30 to 36 inches above the tabletop and the shade 1/2 to 2/3 as wide as the table. Tap for our plug-in rattan pendant and dining nook.",
+      "hashtags": "#pendantlighting #diningroomlighting #renterfriendly #diningnook #amazonfinds",
+      "keywords": "how high to hang pendant light over dining table, dining room light height, plug in pendant light, renter friendly lighting, dining nook ideas"
+    }
+  ]
+}

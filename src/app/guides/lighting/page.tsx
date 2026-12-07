@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
+import { articleMeta, articleJsonLd } from "@/lib/article";
 import { LightCalculator } from "@/components/LightCalculator";
 import { MatchList } from "@/components/MatchList";
 import { lightMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
 import { PendantDiningDiagram, IslandDiagram, LayersDiagram, BulbColorBar } from "@/components/GuideDiagrams";
 
+const ART = {
+  path: "/guides/lighting/",
+  title: "Light Fixture Size & Height Guide",
+  description: "Chandeliers, island pendants, ceiling lights and bulb colors.",
+  image: "/images/guides/lighting-pin.jpg",
+  published: "2026-11-29",
+};
+
 export const metadata: Metadata = {
   title: "Light Fixture Size & Height Guide: Chandeliers, Pendants & Bulb Colors — Daily Decor Inspo",
   description:
     "Chandelier and pendant size, hanging height over tables and islands, how many pendants, and the right bulb color (2700K vs 3000K) for each room.",
-  openGraph: {
-    title: "Light Fixture Size & Height Guide",
-    description: "Chandeliers, island pendants, ceiling lights and bulb colors.",
-    images: [{ url: "/images/guides/lighting-pin.jpg" }],
-  },
+  ...articleMeta(ART),
 };
 
 const BULBS: { k: string; look: string; use: string }[] = [
@@ -49,6 +54,7 @@ const FAQ = [
 export default function LightingGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>

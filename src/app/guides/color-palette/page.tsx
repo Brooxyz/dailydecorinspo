@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articleMeta, articleJsonLd } from "@/lib/article";
 import roomsData from "@/data/rooms.json";
 import { PaletteChecker, type PaletteExample } from "@/components/PaletteChecker";
 import { PaletteStrip, paletteOf, paletteSummary, type PaletteData } from "@/components/RoomPalette";
@@ -7,15 +8,19 @@ import { hexToLab } from "@/lib/color";
 import { colorMatches } from "@/lib/matches";
 import { SixtyThirtyTenBar } from "@/components/GuideDiagrams";
 
+const ART = {
+  path: "/guides/color-palette/",
+  title: "How to Choose a Room Color Palette (What the Research Says)",
+  description: "Related hues, light-to-dark contrast, muted saturation and 60-30-10, measured on real rooms.",
+  image: "/images/guides/color-palette-pin.jpg",
+  published: "2026-11-29",
+};
+
 export const metadata: Metadata = {
   title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker — Daily Decor Inspo",
   description:
     "Why some room palettes look calm and put together: related hues, light-to-dark contrast, muted saturation and the 60-30-10 split, with the palettes of our rooms measured and a palette checker.",
-  openGraph: {
-    title: "How to Choose a Room Color Palette (What the Research Says)",
-    description: "Related hues, light-to-dark contrast, muted saturation and 60-30-10, measured on real rooms.",
-    images: [{ url: "/images/guides/color-palette-pin.jpg" }],
-  },
+  ...articleMeta(ART),
 };
 
 const rooms = roomsData.rooms;
@@ -136,6 +141,7 @@ function Compare({ c }: { c: (typeof COMPARE)[number] }) {
 export default function ColorPaletteGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>

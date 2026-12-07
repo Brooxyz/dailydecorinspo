@@ -2,7 +2,8 @@
 //   P1  problem -> fix: keyword kicker + short teaser title, room photo with numbered markers, 3 product tiles -> room page
 //   P2  gift by person: 2x2 product grid with short labels -> that gift guide (variant B = dark look)
 //   P2b gift quiz: collage of picks from several guides -> /gift-quiz
-//   P4  cheat sheet: kicker + question, one product tile, 3 numbered tips, cta -> room page (p.url)
+//   P4  cheat sheet: kicker + question, one product tile, 3 numbered tips, cta -> room page, or p.link (a site page
+//       such as /guides/rug-size/; must exist in src/app); footer shows p.url (short /NN) or the p.link path
 // Teaser on the image (<= 8 words), never prices or ratings; #ad on the image and in every description.
 // spec: scripts/p-pins.json. Output: public/images/pins/p/<id>.jpg (deploy before upload) and
 // ../pinterest-uploads/p-pins.csv (bulk-create columns; add it with tools/pin_queue.py or upload directly).
@@ -149,8 +150,22 @@ async function p2b(p) {
     link: '/gift-quiz/', board: 'Christmas Gift Ideas' };
 }
 
+// optional p.link: pin destination on our own site (never an outside URL); default is the room page
+function siteLink(p) {
+  if (!p.link) return null;
+  if (!/^\/[a-z0-9\-\/]+\/$/.test(p.link)) throw new Error(`${p.id}: link must be a site path with trailing slash, got ${p.link}`);
+  if (!fs.existsSync(path.join(ROOT, 'src', 'app', ...p.link.split('/').filter(Boolean), 'page.tsx')))
+    throw new Error(`${p.id}: no page for ${p.link} in src/app`);
+  return p.link;
+}
+
 async function p4(p) {
   const c = p.variant === 'B' ? DARK : LIGHT, room = rooms[p.room - 1];
+  const link = siteLink(p);
+  // footer must name the destination: the short /NN for room pins, the link path itself for p.link pins
+  const footUrl = link ? link.replace(/\/$/, '') : p.url;
+  if (link && p.url && p.url !== footUrl) throw new Error(`${p.id}: url ${p.url} does not match link ${link}`);
+  if (!link && p.url !== `/${p.room}`) throw new Error(`${p.id}: url ${p.url} is not /${p.room}`);
   const prod = room.products.find((q) => q.number === p.product);
   if (!prod) throw new Error(`${p.id}: room ${p.room} product ${p.product} missing`);
   if (p.bullets?.length !== 3) throw new Error(`${p.id}: needs 3 bullets`);
@@ -172,9 +187,9 @@ async function p4(p) {
     by += bh + bg;
   });
   over += text(p.cta, { font: F.sans, size: 32, x: CX, y: by + 26, anchor: 'middle', fill: c.ink2, maxWidth: 880 });
-  over += foot(p.url, c, Math.max(by + 60, 1340));
+  over += foot(footUrl, c, Math.max(by + 60, 1340));
   return { layers: [{ input: Buffer.from(svgDoc(s)), left: 0, top: 0 }, ...layers, { input: Buffer.from(svgDoc(over)), left: 0, top: 0 }],
-    link: `/room/${room.slug}/`, board: cats[room.category]?.board };
+    link: link || `/room/${room.slug}/`, board: p.board || cats[room.category]?.board };
 }
 
 const svgDoc = (inner) => `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;

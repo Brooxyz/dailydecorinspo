@@ -4,6 +4,16 @@ import { RoomCart } from "@/components/RoomCart";
 import { PrimeTrialCallout } from "@/components/BountyCard";
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
 import { SITE_URL } from "@/lib/site";
+import { articleMeta, articleJsonLd } from "@/lib/article";
+
+// Gift guides went live 2026-12-01 (Article Rich Pin date)
+const giftArticle = (g: { slug: string; title: string; intro: string }) => ({
+  path: `/gifts/${g.slug}/`,
+  title: g.title,
+  description: g.intro,
+  image: `/images/pins/gifts/${g.slug}.jpg`,
+  published: "2026-12-01",
+});
 
 export function generateStaticParams() {
   return GIFT_GUIDES.map((g) => ({ slug: g.slug }));
@@ -17,8 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // "Best-Sellers" only where every pick was checked on a best-seller list; room-based guides say "Amazon Finds"
     title: `${g.title} (${g.items.some((p) => p.room) ? "Amazon Finds" : "Amazon Best-Sellers"}) — Daily Decor Inspo`,
     description: g.intro,
-    alternates: { canonical: `/gifts/${g.slug}/` },
-    openGraph: { images: [{ url: `/images/pins/gifts/${g.slug}.jpg` }] },
+    ...articleMeta(giftArticle(g)),
   };
 }
 
@@ -48,6 +57,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
   };
   return (
     <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(giftArticle(g))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
       <p className="mt-4 text-sm font-semibold text-sage">{g.kicker}</p>

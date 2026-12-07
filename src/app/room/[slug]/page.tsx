@@ -49,6 +49,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       siteName: "Daily Decor Inspo",
+      url: `/room/${room.slug}/`,
       title: `${room.title}: Shop Every Piece`,
       description: `Every piece in this ${categoryLabel(room.category).toLowerCase()} with the exact link. ${lookTier(room.products as Product[])}.`,
       images: [{ url: room.roomImage, width: 1000, height: 1500, alt: room.title }],
