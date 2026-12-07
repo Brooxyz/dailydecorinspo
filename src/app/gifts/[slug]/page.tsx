@@ -68,7 +68,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
         <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
       </p>
       {beforeChristmas && (
-        <p className="mt-2 text-sm text-ink-2">Tap any gift to check live Amazon price and Prime delivery before Christmas.</p>
+        <p className="mt-2 text-sm text-ink-2">Tap any gift to check the live price on Amazon before Christmas.</p>
       )}
       <PrimeTrial where="guide" className="mt-2 max-w-2xl" />
       {pickItems.length >= 2 && (
