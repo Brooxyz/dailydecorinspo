@@ -32,7 +32,8 @@ export function loadPack(id) {
   const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8'))
     .map((w) => ({ word: String(w.word), s: w.startMs / 1000, e: w.endMs / 1000, br: !!w.br }));
   if (!words.length) throw new Error(`voice pack ${dir}: words.json is empty`);
-  if (!meta.shortUrl) throw new Error(`voice pack ${dir}: meta.shortUrl missing`);
+  // hub packs carry one URL per section instead
+  if (!meta.shortUrl && meta.format !== 'HUB') throw new Error(`voice pack ${dir}: meta.shortUrl missing`);
   const music = meta.music ? path.join(dir, meta.music) : null;
   if (music && !fs.existsSync(music)) throw new Error(`voice pack ${dir}: music file ${meta.music} missing`);
   return { dir, meta, words, mp3: audio, music, end: words[words.length - 1].e };
