@@ -25,7 +25,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1080, H = 1920, FPS = 30, CX = W / 2;
 let C = { onDark: '#f6eee3', onDark2: '#e9dccb', onDark3: '#cdbba6', cream: '#faf6f0', oat: '#efe5d6', ink: '#2b1d14', ink2: '#5e4636', muted: '#8a7261', walnut: '#7a4a2b', amber: '#e2aa6c', night: '#2b1d14', sage: '#5f7357' };
 const HOOK = 1.9, ITEM = 2.5, END = 2.8;
-const CARD = { x: 90, w: 900, y: 1120, h: 320 };
+let CARD = { x: 90, w: 900, y: 1120, h: 320 };
 
 const FORMATS = {
   social: { dir: path.join(ROOT, 'social', 'gift-tests'), cta: 'Every link in our profile' },
@@ -45,6 +45,8 @@ if (PACK) {
   // site look (same as the voiced tours): linen, ink, petrol, sea glass, night
   C = { onDark: '#f3f8f7', onDark2: '#cfd9dc', onDark3: '#9fb3ba', cream: '#f6f7f4', oat: '#e4ebe8', ink: '#14232b', ink2: '#3d5560', muted: '#6b7f88', walnut: '#1f5260', amber: '#8fcfc5', night: '#11181c', sage: '#5f7357' };
   FN = { display: 'archBold', sans: 'arch', sansBold: 'archBold' };
+  // everything stays >= 680 px above the bottom edge (Shorts/Reels/TikTok bottom UI): card ends at y 1240
+  CARD = { x: 90, w: 900, y: 920, h: 320 };
 }
 
 const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
@@ -138,7 +140,7 @@ async function render(spec, fmt, pack = null) {
 
   const hookSize = pack ? 84 : 104, hookLead = pack ? 96 : 112;
   const hookLines = spec.hook ?? wrap(pack.meta.script.split(/(?<=[.!?])\s+/)[0], { font: FN.display, size: hookSize, maxWidth: 920, maxLines: 4 });
-  const hookY0 = 760 - (hookLines.length - 1) * (hookLead / 2);
+  const hookY0 = (pack ? 620 : 760) - (hookLines.length - 1) * (hookLead / 2);
   const HOOK_END = starts[0];
   const total = Math.round(DUR * FPS);
   let cover = null;
@@ -176,7 +178,7 @@ async function render(spec, fmt, pack = null) {
         const ww = Math.round(winW0 / z), wh = Math.round(winH0 / z);
         const hx = (p.hotspot.x / 100) * w, hy = (p.hotspot.y / 100) * h;
         const cx0 = Math.min(w - winW0 / 2, Math.max(winW0 / 2, hx)), cy0 = h / 2;
-        const cx1 = hx, cy1 = hy + wh * 0.1; // item sits ~40% down the frame, above the card
+        const cx1 = hx, cy1 = hy + wh * (pack ? 0.2 : 0.1); // voice: item ~30% down, clear of caption + card // item sits ~40% down the frame, above the card
         let cx = cx0 + (cx1 - cx0) * k, cy = cy0 + (cy1 - cy0) * k;
         cx = Math.min(w - ww / 2, Math.max(ww / 2, cx)); cy = Math.min(h - wh / 2, Math.max(wh / 2, cy));
         const left = Math.round(cx - ww / 2), top = Math.round(cy - wh / 2);
@@ -194,10 +196,11 @@ async function render(spec, fmt, pack = null) {
       } else {
         // packshot pick: big tile that settles in, card below
         base = oat;
-        const k = ease(lt / 0.5), sz = Math.round(620 * (0.92 + 0.08 * k));
-        const tileY = pack ? 250 : 330; // voice: room for the caption between tile and card
-        layers.push({ input: svg(`<rect x="${CX - 340}" y="${tileY}" width="680" height="680" rx="44" fill="#ffffff"/>` + card(p, i, cardA, dy, false)), left: 0, top: 0 });
-        layers.push({ input: await sharp(big[i]).resize(sz, sz).toBuffer(), left: Math.round(CX - sz / 2), top: Math.round(tileY + 340 - sz / 2), blend: 'multiply' });
+        const T = pack ? 480 : 680; // tile size (voice: smaller so tile, caption and card fit above the bottom UI)
+        const k = ease(lt / 0.5), sz = Math.round((T - 60) * (0.92 + 0.08 * k));
+        const tileY = pack ? 220 : 330;
+        layers.push({ input: svg(`<rect x="${CX - T / 2}" y="${tileY}" width="${T}" height="${T}" rx="44" fill="#ffffff"/>` + card(p, i, cardA, dy, false)), left: 0, top: 0 });
+        layers.push({ input: await sharp(big[i]).resize(sz, sz).toBuffer(), left: Math.round(CX - sz / 2), top: Math.round(tileY + T / 2 - sz / 2), blend: 'multiply' });
       }
     } else {
       // end card
@@ -209,7 +212,7 @@ async function render(spec, fmt, pack = null) {
       const pw = pack ? 860 : 600;
       s += `<rect x="${CX - pw / 2}" y="850" width="${pw}" height="96" rx="48" fill="${C.cream}"/>`;
       s += text(cta, { font: FN.sansBold, size: pack ? 44 : 38, x: CX, y: 913, anchor: 'middle', fill: C.walnut, maxWidth: pw - 60 });
-      s += text('#ad  ·  Affiliate links. Product photos are AI-made from the real items.', { font: FN.sans, size: 24, x: CX, y: 1420, anchor: 'middle', fill: C.onDark3, maxWidth: 900 });
+      s += text('#ad  ·  Affiliate links. Product photos are AI-made from the real items.', { font: FN.sans, size: 24, x: CX, y: pack ? 1200 : 1420, anchor: 'middle', fill: C.onDark3, maxWidth: 900 });
       layers.push({ input: svg(`<g opacity="${a.toFixed(3)}">${s}</g>`), left: 0, top: 0 });
     }
 
@@ -219,7 +222,7 @@ async function render(spec, fmt, pack = null) {
       let o = `<rect x="${x0}" y="${py - 3}" width="${x1 - x0}" height="6" rx="3" fill="#ffffff" fill-opacity="0.35"/>`;
       o += `<rect x="${x0}" y="${py - 3}" width="${((x1 - x0) * k).toFixed(1)}" height="6" rx="3" fill="${C.amber}"/>`;
       starts.forEach((st) => { const dx = x0 + (x1 - x0) * (st / DUR); o += `<circle cx="${dx.toFixed(1)}" cy="${py}" r="9" fill="${t >= st ? C.amber : '#ffffff'}" stroke="${C.night}" stroke-width="3"/>`; });
-      const cy = t < HOOK_END ? 1500 : t < endStart ? CARD.y - 110 : 1180;
+      const cy = t < HOOK_END ? 1200 : t < endStart ? CARD.y - 100 : 1090;
       o += captionSvg(chunks, t, { cx: CX, y: cy, maxWidth: 880, font: FN.sansBold, hi: C.amber, pill: C.night });
       layers.push({ input: svg(o), left: 0, top: 0 });
     }

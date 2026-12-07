@@ -52,7 +52,7 @@ const FORMATS = {
   },
   // voiced Shorts: centered layout (user 2026-12-06) and the site's current look (Archivo, stone + petrol, sea glass)
   voice: {
-    W: 1080, H: 1920, safe: { x0: 110, x1: 970, y0: 260, y1: 1450 }, crf: 22,
+    W: 1080, H: 1920, safe: { x0: 110, x1: 970, y0: 260, y1: 1240 }, crf: 22, // y1: >= 680 px above the bottom (Shorts/Reels/TikTok UI)
     dir: path.join(ROOT, 'social', 'tours-voice'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true, centered: true, progress: true,
     cta: '', note: '#ad  ·  Room photo is AI-generated; the products are real',
