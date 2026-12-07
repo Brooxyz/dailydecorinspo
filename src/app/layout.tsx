@@ -121,7 +121,7 @@ function Header() {
           </a>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 sm:gap-5">
+        <div className="ml-auto flex items-center gap-2 max-[374px]:gap-3 sm:gap-5">
           <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors flex flex-col items-center" aria-label="Gift guides" title="Gifts">
             {/* gift box */}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -129,7 +129,7 @@ function Header() {
               <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
               <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
             </svg>
-            <span className="sm:hidden text-xs leading-none mt-1">Gifts</span>
+            <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Gifts</span>
           </a>
           <a href="/guides/" className="lg:hidden text-ink-2 hover:text-ink transition-colors flex flex-col items-center" aria-label="Size guides and calculators" title="Size guides">
             {/* ruler */}
@@ -137,7 +137,7 @@ function Header() {
               <path d="M3 17L17 3l4 4L7 21z" />
               <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
             </svg>
-            <span className="sm:hidden text-xs leading-none mt-1">Sizes</span>
+            <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Sizes</span>
           </a>
           {/* phones: no room for this icon next to Gifts; the email box is on the home page */}
           <a href="/#newsletter" className="hidden sm:inline lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
@@ -163,8 +163,9 @@ function Header() {
               </a>
             ))}
           </nav>
-          {/* phones: a labeled toggle in place of the home-screen button (that one is in the footer and the rooms list) */}
+          {/* phones: labeled theme toggle and bookmark button, like the links next to them */}
           <div className="sm:hidden"><ThemeToggle variant="label" /></div>
+          <KeepHandy variant="label" className="sm:hidden" />
           <div className="hidden sm:block"><ThemeToggle /></div>
           <span className="hidden md:block w-px h-6 bg-line" aria-hidden="true" />
           <KeepHandy variant="header" className="hidden sm:block" />

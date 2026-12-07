@@ -43,7 +43,7 @@ export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "labe
             <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
           </svg>
         )}
-        <span className="text-xs leading-none mt-1">{dark ? "Light" : "Dark"}</span>
+        <span className="max-[374px]:hidden text-xs leading-none mt-1">{dark ? "Light" : "Dark"}</span>
       </button>
     );
   }
