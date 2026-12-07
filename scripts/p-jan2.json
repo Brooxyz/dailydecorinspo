@@ -1,0 +1,243 @@
+{
+  "_doc": "Jan 2-13 renter-friendly P1 + guide P4 (8 pins). Drafted by Antigravity (tools/out/p-jan2-draft.json), gate-checked by Claude Code 2026-12-07: product numbers vs rooms.json, guide numbers vs src/app/guides/*, live scheduled list (last pin 12/29, no January pins), 4 phrases re-checked in Pinterest suggestions. Changes: curtain P4 rewritten to panel length (was a near-duplicate of the Dec 20 /25 curtain-height pin), Valentine's apostrophe, 'zero damage' claim removed. Jan 6 left free for p1-room-39-b.",
+  "slots": {
+    "a": "13:30",
+    "b": "00:30+1"
+  },
+  "pins": [
+    {
+      "id": "p1-room-27-a",
+      "type": "P1",
+      "variant": "A",
+      "date": "2027-01-02",
+      "slot": "a",
+      "room": 27,
+      "searchPhrase": "renter friendly kitchen makeover",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #1 + Trends US 63->22, 2026-12-07) Spot-checked by Claude Code in Pinterest search suggestions 2026-12-07: 'renter friendly kitchen makeover' shown #1.",
+      "kicker": "Renter friendly kitchen makeover",
+      "onImage": "Rental kitchen upgrade, zero holes",
+      "products": [
+        [
+          5,
+          "Peel-and-stick tile"
+        ],
+        [
+          1,
+          "Under-cabinet LEDs"
+        ],
+        [
+          4,
+          "Cord organizers"
+        ]
+      ],
+      "title": "Renter Friendly Kitchen Makeover: 3 No-Drill Counter & Tile Upgrades",
+      "description": "Renter friendly kitchen makeover ideas with no drilling: peel-and-stick subway backsplash tiles, magnetic under-cabinet LED bars and neutral silicone cord wraps. Tap for all 7 renter kitchen finds.",
+      "hashtags": "#renterfriendly #kitchenmakeover #rentalapartment #smallkitchen #amazonfinds",
+      "keywords": "renter friendly kitchen makeover, renter friendly kitchen upgrades, peel and stick backsplash, no drill kitchen, amazon finds"
+    },
+    {
+      "id": "p1-room-29-a",
+      "type": "P1",
+      "variant": "A",
+      "date": "2027-01-03",
+      "slot": "a",
+      "room": 29,
+      "searchPhrase": "renter friendly bathroom upgrades",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #3 + Trends US rising 34->47, 2026-12-07)",
+      "kicker": "Renter friendly bathroom upgrades",
+      "onImage": "15-minute rental spa bathroom",
+      "products": [
+        [
+          1,
+          "Filtered showerhead"
+        ],
+        [
+          3,
+          "No-hook curtain"
+        ],
+        [
+          4,
+          "Corner caddies"
+        ]
+      ],
+      "title": "Renter Friendly Bathroom Upgrades: 3 Easy No-Drill Spa Fixes",
+      "description": "Renter friendly bathroom upgrades you can reverse at move-out: a filtered 12-inch rain showerhead, a no-hook waffle shower curtain and clear adhesive corner caddies. Tap for all 7 spa rental pieces.",
+      "hashtags": "#renterfriendlybathroom #bathroomupgrades #rentalbathroom #spabathroom #amazonfinds",
+      "keywords": "renter friendly bathroom upgrades, renter friendly bathroom makeover, no drill shower caddy, filtered showerhead, rental bathroom"
+    },
+    {
+      "id": "p4-curtain-calc-a",
+      "type": "P4",
+      "variant": "B",
+      "date": "2027-01-04",
+      "slot": "a",
+      "room": 25,
+      "product": 5,
+      "link": "/guides/curtain-size/",
+      "url": "/guides/curtain-size",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "curtain length guide",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #1 + Trends US 'curtain ideas' rising 60->94, 2026-12-07) Spot-checked by Claude Code in Pinterest search suggestions 2026-12-07: 'curtain length guide' shown #1.",
+      "kicker": "Curtain length guide",
+      "onImage": "Which curtain length fits right?",
+      "sub": "Pick the right panel length, step by step",
+      "bullets": [
+        "84 in panels: often short on a high rod",
+        "90 to 96 in fits most 8 ft ceilings",
+        "Hem kisses the floor, about 1/2 in above"
+      ],
+      "cta": "Enter your window size in our curtain calculator",
+      "title": "Curtain Length Guide: Which Panel Length Fits Your Window and Ceiling",
+      "description": "Curtain length guide for taller-looking rooms: 84-inch panels are often too short once the rod is hung high, 90 to 96 inches fit most 8-foot ceilings, and a hem that just kisses the floor looks tailored. Tap to use our free curtain size calculator.",
+      "hashtags": "#curtainlength #curtainsizeguide #windowtreatments #homedecorguide #amazonfinds",
+      "keywords": "curtain length guide, curtain length for 8 ft ceiling, curtain length and height guide, curtain panel sizes, linen blackout curtains"
+    },
+    {
+      "id": "p4-lighting-bulb-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2027-01-05",
+      "slot": "a",
+      "room": 25,
+      "product": 1,
+      "link": "/guides/lighting/",
+      "url": "/guides/lighting",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "light bulb color temperature chart",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #1 for 'light bulb color temperature' + '2700k vs 3000k lighting', 2026-12-07) Spot-checked by Claude Code in Pinterest search suggestions 2026-12-07: 'light bulb color temperature chart' shown #1.",
+      "kicker": "Light bulb color guide",
+      "onImage": "2700K vs 3000K: which bulb fits?",
+      "sub": "Room-by-room cheat sheet + fixture guide",
+      "bullets": [
+        "2700K warm white for living & bedrooms",
+        "3000K soft white for kitchens & baths",
+        "Check the box for CRI 90 or higher"
+      ],
+      "cta": "See our light fixture calculator & bulb chart",
+      "title": "Light Bulb Color Temperature Chart: 2700K vs 3000K Lighting by Room",
+      "description": "Light bulb color temperature chart by room: pick 2700K warm white for living rooms and bedrooms, 3000K soft white for kitchens and baths, and CRI 90+ for true wood and fabric color. Tap for our free lighting guide.",
+      "hashtags": "#lightingguide #colortemperature #2700kvs3000k #homedecorguide #amazonfinds",
+      "keywords": "light bulb color temperature chart, 2700k vs 3000k lighting, warm white bulb guide, fixture size guide, brass wall sconces"
+    },
+    {
+      "id": "p1-room-31-b",
+      "type": "P1",
+      "variant": "A",
+      "date": "2027-01-07",
+      "slot": "a",
+      "room": 31,
+      "searchPhrase": "small pantry organization ideas",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #1 + Trends US exact 63->44, Jan peak 100, 2026-12-07)",
+      "kicker": "Small pantry organization",
+      "onImage": "Wasted pantry shelf space? 3 fixes",
+      "products": [
+        [
+          4,
+          "Bamboo spice rack"
+        ],
+        [
+          7,
+          "Under-shelf baskets"
+        ],
+        [
+          5,
+          "Woven baskets"
+        ]
+      ],
+      "title": "Small Pantry Organization Ideas: 3 Smart Vertical Shelf Organizers",
+      "description": "Small pantry organization ideas for deep shelves: an expandable bamboo step rack for spices, slide-in under-shelf wire baskets and woven hyacinth bins with handles. Tap for all 7 organized pantry pieces.",
+      "hashtags": "#smallpantryorganization #pantryorganization #kitchenorganization #januaryreset #amazonfinds",
+      "keywords": "small pantry organization ideas, pantry organization ideas, pantry cabinet organization, kitchen storage hacks, amazon finds"
+    },
+    {
+      "id": "p1-room-28-b",
+      "type": "P1",
+      "variant": "A",
+      "date": "2027-01-09",
+      "slot": "a",
+      "room": 28,
+      "searchPhrase": "narrow entryway ideas",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #1 + 'small entryway ideas storage', 2026-12-07)",
+      "kicker": "Narrow entryway ideas",
+      "onImage": "Narrow hallway? Hide cords & clutter",
+      "products": [
+        [
+          1,
+          "Rattan cable box"
+        ],
+        [
+          6,
+          "Arched wall mirror"
+        ],
+        [
+          4,
+          "Washable runner"
+        ]
+      ],
+      "title": "Narrow Entryway Ideas: Hide Router Cords & Open Up a Tight Hallway",
+      "description": "Narrow entryway ideas for tight apartments: tuck messy router cables into a handmade rattan box, bounce daylight with a slim black arched mirror and anchor the floor with a washable 2x6 runner. Tap for all 7 entryway pieces.",
+      "hashtags": "#narrowentryway #smallentryway #entrywaydecor #apartmentliving #amazonfinds",
+      "keywords": "narrow entryway ideas, narrow entryway storage, small entryway ideas storage, hallway runner rug, cable management box"
+    },
+    {
+      "id": "p1-room-20-b",
+      "type": "P1",
+      "variant": "A",
+      "date": "2027-01-11",
+      "slot": "a",
+      "room": 20,
+      "searchPhrase": "small laundry room organization",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #4 + Trends US exact 55->41, peak 100, 2026-12-07)",
+      "kicker": "Small laundry room organization",
+      "onImage": "Tiny laundry nook? Add vertical storage",
+      "products": [
+        [
+          2,
+          "Detergent jars"
+        ],
+        [
+          10,
+          "Pipe clothes rod"
+        ],
+        [
+          1,
+          "Floating shelves"
+        ]
+      ],
+      "title": "Small Laundry Room Organization: 3 Easy Overhead & Counter Fixes",
+      "description": "Small laundry room organization upgrades that clear counter clutter: labeled glass detergent dispensers, a wall-mounted pipe hanging rod and floating wood shelves above the machines. Tap for all 10 laundry pieces.",
+      "hashtags": "#smalllaundryroom #laundryroomorganization #laundryroomideas #januaryreset #amazonfinds",
+      "keywords": "small laundry room organization, small laundry room ideas, laundry room storage, wall hanging rod, amazon finds"
+    },
+    {
+      "id": "p1-room-32-a",
+      "type": "P1",
+      "variant": "A",
+      "date": "2027-01-13",
+      "slot": "a",
+      "room": 32,
+      "searchPhrase": "valentines day table decor",
+      "searchSource": "checked live by Antigravity (www.pinterest.com autocomplete #1 + Trends US 'valentine table decorations' peak 100, 2026-12-07) Spot-checked by Claude Code in Pinterest search suggestions 2026-12-07: 'valentines day table decor' shown #1. (\"valentine's day table\" also suggested)",
+      "kicker": "Valentine's Day table decor",
+      "onImage": "Cozy Valentine dinner table setup",
+      "products": [
+        [
+          1,
+          "Brass candle holders"
+        ],
+        [
+          2,
+          "Rose taper candles"
+        ],
+        [
+          4,
+          "Coupe glasses"
+        ]
+      ],
+      "title": "Valentine's Day Table Decor: Cozy Candlelit Dinner Setup at Home",
+      "description": "Valentine's Day table decor with soft warmth: brushed brass taper holders, rose-pink dripless taper candles and ribbed crystal coupe glasses over a tasseled cotton-linen tablecloth. Tap for all 6 date-night dining pieces.",
+      "hashtags": "#valentinesdaytable #valentinesdecor #tablescape #romanticdinner #amazonfinds",
+      "keywords": "valentines day table decor, valentine's day table setting, valentine table decorations, romantic dinner table, taper candle holders"
+    }
+  ]
+}
