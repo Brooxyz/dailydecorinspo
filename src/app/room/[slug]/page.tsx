@@ -1,4 +1,6 @@
 import { RoomHotspots } from "@/components/RoomHotspots";
+
+import { RoomImg } from "@/components/RoomImg";
 import { SaveButton } from "@/components/SaveButton";
 import { EmailSignup } from "@/components/EmailSignup";
 import roomsData from "@/data/rooms.json";
@@ -246,7 +248,7 @@ export default async function RoomPage({
           {/* Room Image with shoppable hotspots */}
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
           <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
-            <img src={room.roomImage} alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
+            <RoomImg src={room.roomImage} sizes="(min-width: 1024px) 560px, calc(100vw - 32px)" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
 
             <RoomHotspots products={room.products as Product[]} />
           </div>

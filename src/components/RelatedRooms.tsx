@@ -1,4 +1,6 @@
 import roomsData from "@/data/rooms.json";
+
+import { RoomImg } from "@/components/RoomImg";
 import palettes from "@/data/palettes.json";
 import { categoryLabel } from "@/lib/categories";
 import { lookTier } from "@/lib/price";
@@ -44,7 +46,7 @@ export function RelatedRooms({ room }: { room: Room }) {
             className="group flex sm:block gap-4 rounded-2xl border border-line bg-surface overflow-hidden hover:border-muted transition-colors"
           >
             <div className="relative w-28 sm:w-full shrink-0 aspect-[2/3] sm:aspect-[4/5] overflow-hidden">
-              <img src={r.roomImage} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+              <RoomImg src={r.roomImage} sizes="(min-width: 640px) 300px, 112px" width={1000} height={1500} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
               <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-[#14232b]">
                 Room #{roomCode(r.slug)}
               </span>

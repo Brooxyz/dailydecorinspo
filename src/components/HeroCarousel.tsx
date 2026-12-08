@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { priceLabel } from "@/lib/price";
+import { RoomImg } from "@/components/RoomImg";
 
 export type HeroRoom = {
   slug: string;
@@ -45,7 +46,9 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
     if (!ready) return;
     for (const d of [-2, 2]) {
       const img = new Image();
-      img.src = rooms[wrap(index + d, n)].roomImage;
+      // same file the <picture> will pick (WebP at the side/main size), not the full JPG
+      const src = rooms[wrap(index + d, n)].roomImage;
+      img.src = src.replace(/^\/images\/rooms\/(room-\d+)\.jpg$/, "/images/rooms/webp/$1-800.webp");
     }
   }, [index, n, rooms, ready]);
 
@@ -81,7 +84,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
           aria-hidden="true"
           className="hero-float-a hero-side hero-side-l absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden bg-surface-2 shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
-          {ready && <img key={prev.slug} src={prev.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />}
+          {ready && <RoomImg key={prev.slug} src={prev.roomImage} sizes="220px" alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />}
         </button>
         <button
           type="button"
@@ -90,7 +93,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
           aria-hidden="true"
           className="hero-float-b hero-side hero-side-r absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden bg-surface-2 shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100"
         >
-          {ready && <img key={next.slug} src={next.roomImage} alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />}
+          {ready && <RoomImg key={next.slug} src={next.roomImage} sizes="200px" alt="" width={1000} height={1500} fetchPriority="low" className="hero-in w-full h-full object-cover" />}
         </button>
 
         <div className="hero-main absolute left-1/2 -translate-x-1/2 top-0 h-full aspect-[2/3] max-w-[72%] sm:max-w-none">
@@ -101,8 +104,9 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             aria-label={current.title}
           >
             {/* slow zoom anchored on the tagged product, so the tag stays on its item */}
-            {ready && <img
+            {ready && <RoomImg
               src={current.roomImage}
+              sizes="(min-width: 640px) 360px, 72vw"
               alt={current.title}
               className="hero-breathe w-full h-full object-cover"
               style={{ transformOrigin: tag ? `${tag.x}% ${tag.y}%` : "50% 50%" }}

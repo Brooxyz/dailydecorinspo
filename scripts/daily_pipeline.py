@@ -73,6 +73,10 @@ def main() -> int:
     if run_step("1/4 Optimize Images", [py, "scripts/optimize_images.py"]) != 0:
         return 1
 
+    # WebP copies of room photos (400/800/1000 px) for <picture>/srcset on the site; JPG stays as fallback
+    if run_step("1b/4 Room WebP Copies", [py, "scripts/build_room_webp.py"]) != 0:
+        return 1
+
     if run_step("2/4 Generate Pins (Sharp)", ["node", "scripts/generate-pins.mjs"]) != 0:
         return 1
 

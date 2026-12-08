@@ -1,11 +1,13 @@
 import roomsData from "@/data/rooms.json";
+
+import { RoomImg, BLANK_IMG, PHONE } from "@/components/RoomImg";
 import { categoryLabel } from "@/lib/categories";
 import { SaveButton } from "@/components/SaveButton";
 import { lookShort } from "@/lib/price";
 
 type Room = (typeof roomsData.rooms)[number];
 
-export function RoomCard({ room, isNew = false, className = "" }: { room: Room; isNew?: boolean; className?: string }) {
+export function RoomCard({ room, isNew = false, className = "", phoneBlank = false }: { room: Room; isNew?: boolean; className?: string; phoneBlank?: boolean }) {
   return (
     // The heart sits beside the link, not inside it (a button inside a link is invalid HTML)
     <div className={`relative ${className}`}>
@@ -14,9 +16,13 @@ export function RoomCard({ room, isNew = false, className = "" }: { room: Room; 
         className="group block rounded-2xl overflow-hidden bg-surface border border-line hover:border-muted transition-colors"
       >
         <div className="relative overflow-hidden aspect-[3/4]">
-          <img
+          <RoomImg
             src={room.roomImage}
+            sizes="(min-width: 1536px) 340px, (min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+            phoneBlank={phoneBlank}
             alt={room.title}
+            width={1000}
+            height={1500}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
             loading="lazy"
           />
@@ -47,7 +53,12 @@ export function RoomCard({ room, isNew = false, className = "" }: { room: Room; 
                   key={product.number}
                   className="w-8 h-8 rounded-full border-2 border-surface overflow-hidden bg-well"
                 >
-                  <img src={product.image} alt="" className="w-full h-full object-contain mix-blend-multiply" />
+                  <picture className="contents">
+                    {phoneBlank && <source media={PHONE} srcSet={BLANK_IMG} />}
+                    {phoneBlank && <source srcSet={product.image} />}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={phoneBlank ? BLANK_IMG : product.image} alt="" loading="lazy" width={64} height={64} className="w-full h-full object-contain mix-blend-multiply" />
+                  </picture>
                 </div>
               ))}
             </div>

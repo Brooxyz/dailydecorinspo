@@ -1,5 +1,6 @@
 "use client";
 
+import { roomWebpSrcSet } from "@/lib/roomImage";
 import { useEffect, useState } from "react";
 import { takeNewRooms } from "@/lib/visitor";
 
@@ -22,7 +23,7 @@ export function NewSinceVisit({ rooms }: { rooms: R[] }) {
       <div className="hero-tag rounded-2xl border border-line bg-surface p-4 sm:p-5 flex items-center gap-4">
         <div className="flex -space-x-3 shrink-0">
           {fresh.slice(0, 3).map((r) => (
-            <img key={r.slug} src={r.roomImage} alt="" className="w-12 h-16 rounded-lg object-cover ring-2 ring-surface" />
+            <img key={r.slug} src={r.roomImage} srcSet={roomWebpSrcSet(r.roomImage) || undefined} sizes="48px" loading="lazy" alt="" className="w-12 h-16 rounded-lg object-cover ring-2 ring-surface" />
           ))}
         </div>
         <div className="min-w-0 flex-1">

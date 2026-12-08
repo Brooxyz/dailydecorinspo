@@ -209,7 +209,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             const mobileHidden = !showAll && i >= MOBILE_FIRST ? "max-sm:hidden" : "";
             return (
               <Fragment key={room.id}>
-                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden} />
+                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden} phoneBlank={!!mobileHidden} />
                 {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && <div className={`col-span-full ${mobileHidden}`}>{midSlot}</div>}
               </Fragment>
             );
