@@ -10,7 +10,7 @@ export const FIND_TYPES = [
   { slug: "rugs", label: "Rugs", title: "Best Amazon Rugs & Runners", re: /\brug|runner/i },
   { slug: "mirrors", label: "Mirrors", title: "Best Amazon Wall Mirrors for Small Spaces", re: /mirror(?!ed shel)/i },
   { slug: "wall-art", label: "Wall Art", title: "Best Amazon Wall Art Sets for a Styled Look", re: /wall art|wall decor|\bart\b|print|canvas|painting|poster|still life/i },
-  { slug: "lighting", label: "Lighting", title: "Best Amazon Lamps, Pendants & Cozy Lighting", re: /lamp|\blight(s|ing)?\b(?! (greige|gr[ae]y|blue|pink|wood|beige))|sconce|pendant|lantern|candle/i },
+  { slug: "lighting", label: "Lighting", title: "Best Amazon Lamps, Pendants & Cozy Lighting", re: /\blamps?\b|\blight(s|ing)?\b(?! (greige|gr[ae]y|blue|pink|wood|beige))|sconce|pendant|lantern|candle/i },
   { slug: "furniture", label: "Furniture", title: "Best Budget Amazon Furniture for Small Rooms", re: /desk(?! pad)|chair|table(?!cloth| runner)|bench|nightstand|crib|headboard|sofa|rocker|bean bag|stool|cabinet|ladder|rack|luggage/i },
   { slug: "bedding-throws", label: "Bedding & Throws", title: "Best Amazon Bedding, Throws & Pillows", re: /comforter|duvet|sheet|blanket|throw|pillow|quilt|bedding|canopy/i },
   { slug: "storage", label: "Shelves & Storage", title: "Best Amazon Shelves, Baskets & Storage", re: /^(?!.*(?:coaster|bar cart)).*?(?:shel|basket|hamper|ledge|organizer|canister|jar|holder|tree holder|caddy|\bbox\b|hook|riser|crock|dispenser|storage|\bbins?\b|pantry label|clothes rod)/i },
@@ -32,11 +32,15 @@ export function typeOf(name: string): string | null {
 
 export function findsBySlug(): Record<string, FindItem[]> {
   const out: Record<string, FindItem[]> = {};
+  const seen = new Set<string>(); // same ASIN in two rooms: list it once (first room wins)
   for (const room of roomsData.rooms) {
     for (const p of room.products as Product[]) {
       if (p.store === "etsy" || !p.amazonUrl) continue;
       const t = typeOf(p.name);
       if (!t) continue;
+      const key = p.asin || p.amazonUrl;
+      if (seen.has(key)) continue;
+      seen.add(key);
       (out[t] ||= []).push({ ...p, roomTitle: room.title, roomSlug: room.slug });
     }
   }
