@@ -5,6 +5,7 @@ import { liveFindTypes } from "@/lib/finds";
 import { ROUNDUPS } from "@/lib/roundups";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { MobileMenu } from "@/components/MobileMenu";
 import { SavedLink } from "@/components/SaveButton";
 import { KeepHandy } from "@/components/KeepHandy";
 import { ChannelTag } from "@/components/ChannelTag";
@@ -131,14 +132,8 @@ function Header() {
             </svg>
             <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Gifts</span>
           </a>
-          <a href="/guides/" className="lg:hidden text-ink-2 hover:text-ink transition-colors flex flex-col items-center" aria-label="Size guides and calculators" title="Size guides">
-            {/* ruler */}
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 17L17 3l4 4L7 21z" />
-              <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
-            </svg>
-            <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Sizes</span>
-          </a>
+          {/* below lg: Rooms, Shop by piece, Style quiz, Size guides live in this menu (2026-12-08) */}
+          <MobileMenu />
           {/* phones: no room for this icon next to Gifts; the email box is on the home page */}
           <a href="/#newsletter" className="hidden sm:inline lg:hidden text-ink-2 hover:text-ink transition-colors" aria-label="Get new rooms by email">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

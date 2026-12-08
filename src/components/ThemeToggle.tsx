@@ -4,16 +4,42 @@ import { useEffect, useState } from "react";
 
 // Light / dark switch. The initial class is set before paint by the inline script in layout.tsx,
 // so this only reads it and flips it; the choice is remembered in localStorage.
+// Switch with transitions paused for one frame: the body's 0.25s color fade left <main> half-repainted
+// (dark page under a light header) in Chromium until a reload.
+function applyTheme(dark: boolean) {
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
+  root.classList.toggle("dark", dark);
+  void root.offsetHeight; // force the new colors to paint before transitions come back
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
+}
+
 export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "label" }) {
   const [dark, setDark] = useState<boolean | null>(null);
 
+  // Both header mounts (phone + desktop) follow the <html> class, so they never disagree (2026-12-08);
+  // a change in another tab arrives as a storage event and is applied here too.
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+    const root = document.documentElement;
+    const read = () => setDark(root.classList.contains("dark"));
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== "theme") return;
+      const d = e.newValue ? e.newValue === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(d);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
+    applyTheme(next);
     // Modern Web Guidance (2026-12-06): picking the scheme the system already uses means "undo my override",
     // so the saved choice is cleared and the site follows the system again (e.g. auto dark mode at night).
     try {

@@ -124,6 +124,10 @@ body {
   color: var(--ink-2);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
+/* set for two frames by ThemeToggle while the theme flips, so every element repaints at once */
+.theme-switching, .theme-switching * {
+  transition: none !important;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);

@@ -5,10 +5,10 @@ import { lookShort } from "@/lib/price";
 
 type Room = (typeof roomsData.rooms)[number];
 
-export function RoomCard({ room, isNew = false }: { room: Room; isNew?: boolean }) {
+export function RoomCard({ room, isNew = false, className = "" }: { room: Room; isNew?: boolean; className?: string }) {
   return (
     // The heart sits beside the link, not inside it (a button inside a link is invalid HTML)
-    <div className="relative">
+    <div className={`relative ${className}`}>
       <a
         href={`/room/${room.slug}/`}
         className="group block rounded-2xl overflow-hidden bg-surface border border-line hover:border-muted transition-colors"

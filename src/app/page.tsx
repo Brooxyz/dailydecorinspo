@@ -122,14 +122,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Phones: "The rooms" (6 cards + See all) comes right after the hero, then the gift strip (2026-12-08);
+          sm and up keep gifts first. Flex order only, so the HTML order (and SEO) is unchanged. */}
+      <div className="flex flex-col [&>*]:w-full">
       {/* Gift finder: one tile per gift guide (who it is for) */}
       <GiftFinderStrip guides={GIFT_GUIDES} buildMs={BUILD_MS} />
 
       {/* Returning visitors: what was added since they last came */}
       <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
 
-      {/* Rooms; the email box sits after the first six cards, so people see rooms before we ask for an email */}
-      <div id="rooms" className="scroll-mt-20">
+      {/* Rooms; the email box sits after the first twelve cards, so people see rooms before we ask for an email */}
+      <div id="rooms" className="scroll-mt-20 max-sm:order-first">
         <RoomsExplorer
           initialRooms={[...rooms].reverse()}
           buildMs={BUILD_MS}
@@ -139,6 +142,7 @@ export default function HomePage() {
             </div>
           }
         />
+      </div>
       </div>
 
       {/* Shop by piece: roundup pages built from every room */}

@@ -126,18 +126,18 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             >
               <span className="w-6 h-6 rounded-full bg-accent ring-[3px] ring-white shadow-md shrink-0" />
               <span className="rounded-lg bg-surface px-3 py-1.5 shadow-lg text-xs leading-tight text-ink max-w-[9.5rem] sm:max-w-[11rem]">
-                <span className="block font-semibold truncate">{tag.name}</span>
+                <span className="block font-semibold line-clamp-2">{tag.name}</span>
                 <span className="text-muted">{tag.store === "etsy" ? `${tag.priceRange} on Etsy` : `${priceLabel(tag)} on Amazon`}</span>
               </span>
             </a>
           )}
 
-          {/* Arrows sit on the edges of the main photo */}
+          {/* Arrows sit on the edges of the main photo; on phones just outside it, clear of the product tag (2026-12-08) */}
           <button
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous room"
-            className="absolute z-20 left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/95 text-ink shadow-lg ring-1 ring-line flex items-center justify-center hover:bg-surface transition-colors"
+            className="absolute z-20 left-0 top-1/2 -translate-x-[calc(100%+6px)] sm:-translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/95 text-ink shadow-lg ring-1 ring-line flex items-center justify-center hover:bg-surface transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
@@ -145,7 +145,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             type="button"
             onClick={() => go(1)}
             aria-label="Next room"
-            className="absolute z-20 right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/95 text-ink shadow-lg ring-1 ring-line flex items-center justify-center hover:bg-surface transition-colors"
+            className="absolute z-20 right-0 top-1/2 translate-x-[calc(100%+6px)] sm:translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/95 text-ink shadow-lg ring-1 ring-line flex items-center justify-center hover:bg-surface transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
           </button>

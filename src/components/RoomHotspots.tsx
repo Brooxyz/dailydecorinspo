@@ -14,13 +14,21 @@ export function RoomHotspots({ products }: { products: Product[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
+  // Keyboard close (Esc / Close button) returns focus to the dot that opened the card (2026-12-08)
+  const closeAndReturn = () => {
+    const n = open;
+    setOpen(null);
+    if (n !== null) requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`a[href="#product-${n}"]`)?.focus());
+  };
+
   useEffect(() => {
     if (open === null) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeAndReturn();
     const onDown = (e: PointerEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(null); };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const active = products.find((p) => p.number === open && p.hotspot);
@@ -50,15 +58,20 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             </span>
             {/* Mouse hover: just the product name. Touch screens skip this and open the card on tap. */}
             {open !== p.number && (
-              <span className="pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2 hidden pointer-fine:block opacity-0 group-hover/hs:opacity-100 transition-opacity whitespace-nowrap max-w-[16rem] truncate rounded-lg bg-surface/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-lg ring-1 ring-line">
-                {p.name}
+              // kept inside the photo: dots near an edge open the label toward the middle; long names wrap to 2 lines
+              <span
+                className={`pointer-events-none absolute bottom-full mb-2 hidden pointer-fine:block opacity-0 group-hover/hs:opacity-100 transition-opacity w-max max-w-[14rem] rounded-lg bg-surface/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-lg ring-1 ring-line ${
+                  p.hotspot.x > 70 ? "right-0" : p.hotspot.x < 30 ? "left-0" : "left-1/2 -translate-x-1/2"
+                }`}
+              >
+                <span className="line-clamp-2">{p.name}</span>
               </span>
             )}
           </a>
         ) : null
       )}
 
-      {active && active.hotspot && <HotspotCard key={active.number} p={active} onClose={() => setOpen(null)} />}
+      {active && active.hotspot && <HotspotCard key={active.number} p={active} onClose={closeAndReturn} />}
     </div>
   );
 }
@@ -72,6 +85,9 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
   // Phones: dock to the bottom of the photo. Larger screens: beside the dot, on the side with more
   // room, vertically centred on it but kept inside the photo.
   const [wide, setWide] = useState(false);
+  // Focus moves into the card when it opens, so keyboard and screen-reader users land on it
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => { card.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     const m = window.matchMedia("(min-width: 640px)");
     const set = () => setWide(m.matches);
@@ -91,11 +107,13 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
     <div data-hotspot-card
       data-asin={isEtsy ? undefined : p.asin || p.amazonUrl?.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}
       data-tier={isEtsy ? "etsy" : priceTier(p.priceRange)}
+      ref={card}
+      tabIndex={-1}
       id="hotspot-card"
       role="dialog"
       aria-label={p.name}
       style={{ ...pos, pointerEvents: "auto" }}
-      className="hero-tag absolute z-30 rounded-2xl bg-surface border border-line shadow-2xl p-4 text-left"
+      className="hero-tag absolute z-30 rounded-2xl bg-surface border border-line shadow-2xl p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
     >
       <div className="flex items-start gap-3">
         <span className="w-7 h-7 shrink-0 rounded-full bg-[#1f5260] text-white text-xs font-semibold flex items-center justify-center">
@@ -106,7 +124,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mr-1 -mt-1 w-7 h-7 shrink-0 rounded-full text-muted hover:text-ink hover:bg-surface-2 flex items-center justify-center transition-colors"
+          className="-mr-2.5 -mt-2.5 w-11 h-11 shrink-0 rounded-full text-muted hover:text-ink hover:bg-surface-2 flex items-center justify-center transition-colors"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

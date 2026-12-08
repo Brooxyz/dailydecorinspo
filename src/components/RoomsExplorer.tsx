@@ -21,6 +21,7 @@ const MOODS = [
   { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
 ];
 
+const MOBILE_FIRST = 6; // phones show this many cards, then "See all N rooms" (shorter home, 2026-12-08)
 const MID_AFTER = 12; // cards before the mid-list slot (email signup); 12 fills whole rows at 1, 2, 3 or 4 columns
 
 export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number }) {
@@ -39,7 +40,21 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
     // /r/<code> with an unknown code redirects here with ?notfound=<code>
     const missing = new URLSearchParams(window.location.search).get("notfound");
     if (missing) setNotFound(missing.slice(0, 20));
+    // Linkable filter: /?cat=kitchen#rooms opens that tab (pins and videos can link one type)
+    const cat = new URLSearchParams(window.location.search).get("cat");
+    if (cat && [...GROUPS.map((g) => g.id), "more"].includes(cat)) {
+      setSelectedCategory(cat);
+      setShowAll(true);
+    }
   }, []);
+  const [showAll, setShowAll] = useState(false);
+  const pickCategory = (id: string) => {
+    setSelectedCategory(id);
+    const url = new URL(window.location.href);
+    if (id === "all") url.searchParams.delete("cat");
+    else url.searchParams.set("cat", id);
+    window.history.replaceState(null, "", url);
+  };
 
   // Six broad tabs instead of one per category (16 chips with one room each were hard to scan).
   // Each card still shows its exact category. A category missing from GROUPS lands in "More rooms".
@@ -120,22 +135,23 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
           </p>
         )}
         {/* Wraps onto several lines, so every category stays visible on every screen width */}
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter rooms by type">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter rooms by type">
           {tabs.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => pickCategory(cat.id)}
+                className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
                   isActive
                     ? "bg-accent text-accent-ink border-accent"
                     : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
                 }`}
               >
                 {cat.label}
+                <span className="sr-only">,</span>
                 <span className={`ml-1.5 text-xs ${isActive ? "opacity-80" : "text-muted"}`}>{cat.count}</span>
               </button>
             );
@@ -188,14 +204,28 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
 
       <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
-          {filteredRooms.map((room, i) => (
-            <Fragment key={room.id}>
-              <RoomCard room={room} isNew={newSlugs.has(room.slug)} />
-              {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && <div className="col-span-full">{midSlot}</div>}
-            </Fragment>
-          ))}
+          {filteredRooms.map((room, i) => {
+            // phones, before "See all": only the first MOBILE_FIRST cards (the rest stay in the HTML for sm+ and SEO)
+            const mobileHidden = !showAll && i >= MOBILE_FIRST ? "max-sm:hidden" : "";
+            return (
+              <Fragment key={room.id}>
+                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden} />
+                {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && <div className={`col-span-full ${mobileHidden}`}>{midSlot}</div>}
+              </Fragment>
+            );
+          })}
 
-          <div className="rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8">
+          {!showAll && filteredRooms.length > MOBILE_FIRST && (
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="sm:hidden w-full min-h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm hover:border-muted transition-colors"
+            >
+              See all {filteredRooms.length} rooms
+            </button>
+          )}
+
+          <div className={`${!showAll && filteredRooms.length > MOBILE_FIRST ? "max-sm:hidden" : ""} rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8`}>
             <div className="text-center max-w-xs flex flex-col items-center">
               <p className="font-display text-2xl text-ink">A new room every few days</p>
               <p className="text-sm text-ink-2 mt-3 leading-relaxed">
