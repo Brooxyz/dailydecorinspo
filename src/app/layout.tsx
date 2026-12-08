@@ -100,7 +100,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 bg-surface dark:bg-canvas border-b border-line">
       {/* Full-width bar: brand + main links on the left, tools on the far right */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-10">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-6 xl:gap-10">
         <a href="/" className="shrink-0 py-2" aria-label="Daily Decor Inspo home">
           <span className="font-display text-lg sm:text-2xl font-semibold text-ink tracking-tight whitespace-nowrap">
             Daily Decor Inspo

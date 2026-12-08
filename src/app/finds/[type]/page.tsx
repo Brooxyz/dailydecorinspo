@@ -2,6 +2,19 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { findsBySlug, liveFindTypes } from "@/lib/finds";
 import { SITE_URL } from "@/lib/site";
+import { FindsFilter, type FindMeta, type RoomOption } from "@/components/FindsFilter";
+import { maxPrice } from "@/lib/price";
+import { CHRISTMAS_ROOMS, roomNumber } from "@/lib/season";
+import roomsData from "@/data/rooms.json";
+import categories from "@/data/categories.json";
+
+const CATS = categories as Record<string, { label: string }>;
+const roomCat = new Map(roomsData.rooms.map((r) => [r.slug, r.category]));
+// Same thresholds as priceTier() in lib/price.ts; words only, never prices
+const tierOf = (range: string | undefined): FindMeta["tier"] => {
+  const m = maxPrice(range);
+  return m <= 30 ? "budget" : m <= 100 ? "mid" : "splurge";
+};
 
 // "Christmas Decor" keeps its capital C in running text; other labels read lowercase ("17 rugs picks")
 const inText = (label: string) => (label.startsWith("Christmas") ? "Christmas " + label.slice(10).toLowerCase() : label.toLowerCase());
@@ -27,6 +40,16 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
   const t = liveFindTypes().find((x) => x.slug === type);
   if (!t) notFound();
   const items = findsBySlug()[t.slug] || [];
+  const meta: FindMeta[] = items.map((p) => {
+    const cat = roomCat.get(p.roomSlug) || "";
+    const rooms = cat ? [cat] : [];
+    if (CHRISTMAS_ROOMS.includes(roomNumber(p.roomSlug))) rooms.push("christmas");
+    return { tier: tierOf(p.priceRange), rooms };
+  });
+  const roomIds = [...new Set(meta.flatMap((m) => m.rooms))];
+  const roomOptions: RoomOption[] = roomIds
+    .map((id) => ({ id, label: id === "christmas" ? "Christmas" : CATS[id]?.label || id }))
+    .sort((a, b) => meta.filter((m) => m.rooms.includes(b.id)).length - meta.filter((m) => m.rooms.includes(a.id)).length);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -60,16 +83,16 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         </p>
       </div>
       <h2 className="sr-only">All {items.length} picks</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
-        {items.map((p) => (
-          <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
-            <ProductCard product={{ ...p, number: items.indexOf(p) + 1 }} />
+      <FindsFilter meta={meta} rooms={roomOptions}>
+        {items.map((p, i) => (
+          <div key={p.roomSlug + p.number} className="contents">
+            <ProductCard product={{ ...p, number: i + 1 }} />
             <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
               See it styled in: {p.roomTitle}
             </a>
           </div>
         ))}
-      </div>
+      </FindsFilter>
       <h2 className="font-display text-lg font-medium text-ink mt-10">More ways to shop by piece</h2>
       <nav className="mt-3 flex flex-wrap gap-2" aria-label="Other piece types">
         {liveFindTypes().filter((x) => x.slug !== t.slug).map((x) => (
