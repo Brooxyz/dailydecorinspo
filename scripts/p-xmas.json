@@ -1,0 +1,115 @@
+{
+  "_doc": "Christmas room P1 pins for the 5 Christmas rooms with no pins (24, 36, 35, 30, 38). Built by Claude Code 2026-12-08. Phrases checked live in Pinterest search autocomplete (www.pinterest.com search box, signed-in account, 2026-12-08). Slots checked against the live scheduled list (35 pins, 2026-12-08): Dec 9, 13, 15 already have 3 pins (UTC), so dates are Dec 10/11/12 slot a and Dec 14/16 slot c (13:30 UTC taken there). None of the 5 room URLs has a scheduled pin.",
+  "slots": {
+    "a": "13:30",
+    "b": "00:30+1",
+    "c": "19:30"
+  },
+  "pins": [
+    {
+      "id": "p1-room-24-xmas",
+      "type": "P1",
+      "variant": "A",
+      "date": "2026-12-10",
+      "slot": "a",
+      "room": 24,
+      "searchPhrase": "christmas mantel decor",
+      "searchSource": "Pinterest search autocomplete for 'christmas mantel': #1 'christmas mantel decor' (then 'christmas mantel ideas'), Claude Code 2026-12-08",
+      "kicker": "Christmas mantel decor",
+      "onImage": "Bare mantel? 3 classic red fixes",
+      "products": [
+        [5, "Pine garland"],
+        [6, "Knit stockings"],
+        [7, "Nutcrackers"]
+      ],
+      "title": "Christmas Mantel Decor: 3 Classic Red Velvet Fixes for a Bare Mantel",
+      "description": "Christmas mantel decor ideas in classic red: a realistic Norfolk pine garland, burgundy cable knit stockings and a pair of 12-inch wooden nutcrackers. Tap to shop all 10 finds in this mantel.",
+      "hashtags": "#christmasmantel #christmasdecor #redchristmas #christmasmanteldecor #amazonfinds",
+      "keywords": "christmas mantel decor, christmas mantel ideas, red christmas decor, christmas stockings, christmas garland, amazon finds"
+    },
+    {
+      "id": "p1-room-36-xmas",
+      "type": "P1",
+      "variant": "A",
+      "date": "2026-12-11",
+      "slot": "a",
+      "room": 36,
+      "searchPhrase": "christmas table decor ideas",
+      "searchSource": "Pinterest search autocomplete for 'christmas table': #1 'christmas table decor ideas' (then 'christmas table decorations', 'christmas table settings'), Claude Code 2026-12-08",
+      "kicker": "Christmas table decor ideas",
+      "onImage": "Plain table? 3 festive dinner upgrades",
+      "products": [
+        [1, "Lit pine garland"],
+        [3, "Gold candle holders"],
+        [6, "Gold chargers"]
+      ],
+      "title": "Christmas Table Decor Ideas: 3 Festive Upgrades for a Candlelit Dinner",
+      "description": "Christmas table decor ideas for a candlelit dinner: a 9-ft pre-lit pine garland with red berries, gold taper candle holders in 3 heights and beaded gold charger plates. Tap to shop all 7 finds on this table.",
+      "hashtags": "#christmastable #christmastabledecor #christmastablescape #holidayhosting #amazonfinds",
+      "keywords": "christmas table decor ideas, christmas table settings, christmas tablescape, christmas centerpiece, holiday dinner table, amazon finds"
+    },
+    {
+      "id": "p1-room-35-xmas",
+      "type": "P1",
+      "variant": "A",
+      "date": "2026-12-12",
+      "slot": "a",
+      "room": 35,
+      "searchPhrase": "cozy christmas bedroom ideas",
+      "searchSource": "Pinterest search autocomplete for 'cozy christmas bedroom': #1 'cozy christmas bedroom ideas' (then 'cozy christmas bedroom aesthetic'), Claude Code 2026-12-08",
+      "kicker": "Cozy Christmas bedroom ideas",
+      "onImage": "Bedroom not festive? 3 cozy swaps",
+      "products": [
+        [5, "Fairy lights"],
+        [3, "Velvet pillows"],
+        [1, "Mini lit tree"]
+      ],
+      "title": "Cozy Christmas Bedroom Ideas: 3 Easy Swaps for a Festive, Warm Glow",
+      "description": "Cozy Christmas bedroom ideas with easy swaps: 33-ft warm white copper-wire fairy lights, wine red velvet pillow covers and a 24-inch pre-lit mini tree for the nightstand. Tap to shop all 6 finds in this bedroom.",
+      "hashtags": "#cozychristmas #christmasbedroom #christmasdecor #cozybedroom #amazonfinds",
+      "keywords": "cozy christmas bedroom ideas, christmas bedroom decor, cozy christmas bedroom aesthetic, fairy lights bedroom, amazon finds"
+    },
+    {
+      "id": "p1-room-30-xmas",
+      "type": "P1",
+      "variant": "A",
+      "date": "2026-12-14",
+      "slot": "c",
+      "room": 30,
+      "searchPhrase": "hot cocoa bar ideas",
+      "searchSource": "Pinterest search autocomplete for 'hot cocoa bar': #1 'hot cocoa bar ideas' (then 'hot cocoa bar at home', 'hot cocoa bar station'), Claude Code 2026-12-08",
+      "kicker": "Hot cocoa bar ideas",
+      "onImage": "Messy counter? 3-piece cocoa bar setup",
+      "products": [
+        [4, "Glass canisters"],
+        [3, "2-tier station"],
+        [1, "Milk frother"]
+      ],
+      "title": "Hot Cocoa Bar Ideas: 3-Piece Countertop Setup for a Cozy Winter Station",
+      "description": "Hot cocoa bar ideas for a small counter: 32 oz glass canisters with bamboo lids for cocoa and marshmallows, a 2-tier wooden coffee station organizer and a handheld milk frother. Tap to shop all 7 finds in this station.",
+      "hashtags": "#hotcocoabar #hotchocolatebar #coffeestation #christmasdecor #amazonfinds",
+      "keywords": "hot cocoa bar ideas, hot cocoa bar at home, hot cocoa bar station, hot chocolate bar, coffee station, amazon finds"
+    },
+    {
+      "id": "p1-room-38-xmas",
+      "type": "P1",
+      "variant": "A",
+      "date": "2026-12-16",
+      "slot": "c",
+      "room": 38,
+      "searchPhrase": "christmas guest room ideas",
+      "searchSource": "Pinterest search autocomplete for 'christmas guest room': #1 'christmas guest room ideas' (then 'christmas guest room decor', 'christmas guest room basket'), Claude Code 2026-12-08",
+      "kicker": "Christmas guest room ideas",
+      "onImage": "Guests coming? 3 hotel-style touches",
+      "products": [
+        [1, "Luggage rack"],
+        [6, "Guest towels"],
+        [4, "Waffle throw"]
+      ],
+      "title": "Christmas Guest Room Ideas: 3 Hotel-Style Touches Before Holiday Guests Arrive",
+      "description": "Christmas guest room ideas that feel like a hotel: a folding wood luggage rack with a shoe shelf, a 6-piece white cotton towel set and a dusty blue cotton waffle-weave throw. Tap to shop all 6 finds in this guest room.",
+      "hashtags": "#guestroom #christmasguestroom #guestroomideas #holidayhosting #amazonfinds",
+      "keywords": "christmas guest room ideas, christmas guest room decor, guest room ideas cozy, holiday guests, luggage rack, amazon finds"
+    }
+  ]
+}
