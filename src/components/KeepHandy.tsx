@@ -63,7 +63,7 @@ export function KeepHandy({ className = "", variant = "button" }: { className?: 
           type="button"
           onClick={onClick}
           aria-label={label}
-          className="flex flex-col items-center text-ink-2 hover:text-ink transition-colors cursor-pointer"
+          className="flex flex-col items-center justify-center min-h-11 -my-1 text-ink-2 hover:text-ink transition-colors cursor-pointer"
         >
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M6 3h12v18l-6-4-6 4z" />

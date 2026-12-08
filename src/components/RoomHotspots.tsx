@@ -18,7 +18,7 @@ export function RoomHotspots({ products }: { products: Product[] }) {
   const closeAndReturn = () => {
     const n = open;
     setOpen(null);
-    if (n !== null) requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`a[href="#product-${n}"]`)?.focus());
+    if (n !== null) setTimeout(() => root.current?.querySelector<HTMLElement>(`a[href="#product-${n}"]`)?.focus());
   };
 
   useEffect(() => {

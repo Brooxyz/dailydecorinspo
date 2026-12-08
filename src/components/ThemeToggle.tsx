@@ -11,7 +11,7 @@ function applyTheme(dark: boolean) {
   root.classList.add("theme-switching");
   root.classList.toggle("dark", dark);
   void root.offsetHeight; // force the new colors to paint before transitions come back
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
+  setTimeout(() => root.classList.remove("theme-switching"), 60);
 }
 
 export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "label" }) {
@@ -57,7 +57,7 @@ export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "labe
         type="button"
         onClick={toggle}
         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-        className="flex flex-col items-center text-ink-2 hover:text-ink transition-colors cursor-pointer"
+        className="flex flex-col items-center justify-center min-h-11 -my-1 text-ink-2 hover:text-ink transition-colors cursor-pointer"
       >
         {dark ? (
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

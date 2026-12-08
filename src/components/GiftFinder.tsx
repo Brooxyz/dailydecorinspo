@@ -19,7 +19,7 @@ export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" 
             src={p.image}
             alt=""
             loading="lazy"
-            className="w-full h-full object-contain p-2 mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none"
+            className={`w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none ${size === "lg" ? "p-1" : "p-2"}`}
           />
         ))}
       </div>

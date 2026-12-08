@@ -59,7 +59,7 @@ export function SaveButton({
       aria-pressed={on}
       aria-label={aria}
       title={on ? "Saved" : "Save"}
-      className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-colors ${
+      className={`w-11 h-11 rounded-full flex items-center justify-center shadow-md transition-colors ${
         on ? "bg-accent text-accent-ink" : "bg-white/90 text-[#14232b] hover:bg-white"
       } ${className}`}
     >
@@ -73,7 +73,7 @@ export function SavedLink() {
   const saved = useSaved();
   const n = saved ? saved.rooms.length + saved.products.length : 0;
   return (
-    <a href="/saved/" className="relative text-sm font-medium text-ink-2 hover:text-ink transition-colors flex flex-col sm:flex-row items-center sm:gap-1.5" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
+    <a href="/saved/" className="relative text-sm font-medium text-ink-2 hover:text-ink transition-colors flex flex-col sm:flex-row items-center justify-center sm:gap-1.5 min-h-11 -my-1" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
       <Heart filled={n > 0} />
       <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Saved</span>
       <span className="hidden lg:inline">Saved</span>

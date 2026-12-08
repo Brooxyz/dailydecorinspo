@@ -74,6 +74,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
           <RoomCart items={pickItems} mode="gift" />
         </div>
       )}
+      <h2 className="sr-only">All {items.length} gifts</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p) => (
           <div key={p.asin ?? p.name} className="flex flex-col gap-2">
@@ -94,11 +95,11 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       </div>
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More gift guides">
         {GIFT_GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
-          <a key={x.slug} href={`/gifts/${x.slug}/`} className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+          <a key={x.slug} href={`/gifts/${x.slug}/`} className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
             {x.title}
           </a>
         ))}
-        <a href="/room/classic-red-velvet-christmas-mantel-24/" className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+        <a href="/room/classic-red-velvet-christmas-mantel-24/" className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
           Shop our Christmas mantel room
         </a>
       </nav>

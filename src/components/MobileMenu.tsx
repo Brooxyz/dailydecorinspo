@@ -21,7 +21,7 @@ export function MobileMenu() {
         type="button"
         popoverTarget="site-menu"
         aria-label="Menu: rooms, shop by piece, style quiz"
-        className="lg:hidden flex flex-col items-center justify-center min-w-11 min-h-11 -my-1 text-ink hover:text-accent transition-colors cursor-pointer"
+        className="lg:hidden flex flex-col items-center justify-center min-h-11 -my-1 text-ink hover:text-accent transition-colors cursor-pointer"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />

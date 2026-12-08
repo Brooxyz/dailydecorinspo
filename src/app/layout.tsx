@@ -76,8 +76,15 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-canvas text-ink-2 font-body antialiased">
+        {/* Skip link: first Tab stop, jumps past the header (2026-12-08) */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-full focus:bg-accent focus:text-accent-ink focus:px-5 focus:py-3 focus:font-semibold focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main id="main" tabIndex={-1} className="min-h-screen focus:outline-none">{children}</main>
         <Footer />
         {/* Vercel Web Analytics (free Hobby tier: collection pauses at the limit, never billed) */}
         <Analytics />
@@ -94,7 +101,7 @@ function Header() {
     <header className="sticky top-0 z-50 bg-surface dark:bg-canvas border-b border-line">
       {/* Full-width bar: brand + main links on the left, tools on the far right */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-10">
-        <a href="/" className="shrink-0" aria-label="Daily Decor Inspo home">
+        <a href="/" className="shrink-0 py-2" aria-label="Daily Decor Inspo home">
           <span className="font-display text-lg sm:text-2xl font-semibold text-ink tracking-tight whitespace-nowrap">
             Daily Decor Inspo
           </span>
@@ -123,7 +130,7 @@ function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 max-[374px]:gap-3 sm:gap-5">
-          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors flex flex-col items-center" aria-label="Gift guides" title="Gifts">
+          <a href="/gifts/" className="lg:hidden text-accent hover:text-accent-hover transition-colors flex flex-col items-center justify-center min-h-11 -my-1" aria-label="Gift guides" title="Gifts">
             {/* gift box */}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="8" width="18" height="4" rx="1" />
