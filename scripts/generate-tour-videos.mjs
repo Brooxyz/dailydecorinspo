@@ -27,7 +27,7 @@ import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
 import { priceLabel, lookTier, aLook } from './price-labels.mjs';
-import { loadPack, sceneTimes, captionChunks, captionSvg, muxVoice } from './voice.mjs';
+import { loadPack, sceneTimes, captionChunks, captionSvg, muxVoice, NO_VOICE } from './voice.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
@@ -270,7 +270,8 @@ async function renderRoom(room, num, fmt, pack = null) {
     fs.unlinkSync(file);
     loud = `${m.outputLUFS} LUFS, peak ${m.truePeak} dBTP`;
   }
-  return [path.relative(ROOT, out), DUR.toFixed(1) + ' s', (fs.statSync(out).size / 1e6).toFixed(1) + ' MB', loud];
+  const made = pack && NO_VOICE ? out.replace(/\.mp4$/, '-novoice.mp4') : out; // --no-voice writes <name>-novoice.mp4
+  return [path.relative(ROOT, made), DUR.toFixed(1) + ' s', (fs.statSync(made).size / 1e6).toFixed(1) + ' MB', loud];
 }
 
 const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'rooms.json'), 'utf8')).rooms;
