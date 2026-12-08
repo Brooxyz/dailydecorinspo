@@ -61,6 +61,10 @@ export default function LightingGuide() {
       <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
         Light fixture size and height, without guessing
       </h1>
+      {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
         A fixture that is too small looks like an afterthought; one hung too high leaves the table in shadow. These are
         the measurements lighting showrooms use, plus the bulb color that makes a room feel warm instead of clinical.

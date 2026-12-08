@@ -7,6 +7,8 @@ export const RUG_GRIP = {
   image: "/images/products/extras/rug-grippers.jpg",
   url: `https://www.amazon.com/dp/B0815BLNX1?tag=${SITE_TAG}`,
 };
+/** Same link with another tracking ID (gift pages use the guide tag) */
+export const rugGripUrl = (tag: string = SITE_TAG) => `https://www.amazon.com/dp/${RUG_GRIP.asin}?tag=${tag}`;
 
 /** Area rugs, runners and floor mats where corner grippers help (not bath mats, desk or yoga mats). */
 export function wantsRugGrip(name: string): boolean {

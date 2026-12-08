@@ -50,6 +50,10 @@ export default function HangArtGuide() {
       <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
         How high to hang art (and where the nail goes)
       </h1>
+      {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
         Most art is hung too high. Put its center at eye level, keep it close to the furniture below it and size it to
         that furniture. The calculator turns that into one number: how high to put the nail.

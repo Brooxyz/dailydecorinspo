@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TOOL_TAG } from "@/lib/affiliate";
 import { ProductCard } from "@/components/ProductCard";
 import { RoomCart } from "@/components/RoomCart";
 import { PrimeTrial } from "@/components/PrimeTrial";
@@ -78,7 +79,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p) => (
           <div key={p.asin ?? p.name} className="flex flex-col gap-2">
-            <ProductCard product={p} />
+            <ProductCard product={p} gripTag={TOOL_TAG} />
             {p.room && (
               <a href={`/room/${p.room}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
                 See it styled in: {p.roomTitle}

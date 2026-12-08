@@ -1,7 +1,7 @@
 import { SaveButton } from "@/components/SaveButton";
 import { priceLabel, priceTier } from "@/lib/price";
 import { backupUrl as backupLink, cartUrl } from "@/lib/affiliate";
-import { RUG_GRIP, wantsRugGrip } from "@/lib/addons";
+import { RUG_GRIP, rugGripUrl, wantsRugGrip } from "@/lib/addons";
 
 export type Product = {
   number: number;
@@ -31,7 +31,8 @@ export type ProductBackup = { name: string; asin: string; note?: string };
 const backupUrl = (b: ProductBackup) => backupLink(b.asin);
 
 /** `starter`: marks the room's first piece with a small "Start here" pill (set from room-notes.json `starter`) */
-export function ProductCard({ product, starter = false }: { product: Product; starter?: boolean }) {
+/** `gripTag`: tracking ID for the rug-gripper badge (gift pages pass the guide tag; default is the site tag) */
+export function ProductCard({ product, starter = false, gripTag }: { product: Product; starter?: boolean; gripTag?: string }) {
   const isEtsy = product.store === "etsy";
   const soldOut = !isEtsy && product.inStock === false;
   const backup = isEtsy ? undefined : product.backup;
@@ -71,7 +72,7 @@ export function ProductCard({ product, starter = false }: { product: Product; st
         </div>
         {gripTip && (
           <a
-            href={RUG_GRIP.url}
+            href={rugGripUrl(gripTag)}
             target="_blank"
             rel="noopener noreferrer nofollow sponsored"
             data-cta="rug_grip_badge"

@@ -40,6 +40,10 @@ export default function BudgetFindsPage() {
         The most affordable pieces from every room we styled, in one place. Each one is the exact item shown in its room,
         checked by hand; tap through for today&apos;s price on Amazon or see it styled in the room.
       </p>
+      {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <BudgetFindsGrid items={items} />
       <p className="mt-10 text-xs text-ink-2">
         <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}

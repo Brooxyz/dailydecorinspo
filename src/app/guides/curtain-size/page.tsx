@@ -49,6 +49,10 @@ export default function CurtainGuide() {
       <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
         How to hang curtains: high, wide and the right length
       </h1>
+      {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
         Curtains hung just above the frame, on a rod the width of the window, make a room look smaller and darker. Two
         small changes fix it: hang the rod higher and wider, and buy panels long enough to reach the floor.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { TOOL_TAG } from "@/lib/affiliate";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { EmailSignup } from "@/components/EmailSignup";
@@ -219,7 +220,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
             {results.map((p, i) => (
-              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} />
+              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} />
             ))}
           </div>
           <PrimeTrial where="quiz" className="mt-5" />

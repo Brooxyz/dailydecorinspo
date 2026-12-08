@@ -127,7 +127,7 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
                   {/* Top pieces with a direct Amazon button: one tap from the quiz to Amazon (2026-12-08) */}
                   <ul className="mt-4 space-y-3" aria-label={`Top pieces from ${r.title}`}>
                     {topPieces(r, budget).map((p) => (
-                      <li key={p.asin} className="flex items-center gap-3" data-asin={p.asin} data-cta="quiz_product">
+                      <li key={`${p.asin}-${p.number}`} className="flex items-center gap-3" data-asin={p.asin} data-cta="quiz_product">
                         <span className="w-14 h-14 shrink-0 rounded-lg bg-well overflow-hidden flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={p.image} alt="" loading="lazy" width={56} height={56} className="w-full h-full object-contain mix-blend-multiply" />

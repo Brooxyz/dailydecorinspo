@@ -77,6 +77,10 @@ export default function RugSizeGuide() {
       <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4 leading-[1.05]">
         What size rug do I need?
       </h1>
+      {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
         The most common rug mistake is buying one that is too small. A rug should hold the furniture together, not
         float in the middle of the floor. Measure the space, then use the chart or the calculator below.

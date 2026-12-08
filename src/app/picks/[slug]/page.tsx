@@ -47,6 +47,11 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
       <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
         {r.intro} Best reviewed first; each card shows the room it was styled in.
       </p>
+      {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
+      <h2 className="sr-only">All {items.length} picks</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">

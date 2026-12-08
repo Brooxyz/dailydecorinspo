@@ -72,7 +72,11 @@ export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buil
           All gift guides
         </a>
       </div>
-      <PrimeTrial where="home" className="mt-2" />
+      {/* Disclosure above the home page's first affiliate link (the Prime line below) */}
+      <p className="mt-2 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
+      <PrimeTrial where="home" className="mt-1" />
       <ChristmasShipCue buildMs={buildMs} className="mt-1" />
       <GiftQuizCard className="mt-5 sm:max-w-md" />
       <div className="mt-4 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
