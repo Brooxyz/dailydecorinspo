@@ -1,5 +1,6 @@
 import type { GiftGuide } from "@/lib/gifts";
 import { PrimeTrial } from "@/components/PrimeTrial";
+import { ChristmasShipCue } from "@/components/ChristmasShipCue";
 
 // "Who is it for?" tiles: one per gift guide, showing the guide's first packshots. Used on the home page (compact row)
 // and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, on the cream well like the room product cards.
@@ -57,7 +58,7 @@ export function GiftQuizCard({ className = "" }: { className?: string }) {
   );
 }
 
-export function GiftFinderStrip({ guides }: { guides: GiftGuide[] }) {
+export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buildMs: number }) {
   // people first, then occasions (stocking stuffers, housewarming, holiday decor)
   const ordered = [...guides.filter((g) => g.group === "person"), ...guides.filter((g) => g.group === "type")];
   return (
@@ -72,6 +73,7 @@ export function GiftFinderStrip({ guides }: { guides: GiftGuide[] }) {
         </a>
       </div>
       <PrimeTrial where="home" className="mt-2" />
+      <ChristmasShipCue buildMs={buildMs} className="mt-1" />
       <GiftQuizCard className="mt-5 sm:max-w-md" />
       <div className="mt-4 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
         {ordered.map((g) => (

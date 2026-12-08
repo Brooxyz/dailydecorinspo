@@ -3,6 +3,9 @@ import { GiftTile, GiftQuizCard } from "@/components/GiftFinder";
 import { BudgetGifts } from "@/components/GiftsBrowser";
 import { priceTier } from "@/lib/price";
 import { PrimeTrial } from "@/components/PrimeTrial";
+import { ChristmasShipCue } from "@/components/ChristmasShipCue";
+
+const BUILD_MS = Date.now();
 
 export const metadata = {
   title: "Gift Guides: Thoughtful Amazon Gift Ideas for Everyone — Daily Decor Inspo",
@@ -37,6 +40,7 @@ export default function GiftsIndex() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <PrimeTrial where="gifts" className="mt-2" />
+      <ChristmasShipCue buildMs={BUILD_MS} className="mt-1" />
 
       <GiftQuizCard className="mt-6 sm:max-w-md" />
 

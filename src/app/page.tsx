@@ -12,6 +12,9 @@ import { PrintableCard } from "@/components/GuideParts";
 import { GIFT_GUIDES } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
 
+// Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
+const BUILD_MS = Date.now();
+
 export default function HomePage() {
   const rooms = roomsData.rooms;
   // Hero collage pages through every room, newest first; each room offers the products whose tag
@@ -120,7 +123,7 @@ export default function HomePage() {
       </section>
 
       {/* Gift finder: one tile per gift guide (who it is for) */}
-      <GiftFinderStrip guides={GIFT_GUIDES} />
+      <GiftFinderStrip guides={GIFT_GUIDES} buildMs={BUILD_MS} />
 
       {/* Returning visitors: what was added since they last came */}
       <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
@@ -129,6 +132,7 @@ export default function HomePage() {
       <div id="rooms" className="scroll-mt-20">
         <RoomsExplorer
           initialRooms={[...rooms].reverse()}
+          buildMs={BUILD_MS}
           midSlot={
             <div id="newsletter" className="scroll-mt-24">
               <EmailSignup compact />

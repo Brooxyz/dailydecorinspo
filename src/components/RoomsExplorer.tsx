@@ -6,6 +6,7 @@ import { RoomCard } from "@/components/RoomCard";
 import palettes from "@/data/palettes.json";
 import { KeepHandy } from "@/components/KeepHandy";
 import { ROOM_GROUPS } from "@/lib/groups";
+import { seasonOf, seasonalOrder, type Season } from "@/lib/season";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -22,7 +23,11 @@ const MOODS = [
 
 const MID_AFTER = 12; // cards before the mid-list slot (email signup); 12 fills whole rows at 1, 2, 3 or 4 columns
 
-export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[]; midSlot?: ReactNode }) {
+export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number }) {
+  // Seasonal order (lib/season.ts): first paint uses the build date, then the visitor's own date decides
+  const [season, setSeason] = useState<Season>(() => seasonOf(buildMs));
+  useEffect(() => setSeason(seasonOf(Date.now())), []);
+  const ordered = seasonalOrder(initialRooms, season);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedMood, setSelectedMood] = useState("all");
   const [query, setQuery] = useState("");
@@ -75,8 +80,8 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
   };
   // A search looks through every room, ignoring the type and palette filters
   const filteredRooms = q
-    ? initialRooms.filter(matchesQuery)
-    : initialRooms.filter(
+    ? ordered.filter(matchesQuery)
+    : ordered.filter(
         (room) =>
           (selectedCategory === "all" || groupOf(room.category) === selectedCategory) &&
           (selectedMood === "all" || moodOf(room.slug).includes(selectedMood))
@@ -86,7 +91,14 @@ export function RoomsExplorer({ initialRooms, midSlot }: { initialRooms: Room[];
     <>
       <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-4 pb-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5">
-          <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">The rooms</h2>
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">The rooms</h2>
+            {season !== "none" && (
+              <p className="mt-1 text-sm text-ink-2">
+                {season === "christmas" ? "Christmas rooms first, then the newest." : "January reset rooms first, then the newest."}
+              </p>
+            )}
+          </div>
           <label className="relative w-full sm:max-w-[16rem]">
             <span className="sr-only">Find a room by code or name</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">

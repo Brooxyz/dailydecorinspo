@@ -13,6 +13,10 @@ import { ReadingPerks, READING_CATEGORIES } from "@/components/ReadingPerks";
 import { PaletteStrip, paletteOf, paletteSummary } from "@/components/RoomPalette";
 import { RoomCart } from "@/components/RoomCart";
 import { PrimeTrial } from "@/components/PrimeTrial";
+import { ChristmasShipCue } from "@/components/ChristmasShipCue";
+import { CHRISTMAS_ROOMS, roomNumber } from "@/lib/season";
+
+const BUILD_MS = Date.now();
 import { RelatedRooms } from "@/components/RelatedRooms";
 import { StickyRoomBar } from "@/components/StickyRoomBar";
 import { ShareRoom } from "@/components/ShareRoom";
@@ -315,6 +319,7 @@ export default async function RoomPage({
                 />
               )}
               <PrimeTrial where="room" className="mt-3" />
+              {CHRISTMAS_ROOMS.includes(roomNumber(room.slug)) && <ChristmasShipCue buildMs={BUILD_MS} className="mt-2" />}
             </div>
 
             <div className="hidden lg:block space-y-6">{extras}</div>
