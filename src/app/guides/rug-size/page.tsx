@@ -7,6 +7,7 @@ import { RugGripTip } from "@/components/RugGripTip";
 import { rugMatches } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
 import { RugLivingDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
+import { RoomImg } from "@/components/RoomImg";
 
 const ART = {
   path: "/guides/rug-size/",
@@ -169,8 +170,9 @@ export default function RugSizeGuide() {
           <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
             {RUG_ROOMS.map(({ room, rug }) => (
               <a key={room.slug} href={`/room/${room.slug}/`} className="group block">
-                <img
+                <RoomImg
                   src={room.roomImage}
+                  sizes="(min-width: 640px) 240px, 50vw"
                   alt={room.title}
                   loading="lazy"
                   className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity"

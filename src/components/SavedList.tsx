@@ -41,6 +41,10 @@ export function SavedList() {
 
   return (
     <div className="space-y-14">
+      {/* FTC: one disclosure above every saved link and the cart button (round 2) */}
+      <p className="text-xs text-ink-2">
+        <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       {savedRooms.length > 0 && (
         <section>
           <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Rooms <span className="text-muted text-lg">{savedRooms.length}</span></h2>
@@ -76,7 +80,6 @@ export function SavedList() {
                 <p className="mt-2 text-xs text-muted leading-relaxed">
                   Tip: add your saved picks to your Amazon cart to keep them in one place and decide later.
                 </p>
-                <p className="mt-1 text-xs text-muted">#ad As an Amazon Associate, I earn from qualifying purchases.</p>
               </div>
             );
           })()}

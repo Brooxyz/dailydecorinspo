@@ -28,12 +28,13 @@ export default function GiftQuizPage() {
       <p className="text-ink-2 mt-3 leading-relaxed max-w-[38rem]">
         Answer a few quick questions and we&apos;ll pick gifts from our guides. Every gift is checked in stock on Amazon.
       </p>
+      {/* FTC: disclosure above the first Amazon link (round 2) */}
+      <p className="mt-4 text-xs text-ink-2">
+        <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <div className="mt-8">
         <GiftQuiz gifts={[...byKey.values()]} />
       </div>
-      <p className="mt-12 text-xs text-ink-2">
-        <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
-      </p>
     </section>
   );
 }

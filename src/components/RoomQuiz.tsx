@@ -46,9 +46,10 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
 
   // Each new question (or the result) takes focus, so keyboard and screen-reader users land on it (2026-12-08)
   const stepRef = useRef<HTMLDivElement>(null);
-  const firstStep = useRef(true);
+  // Only after the visitor's own tap (round 2): a shared ?space=&vibe=&budget= link must not steal focus on load
+  const acted = useRef(false);
   useEffect(() => {
-    if (firstStep.current) { firstStep.current = false; return; }
+    if (!acted.current) return;
     stepRef.current?.focus({ preventScroll: false });
   }, [step]);
 
@@ -74,7 +75,7 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
     }`;
 
   return (
-    <div>
+    <div onClickCapture={() => { acted.current = true; }}>
       <p className="text-sm text-muted" aria-live="polite">{step < 4 ? `Question ${step} of 3` : "Your rooms are ready"}</p>
       <div ref={stepRef} tabIndex={-1} className="focus:outline-none">
 

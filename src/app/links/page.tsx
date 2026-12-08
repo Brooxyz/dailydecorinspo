@@ -5,6 +5,7 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { GIFT_GUIDES } from "@/lib/gifts";
 import { SOCIAL_LINKS, roomCode } from "@/lib/site";
 import { categoryLabel } from "@/lib/categories";
+import { RoomImg } from "@/components/RoomImg";
 
 export const metadata: Metadata = {
   title: "Links — Daily Decor Inspo",
@@ -19,7 +20,7 @@ export default function LinksPage() {
   return (
     <div className="max-w-md mx-auto px-4 py-10 space-y-8">
       <header className="text-center">
-        <p className="font-display text-3xl text-ink">Daily Decor Inspo</p>
+        <h1 className="font-display text-3xl text-ink">Daily Decor Inspo</h1>
         <p className="mt-2 text-sm text-ink-2 leading-relaxed">
           Shop curated Amazon rooms piece by piece.
         </p>
@@ -38,7 +39,7 @@ export default function LinksPage() {
                 href={`/room/${r.slug}/`}
                 className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-2.5 pr-4 hover:border-muted transition-colors"
               >
-                <img src={r.roomImage} alt="" loading="lazy" className="w-14 h-20 rounded-xl object-cover shrink-0" />
+                <RoomImg src={r.roomImage} sizes="56px" alt="" loading="lazy" width={56} height={80} className="w-14 h-20 rounded-xl object-cover shrink-0" />
                 <span className="min-w-0">
                   <span className="inline-block rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-ink-2">Room #{roomCode(r.slug)}</span>
                   <span className="block font-medium text-ink leading-snug mt-1">{r.title}</span>

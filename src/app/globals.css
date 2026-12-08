@@ -162,6 +162,8 @@ html {
 }
 .hero-in { animation: hero-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero-tag { animation: hero-tag 0.35s 0.25s ease-out both; }
+/* hotspot product card: same pop, no delay, so a tap feels instant (round 2) */
+.hotspot-pop { animation: hero-tag 0.16s 0s ease-out both; }
 
 /* Hero photos breathe: the main photo slowly zooms in and back out around its tagged product (origin is set
    inline, so the tag never drifts off its item); the side photos float at different speeds.

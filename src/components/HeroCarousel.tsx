@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { priceLabel } from "@/lib/price";
 import { RoomImg } from "@/components/RoomImg";
+import { seasonOf, seasonalOrder } from "@/lib/season";
 
 export type HeroRoom = {
   slug: string;
@@ -17,18 +18,21 @@ const wrap = (i: number, n: number) => ((i % n) + n) % n;
 /** Hero collage that pages through every room: the current room sits large in the middle with a live
  *  product tag, the previous and next rooms sit small behind it. Arrows, keyboard and swipe all page. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
-  // Random order on every visit. Shuffled after mount (not during render) so server and client HTML match.
-  // Until then the photo slots stay empty: rendering the server's first room and swapping it a moment later
-  // looked washed out on phones and downloaded a photo nobody sees.
+  // The first room (seasonal at build time) renders in the static HTML so the hero photo paints without JS
+  // (LCP, 2026-12-08 round 2). After mount only the REST is shuffled, so the visible photo never swaps; the
+  // first room changes only if the visitor's own date is in a different season than the build.
+  // The side photos wait for the shuffle (they would otherwise download a photo that is replaced at once).
   const [rooms, setRooms] = useState(given);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const a = [...given];
-    for (let i = a.length - 1; i > 0; i--) {
+    const ordered = seasonalOrder(given, seasonOf(Date.now()));
+    const first = ordered[0];
+    const rest = given.filter((r) => r.slug !== first.slug);
+    for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+      [rest[i], rest[j]] = [rest[j], rest[i]];
     }
-    setRooms(a);
+    setRooms([first, ...rest]);
     setReady(true);
   }, [given]);
   const n = rooms.length;
@@ -55,7 +59,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   const current = rooms[index];
   const prev = rooms[wrap(index - 1, n)];
   const next = rooms[wrap(index + 1, n)];
-  const tag = ready && current.tags.length ? current.tags[visits % current.tags.length] : null;
+  const tag = current.tags.length ? current.tags[visits % current.tags.length] : null;
 
   return (
     <div
@@ -100,11 +104,11 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
           <a
             key={current.slug}
             href={`/room/${current.slug}/`}
-            className="hero-in block w-full h-full rounded-2xl overflow-hidden bg-surface-2 shadow-2xl ring-4 ring-canvas"
+            className={`${visits > 0 ? "hero-in " : ""}block w-full h-full rounded-2xl overflow-hidden bg-surface-2 shadow-2xl ring-4 ring-canvas`}
             aria-label={current.title}
           >
             {/* slow zoom anchored on the tagged product, so the tag stays on its item */}
-            {ready && <RoomImg
+            <RoomImg
               src={current.roomImage}
               sizes="(min-width: 640px) 360px, 72vw"
               alt={current.title}
@@ -113,7 +117,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
               width={1000}
               height={1500}
               fetchPriority="high"
-            />}
+            />
           </a>
           {tag && (
             <a
@@ -129,8 +133,8 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
               }}
             >
               <span className="w-6 h-6 rounded-full bg-accent ring-[3px] ring-white shadow-md shrink-0" />
-              <span className="rounded-lg bg-surface px-3 py-1.5 shadow-lg text-xs leading-tight text-ink max-w-[9.5rem] sm:max-w-[11rem]">
-                <span className="block font-semibold line-clamp-2">{tag.name}</span>
+              <span className="min-w-0 rounded-lg bg-surface px-3 py-1.5 shadow-lg text-xs leading-tight text-ink max-w-[9.5rem] sm:max-w-[11rem]">
+                <span className="font-semibold line-clamp-2">{tag.name}</span>
                 <span className="text-muted">{tag.store === "etsy" ? `${tag.priceRange} on Etsy` : `${priceLabel(tag)} on Amazon`}</span>
               </span>
             </a>
@@ -156,7 +160,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         </div>
       </div>
 
-      <p className={`mt-5 text-center text-sm text-ink-2 ${ready ? "" : "invisible"}`} aria-live="polite">
+      <p className="mt-5 text-center text-sm text-ink-2" aria-live="polite">
         <a href={`/room/${current.slug}/`} className="font-semibold text-ink hover:underline underline-offset-4">{current.title}</a>
       </p>
     </div>

@@ -7,6 +7,7 @@ import { GuideDisclosure, GuideFaq, GuideList } from "@/components/GuideParts";
 import { hexToLab } from "@/lib/color";
 import { colorMatches } from "@/lib/matches";
 import { SixtyThirtyTenBar } from "@/components/GuideDiagrams";
+import { RoomImg } from "@/components/RoomImg";
 
 const ART = {
   path: "/guides/color-palette/",
@@ -123,7 +124,7 @@ function Compare({ c }: { c: (typeof COMPARE)[number] }) {
           const p = paletteOf(r.slug)!;
           return (
             <a key={n} href={`/room/${r.slug}/`} className="group block">
-              <img src={r.roomImage} alt={r.title} loading="lazy" className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity" />
+              <RoomImg src={r.roomImage} sizes="(min-width: 768px) 360px, 45vw" alt={r.title} loading="lazy" className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity" />
               <span className="block text-sm font-semibold text-ink mt-2 leading-snug">{r.title}</span>
               <div className="mt-2">
                 <PaletteStrip p={p} compact />
@@ -232,7 +233,7 @@ export default function ColorPaletteGuide() {
           if (!p) return null;
           return (
             <a key={r.slug} href={`/room/${r.slug}/`} className="flex gap-3 rounded-xl border border-line bg-surface p-3 hover:border-muted transition-colors">
-              <img src={r.roomImage} alt="" loading="lazy" className="w-16 aspect-[2/3] object-cover rounded-lg shrink-0" />
+              <RoomImg src={r.roomImage} sizes="64px" alt="" loading="lazy" className="w-16 aspect-[2/3] object-cover rounded-lg shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-ink leading-snug">{r.title}</span>
                 <span className="block mt-2">

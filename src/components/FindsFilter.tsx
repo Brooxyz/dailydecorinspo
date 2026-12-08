@@ -44,8 +44,8 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const t = q.get("tier");
-    const r = q.get("room");
+    const t = q.get("tier")?.toLowerCase();
+    const r = q.get("room")?.toLowerCase();
     if (t && TIERS.some((x) => x.id === t)) setTier(t);
     if (r && rooms.some((x) => x.id === r)) setRoom(r);
   }, [rooms]);

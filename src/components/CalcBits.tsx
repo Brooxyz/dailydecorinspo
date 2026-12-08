@@ -54,15 +54,14 @@ export function NumberField({
 
 export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: [T, string][]; value: T; onChange: (t: T) => void; label: string }) {
   return (
-    <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label={label}>
+    <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={label}>
       {tabs.map(([k, text]) => (
         <button
           key={k}
           type="button"
-          role="tab"
-          aria-selected={value === k}
+          aria-pressed={value === k}
           onClick={() => onChange(k)}
-          className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+          className={`min-h-11 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
             value === k ? "bg-accent text-accent-ink border-accent" : "border-line text-ink-2 hover:text-ink"
           }`}
         >

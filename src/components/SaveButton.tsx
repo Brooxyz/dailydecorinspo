@@ -43,7 +43,7 @@ export function SaveButton({
         onClick={onClick}
         aria-pressed={on}
         aria-label={aria}
-        className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-semibold transition-colors ${
+        className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-full border text-sm font-semibold transition-colors ${
           on ? "bg-accent text-accent-ink border-accent" : "bg-surface text-ink border-line hover:border-muted"
         } ${className}`}
       >

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
-import { findsBySlug, liveFindTypes } from "@/lib/finds";
+import { asinOf, findsBySlug, liveFindTypes } from "@/lib/finds";
+import { cartUrl } from "@/lib/affiliate";
 import { SITE_URL } from "@/lib/site";
 import { FindsFilter, type FindMeta, type RoomOption } from "@/components/FindsFilter";
 import { maxPrice } from "@/lib/price";
@@ -50,6 +51,12 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
   const roomOptions: RoomOption[] = roomIds
     .map((id) => ({ id, label: id === "christmas" ? "Christmas" : CATS[id]?.label || id }))
     .sort((a, b) => meta.filter((m) => m.rooms.includes(b.id)).length - meta.filter((m) => m.rooms.includes(a.id)).length);
+  // Starter cart (round 2): the 3 best-rated in-stock Budget picks in one Amazon cart (dailydecorcart-20);
+  // with fewer than 2 Budget picks it falls back to the 3 best-rated picks. No prices or ratings shown.
+  const cartable = items.filter((p) => p.inStock !== false && asinOf(p));
+  const budget = cartable.filter((p) => tierOf(p.priceRange) === "budget");
+  const starterIsBudget = budget.length >= 2;
+  const starter = (starterIsBudget ? budget : cartable).slice(0, 3).map(asinOf);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -82,6 +89,17 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
           check each listing for current details.
         </p>
       </div>
+      {starter.length >= 2 && (
+        <a
+          href={cartUrl(starter)}
+          target="_blank"
+          rel="noopener noreferrer nofollow sponsored"
+          data-cta="finds_starter_cart"
+          className="mt-4 inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors max-w-2xl text-center"
+        >
+          Start with the top {starter.length} {starterIsBudget ? "budget " : ""}{inText(t.label)} picks (Amazon cart)
+        </a>
+      )}
       <h2 className="sr-only">All {items.length} picks</h2>
       <FindsFilter meta={meta} rooms={roomOptions}>
         {items.map((p, i) => (

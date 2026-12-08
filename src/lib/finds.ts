@@ -23,6 +23,25 @@ export const FIND_TYPES = [
   { slug: "desk-accessories", label: "Desk Accessories", title: "Best Amazon Desk Accessories for a Calm Workspace", re: /monitor|desk pad|bulletin|wall grid|keyboard|echo dot|smart speaker|cable tray/i },
 ] as const;
 
+// Explicit re-filing by ASIN (round 2, 2026-12-08): fixes items the name patterns put in the wrong roundup,
+// instead of growing the regexes further. Value: a FIND_TYPES slug, or null to leave the item out of /finds/.
+// Add a line here when a new product lands in the wrong roundup.
+export const FIND_OVERRIDES: Record<string, string | null> = {
+  "B0B6J6SF3T": "storage", // AmazerBath Over-the-Toilet Storage Rack (room 06), was furniture
+  "B0DGBSZKCL": "bath", // LUMI Bath Mat Rug (room 06), was rugs
+  "B0B58WG12H": "wall-art", // Felt Cloud Baby Mobile (room 14), was furniture
+  "B0DSBFXXCL": "bedding-throws", // Konssy Muslin Crib Sheets (room 14), was furniture
+  "B07T4GDPPW": "storage", // Gold Mirrored Glass Vanity Tray (room 17), was mirrors
+  "B0CPDPJYRW": "bar-entertaining", // Round Gold Mirrored Tray (room 19), was mirrors
+  "B0CJ6F72JT": "storage", // Wall-Mounted Collapsible Drying Rack (room 20), was furniture
+  "B08MFMCR7G": "christmas-decor", // Wooden Nutcrackers (room 24), was furniture
+  "B08K3QYVJX": "storage", // Bamboo Lazy Susan Turntables (room 31), was furniture
+  "B07R4H5J2C": "storage", // Bamboo Spice Rack (room 31), was furniture
+  "B09L62NFJ2": "desk-accessories", // Under-Desk Cable Management Tray (room 33), was furniture
+};
+
+export const asinOf = (p: Product) => p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "";
+
 export type FindItem = Product & { roomTitle: string; roomSlug: string };
 
 export function typeOf(name: string): string | null {
@@ -36,7 +55,8 @@ export function findsBySlug(): Record<string, FindItem[]> {
   for (const room of roomsData.rooms) {
     for (const p of room.products as Product[]) {
       if (p.store === "etsy" || !p.amazonUrl) continue;
-      const t = typeOf(p.name);
+      const asin = asinOf(p);
+      const t = asin && asin in FIND_OVERRIDES ? FIND_OVERRIDES[asin] : typeOf(p.name);
       if (!t) continue;
       const key = p.asin || p.amazonUrl;
       if (seen.has(key)) continue;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 // Phone / tablet header menu (below lg, where the page links do not fit). Native popover: light dismiss,
 // Esc to close, focus returns to the button; a tap on a link closes it too (same-page #rooms links do not navigate away).
@@ -15,11 +15,14 @@ const LINKS = [
 
 export function MobileMenu() {
   const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false); // mirrors the popover state for aria-expanded
   return (
     <>
       <button
         type="button"
         popoverTarget="site-menu"
+        aria-expanded={open}
+        aria-controls="site-menu"
         aria-label="Menu: rooms, shop by piece, style quiz"
         className="lg:hidden flex flex-col items-center justify-center min-h-11 -my-1 text-ink hover:text-accent transition-colors cursor-pointer"
       >
@@ -32,6 +35,7 @@ export function MobileMenu() {
         ref={ref}
         id="site-menu"
         popover="auto"
+        onToggle={(e) => setOpen((e.nativeEvent as ToggleEvent).newState === "open")}
         className="lg:hidden fixed inset-auto top-16 right-2 left-auto m-0 w-60 rounded-2xl border border-line bg-surface p-2 shadow-xl text-ink"
       >
         <nav aria-label="Site menu">

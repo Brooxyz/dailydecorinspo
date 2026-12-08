@@ -11,6 +11,7 @@ import { ROUNDUPS } from "@/lib/roundups";
 import { PrintableCard } from "@/components/GuideParts";
 import { GIFT_GUIDES } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
+import { seasonOf, seasonalOrder } from "@/lib/season";
 
 // Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
 const BUILD_MS = Date.now();
@@ -118,7 +119,8 @@ export default function HomePage() {
 
         {/* Phones: the room photo comes first; visitors from Pinterest/TikTok expect a picture, not a paragraph */}
         <div className="order-first lg:order-none">
-          <HeroCarousel rooms={heroRooms} />
+          {/* first slide is in the static HTML (seasonal at build time) so the hero photo is the LCP, no JS wait */}
+          <HeroCarousel rooms={seasonalOrder(heroRooms, seasonOf(BUILD_MS))} />
         </div>
       </section>
 

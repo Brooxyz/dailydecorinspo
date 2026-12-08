@@ -12,19 +12,19 @@ export function BudgetFindsGrid({ items }: { items: BudgetFind[] }) {
   const shown = group === "all" ? items : items.filter((i) => i.group === group);
   return (
     <>
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter by room type">
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by room type">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
-            role="tab"
-            aria-selected={group === t.id}
+            aria-pressed={group === t.id}
             onClick={() => setGroup(t.id)}
-            className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+            className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
               group === t.id ? "bg-accent text-accent-ink border-accent" : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
             }`}
           >
             {t.label}
+            <span className="sr-only">,</span>
             <span className="ml-1.5 text-xs opacity-75">{t.id === "all" ? items.length : items.filter((i) => i.group === t.id).length}</span>
           </button>
         ))}

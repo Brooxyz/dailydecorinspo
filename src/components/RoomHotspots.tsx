@@ -71,12 +71,13 @@ export function RoomHotspots({ products }: { products: Product[] }) {
         ) : null
       )}
 
-      {active && active.hotspot && <HotspotCard key={active.number} p={active} onClose={closeAndReturn} />}
+      {active && active.hotspot && <HotspotCard key={active.number} p={active} onClose={closeAndReturn} onJump={() => setOpen(null)} />}
     </div>
   );
 }
 
-function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
+// onJump: "See it in the list" only closes the card; focus follows the #product-N jump, not back to the dot
+function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; onJump: () => void }) {
   const isEtsy = p.store === "etsy";
   // Same rule as the product card: a sold-out item points to its backup pick
   const soldOut = !isEtsy && p.inStock === false;
@@ -113,7 +114,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
       role="dialog"
       aria-label={p.name}
       style={{ ...pos, pointerEvents: "auto" }}
-      className="hero-tag absolute z-30 rounded-2xl bg-surface border border-line shadow-2xl p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+      className="hotspot-pop absolute z-30 rounded-2xl bg-surface border border-line shadow-2xl p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
     >
       <div className="flex items-start gap-3">
         <span className="w-7 h-7 shrink-0 rounded-full bg-[#1f5260] text-white text-xs font-semibold flex items-center justify-center">
@@ -169,7 +170,7 @@ function HotspotCard({ p, onClose }: { p: Product; onClose: () => void }) {
           {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "See photos & price"}
         </a>
       </div>
-      <a href={`#product-${p.number}`} onClick={onClose} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">
+      <a href={`#product-${p.number}`} onClick={onJump} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">
         See it in the list
       </a>
     </div>

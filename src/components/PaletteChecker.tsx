@@ -4,6 +4,7 @@ import { useState } from "react";
 import { hexToLab, measure } from "@/lib/color";
 import { MatchList } from "./MatchList";
 import type { Match } from "@/lib/matches";
+import { RoomImg } from "@/components/RoomImg";
 
 export type PaletteExample = {
   slug: string;
@@ -88,7 +89,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
               picked === e.slug ? "border-accent bg-surface-2" : "border-line hover:border-muted"
             }`}
           >
-            <img src={e.image} alt="" loading="lazy" className="w-full aspect-[2/3] object-cover rounded-lg" />
+            <RoomImg src={e.image} sizes="112px" alt="" loading="lazy" className="w-full aspect-[2/3] object-cover rounded-lg" />
             <span className="block mt-1.5">
               <Strip swatches={e.swatches} />
             </span>
@@ -100,7 +101,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
       <div className="mt-4 grid gap-5 sm:grid-cols-[9rem_1fr]">
         {room ? (
           <a href={`/room/${room.slug}/`} className="hidden sm:block group">
-            <img src={room.image} alt={room.label} className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity" />
+            <RoomImg src={room.image} sizes="160px" alt={room.label} className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity" />
             <span className="block mt-1.5 text-xs text-ink-2 underline underline-offset-2">Shop this room</span>
           </a>
         ) : (

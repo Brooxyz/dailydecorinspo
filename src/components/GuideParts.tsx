@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import roomsData from "@/data/rooms.json";
 import { priceLabel } from "@/lib/price";
+import { RoomImg } from "@/components/RoomImg";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -17,8 +18,9 @@ export function GuideRooms({ match, exclude, intro }: { match: RegExp; exclude?:
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
         {rows.map(({ room, item }) => (
           <a key={room.slug} href={`/room/${room.slug}/`} className="group block">
-            <img
+            <RoomImg
               src={room.roomImage}
+              sizes="(min-width: 640px) 240px, 50vw"
               alt={room.title}
               loading="lazy"
               className="w-full aspect-[2/3] object-cover rounded-xl border border-line group-hover:opacity-90 transition-opacity"
