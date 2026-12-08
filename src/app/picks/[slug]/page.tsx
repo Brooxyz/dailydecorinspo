@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
+import { TOOL_TAG } from "@/lib/affiliate";
 import { ROUNDUPS, roundupItems } from "@/lib/roundups";
 import { SITE_URL } from "@/lib/site";
 
@@ -55,7 +56,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
-            <ProductCard product={{ ...p, number: i + 1 }} />
+            <ProductCard product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} />
             <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
               See it styled in: {p.roomTitle}
             </a>
