@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
 import palettes from "@/data/palettes.json";
 import type { Product } from "@/components/ProductCard";
-import { lookTier } from "@/lib/price";
+import { lookTier, maxPrice, priceTier } from "@/lib/price";
+import { SITE_TAG } from "@/lib/affiliate";
 import { groupOf, isSeasonal } from "@/lib/groups";
 import { roomCode } from "@/lib/site";
 import { categoryLabel } from "@/lib/categories";
@@ -25,17 +26,31 @@ export default function QuizPage() {
     moods: [...((palettes as Record<string, { moods?: string[] }>)[r.slug]?.moods ?? []), ...(isSeasonal(r) ? ["festive"] : [])],
     tier: lookTier(r.products as Product[]),
     category: categoryLabel(r.category),
+    // Shop-now pieces under each result (2026-12-08): in-stock Amazon items, room order, cheapest-first for budget answers
+    pieces: (r.products as Product[])
+      .map((p) => ({ p, asin: p.asin || p.amazonUrl?.match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "" }))
+      .filter(({ p, asin }) => p.store !== "etsy" && p.inStock !== false && asin)
+      .map(({ p, asin }) => ({
+        name: p.name,
+        image: p.image,
+        asin,
+        href: `https://www.amazon.com/dp/${asin}?tag=${SITE_TAG}`,
+        label: priceTier(p.priceRange),
+        max: Number.isFinite(maxPrice(p.priceRange)) ? maxPrice(p.priceRange) : 9999,
+        number: p.number,
+      })),
   }));
   return (
     <section className="max-w-3xl mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Find your Amazon room style in 30 seconds</h1>
       <p className="text-ink-2 mt-3 leading-relaxed">Three quick taps and we&apos;ll show you the rooms that fit your space, vibe and budget.</p>
+      {/* Disclosure above the first affiliate link (the result now has Amazon buttons) */}
+      <p className="mt-3 text-xs text-ink-2">
+        <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       <div className="mt-8">
         <RoomQuiz rooms={rooms} />
       </div>
-      <p className="mt-12 text-xs text-ink-2">
-        <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
-      </p>
     </section>
   );
 }

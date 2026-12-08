@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { RoomImg } from "@/components/RoomImg";
 import { ROOM_GROUPS } from "@/lib/groups";
 import { EmailSignup } from "@/components/EmailSignup";
 import { track } from "@/lib/analytics";
 
-export type QuizRoom = { slug: string; title: string; image: string; code: string; group: string; moods: string[]; tier: string; category: string };
+export type QuizPiece = { name: string; image: string; asin: string; href: string; label: string; max: number; number: number };
+export type QuizRoom = { slug: string; title: string; image: string; code: string; group: string; moods: string[]; tier: string; category: string; pieces: QuizPiece[] };
 
 const VIBES = [
   { id: "light-airy", label: "Light & airy" },
@@ -42,6 +44,14 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
     if (space && vibe && budget) track("quiz_complete", { space, vibe, budget });
   }, [space, vibe, budget]);
 
+  // Each new question (or the result) takes focus, so keyboard and screen-reader users land on it (2026-12-08)
+  const stepRef = useRef<HTMLDivElement>(null);
+  const firstStep = useRef(true);
+  useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; return; }
+    stepRef.current?.focus({ preventScroll: false });
+  }, [step]);
+
   const results =
     step === 4
       ? rooms
@@ -50,7 +60,8 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
             score:
               (r.group === space ? 6 : 0) +
               (r.moods.includes(vibe!) ? 3 : 0) +
-              (r.tier === budget ? 2 : budget === "Investment look" && r.tier === "Mid-range look" ? 1 : 0),
+              // budget outweighs vibe (2026-12-08): "Budget-friendly" used to return Mid-range rooms that matched the vibe
+              (r.tier === budget ? 4 : budget === "Investment look" && r.tier === "Mid-range look" ? 1 : 0),
           }))
           .sort((a, b) => b.score - a.score)
           .slice(0, 3)
@@ -64,7 +75,8 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
 
   return (
     <div>
-      <p className="text-sm text-muted">{step < 4 ? `Question ${step} of 3` : "Your rooms"}</p>
+      <p className="text-sm text-muted" aria-live="polite">{step < 4 ? `Question ${step} of 3` : "Your rooms are ready"}</p>
+      <div ref={stepRef} tabIndex={-1} className="focus:outline-none">
 
       {step === 1 && (
         <fieldset className="mt-3">
@@ -106,14 +118,37 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
             {results.map((r) => (
               <div key={r.slug} className="rounded-2xl border border-line bg-surface overflow-hidden flex flex-col">
                 <a href={`/room/${r.slug}/`} className="relative block aspect-[4/5] overflow-hidden">
-                  <img src={r.image} alt={r.title} className="w-full h-full object-cover" />
+                  <RoomImg src={r.image} sizes="(min-width: 640px) 240px, calc(100vw - 32px)" width={1000} height={1500} alt={r.title} className="w-full h-full object-cover" />
                   <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-[#14232b]">Room #{r.code}</span>
                 </a>
                 <div className="p-4 flex flex-col flex-1">
                   <p className="font-display text-lg text-ink leading-snug">{r.title}</p>
                   <p className="text-xs text-muted mt-1">{r.category} · {r.tier}</p>
+                  {/* Top pieces with a direct Amazon button: one tap from the quiz to Amazon (2026-12-08) */}
+                  <ul className="mt-4 space-y-3" aria-label={`Top pieces from ${r.title}`}>
+                    {topPieces(r, budget).map((p) => (
+                      <li key={p.asin} className="flex items-center gap-3" data-asin={p.asin} data-cta="quiz_product">
+                        <span className="w-14 h-14 shrink-0 rounded-lg bg-well overflow-hidden flex items-center justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={p.image} alt="" loading="lazy" width={56} height={56} className="w-full h-full object-contain mix-blend-multiply" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xs font-semibold text-ink leading-snug line-clamp-2">{p.name}</span>
+                          <span className="block text-xs text-muted mt-0.5">{p.label}</span>
+                          <a
+                            href={p.href}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow sponsored"
+                            className="mt-1 inline-flex items-center min-h-9 text-xs font-semibold text-accent hover:text-accent-hover underline underline-offset-2"
+                          >
+                            See it on Amazon<span className="sr-only">: {p.name}</span>
+                          </a>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                   <a href={`/room/${r.slug}/`} className="mt-4 block text-center rounded-full bg-accent text-accent-ink py-2.5 text-sm font-semibold hover:bg-accent-hover transition-colors">
-                    Shop this room
+                    Shop the whole room
                   </a>
                 </div>
               </div>
@@ -132,6 +167,8 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
         </>
       )}
 
+      </div>
+
       {step > 1 && step < 4 && (
         <button
           type="button"
@@ -143,4 +180,10 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
       )}
     </div>
   );
+}
+
+/** Three pieces to show under a result: cheapest first for a budget answer, otherwise the room's first pieces. */
+function topPieces(r: QuizRoom, budget: string | null): QuizPiece[] {
+  const list = budget === "Budget-friendly look" ? [...r.pieces].sort((a, b) => a.max - b.max) : [...r.pieces].sort((a, b) => a.number - b.number);
+  return list.slice(0, 3);
 }
