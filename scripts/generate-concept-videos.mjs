@@ -5,7 +5,7 @@
 // Phone-screen parts are real screenshots of the built site (social/concepts/shots/*.png, taken with headless Chrome
 // at 500 CSS px x 2.16 = 1080 px wide, light theme). No prices, no ratings; #ad on every end card.
 //
-// usage: node scripts/generate-concept-videos.mjs [room-cart|style-quiz|cheap-fixes ...] [--format social|bio|both]
+// usage: node scripts/generate-concept-videos.mjs [room-cart|room-cart:35|style-quiz|cheap-fixes ...] [--format social|bio|both]
 //   social -> social/concepts/<slug>.mp4 ("Every link in our profile", TikTok)
 //   bio    -> social/concepts-bio/<slug>.mp4 ("Every link in bio", Reels / Shorts)
 import fs from 'fs';
@@ -114,14 +114,27 @@ function endCard(lines, sub, cta, a) {
 // ---------- videos ----------
 // Each scene: { d: seconds, draw: async (t, k) => { base, layers } }  (t = seconds into scene, k = t / d)
 
-function roomCart(cta) {
-  const slug = 'classic-red-velvet-christmas-mantel-24';
-  const picks = [/Fir Artificial Christmas Tree/, /Velvet Ribbon Bows/, /Cable Knit Christmas Stockings/, /Nutcrackers/, /LED Taper Candles/].map((re) => product(slug, re));
-  const lines = ['A full fir tree', 'Burgundy velvet bows', 'Cable knit stockings', 'Wooden nutcrackers', 'Flameless taper candles'];
+// Hook wording per room (room-cart format); others fall back to "cozy room".
+const CART_HOOKS = {
+  18: 'cozy Christmas corner', 19: 'holiday bar cart', 23: 'winter reading nook', 24: 'cozy room', 30: 'hot cocoa station',
+  35: 'cozy Christmas bedroom', 36: 'festive Christmas table', 37: "New Year's Eve bar", 38: 'holiday guest room',
+};
+function roomCart(cta, num = '24') {
+  const slug = rooms.find((r) => code(r.slug) === String(num).padStart(2, '0'))?.slug;
+  if (!slug) throw new Error(`no room ${num}`);
+  const n = Number(num);
+  // room 24 keeps its hand-written lines; other rooms use the first 5 numbered pieces (hotspot order)
+  const picks = n === 24
+    ? [/Fir Artificial Christmas Tree/, /Velvet Ribbon Bows/, /Cable Knit Christmas Stockings/, /Nutcrackers/, /LED Taper Candles/].map((re) => product(slug, re))
+    : [...room(slug).products].sort((a, b) => a.number - b.number).slice(0, 5);
+  const lines = n === 24 ? ['A full fir tree', 'Burgundy velvet bows', 'Cable knit stockings', 'Wooden nutcrackers', 'Flameless taper candles'] : null;
+  const shotName = `room${n}`;
+  const shotInfo = JSON.parse(fs.readFileSync(path.join(SHOTS, shotName + '.json'), 'utf8'));
+  const hook = CART_HOOKS[n] ?? 'cozy room';
   const night = plain(C.night), oat = plain(C.oat);
   const tiles = Promise.all(picks.map((p) => packshot(p.image, 640)));
   return [
-    { d: 2.4, draw: async (t, k) => ({ base: await roomFrame(slug, k, 1.0, 1.1), layers: [svg(caption(['POV: you found a whole', 'cozy room on Amazon', 'every single piece linked'], 1290, { size: 54 }))] }) },
+    { d: 2.4, draw: async (t, k) => ({ base: await roomFrame(slug, k, 1.0, 1.1), layers: [svg(caption(['POV: you found a whole', hook, 'on Amazon, every piece linked'], 1290, { size: 54 }))] }) },
     ...picks.map((p, i) => ({
       d: 1.5,
       draw: async (t, k) => {
@@ -129,8 +142,11 @@ function roomCart(cta) {
         const s = `<rect x="${CX - 350}" y="330" width="700" height="700" rx="48" fill="#fff"/>` +
           `<rect x="${CX - 60}" y="250" width="120" height="52" rx="26" fill="${C.night}" fill-opacity="0.85"/>` +
           text(`${p.number}`, { font: 'sansBold', size: 30, x: CX, y: 286, anchor: 'middle', fill: '#fff8f0' }) +
-          `<g opacity="${a.toFixed(2)}">${text(lines[i], { font: 'display', size: 74, x: CX, y: 1180, anchor: 'middle', fill: C.ink, maxWidth: 940 })}` +
-          text(shortName(p.name), { font: 'sans', size: 34, x: CX, y: 1250, anchor: 'middle', fill: C.ink2, maxWidth: 900 }) + '</g>';
+          `<g opacity="${a.toFixed(2)}">` + (lines
+            ? text(lines[i], { font: 'display', size: 74, x: CX, y: 1180, anchor: 'middle', fill: C.ink, maxWidth: 940 }) +
+              text(shortName(p.name), { font: 'sans', size: 34, x: CX, y: 1250, anchor: 'middle', fill: C.ink2, maxWidth: 900 })
+            : wrap(shortName(p.name), { font: 'display', size: 64, maxWidth: 940, maxLines: 3 })
+                .map((l, j) => text(l, { font: 'display', size: 64, x: CX, y: 1170 + j * 76, anchor: 'middle', fill: C.ink, maxWidth: 940 })).join('')) + '</g>';
         return { base: await oat, layers: [svg(s), { input: await sharp((await tiles)[i]).resize(sz, sz).toBuffer(), left: Math.round(CX - sz / 2), top: Math.round(680 - sz / 2), blend: 'multiply' }] };
       },
     })),
@@ -138,15 +154,15 @@ function roomCart(cta) {
       d: 4.6,
       draw: async (t) => {
         // scroll from the photo to the cart box, then tap "Add all items to your Amazon cart" (y 3148-3242 in the shot)
-        const top = 200 + (2450 - 200) * smooth(t / 2.2);
-        const ph = await phone('room24', top);
-        const ty = ph.toScreen(3195);
+        const top = 200 + (shotInfo.cartY - 745 - 200) * smooth(t / 2.2);
+        const ph = await phone(shotName, top);
+        const ty = ph.toScreen(shotInfo.cartY);
         const s = ph.under;
         const over = tap(CX, ty, (t - 2.6) / 0.7) + caption(['No hunting for links.', 'Add the whole look to your cart', 'in one tap.'], 1470, { size: 46 });
         return { base: await oat, layers: [svg(s), ph.screen, svg(over)] };
       },
     },
-    { d: 3.2, draw: async (t) => ({ base: await night, layers: [svg(endCard([`Room #${code(slug)}`, 'Classic Red Velvet Christmas Mantel'], 'Every piece linked, one tap to your Amazon cart', cta, ease(t / 0.35)))] }) },
+    { d: 3.2, draw: async (t) => ({ base: await night, layers: [svg(endCard([`Room #${code(slug)}`, room(slug).title], 'Every piece linked, one tap to your Amazon cart', cta, ease(t / 0.35)))] }) },
   ];
 }
 
@@ -253,7 +269,9 @@ const VIDEOS = { 'room-cart': roomCart, 'style-quiz': styleQuiz, 'cheap-fixes': 
 
 async function render(slug, fmt) {
   const { dir, cta } = FORMATS[fmt];
-  const scenes = VIDEOS[slug](cta);
+  const [kind, num] = slug.split(':');
+  const scenes = num ? VIDEOS[kind](cta, num) : VIDEOS[slug](cta);
+  if (num) slug = `${kind}-${num}`;
   const DUR = scenes.reduce((a, s) => a + s.d, 0);
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `${slug}.mp4`);
@@ -278,5 +296,6 @@ async function render(slug, fmt) {
   return [path.relative(ROOT, file), DUR.toFixed(1) + ' s', (fs.statSync(file).size / 1e6).toFixed(1) + ' MB'];
 }
 
-for (const slug of Object.keys(VIDEOS).filter((s) => !only.length || only.includes(s)))
+// room-cart:NN renders the room-cart format for room NN (shot first: node scripts/room-shot.mjs NN)
+for (const slug of only.length ? only : Object.keys(VIDEOS))
   for (const fmt of formats) console.log('concept', fmt, ...(await render(slug, fmt)));
