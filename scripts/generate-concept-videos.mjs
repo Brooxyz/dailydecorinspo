@@ -117,7 +117,7 @@ function endCard(lines, sub, cta, a) {
 // Hook wording per room (room-cart format); others fall back to "cozy room".
 const CART_HOOKS = {
   18: 'cozy Christmas corner', 19: 'holiday bar cart', 23: 'winter reading nook', 24: 'cozy room', 30: 'hot cocoa station',
-  35: 'cozy Christmas bedroom', 36: 'festive Christmas table', 37: "New Year's Eve bar", 38: 'holiday guest room',
+  35: 'cozy Christmas bedroom', 36: 'festive Christmas table', 37: "New Year's Eve bar", 38: 'holiday guest room', 40: 'smart kitchen counter',
 };
 function roomCart(cta, num = '24') {
   const slug = rooms.find((r) => code(r.slug) === String(num).padStart(2, '0'))?.slug;
