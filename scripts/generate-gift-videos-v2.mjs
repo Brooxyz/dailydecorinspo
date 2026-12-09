@@ -28,8 +28,8 @@ const HOOK = 1.9, ITEM = 2.5, END = 2.8;
 let CARD = { x: 90, w: 900, y: 1120, h: 320 };
 
 const FORMATS = {
-  social: { dir: path.join(ROOT, 'social', 'gift-tests'), cta: 'Every link in our profile' },
-  bio: { dir: path.join(ROOT, 'social', 'gift-tests-bio'), cta: 'Every link in bio' },
+  social: { dir: path.join(ROOT, 'social', 'gift-tests'), cta: 'dailydecorinspo.vercel.app' },
+  bio: { dir: path.join(ROOT, 'social', 'gift-tests-bio'), cta: 'dailydecorinspo.vercel.app' },
   voice: { dir: path.join(ROOT, 'social', 'gift-tests-voice'), cta: null },
 };
 // font roles -> pin-text fonts (voice format uses the site's Archivo)
@@ -96,7 +96,7 @@ async function render(spec, fmt, pack = null) {
   }
   const n = items.length;
   const { dir } = FORMATS[fmt];
-  const cta = FORMATS[fmt].cta ?? pack.meta.shortUrl;
+  const cta = FORMATS[fmt].cta ?? 'dailydecorinspo.vercel.app'; // end card: plain site address (user 12-09)
 
   const night = await sharp({ create: { width: W, height: H, channels: 3, background: C.night } }).png().toBuffer();
   const oat = await sharp({ create: { width: W, height: H, channels: 3, background: C.oat } }).png().toBuffer();

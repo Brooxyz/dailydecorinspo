@@ -43,12 +43,12 @@ const FORMATS = {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'Every link in our profile', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    cta: 'dailydecorinspo.vercel.app', note: '#ad  ·  Room photo is AI-generated; the products are real',
   },  bio: {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours-bio'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'Every link in bio', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    cta: 'dailydecorinspo.vercel.app', note: '#ad  ·  Room photo is AI-generated; the products are real',
   },
   // voiced Shorts: centered layout (user 2026-12-06) and the site's current look (Archivo, stone + petrol, sea glass)
   voice: {
@@ -90,7 +90,7 @@ async function renderRoom(room, num, fmt, pack = null) {
   const { W, H, safe, crf, dir, note, hook, centered, progress } = FORMATS[fmt];
   const C = FORMATS[fmt].theme || C0;
   const FN = FORMATS[fmt].fonts || { display: 'display', sans: 'sans', sansBold: 'sansBold' };
-  const cta = pack ? pack.meta.shortUrl : FORMATS[fmt].cta;
+  const cta = pack ? 'dailydecorinspo.vercel.app' : FORMATS[fmt].cta; // end card: plain site address (user 12-09)
   let { TITLE, HOLD } = FORMATS[fmt].pace;
   const nn = String(num).padStart(2, '0');
   const full = path.join(ROOT, '..', 'gemini-images', `room-${nn}`, 'hero', `r${nn}-hero.jpg`);
