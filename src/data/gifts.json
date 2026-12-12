@@ -239,6 +239,26 @@
         "rating": 4.8,
         "room": "smart-kitchen-counter-echo-spot-40",
         "roomTitle": "Smart Kitchen Counter with Echo Spot"
+      },
+      {
+        "asin": "B0FH9DTQJM",
+        "name": "4-Pack 16 oz Blush Pink Ceramic Coffee Mugs Set",
+        "description": "Set of four glossy blush-pink 16 oz stoneware ceramic coffee mugs with comfortable curved handles",
+        "image": "/images/products/room-41/coffee-mugs.jpg",
+        "priceRange": "$17-22",
+        "rating": 4.6,
+        "room": "galentines-coffee-bar-41",
+        "roomTitle": "Blush Pink and Gold Galentine's Coffee Bar"
+      },
+      {
+        "asin": "B0C2SXHKL3",
+        "name": "Blush Pink Handheld Electric Milk Frother with Gold Metal Stand",
+        "description": "Slim blush-pink battery-powered double-coil milk frother wand paired with a matching warm gold wire countertop stand",
+        "image": "/images/products/room-41/milk-frother.jpg",
+        "priceRange": "$13-18",
+        "rating": 4.4,
+        "room": "galentines-coffee-bar-41",
+        "roomTitle": "Blush Pink and Gold Galentine's Coffee Bar"
       }
     ],
     "label": "Cook & coffee lover"
@@ -844,6 +864,26 @@
         "rating": 4.7,
         "room": "holiday-guest-room-refresh-38",
         "roomTitle": "Holiday Guest Room Ready in an Hour"
+      },
+      {
+        "asin": "B094C3V12Q",
+        "name": "16 x 12-Inch White Marble Acrylic Serving Tray with Gold Handles",
+        "description": "Spill-proof rectangular white veined marble-pattern acrylic coffee bar serving tray with sleek gold side handles",
+        "image": "/images/products/room-41/serving-tray.jpg",
+        "priceRange": "$30-36",
+        "rating": 4.5,
+        "room": "galentines-coffee-bar-41",
+        "roomTitle": "Blush Pink and Gold Galentine's Coffee Bar"
+      },
+      {
+        "asin": "B0D7BN747M",
+        "name": "12.5-Inch Faux Blush Pink Dahlia & Pampas Floral Arrangement in White Ribbed Ceramic Vase",
+        "description": "Compact artificial blush-pink floral bouquet with soft green foliage arranged in a clean white ceramic cylinder vase",
+        "image": "/images/products/room-41/faux-florals.jpg",
+        "priceRange": "$17-22",
+        "rating": 4.4,
+        "room": "galentines-coffee-bar-41",
+        "roomTitle": "Blush Pink and Gold Galentine's Coffee Bar"
       }
     ],
     "group": "type",

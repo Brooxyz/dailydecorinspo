@@ -3513,6 +3513,89 @@
           "rating": 4.7
         }
       ]
+    },
+    {
+      "id": "galentines-coffee-bar-41",
+      "slug": "galentines-coffee-bar-41",
+      "title": "Blush Pink and Gold Galentine's Coffee Bar",
+      "subtitle": "A compact cream and white marble coffee station styled with blush ceramic mugs, a gold mug tree, glass syrup dispensers, a pink milk frother, ceramic sugar bowl and faux pink florals",
+      "category": "coffee-bar",
+      "tags": ["galentines coffee bar", "pink coffee bar", "small coffee station", "coffee bar organization", "blush pink and gold kitchen", "amazon coffee bar finds"],
+      "roomImage": "/images/rooms/room-41.jpg",
+      "createdAt": "2026-12-12",
+      "totalPrice": "$138-176",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 30, "y": 63},
+          "name": "4-Pack 16 oz Blush Pink Ceramic Coffee Mugs Set",
+          "description": "Set of four glossy blush-pink 16 oz stoneware ceramic coffee mugs with comfortable curved handles",
+          "image": "/images/products/room-41/coffee-mugs.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FH9DTQJM?tag=dailydecorins-20",
+          "priceRange": "$17-22",
+          "rating": 4.6
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 16, "y": 28},
+          "name": "Gold Countertop Mug Holder Tree with White Marble Base (8 Hooks)",
+          "description": "18.5-inch warm gold stainless-steel 8-hook coffee mug rack with a weighted 5.9-inch round white marble base",
+          "image": "/images/products/room-41/mug-tree.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BPM78SNC?tag=dailydecorins-20",
+          "priceRange": "$30-36",
+          "rating": 4.6
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 53, "y": 55},
+          "name": "2-Pack 16.9 oz Clear Glass Coffee Syrup Dispenser Bottles with Gold Pumps",
+          "description": "Pair of 16.9 oz crystal-clear cylindrical glass coffee syrup bottles with shiny gold pump dispensers",
+          "image": "/images/products/room-41/syrup-dispensers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BZ4BYWGT?tag=dailydecorins-20",
+          "priceRange": "$21-27",
+          "rating": 4.5
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 69, "y": 45},
+          "name": "Blush Pink Handheld Electric Milk Frother with Gold Metal Stand",
+          "description": "Slim blush-pink battery-powered double-coil milk frother wand paired with a matching warm gold wire countertop stand",
+          "image": "/images/products/room-41/milk-frother.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C2SXHKL3?tag=dailydecorins-20",
+          "priceRange": "$13-18",
+          "rating": 4.4
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 77, "y": 59},
+          "name": "12 oz Blush Pink Ceramic Sugar Bowl with Lid and Spoon",
+          "description": "Compact glossy blush-pink 12 oz ceramic coffee bar sugar container with fitted knob lid and matching ceramic spoon",
+          "image": "/images/products/room-41/sugar-bowl.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0BXLBKJDJ?tag=dailydecorins-20",
+          "priceRange": "$10-15",
+          "rating": 4.7
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 60, "y": 66},
+          "name": "16 x 12-Inch White Marble Acrylic Serving Tray with Gold Handles",
+          "description": "Spill-proof rectangular white veined marble-pattern acrylic coffee bar serving tray with sleek gold side handles",
+          "image": "/images/products/room-41/serving-tray.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B094C3V12Q?tag=dailydecorins-20",
+          "priceRange": "$30-36",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 87, "y": 42},
+          "name": "12.5-Inch Faux Blush Pink Dahlia & Pampas Floral Arrangement in White Ribbed Ceramic Vase",
+          "description": "Compact artificial blush-pink floral bouquet with soft green foliage arranged in a clean white ceramic cylinder vase",
+          "image": "/images/products/room-41/faux-florals.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D7BN747M?tag=dailydecorins-20",
+          "priceRange": "$17-22",
+          "rating": 4.4
+        }
+      ]
     }
   ]
 }

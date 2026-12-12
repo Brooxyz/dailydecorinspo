@@ -2662,5 +2662,68 @@
    7.3
   ],
   "share": 0.36
+ },
+ "galentines-coffee-bar-41#1": {
+  "hex": "#edccca",
+  "lab": [
+   84.7,
+   11.3,
+   5.3
+  ],
+  "share": 0.51
+ },
+ "galentines-coffee-bar-41#2": {
+  "hex": "#c4c0b3",
+  "lab": [
+   77.6,
+   -0.6,
+   6.8
+  ],
+  "share": 0.47
+ },
+ "galentines-coffee-bar-41#3": {
+  "hex": "#d3d2ce",
+  "lab": [
+   84.1,
+   -0.3,
+   1.8
+  ],
+  "share": 0.79
+ },
+ "galentines-coffee-bar-41#4": {
+  "hex": "#f0cad0",
+  "lab": [
+   84.7,
+   14.2,
+   2.0
+  ],
+  "share": 0.64
+ },
+ "galentines-coffee-bar-41#5": {
+  "hex": "#c19194",
+  "lab": [
+   64.7,
+   18.8,
+   5.2
+  ],
+  "share": 0.34
+ },
+ "galentines-coffee-bar-41#6": {
+  "hex": "#ded5cd",
+  "lab": [
+   85.9,
+   1.4,
+   5.2
+  ],
+  "share": 0.86
+ },
+ "galentines-coffee-bar-41#7": {
+  "hex": "#dcc7b8",
+  "lab": [
+   81.5,
+   5.0,
+   10.2
+  ],
+  "share": 0.73
  }
 }

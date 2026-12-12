@@ -545,6 +545,16 @@
       "permanent": false
     },
     {
+      "source": "/r/41",
+      "destination": "/room/galentines-coffee-bar-41/",
+      "permanent": false
+    },
+    {
+      "source": "/r/41/",
+      "destination": "/room/galentines-coffee-bar-41/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false
@@ -2120,6 +2130,38 @@
     {
       "source": "/40/",
       "destination": "/room/smart-kitchen-counter-echo-spot-40/",
+      "permanent": false
+    },
+    {
+      "source": "/41",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/galentines-coffee-bar-41/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/41",
+      "destination": "/room/galentines-coffee-bar-41/",
+      "permanent": false
+    },
+    {
+      "source": "/41/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/galentines-coffee-bar-41/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/41/",
+      "destination": "/room/galentines-coffee-bar-41/",
       "permanent": false
     },
     {
