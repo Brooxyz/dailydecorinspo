@@ -32,7 +32,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero: a real room with a real, shoppable tag */}
-      <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-5 pb-14 sm:pt-16 sm:pb-20 grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
+      <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 pb-14 sm:pt-16 sm:pb-20 grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
         <div className="max-w-xl">
           <h1 className="font-display text-[2.2rem] leading-[1.05] sm:text-6xl font-medium text-ink tracking-tight">
             Rooms you can buy, piece by piece.
@@ -149,14 +149,14 @@ export default function HomePage() {
       </div>
 
       {/* Shop by piece: roundup pages built from every room */}
-      <section id="shop-by-piece" className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-8 scroll-mt-20">
+      <section id="shop-by-piece" className="max-w-6xl page-wrap mx-auto px-4 pb-8 scroll-mt-20">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Shop by piece</h2>
             <p className="mt-2 text-ink-2">Every rug, lamp and shelf from our rooms, grouped and sorted by rating.</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 gap-4">
           {liveFindTypes().map((t) => {
             const items = finds[t.slug] || [];
             const cover = items[0];
@@ -170,7 +170,7 @@ export default function HomePage() {
                   {cover && (
                     <ProductImg
                       src={cover.image}
-                      sizes="(min-width: 1024px) 200px, 40vw"
+                      sizes="(min-width: 1024px) 260px, 40vw"
                       alt=""
                       loading="lazy"
                       className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300"
@@ -186,7 +186,7 @@ export default function HomePage() {
       </section>
 
       {/* Size guides and budget picks: useful pages that are not rooms */}
-      <section id="guides" className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-12 pb-8 scroll-mt-20">
+      <section id="guides" className="max-w-6xl page-wrap mx-auto px-4 pt-12 pb-8 scroll-mt-20">
         <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Get the size right</h2>
         <p className="mt-2 text-ink-2">Pick your room size or tap a common one; the calculator tells you what to buy.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

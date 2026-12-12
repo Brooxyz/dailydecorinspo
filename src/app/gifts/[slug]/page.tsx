@@ -56,27 +56,27 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
     })),
   };
   return (
-    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(giftArticle(g))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
       <p className="mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{g.title}</h1>
-      <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">{g.intro}</p>
+      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{g.intro}</p>
       {/* Disclosure above the first affiliate link */}
       <p className="mt-4 text-xs text-muted">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
         <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
       </p>
-      <ChristmasShipCue buildMs={BUILD_MS} className="mt-2 max-w-2xl" />
-      <PrimeTrial where="guide" className="mt-2 max-w-2xl" />
+      <ChristmasShipCue buildMs={BUILD_MS} className="mt-2 max-w-2xl md:max-w-lg" />
+      <PrimeTrial where="guide" className="mt-2 max-w-2xl md:max-w-lg" />
       {pickItems.length >= 2 && (
         <div className="mt-6 max-w-xl">
           <RoomCart items={pickItems} mode="gift" />
         </div>
       )}
       <h2 className="sr-only">All {items.length} gifts</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6 mt-8">
         {items.map((p) => (
           <div key={p.asin ?? p.name} className="flex flex-col gap-2">
             <ProductCard product={p} gripTag={TOOL_TAG} />

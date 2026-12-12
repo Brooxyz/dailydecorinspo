@@ -64,7 +64,7 @@ export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buil
   // people first, then occasions (stocking stuffers, housewarming, holiday decor)
   const ordered = [...guides.filter((g) => g.group === "person"), ...guides.filter((g) => g.group === "type")];
   return (
-    <section aria-labelledby="find-a-gift" className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-10">
+    <section aria-labelledby="find-a-gift" className="max-w-6xl page-wrap mx-auto px-4 pb-10">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 id="find-a-gift" className="font-display text-2xl sm:text-3xl text-ink">Find a gift</h2>

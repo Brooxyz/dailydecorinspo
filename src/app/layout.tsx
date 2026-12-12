@@ -100,7 +100,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 bg-surface dark:bg-canvas border-b border-line">
       {/* Full-width bar: brand + main links on the left, tools on the far right */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-6 xl:gap-10">
+      <div className="max-w-6xl page-wrap mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center gap-4 lg:gap-6 xl:gap-10">
         <a href="/" className="shrink-0 py-2" aria-label="Daily Decor Inspo home">
           <span className="font-display text-lg sm:text-2xl font-semibold text-ink tracking-tight whitespace-nowrap">
             Daily Decor Inspo
@@ -181,7 +181,7 @@ function Header() {
 function Footer() {
   return (
     <footer className="bg-surface-2 border-t border-line mt-20">
-      <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr]">
+      <div className="max-w-6xl page-wrap mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
           <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
           <p className="text-sm text-ink-2 max-w-md leading-relaxed">

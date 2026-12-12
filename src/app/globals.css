@@ -95,6 +95,8 @@
 @theme {
   --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --font-body: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  /* 1600px: grids gain a 5th column here (DESIGN_RESEARCH.md section 6); rem so it sorts after 2xl */
+  --breakpoint-3xl: 100rem;
 }
 
 /* One family, two widths (DESIGN_RESEARCH.md): wide Archivo only for big headings (>= ~24px); smaller headings stay
@@ -277,5 +279,23 @@ html {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Page width on large screens (DESIGN_RESEARCH.md section 6, 2026-12-12). `.page-wrap` sits next to max-w-6xl + px-4:
+   below 1280px those utilities rule (phones and tablets unchanged); from 1280px this unlayered rule wins:
+   1400px body, 1600px from 1536px, 32px side margins. The header uses it too so logo and grid edges line up. */
+@media (min-width: 1280px) {
+  .page-wrap { max-width: 1400px; padding-inline: 2rem; }
+}
+@media (min-width: 1536px) {
+  .page-wrap { max-width: 1600px; }
+}
+/* Text stays narrow inside wide pages: ~70 characters per line (WCAG 1.4.8 asks <= 80). Layered, so any
+   max-w-* utility on a paragraph still wins; only paragraphs without one are capped. */
+@layer components {
+  @media (min-width: 768px) {
+    .page-wrap p { max-width: 34rem; }
+    .page-wrap p:is(.text-xs, .text-sm) { max-width: 34em; }
   }
 }

@@ -30,9 +30,9 @@ export default function GiftsIndex() {
   const grid = "mt-5 grid gap-4 grid-cols-2 lg:grid-cols-3";
 
   return (
-    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Gift guides</h1>
-      <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
+      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
         Find a gift in a minute: pick who it&apos;s for, or jump to small gifts and budget finds. Every pick is checked in
         stock on Amazon, in the exact version shown.
       </p>

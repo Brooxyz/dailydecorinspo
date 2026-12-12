@@ -39,13 +39,13 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
     })),
   };
   return (
-    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/" className="text-sm text-muted hover:text-ink">All rooms</a>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">
         {items.length} {r.title}
       </h1>
-      <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
+      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
         {r.intro} Best reviewed first; each card shows the room it was styled in.
       </p>
       {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
@@ -53,7 +53,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <h2 className="sr-only">All {items.length} picks</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6 mt-8">
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
             <ProductCard product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} />

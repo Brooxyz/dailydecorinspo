@@ -104,7 +104,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
 
   return (
     <>
-      <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pt-4 pb-6">
+      <section className="max-w-6xl page-wrap mx-auto px-4 pt-4 pb-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">The rooms</h2>
@@ -202,8 +202,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
         )}
       </section>
 
-      <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 pb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+      <section className="max-w-6xl page-wrap mx-auto px-4 pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6">
           {filteredRooms.map((room, i) => {
             // phones, before "See all": only the first MOBILE_FIRST cards (the rest stay in the HTML for sm+ and SEO)
             const mobileHidden = !showAll && i >= MOBILE_FIRST ? "max-sm:hidden" : "";

@@ -70,7 +70,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
     })),
   };
   return (
-    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <a href="/finds/" className="hover:text-ink underline-offset-2 hover:underline">Shop by piece</a>
@@ -78,7 +78,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         <span className="text-ink-2">{t.label}</span>
       </nav>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">{t.title}</h1>
-      <p className="text-ink-2 mt-3 max-w-2xl">
+      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem]">
         {items.length} {inText(t.label)} picks from our styled rooms, all well-reviewed on Amazon and sorted by rating.
         Each card shows the room it was styled in, so you can see it in a real space before you buy.
       </p>

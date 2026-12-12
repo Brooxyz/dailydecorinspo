@@ -30,11 +30,11 @@ export function BudgetFindsGrid({ items }: { items: BudgetFind[] }) {
           </button>
         ))}
       </div>
-      <div data-cta="budget_finds" className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div data-cta="budget_finds" className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 gap-4 sm:gap-6">
         {shown.map((p) => (
           <div key={p.key} className="rounded-2xl border border-line bg-surface p-3 flex flex-col" data-asin={p.url.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}>
             <a href={p.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block aspect-square rounded-xl bg-well overflow-hidden">
-              <ProductImg src={p.image} sizes="(min-width: 1024px) 240px, 45vw" alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
+              <ProductImg src={p.image} sizes="(min-width: 1024px) 260px, 45vw" alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
             </a>
             <p className="mt-3 text-sm font-semibold text-ink leading-snug line-clamp-2">{p.name}</p>
             <a href={`/room/${p.roomSlug}/#product-${p.roomNumber}`} className="mt-1 text-xs text-muted hover:text-ink line-clamp-1">

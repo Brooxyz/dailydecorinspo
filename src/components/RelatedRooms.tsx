@@ -34,7 +34,7 @@ export function RelatedRooms({ room }: { room: Room }) {
     .map((x) => x.r);
 
   return (
-    <section className="max-w-6xl mx-auto px-4 pb-16" aria-labelledby="related-rooms">
+    <section className="max-w-6xl page-wrap mx-auto px-4 pb-16" aria-labelledby="related-rooms">
       <h2 id="related-rooms" className="font-display text-3xl font-medium text-ink tracking-tight mb-6">
         More rooms you might love
       </h2>

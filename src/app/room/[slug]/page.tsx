@@ -224,7 +224,7 @@ export default async function RoomPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Back Navigation */}
-      <div className="max-w-6xl mx-auto px-4 pt-6">
+      <div className="max-w-6xl page-wrap mx-auto px-4 pt-6">
         <a href="/#rooms" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -238,12 +238,12 @@ export default async function RoomPage({
       </div>
 
       {/* Room Hero */}
-      <section className="max-w-6xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <section className="max-w-6xl page-wrap mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] gap-8 lg:gap-12 items-start">
           {/* Room Image with shoppable hotspots */}
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
-          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24">
-            <RoomImg src={room.roomImage} sizes="(min-width: 1024px) 560px, calc(100vw - 32px)" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
+          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24 xl:justify-self-center xl:w-full xl:max-w-[min(100%,832px,calc((100dvh-7.5rem)*2/3))]">
+            <RoomImg src={room.roomImage} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 560px, calc(100vw - 32px)" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
 
             <RoomHotspots products={room.products as Product[]} />
           </div>
@@ -320,7 +320,7 @@ export default async function RoomPage({
       </section>
 
       {/* Products Grid */}
-      <section id="shop-items" className="max-w-6xl mx-auto px-4 pb-16 scroll-mt-20">
+      <section id="shop-items" className="max-w-6xl page-wrap mx-auto px-4 pb-16 scroll-mt-20">
         <h2 className="font-display text-3xl font-medium text-ink tracking-tight">Shop every item</h2>
         {/* Disclosure right above the product links (FTC: clear and close to the links) */}
         <p className="mt-2 mb-6 text-xs text-muted">
@@ -329,7 +329,7 @@ export default async function RoomPage({
           {roomCode(room.slug) && <span className="ml-2">Room code {roomCode(room.slug)}</span>}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {room.products.map((product) => (
             <ProductCard key={product.number} product={product as Product} starter={product.number === starterNumber} />
           ))}

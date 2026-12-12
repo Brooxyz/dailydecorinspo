@@ -34,9 +34,9 @@ export default function BudgetFindsPage() {
     .filter((i) => !seen.has(i.image) && (seen.add(i.image), true));
 
   return (
-    <section className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-4 py-10">
+    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Budget finds from our rooms</h1>
-      <p className="text-ink-2 mt-3 max-w-2xl leading-relaxed">
+      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
         The most affordable pieces from every room we styled, in one place. Each one is the exact item shown in its room,
         checked by hand; tap through for today&apos;s price on Amazon or see it styled in the room.
       </p>

@@ -99,7 +99,7 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
           </button>
         </p>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6 mt-6">
         {cards.map((c, i) => (
           <div key={i} hidden={!shown[i]} className="flex flex-col gap-2">
             {c}
