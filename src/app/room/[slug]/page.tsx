@@ -242,7 +242,7 @@ export default async function RoomPage({
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] gap-8 lg:gap-12 items-start">
           {/* Room Image with shoppable hotspots */}
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
-          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24 xl:justify-self-center xl:w-full xl:max-w-[min(100%,832px,calc((100dvh-7.5rem)*2/3))]">
+          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl lg:sticky lg:top-24 xl:justify-self-start xl:w-full xl:max-w-[min(100%,832px,calc((100dvh-7.5rem)*2/3))]">
             <RoomImg src={room.roomImage} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 560px, calc(100vw - 32px)" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
 
             <RoomHotspots products={room.products as Product[]} />
