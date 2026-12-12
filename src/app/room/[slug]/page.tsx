@@ -28,10 +28,6 @@ import { SITE_URL } from "@/lib/site";
 
 type Room = (typeof roomsData.rooms)[number];
 
-function formatDate(iso: string): string {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-}
-
 
 export function generateStaticParams() {
   return roomsData.rooms.map((room) => ({
@@ -117,8 +113,7 @@ export default async function RoomPage({
               <strong className="text-ink">About this room:</strong> the room photo is AI-styled so you can see
               how the pieces look together, and the white-background images shown here are our own renders of each
               piece. Every one is a real {hasEtsy ? "listing" : "Amazon listing"} we checked by hand: the exact
-              variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon. Links and stock last checked on{" "}
-              {formatDate((room as { checkedAt?: string }).checkedAt ?? room.createdAt)}.
+              variant{hasEtsy ? ", and every Amazon item" : ","} well reviewed when we picked it. Tap any item for today&apos;s price on Amazon.
             </p>
   );
   const extras = (
@@ -294,16 +289,11 @@ export default async function RoomPage({
               />
             </div>
 
-            <dl className="grid grid-cols-2 rounded-2xl border border-line bg-surface divide-x divide-line">
+            {/* The links-checked date (room.checkedAt) is internal only: not shown to shoppers (user, 2026-12-12) */}
+            <dl className="rounded-2xl border border-line bg-surface">
               <div className="p-4 text-center">
                 <dt className="text-xs text-muted">Whole look</dt>
                 <dd className="font-display text-lg text-ink mt-1.5 leading-tight">{lookTier(room.products as Product[]).replace(/-friendly look$| look$/, "")}</dd>
-              </div>
-              <div className="p-4 text-center">
-                <dt className="text-xs text-muted">Links checked</dt>
-                <dd className="font-display text-lg text-sage mt-1.5 leading-tight">
-                  {new Date(`${(room as { checkedAt?: string }).checkedAt ?? room.createdAt}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
-                </dd>
               </div>
             </dl>
 

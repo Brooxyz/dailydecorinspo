@@ -1,7 +1,7 @@
 """Stamp `checkedAt` on rooms whose Amazon links all came back LIVE in the latest online audit.
 
 Reads reports/audit-latest.json (must be from `audit_storefront.py --online`) and writes
-src/data/rooms.json. Room pages show "Products checked on <checkedAt>". Rooms with any item that is
+src/data/rooms.json. checkedAt is internal (OG modifiedTime only); the date is not shown to shoppers (user 2026-12-12). Rooms with any item that is
 out of stock, unreachable or behind a CAPTCHA keep their old date and are listed so a person can look.
 """
 import json
