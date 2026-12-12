@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RoomImg } from "@/components/RoomImg";
+import { RoomImg, ProductImg } from "@/components/RoomImg";
 import { ROOM_GROUPS } from "@/lib/groups";
 import { EmailSignup } from "@/components/EmailSignup";
 import { track } from "@/lib/analytics";
@@ -131,7 +131,7 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
                       <li key={`${p.asin}-${p.number}`} className="flex items-center gap-3" data-asin={p.asin} data-cta="quiz_product">
                         <span className="w-14 h-14 shrink-0 rounded-lg bg-well overflow-hidden flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={p.image} alt="" loading="lazy" width={56} height={56} className="w-full h-full object-contain mix-blend-multiply" />
+                          <ProductImg src={p.image} sizes="56px" alt="" loading="lazy" width={56} height={56} className="w-full h-full object-contain mix-blend-multiply" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-xs font-semibold text-ink leading-snug line-clamp-2">{p.name}</span>

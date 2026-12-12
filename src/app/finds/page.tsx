@@ -1,4 +1,5 @@
 import { findsBySlug, liveFindTypes } from "@/lib/finds";
+import { ProductImg } from "@/components/RoomImg";
 
 export const metadata = {
   title: "Shop by Piece: Amazon Rugs, Lamps, Shelves & More — Daily Decor Inspo",
@@ -32,7 +33,7 @@ export default function FindsIndex() {
               <a href={`/finds/${t.slug}/`} className="group block rounded-2xl border border-line bg-surface p-3 hover:border-muted transition-colors">
                 <div className="aspect-square rounded-xl bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
-                    <img src={cover.image} alt="" loading="lazy" className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
+                    <ProductImg src={cover.image} sizes="(min-width: 1024px) 200px, 40vw" alt="" loading="lazy" className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
                   )}
                 </div>
                 <p className="mt-3 font-semibold text-ink text-sm">{t.label}</p>

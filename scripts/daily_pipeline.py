@@ -76,6 +76,9 @@ def main() -> int:
     # WebP copies of room photos (400/800/1000 px) for <picture>/srcset on the site; JPG stays as fallback
     if run_step("1b/4 Room WebP Copies", [py, "scripts/build_room_webp.py"]) != 0:
         return 1
+    # WebP copies of product packshots (400/800 px); the JPGs stay for pins, feeds and JSON-LD
+    if run_step("1c/4 Packshot WebP Copies", [py, "scripts/build_packshot_webp.py"]) != 0:
+        return 1
 
     if run_step("2/4 Generate Pins (Sharp)", ["node", "scripts/generate-pins.mjs"]) != 0:
         return 1

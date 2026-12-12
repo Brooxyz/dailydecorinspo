@@ -1,5 +1,6 @@
 import type { Match } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
+import { ProductImg } from "@/components/RoomImg";
 
 /** Compact product cards under a calculator or the palette checker. `badges` marks cards (by key). */
 export function MatchList({
@@ -14,7 +15,7 @@ export function MatchList({
         {items.slice(0, limit).map((m) => (
           <div key={m.key} className="rounded-xl border border-line bg-surface p-2.5 flex flex-col">
             <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block relative rounded-lg bg-well overflow-hidden aspect-square">
-              <img src={m.image} alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 mix-blend-multiply" />
+              <ProductImg src={m.image} sizes="96px" alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 mix-blend-multiply" />
               {badges[m.key] && (
                 <span className="absolute top-1.5 left-1.5 rounded-full bg-accent text-accent-ink text-xs font-semibold px-2 py-0.5">
                   {badges[m.key]}

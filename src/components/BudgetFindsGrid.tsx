@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ROOM_GROUPS } from "@/lib/groups";
+import { ProductImg } from "@/components/RoomImg";
 
 export type BudgetFind = { key: string; name: string; image: string; url: string; group: string; roomSlug: string; roomTitle: string; roomNumber: number };
 
@@ -33,7 +34,7 @@ export function BudgetFindsGrid({ items }: { items: BudgetFind[] }) {
         {shown.map((p) => (
           <div key={p.key} className="rounded-2xl border border-line bg-surface p-3 flex flex-col" data-asin={p.url.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}>
             <a href={p.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block aspect-square rounded-xl bg-well overflow-hidden">
-              <img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
+              <ProductImg src={p.image} sizes="(min-width: 1024px) 240px, 45vw" alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
             </a>
             <p className="mt-3 text-sm font-semibold text-ink leading-snug line-clamp-2">{p.name}</p>
             <a href={`/room/${p.roomSlug}/#product-${p.roomNumber}`} className="mt-1 text-xs text-muted hover:text-ink line-clamp-1">

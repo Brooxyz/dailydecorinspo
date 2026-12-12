@@ -4,6 +4,7 @@ import { RoomImg, BLANK_IMG, PHONE } from "@/components/RoomImg";
 import { categoryLabel } from "@/lib/categories";
 import { SaveButton } from "@/components/SaveButton";
 import { lookShort } from "@/lib/price";
+import { productWebpSrcSet } from "@/lib/roomImage";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -56,6 +57,7 @@ export function RoomCard({ room, isNew = false, className = "", phoneBlank = fal
                   <picture className="contents">
                     {phoneBlank && <source media={PHONE} srcSet={BLANK_IMG} />}
                     {phoneBlank && <source srcSet={product.image} />}
+                    {!phoneBlank && productWebpSrcSet(product.image) && <source type="image/webp" srcSet={productWebpSrcSet(product.image)} sizes="64px" />}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={phoneBlank ? BLANK_IMG : product.image} alt="" loading="lazy" width={64} height={64} className="w-full h-full object-contain mix-blend-multiply" />
                   </picture>

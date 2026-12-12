@@ -1,6 +1,6 @@
 import { RoomHotspots } from "@/components/RoomHotspots";
 
-import { RoomImg } from "@/components/RoomImg";
+import { RoomImg, ProductImg } from "@/components/RoomImg";
 import { SaveButton } from "@/components/SaveButton";
 import { EmailSignup } from "@/components/EmailSignup";
 import roomsData from "@/data/rooms.json";
@@ -267,7 +267,7 @@ export default async function RoomPage({
             {(room.products as Product[]).map((p) => (
               <a key={p.number} href={`#product-${p.number}`} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
+                <ProductImg src={p.image} sizes="64px" alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
                 <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-[#14232b] text-white text-xs font-semibold leading-4 text-center">{p.number}</span>
               </a>
             ))}

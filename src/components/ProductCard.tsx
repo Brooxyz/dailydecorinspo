@@ -2,6 +2,7 @@ import { SaveButton } from "@/components/SaveButton";
 import { priceLabel, priceTier } from "@/lib/price";
 import { backupUrl as backupLink, cartUrl } from "@/lib/affiliate";
 import { RUG_GRIP, rugGripUrl, wantsRugGrip } from "@/lib/addons";
+import { ProductImg } from "@/components/RoomImg";
 
 export type Product = {
   number: number;
@@ -54,8 +55,9 @@ export function ProductCard({ product, starter = false, gripTag }: { product: Pr
       <div className="relative overflow-hidden aspect-square bg-well">
         {/* The whole photo opens the listing (the Save heart sits on top, outside the link) */}
         <a href={href} target="_blank" rel={rel} className="block w-full h-full" tabIndex={-1} aria-hidden="true">
-          <img
+          <ProductImg
             src={product.apiImageUrl || product.image}
+            sizes="(min-width: 1024px) 280px, 45vw"
             alt=""
             decoding="async"
             className="w-full h-full object-contain p-5 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"

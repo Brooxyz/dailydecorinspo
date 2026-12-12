@@ -1,6 +1,7 @@
 import type { GiftGuide } from "@/lib/gifts";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { ChristmasShipCue } from "@/components/ChristmasShipCue";
+import { ProductImg } from "@/components/RoomImg";
 
 // "Who is it for?" tiles: one per gift guide, showing the guide's first packshots. Used on the home page (compact row)
 // and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, on the cream well like the room product cards.
@@ -14,9 +15,10 @@ export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" 
     >
       <div className={`rounded-xl bg-well overflow-hidden aspect-square ${size === "lg" ? "grid grid-cols-2 grid-rows-2" : ""}`}>
         {pics.map((p) => (
-          <img
+          <ProductImg
             key={p.image}
             src={p.image}
+            sizes={size === "lg" ? "(min-width: 1024px) 140px, 25vw" : "(min-width: 1024px) 200px, 45vw"}
             alt=""
             loading="lazy"
             className={`w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none ${size === "lg" ? "p-1" : "p-2"}`}

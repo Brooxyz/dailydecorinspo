@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { GiftItem } from "@/lib/gifts";
 import { priceTier } from "@/lib/price";
+import { ProductImg } from "@/components/RoomImg";
 
 // Budget finds on /gifts/: the first 8 show, the rest open with one tap.
 export function BudgetGifts({ items }: { items: (GiftItem & { guide: string })[] }) {
@@ -20,7 +21,7 @@ export function BudgetGifts({ items }: { items: (GiftItem & { guide: string })[]
             className="group rounded-2xl border border-line bg-surface p-2.5 flex flex-col hover:border-muted transition-colors"
           >
             <div className="aspect-square rounded-xl bg-well overflow-hidden">
-              <img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
+              <ProductImg src={p.image} sizes="(min-width: 1024px) 240px, 45vw" alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
             </div>
             <span className="mt-3 px-1 text-sm font-semibold text-ink leading-snug line-clamp-2">{p.name}</span>
             <span className="px-1 text-xs text-ink-2 mt-1">{priceTier(p.priceRange)}</span>

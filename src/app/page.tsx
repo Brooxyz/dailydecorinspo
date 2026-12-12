@@ -12,6 +12,7 @@ import { PrintableCard } from "@/components/GuideParts";
 import { GIFT_GUIDES } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
 import { seasonOf, seasonalOrder } from "@/lib/season";
+import { ProductImg } from "@/components/RoomImg";
 
 // Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
 const BUILD_MS = Date.now();
@@ -167,8 +168,9 @@ export default function HomePage() {
               >
                 <div className="aspect-square rounded-xl bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
-                    <img
+                    <ProductImg
                       src={cover.image}
+                      sizes="(min-width: 1024px) 200px, 40vw"
                       alt=""
                       loading="lazy"
                       className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300"

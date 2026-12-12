@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { cartUrl } from "@/lib/affiliate";
+import { ProductImg } from "@/components/RoomImg";
 
 export type CartItem = { number: number; name: string; asin: string; image?: string };
 
@@ -79,7 +80,7 @@ export function RoomCart({
                   <input type="checkbox" className="accent-[var(--accent)] shrink-0" checked={picked.has(i.asin)} onChange={() => toggle(i.asin)} />
                   {i.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={i.image} alt="" width={32} height={32} loading="lazy" className="w-8 h-8 rounded-md object-contain bg-white border border-line shrink-0" />
+                    <ProductImg src={i.image} sizes="32px" alt="" width={32} height={32} loading="lazy" className="w-8 h-8 rounded-md object-contain bg-white border border-line shrink-0" />
                   )}
                   <span>
                     <span className="text-muted mr-1">{i.number}.</span>
