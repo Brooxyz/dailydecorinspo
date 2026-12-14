@@ -97,7 +97,7 @@ export default function LinksPage() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center rounded-full border border-line bg-surface py-2.5 text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
+              className="last:odd:col-span-2 text-center rounded-full border border-line bg-surface py-2.5 text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
             >
               {s.name}
             </a>
