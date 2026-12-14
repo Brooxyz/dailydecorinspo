@@ -18,6 +18,10 @@
 //
 // usage: node scripts/generate-tour-videos.mjs [roomNumber ...] [--format pin|social|bio|both|all] [--force]
 //        node scripts/generate-tour-videos.mjs --voice <pack id> [roomNumber]   (room defaults to meta.room)
+//        --keyword LINK  (social/bio/voice only) end card says "Comment LINK for every link" and the file is
+//                        room-NN-kw.mp4, so the normal video stays. Only for a reel that has a live ManyChat
+//                        trigger on that word (manychat-setup.md): a keyword nobody answers loses the viewer.
+//                        Pattern from the comment-keyword reels reviewed 2026-12-14 (GROWTH_PLAN.md section 9).
 //   default: every room, both formats; existing files are skipped unless --force
 import fs from 'fs';
 import path from 'path';
@@ -67,9 +71,12 @@ const voiceIdx = args.indexOf('--voice');
 const PACK = voiceIdx >= 0 ? loadPack(args[voiceIdx + 1]) : null;
 const fmtArg = PACK ? 'voice' : fmtIdx >= 0 ? args[fmtIdx + 1] : 'both';
 const formats = fmtArg === 'both' ? ['pin', 'social'] : fmtArg === 'all' ? ['pin', 'social', 'bio'] : [fmtArg];
-let wanted = args.filter((a, i) => /^\d+$/.test(a) && !['--format', '--voice', '--music'].includes(args[i - 1])).map(Number);
+let wanted = args.filter((a, i) => /^\d+$/.test(a) && !['--format', '--voice', '--music', '--keyword'].includes(args[i - 1])).map(Number);
 if (PACK && !wanted.length) wanted = [Number(PACK.meta.room)];
 const FORCE = args.includes('--force');
+const kwIdx = args.indexOf('--keyword');
+const KEYWORD = kwIdx >= 0 ? String(args[kwIdx + 1] || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+if (kwIdx >= 0 && !KEYWORD) { console.error('--keyword needs a word, e.g. --keyword LINK'); process.exit(1); }
 
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
@@ -90,7 +97,8 @@ async function renderRoom(room, num, fmt, pack = null) {
   const { W, H, safe, crf, dir, note, hook, centered, progress } = FORMATS[fmt];
   const C = FORMATS[fmt].theme || C0;
   const FN = FORMATS[fmt].fonts || { display: 'display', sans: 'sans', sansBold: 'sansBold' };
-  const cta = pack ? 'dailydecorinspo.vercel.app' : FORMATS[fmt].cta; // end card: plain site address (user 12-09)
+  const kw = KEYWORD && fmt !== 'pin' ? KEYWORD : ''; // pins are clickable: no comment keyword there
+  const cta = kw ? `Comment ${kw} for every link` : pack ? 'dailydecorinspo.vercel.app' : FORMATS[fmt].cta; // end card: plain site address (user 12-09)
   let { TITLE, HOLD } = FORMATS[fmt].pace;
   const nn = String(num).padStart(2, '0');
   const full = path.join(ROOT, '..', 'gemini-images', `room-${nn}`, 'hero', `r${nn}-hero.jpg`);
@@ -178,7 +186,7 @@ async function renderRoom(room, num, fmt, pack = null) {
   const isEtsy = room.products.some((p) => p.store === 'etsy');
 
   fs.mkdirSync(dir, { recursive: true });
-  const out = path.join(dir, `room-${nn}.mp4`);
+  const out = path.join(dir, `room-${nn}${kw ? '-kw' : ''}.mp4`);
   const file = pack ? out.replace(/\.mp4$/, '.silent.mp4') : out;
   const ff = spawn(ffmpegPath, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file]);
@@ -280,7 +288,8 @@ for (const n of list) {
   const r = rooms[n - 1];
   if (!r) { console.log(`room ${n} not found`); continue; }
   for (const fmt of formats) {
-    const target = path.join(FORMATS[fmt].dir, `room-${String(n).padStart(2, '0')}.mp4`);
+    if (KEYWORD && fmt === 'pin') continue; // keyword end card is for Reels/Shorts/TikTok only
+    const target = path.join(FORMATS[fmt].dir, `room-${String(n).padStart(2, '0')}${KEYWORD ? '-kw' : ''}.mp4`);
     if (!FORCE && !PACK && fs.existsSync(target)) continue;
     console.log('tour', fmt, ...(await renderRoom(r, n, fmt, PACK)));
   }
