@@ -32,7 +32,10 @@ export const metadata: Metadata = {
       "Curated room designs with budget-friendly Amazon finds. Shop the exact items from our styled rooms.",
     type: "website",
     siteName: "Daily Decor Inspo",
+    // Default share image for pages without their own (Facebook/Pinterest/X previews); pages with openGraph set their own
+    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with every piece linked on Amazon" }],
   },
+  twitter: { card: "summary_large_image", images: ["/images/og-default.jpg"] },
   // Google Search Console ownership (keep it, Google re-checks)
   verification: { google: "LT8aprsiHA1NiYDKkI2QVjEA0LpztWQO4D-IMMGCFkc" },
   other: {

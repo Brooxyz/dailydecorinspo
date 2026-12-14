@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
 import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
@@ -16,6 +17,19 @@ import { ProductImg } from "@/components/RoomImg";
 
 // Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
 const BUILD_MS = Date.now();
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Daily Decor Inspo — Shop the Room",
+    description:
+      "Curated room designs with budget-friendly Amazon finds. Shop the exact items from our styled rooms.",
+    type: "website",
+    siteName: "Daily Decor Inspo",
+    url: "/",
+    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with every piece linked on Amazon" }],
+  },
+};
 
 export default function HomePage() {
   const rooms = roomsData.rooms;
