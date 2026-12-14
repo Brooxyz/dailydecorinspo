@@ -14,6 +14,7 @@ export const CHANNEL_TAGS: Record<string, string> = {
   tiktok: "dailydecortt-20",
   youtube: "dailydecoryt-20",
   instagram: "dailydecorig-20",
+  facebook: "dailydecorfb-20",
 };
 
 /** Re-tag a full amazon.com product URL; short amzn.to links carry their own tag and stay as they are */

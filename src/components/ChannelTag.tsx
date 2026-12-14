@@ -14,7 +14,7 @@ function currentTag(): string | null {
   // Pinterest visitors keep the site tag on purpose: dailydecorpin-20 is only for pins that link straight to Amazon.
   const q = new URLSearchParams(window.location.search);
   const raw = (q.get("src") || q.get("utm_source") || q.get("ref") || "").toLowerCase();
-  const src = ({ tt: "tiktok", yt: "youtube", ig: "instagram" } as Record<string, string>)[raw] || raw;
+  const src = ({ tt: "tiktok", yt: "youtube", ig: "instagram", fb: "facebook" } as Record<string, string>)[raw] || raw;
   const fresh = CHANNEL_TAGS[src];
   try {
     if (fresh) {
