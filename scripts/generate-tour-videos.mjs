@@ -47,19 +47,19 @@ const FORMATS = {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'dailydecorinspo.vercel.app', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    cta: 'dailydecorinspo.vercel.app', note: '#ad · The products are real; room photo is AI-generated',
   },  bio: {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours-bio'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'dailydecorinspo.vercel.app', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    cta: 'dailydecorinspo.vercel.app', note: '#ad · The products are real; room photo is AI-generated',
   },
   // voiced Shorts: centered layout (user 2026-12-06) and the site's current look (Archivo, stone + petrol, sea glass)
   voice: {
     W: 1080, H: 1920, safe: { x0: 110, x1: 970, y0: 260, y1: 1240 }, crf: 22, // y1: >= 680 px above the bottom (Shorts/Reels/TikTok UI)
     dir: path.join(ROOT, 'social', 'tours-voice'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true, centered: true, progress: true,
-    cta: '', note: '#ad  ·  Room photo is AI-generated; the products are real',
+    cta: '', note: '#ad · The products are real; room photo is AI-generated',
     theme: { linen: '#f6f7f4', ink: '#14232b', ink2: '#33434c', muted: '#55646c', walnut: '#1f5260', amber: '#8fcfc5', night: '#11181c', endInk: '#f3f8f7', endNote: '#cfd9dc' },
     fonts: { display: 'archBold', sans: 'arch', sansBold: 'archBold' },
   },
@@ -82,7 +82,8 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
 const fade = (t, start, len) => ease((t - start) / len);
 
-const MOVE = 0.55, OUTRO = 0.7, END = 2.4, ZOOM = 1.75, CARD_H = 250;
+// END >= 3 s so the closing line can be read (VIDEO_RULES.md); ZOOM is the most we zoom when the source is big enough
+const MOVE = 0.55, OUTRO = 0.7, END = 3.2, ZOOM_MAX = 1.75, CARD_H = 250;
 
 function starPath(cx, cy, r) {
   const pts = [];
@@ -107,6 +108,10 @@ async function renderRoom(room, num, fmt, pack = null) {
   // stage = what the camera looks at, W x H at S scale. The photo fills the width (2:3); for taller formats
   // the space above and below is a blurred, darkened copy of the same photo.
   const SW = W * S, SH = H * S, pw = W, ph = Math.round(W * 1.5), oy = Math.round((H - ph) / 2);
+  // never show the photo bigger than its own pixels: zoom is capped by the source width after the 2:3 crop
+  const meta = await sharp(src).metadata();
+  const srcW = Math.min(meta.width, Math.round(meta.height * 2 / 3));
+  const ZOOM = Math.max(1, Math.min(ZOOM_MAX, srcW / pw));
   const photo = await sharp(src).resize(pw * S, ph * S, { fit: 'cover' }).toBuffer();
   let base;
   if (oy <= 0) base = await sharp(photo).resize(SW, SH, { fit: 'cover' }).toBuffer();
@@ -161,7 +166,7 @@ async function renderRoom(room, num, fmt, pack = null) {
     arrive = prods.map((_, i) => TITLE + i * (MOVE + HOLD) + MOVE);
     leave = arrive.map((a) => a + HOLD);
   }
-  const keys = [{ t: 0, cam: wide }, { t: TITLE, cam: clampCam({ x: W / 2, y: H / 2, z: 1.06 }) }];
+  const keys = [{ t: 0, cam: wide }, { t: TITLE, cam: clampCam({ x: W / 2, y: H / 2, z: Math.min(1.06, ZOOM) }) }];
   stops.forEach((cam, i) => { keys.push({ t: arrive[i], cam }); keys.push({ t: leave[i], cam }); });
   const t = leave[leave.length - 1];
   keys.push({ t: t + OUTRO, cam: wide });
@@ -228,7 +233,9 @@ async function renderRoom(room, num, fmt, pack = null) {
     const endA = fade(tt, endStart, 0.5);
     const tH = 70 + titleLines.length * 62 + (centered ? 44 : 0), tY = safe.y0 + 10;
     const tx1 = centered ? CX : cardX + 58, tx2 = centered ? CX : cardX + 56, tAnchor = centered ? 'middle' : 'start';
-    const e = safe.y1 - (note ? 40 : 0); // end card baseline
+    const EX = W / 2, EW = 2 * (safe.x1 - W / 2); // end card: centered on the frame (user 12-14), narrow enough to miss the app buttons
+    const noteLines = note ? wrap(note, { font: FN.sans, size: 28, maxWidth: EW, maxLines: 2 }) : [];
+    const e = safe.y1 - noteLines.length * 36; // end card baseline
     const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.night}" stop-opacity="0"/><stop offset="0.35" stop-color="${C.night}" stop-opacity="0.78"/><stop offset="1" stop-color="${C.night}" stop-opacity="0.92"/></linearGradient></defs>
       ${cards}
@@ -243,11 +250,11 @@ async function renderRoom(room, num, fmt, pack = null) {
       </g>
       <g opacity="${endA.toFixed(3)}">
         <rect x="0" y="${e - 520}" width="${W}" height="${H - e + 520}" fill="url(#g)"/>
-        ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: FN.sans, size: 30, x: CX, y: e - 230, anchor: 'middle', fill: C.amber })}
-        ${text(lookTier(room.products), { font: FN.display, size: 64, x: CX, y: e - 150, anchor: 'middle', fill: C.endInk || '#f6eee3', maxWidth: cardW })}
-        <rect x="${CX - 270}" y="${e - 100}" width="540" height="80" rx="40" fill="${C.linen}"/>
-        ${text(cta, { font: FN.sansBold, size: 30, x: CX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
-        ${note ? text(note, { font: FN.sans, size: 22, x: CX, y: e + 28, anchor: 'middle', fill: C.endNote || '#e9dccb', maxWidth: cardW }) : ''}
+        ${text(`${room.products.length} ${isEtsy ? 'curated' : 'Amazon'} finds in this room`, { font: FN.sans, size: 30, x: EX, y: e - 230, anchor: 'middle', fill: C.amber, maxWidth: EW })}
+        ${text(lookTier(room.products), { font: FN.display, size: 64, x: EX, y: e - 150, anchor: 'middle', fill: C.endInk || '#f6eee3', maxWidth: EW })}
+        <rect x="${EX - 270}" y="${e - 100}" width="540" height="80" rx="40" fill="${C.linen}"/>
+        ${text(cta, { font: FN.sansBold, size: 30, x: EX, y: e - 49, anchor: 'middle', fill: C.walnut, maxWidth: 500 })}
+        ${noteLines.map((l, i) => text(l, { font: FN.sans, size: 28, x: EX, y: e + 30 + i * 36, anchor: 'middle', fill: C.endNote || '#e9dccb' })).join('')}
       </g>
       ${pack && !centered ? `<g opacity="${titleA.toFixed(3)}">${text('#ad', { font: FN.sansBold, size: 30, x: cardX + cardW - 58, y: tY + 54, anchor: 'end', fill: C.walnut })}</g>` : ''}
       ${pack ? captionSvg(chunks, tt, { cx: CX, y: tt >= endStart - 0.2 ? safe.y0 + 140 : cardY - 70, maxWidth: cardW - 40, font: FN.sansBold, hi: C.amber, pill: C.night }) : ''}
