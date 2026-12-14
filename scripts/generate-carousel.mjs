@@ -120,7 +120,7 @@ async function end(L) {
   y += 150;
   s += text('Save this post for later', { font: F.bold, size: 32, x: W / 2, y, anchor: 'middle', fill: C.ink2 });
   s += text('#ad  As an Amazon Associate, I earn from qualifying purchases.', { font: F.sans, size: 26, x: W / 2, y: y + 50, anchor: 'middle', fill: C.muted, maxWidth: 900 });
-  s += text('Room photo is AI-generated; the products are real.', { font: F.sans, size: 26, x: W / 2, y: y + 88, anchor: 'middle', fill: C.muted, maxWidth: 900 });
+  s += text('The products are real; room photo is AI-generated.', { font: F.sans, size: 26, x: W / 2, y: y + 88, anchor: 'middle', fill: C.muted, maxWidth: 900 });
   if (y + 88 > bottom + 10) console.warn(`warning: end slide text ends at y ${y + 88}, below the safe line ${bottom}`);
   return sharp({ create: { width: W, height: H, channels: 3, background: C.bg } })
     .composite([{ input: pic, left: (W - pw) / 2, top: py }, { input: svg(H, s), left: 0, top: 0 }]);

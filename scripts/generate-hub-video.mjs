@@ -252,7 +252,7 @@ for (let f = 0; f < total; f++) {
       y += 150;
     });
     g += text('Links are in the description and the pinned comment', { font: F.sans, size: 30, x: W / 2, y: y + 10, anchor: 'middle', fill: C.onDark2 });
-    g += text('#ad  ·  As an Amazon Associate, I earn from qualifying purchases. Room photos are AI-generated; the products are real.', { font: F.sans, size: 24, x: W / 2, y: y + 70, anchor: 'middle', fill: C.onDark3, maxWidth: 1700 });
+    g += text('#ad  ·  As an Amazon Associate, I earn from qualifying purchases. The products are real; room photos are AI-generated.', { font: F.sans, size: 24, x: W / 2, y: y + 70, anchor: 'middle', fill: C.onDark3, maxWidth: 1700 });
     s += `<g opacity="${a.toFixed(3)}">${g}</g>`;
   }
 
