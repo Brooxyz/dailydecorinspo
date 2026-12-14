@@ -777,6 +777,36 @@
       "permanent": false
     },
     {
+      "source": "/r/42",
+      "destination": "/room/game-day-hosting-snack-station-42/",
+      "permanent": false
+    },
+    {
+      "source": "/r/42/",
+      "destination": "/room/game-day-hosting-snack-station-42/",
+      "permanent": false
+    },
+    {
+      "source": "/r/43",
+      "destination": "/room/winter-mudroom-drop-zone-43/",
+      "permanent": false
+    },
+    {
+      "source": "/r/43/",
+      "destination": "/room/winter-mudroom-drop-zone-43/",
+      "permanent": false
+    },
+    {
+      "source": "/r/44",
+      "destination": "/room/valentines-movie-night-living-room-44/",
+      "permanent": false
+    },
+    {
+      "source": "/r/44/",
+      "destination": "/room/valentines-movie-night-living-room-44/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false
@@ -2384,6 +2414,102 @@
     {
       "source": "/41/",
       "destination": "/room/galentines-coffee-bar-41/",
+      "permanent": false
+    },
+    {
+      "source": "/42",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/game-day-hosting-snack-station-42/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/42",
+      "destination": "/room/game-day-hosting-snack-station-42/",
+      "permanent": false
+    },
+    {
+      "source": "/42/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/game-day-hosting-snack-station-42/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/42/",
+      "destination": "/room/game-day-hosting-snack-station-42/",
+      "permanent": false
+    },
+    {
+      "source": "/43",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/winter-mudroom-drop-zone-43/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/43",
+      "destination": "/room/winter-mudroom-drop-zone-43/",
+      "permanent": false
+    },
+    {
+      "source": "/43/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/winter-mudroom-drop-zone-43/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/43/",
+      "destination": "/room/winter-mudroom-drop-zone-43/",
+      "permanent": false
+    },
+    {
+      "source": "/44",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/valentines-movie-night-living-room-44/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/44",
+      "destination": "/room/valentines-movie-night-living-room-44/",
+      "permanent": false
+    },
+    {
+      "source": "/44/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/valentines-movie-night-living-room-44/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/44/",
+      "destination": "/room/valentines-movie-night-living-room-44/",
       "permanent": false
     },
     {

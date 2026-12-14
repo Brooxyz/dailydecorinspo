@@ -2725,5 +2725,194 @@
    10.2
   ],
   "share": 0.73
+ },
+ "game-day-hosting-snack-station-42#1": {
+  "hex": "#2c2d2d",
+  "lab": [
+   18.5,
+   -0.5,
+   -0.2
+  ],
+  "share": 0.35
+ },
+ "game-day-hosting-snack-station-42#2": {
+  "hex": "#c9c7cc",
+  "lab": [
+   80.5,
+   1.3,
+   -2.1
+  ],
+  "share": 0.37
+ },
+ "game-day-hosting-snack-station-42#3": {
+  "hex": "#9b9a98",
+  "lab": [
+   63.7,
+   -0.3,
+   1.0
+  ],
+  "share": 0.32
+ },
+ "game-day-hosting-snack-station-42#4": {
+  "hex": "#bd885c",
+  "lab": [
+   61.0,
+   15.1,
+   31.7
+  ],
+  "share": 0.69
+ },
+ "game-day-hosting-snack-station-42#5": {
+  "hex": "#cecece",
+  "lab": [
+   82.6,
+   0.1,
+   -0.3
+  ],
+  "share": 0.37
+ },
+ "game-day-hosting-snack-station-42#6": {
+  "hex": "#dad4d2",
+  "lab": [
+   85.3,
+   1.8,
+   1.8
+  ],
+  "share": 0.64
+ },
+ "game-day-hosting-snack-station-42#7": {
+  "hex": "#b1b1b6",
+  "lab": [
+   72.3,
+   0.7,
+   -2.4
+  ],
+  "share": 0.5
+ },
+ "winter-mudroom-drop-zone-43#1": {
+  "hex": "#c1c1bf",
+  "lab": [
+   78.1,
+   -0.6,
+   1.4
+  ],
+  "share": 0.57
+ },
+ "winter-mudroom-drop-zone-43#2": {
+  "hex": "#7e553e",
+  "lab": [
+   40.0,
+   14.1,
+   20.2
+  ],
+  "share": 0.64
+ },
+ "winter-mudroom-drop-zone-43#3": {
+  "hex": "#2c2824",
+  "lab": [
+   16.5,
+   0.6,
+   3.6
+  ],
+  "share": 0.54
+ },
+ "winter-mudroom-drop-zone-43#4": {
+  "hex": "#555557",
+  "lab": [
+   36.2,
+   0.4,
+   -1.1
+  ],
+  "share": 0.72
+ },
+ "winter-mudroom-drop-zone-43#5": {
+  "hex": "#363634",
+  "lab": [
+   22.6,
+   -0.4,
+   1.4
+  ],
+  "share": 0.91
+ },
+ "winter-mudroom-drop-zone-43#6": {
+  "hex": "#1a1a1a",
+  "lab": [
+   9.3,
+   0.1,
+   -0.1
+  ],
+  "share": 0.57
+ },
+ "winter-mudroom-drop-zone-43#7": {
+  "hex": "#40403f",
+  "lab": [
+   26.9,
+   -0.1,
+   0.5
+  ],
+  "share": 0.26
+ },
+ "valentines-movie-night-living-room-44#1": {
+  "hex": "#bebaba",
+  "lab": [
+   75.7,
+   1.5,
+   0.6
+  ],
+  "share": 0.66
+ },
+ "valentines-movie-night-living-room-44#2": {
+  "hex": "#721d2b",
+  "lab": [
+   25.5,
+   37.9,
+   12.9
+  ],
+  "share": 0.5
+ },
+ "valentines-movie-night-living-room-44#3": {
+  "hex": "#c4baac",
+  "lab": [
+   75.9,
+   1.5,
+   8.1
+  ],
+  "share": 0.46
+ },
+ "valentines-movie-night-living-room-44#4": {
+  "hex": "#d5cccb",
+  "lab": [
+   82.6,
+   2.9,
+   1.7
+  ],
+  "share": 0.62
+ },
+ "valentines-movie-night-living-room-44#5": {
+  "hex": "#d3b282",
+  "lab": [
+   74.4,
+   5.3,
+   28.9
+  ],
+  "share": 0.42
+ },
+ "valentines-movie-night-living-room-44#6": {
+  "hex": "#e0bf64",
+  "lab": [
+   78.5,
+   1.1,
+   49.6
+  ],
+  "share": 0.66
+ },
+ "valentines-movie-night-living-room-44#7": {
+  "hex": "#e5babc",
+  "lab": [
+   79.3,
+   15.6,
+   5.2
+  ],
+  "share": 0.66
  }
 }

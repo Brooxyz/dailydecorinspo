@@ -3609,6 +3609,255 @@
           "rating": 4.4
         }
       ]
+    },
+    {
+      "id": "game-day-hosting-snack-station-42",
+      "slug": "game-day-hosting-snack-station-42",
+      "title": "Game Day Hosting Kitchen Island Snack Station",
+      "subtitle": "A navy and white kitchen island set for game day with a programmable slow cooker, chip and dip tray, glass drink dispenser, acacia board and snack bowls",
+      "category": "kitchen",
+      "tags": ["game day snack station", "game day hosting kitchen island", "watch party food bar ideas", "navy and white kitchen buffet", "game day entertaining serveware", "amazon kitchen hosting finds"],
+      "roomImage": "/images/rooms/room-42.jpg",
+      "createdAt": "2026-12-14",
+      "totalPrice": "$219-272",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 28, "y": 47},
+          "name": "6-Quart Stainless Steel Programmable Kitchen Slow Cooker",
+          "description": "6-quart brushed stainless steel oval programmable slow cooker with digital timer panel, black side handles, and clear locking glass lid",
+          "image": "/images/products/room-42/slow-cooker.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B004P2NG0K?tag=dailydecorins-20",
+          "priceRange": "$58-68",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 16, "y": 57},
+          "name": "12-Inch White Porcelain Chip and Dip Serving Tray",
+          "description": "One-piece 12-inch round bright white porcelain divided chip and dip serving platter with integrated center sauce bowl",
+          "image": "/images/products/room-42/chip-dip-platter.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B08926XK2X?tag=dailydecorins-20",
+          "priceRange": "$24-30",
+          "rating": 4.7
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 87, "y": 45},
+          "name": "2-Gallon Clear Glass Beverage Dispenser with Black Metal Stand",
+          "description": "2-gallon clear glass mason-style beverage dispenser with brushed 18/8 stainless steel spigot, metal lid, and black wire stand",
+          "image": "/images/products/room-42/beverage-dispenser.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C3R4NGCP?tag=dailydecorins-20",
+          "priceRange": "$35-43",
+          "rating": 4.6
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 26, "y": 64},
+          "name": "17 x 13-Inch Acacia Wood Serving and Cutting Board with Handle",
+          "description": "Large 17 x 13-inch warm natural acacia wood rectangular paddle serving and cutting board with extended carry handle",
+          "image": "/images/products/room-42/serving-board.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B1VZHCFS?tag=dailydecorins-20",
+          "priceRange": "$26-34",
+          "rating": 4.7
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 54, "y": 66},
+          "name": "Set of 6 White Porcelain 10-Ounce Kitchen Snack Bowls",
+          "description": "Set of six 10-ounce smooth bright white curved porcelain small serving and snack bowls",
+          "image": "/images/products/room-42/snack-bowls.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B072JVNQQB?tag=dailydecorins-20",
+          "priceRange": "$30-38",
+          "rating": 4.8
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 69, "y": 48},
+          "name": "Yellow and White Countertop Hot Air Popcorn Popper",
+          "description": "Compact white countertop electric hot-air popcorn popper with clear angled chute cover and top butter-melting measuring cup",
+          "image": "/images/products/room-42/popcorn-popper.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B00006IUWA?tag=dailydecorins-20",
+          "priceRange": "$31-39",
+          "rating": 4.3
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 79, "y": 70},
+          "name": "Set of 4 18 x 18-Inch Navy Multistripe Cotton Cloth Napkins",
+          "description": "Set of four 18 x 18-inch woven 100% cotton cloth dinner napkins in navy blue with crisp white multi-stripe weave",
+          "image": "/images/products/room-42/cloth-napkins.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0D3X6NJWS?tag=dailydecorins-20",
+          "priceRange": "$15-20",
+          "rating": 4.7
+        }
+      ]
+    },
+    {
+      "id": "winter-mudroom-drop-zone-43",
+      "slug": "winter-mudroom-drop-zone-43",
+      "title": "Winter Mudroom Drop Zone",
+      "subtitle": "A small January mudroom with a white cube shoe bench, gray rope baskets, a 5-hook coat rail, black boot tray, runner rug, umbrella stand and arched mirror",
+      "category": "entryway",
+      "tags": ["winter mudroom drop zone", "small mudroom organization", "entryway shoe storage bench", "charcoal and oak mudroom", "renter friendly entryway ideas", "amazon entryway finds"],
+      "roomImage": "/images/rooms/room-43.jpg",
+      "createdAt": "2026-12-14",
+      "totalPrice": "$216-268",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 48, "y": 64},
+          "name": "35.3-Inch White 3-Cube Entryway Shoe Storage Bench with Gray Cushion",
+          "description": "White engineered-wood 3-cubby entryway storage bench (14 x 35.27 x 18.5 inches) topped with a removable heather-gray fabric padded seat cushion",
+          "image": "/images/products/room-43/shoe-bench.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09HHMDYLL?tag=dailydecorins-20",
+          "priceRange": "$82-92",
+          "rating": 4.4
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 20, "y": 21},
+          "name": "17.4-Inch Rustic Brown Wood and Matte Black 5-Hook Wall-Mounted Coat Hook Rail",
+          "description": "17.4-inch warm rustic brown wood wall-mounted coat rail with five heavy-duty matte black curved metal double hooks",
+          "image": "/images/products/room-43/coat-rack.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B082CYKMHB?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.7
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 67, "y": 71},
+          "name": "23.75-Inch Black All-Weather Rectangular Boot Storage Tray",
+          "description": "23.75 x 15.5 x 1.25-inch matte black rectangular weather-resistant boot tray with raised lip and diamond-quilted tread base",
+          "image": "/images/products/room-43/boot-tray.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B01HJON6RI?tag=dailydecorins-20",
+          "priceRange": "$15-20",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 25, "y": 72},
+          "name": "3-Pack 11-Inch Gray Woven Cotton Rope Cube Storage Baskets",
+          "description": "Set of three 11 x 11 x 11-inch gray-grey coiled cotton rope square cubby storage baskets with cut-out side handles",
+          "image": "/images/products/room-43/storage-baskets.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0DRG1KR1N?tag=dailydecorins-20",
+          "priceRange": "$28-36",
+          "rating": 4.7
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 65, "y": 87},
+          "name": "2 x 6-Foot Charcoal Black Ribbed Non-Slip Entryway Runner Rug",
+          "description": "2 x 6-foot dark charcoal-black ribbed low-profile dirt-trapper entryway runner rug with non-slip rubber backing and border",
+          "image": "/images/products/room-43/entry-rug.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C21CWMVM?tag=dailydecorins-20",
+          "priceRange": "$19-25",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 73, "y": 62},
+          "name": "16.5-Inch Matte Black Perforated Round Metal Umbrella Holder Stand",
+          "description": "16.5 x 6.7-inch freestanding round cylindrical matte black metal umbrella holder stand with perforated cutout pattern",
+          "image": "/images/products/room-43/umbrella-stand.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09MFMRZJH?tag=dailydecorins-20",
+          "priceRange": "$24-31",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 58, "y": 33},
+          "name": "24 x 36-Inch Matte Black Metal Frame Arched Wall Mirror",
+          "description": "24 x 36-inch arched entryway wall mirror with a slim matte black aluminum metal frame and clear flat glass",
+          "image": "/images/products/room-43/wall-mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FN3Z911R?tag=dailydecorins-20",
+          "priceRange": "$26-36",
+          "rating": 4.7
+        }
+      ]
+    },
+    {
+      "id": "valentines-movie-night-living-room-44",
+      "slug": "valentines-movie-night-living-room-44",
+      "title": "Valentine's Movie Night Living Room Corner",
+      "subtitle": "A deep red, blush and cream living room corner for a Valentine's movie night with a mini projector, velvet pillows, faux fur throw and flameless candles",
+      "category": "living-room",
+      "tags": ["valentines movie night", "cozy movie night living room", "living room projector setup", "red and blush living room decor", "at home date night ideas", "amazon living room finds"],
+      "roomImage": "/images/rooms/room-44.jpg",
+      "createdAt": "2026-12-14",
+      "totalPrice": "$229-277",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 14, "y": 77},
+          "name": "White Portable Mini Projector with 180-Degree Swivel Stand and Remote",
+          "description": "Compact white cylindrical smart portable mini projector on a 180-degree swivel cradle base with black remote control",
+          "image": "/images/products/room-44/mini-projector.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0H4TKY7WG?tag=dailydecorins-20",
+          "priceRange": "$88-98",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 22, "y": 52},
+          "name": "2-Pack 18 x 18-Inch Wine Red Velvet Throw Pillow Covers",
+          "description": "Pair of 18 x 18-inch solid deep burgundy wine-red plush velvet square throw pillow covers",
+          "image": "/images/products/room-44/pillow-covers.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B075K78Y5L?tag=dailydecorins-20",
+          "priceRange": "$15-20",
+          "rating": 4.6
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 47, "y": 60},
+          "name": "55 x 70-Inch Cream Ribbed Faux Fur Throw Blanket",
+          "description": "Oversized 55 x 70-inch heavyweight cream faux-fur throw blanket with wide vertical plush ribbed texture",
+          "image": "/images/products/room-44/throw-blanket.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0B933YMLQ?tag=dailydecorins-20",
+          "priceRange": "$32-40",
+          "rating": 4.8
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 33, "y": 83},
+          "name": "4-Pack Red and White Striped Reusable Popcorn Containers",
+          "description": "Set of four 7.8-inch tall reusable white plastic movie-night popcorn buckets with classic red vertical stripes",
+          "image": "/images/products/room-44/popcorn-bowls.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B019NYMBTG?tag=dailydecorins-20",
+          "priceRange": "$11-16",
+          "rating": 4.5
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 56, "y": 85},
+          "name": "3-Piece Ivory Wax Flickering LED Flameless Pillar Candles with Remote",
+          "description": "Set of three graduated ivory real-wax battery-operated flickering LED pillar candles with scalloped rims and remote control",
+          "image": "/images/products/room-44/flameless-candles.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07WDDYG7V?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 26, "y": 27},
+          "name": "2-Pack 33-Foot Warm White USB Fairy String Lights",
+          "description": "Pair of 33-foot 100-LED warm white micro fairy string lights on flexible silver wire with USB plugs",
+          "image": "/images/products/room-44/fairy-lights.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B081MWG191?tag=dailydecorins-20",
+          "priceRange": "$6-10",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 80, "y": 70},
+          "name": "17.7-Inch Blush Pink Button-Tufted Round Velvet Storage Ottoman",
+          "description": "Round 17.7 x 17.7 x 17.5-inch blush-pink velvet storage ottoman with a button-tufted removable lid and dark wood feet",
+          "image": "/images/products/room-44/tufted-pouf.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FH6DPD66?tag=dailydecorins-20",
+          "priceRange": "$55-65",
+          "rating": 4.7
+        }
+      ]
     }
   ]
 }
