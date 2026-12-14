@@ -56,7 +56,7 @@ async function main() {
   }
 
   // Format destination link
-  const link = `https://dailydecorinspo.vercel.app/room/${room.slug}/`;
+  const link = `https://thedailydecorinspo.com/room/${room.slug}/`;
 
   const categoryTags = cat ? cat.pinHashtags : '#amazonfinds #homedecorideas #budgetdecor #shopthelook #aesthetic';
 

@@ -33,7 +33,7 @@ async function listRooms() {
     console.log(`  - Category:    ${room.category}`);
     console.log(`  - Total Price: ${room.totalPrice}`);
     console.log(`  - Products:    ${room.products.length} items`);
-    console.log(`  - Live URL:    https://dailydecorinspo.vercel.app/room/${room.slug}/`);
+    console.log(`  - Live URL:    https://thedailydecorinspo.com/room/${room.slug}/`);
     console.log(`  - Pin A:       ${pinAExists ? '✓ Ready' : '✗ Missing'}`);
     console.log(`  - Pin B:       ${pinBExists ? '✓ Ready' : '✗ Missing'}`);
   });

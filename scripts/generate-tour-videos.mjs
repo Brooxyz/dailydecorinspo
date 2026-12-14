@@ -50,12 +50,12 @@ const FORMATS = {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'dailydecorinspo.vercel.app', note: '#ad · The products are real; room photo is AI-generated',
+    cta: 'thedailydecorinspo.com', note: '#ad · The products are real; room photo is AI-generated',
   },  bio: {
     W: 1080, H: 1920, safe: { x0: 50, x1: 910, y0: 260, y1: 1450 }, crf: 22,
     dir: path.join(ROOT, 'social', 'tours-bio'),
     pace: { TITLE: 1.5, HOLD: 0.95 }, hook: true,
-    cta: 'dailydecorinspo.vercel.app', note: '#ad · The products are real; room photo is AI-generated',
+    cta: 'thedailydecorinspo.com', note: '#ad · The products are real; room photo is AI-generated',
   },
   // voiced Shorts: centered layout (user 2026-12-06) and the site's current look (Archivo, stone + petrol, sea glass)
   voice: {
@@ -103,7 +103,7 @@ async function renderRoom(room, num, fmt, pack = null) {
   const C = FORMATS[fmt].theme || C0;
   const FN = FORMATS[fmt].fonts || { display: 'display', sans: 'sans', sansBold: 'sansBold' };
   const kw = KEYWORD && fmt !== 'pin' ? KEYWORD : ''; // pins are clickable: no comment keyword there
-  const cta = kw ? `Comment ${kw} for every link` : pack ? 'dailydecorinspo.vercel.app' : FORMATS[fmt].cta; // end card: plain site address (user 12-09)
+  const cta = kw ? `Comment ${kw} for every link` : pack ? 'thedailydecorinspo.com' : FORMATS[fmt].cta; // end card: plain site address (user 12-09)
   let { TITLE, HOLD } = FORMATS[fmt].pace;
   const nn = String(num).padStart(2, '0');
   const full = path.join(ROOT, '..', 'gemini-images', `room-${nn}`, 'hero', `r${nn}-hero.jpg`);

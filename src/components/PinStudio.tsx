@@ -64,7 +64,7 @@ function draw(ctx: CanvasRenderingContext2D, t: string, room: StudioRoom, title:
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = C.cream;
   ctx.fillRect(0, 0, W, H);
-  const site = "dailydecorinspo.vercel.app";
+  const site = "thedailydecorinspo.com";
 
   if (t === "t1") {
     cover(ctx, img, 0, 0, W, H);

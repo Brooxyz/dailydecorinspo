@@ -1,7 +1,7 @@
 // One place for the site's own address. A move to a custom domain only needs this value
 // (or NEXT_PUBLIC_SITE_URL at build time) to change: metadata, canonical URLs, sitemap, robots
 // and JSON-LD all read it.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://dailydecorinspo.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://thedailydecorinspo.com").replace(/\/$/, "");
 
 /** Short room code from the slug's trailing number: "cozy-sage-coffee-bar-10" -> "10" (used by /r/10 links) */
 export function roomCode(slug: string): string {

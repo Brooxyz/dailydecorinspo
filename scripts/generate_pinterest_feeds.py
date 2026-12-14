@@ -15,7 +15,7 @@ ROOMS_PATH = STOREFRONT_ROOT / "src" / "data" / "rooms.json"
 AUDIT_PATH = STOREFRONT_ROOT / "reports" / "audit-latest.json"
 PUBLIC_DIR = STOREFRONT_ROOT / "public"
 FEEDS_DIR = PUBLIC_DIR / "feeds"
-DOMAIN = "https://dailydecorinspo.vercel.app"
+DOMAIN = "https://thedailydecorinspo.com"
 DISCLOSURE = "#ad As an Amazon Associate, I earn from qualifying purchases."
 ETSY_NOTE = "Includes a handmade piece from our own Etsy shop."
 

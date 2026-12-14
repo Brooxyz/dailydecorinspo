@@ -56,7 +56,7 @@ function page1() {
     s += t(k, { x: M + 30, y: y + 115 + i * 54, font: 'sansBold', fill: C.accent, size: 24 });
     s += t(v, { x: M + 200, y: y + 115 + i * 54, size: 24, maxWidth: W - 2 * M - 230 });
   });
-  s += footer('Calculators for all of these: dailydecorinspo.vercel.app/guides');
+  s += footer('Calculators for all of these: thedailydecorinspo.com/guides');
   return s;
 }
 
@@ -86,7 +86,7 @@ function page2() {
     s += rect(M + 30, y + 92 + i * 48, 28, 28, '#ffffff', `rx="6" stroke="${C.ink2}" stroke-width="2"`);
     s += t(c, { x: M + 80, y: y + 116 + i * 48, size: 24, maxWidth: W - 2 * M - 120 });
   });
-  s += footer('Palette checker and every room measured: dailydecorinspo.vercel.app/guides/color-palette');
+  s += footer('Palette checker and every room measured: thedailydecorinspo.com/guides/color-palette');
   return s;
 }
 

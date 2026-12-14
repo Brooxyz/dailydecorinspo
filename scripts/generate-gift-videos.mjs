@@ -28,8 +28,8 @@ const TILE = 680, TILE_Y = 440;
 const INTRO_Y = 530; // top of the title block, so title + thumbnails sit in the middle of the safe zone
 
 const FORMATS = {
-  social: { dir: path.join(ROOT, 'social', 'gifts'), cta: 'dailydecorinspo.vercel.app' },
-  bio: { dir: path.join(ROOT, 'social', 'gifts-bio'), cta: 'dailydecorinspo.vercel.app' },
+  social: { dir: path.join(ROOT, 'social', 'gifts'), cta: 'thedailydecorinspo.com' },
+  bio: { dir: path.join(ROOT, 'social', 'gifts-bio'), cta: 'thedailydecorinspo.com' },
 };
 
 const args = process.argv.slice(2);

@@ -26,8 +26,8 @@ const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'rooms.j
 const palettes = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'palettes.json'), 'utf8'));
 
 const FORMATS = {
-  social: { dir: path.join(ROOT, 'social', 'concepts'), cta: 'dailydecorinspo.vercel.app' },
-  bio: { dir: path.join(ROOT, 'social', 'concepts-bio'), cta: 'dailydecorinspo.vercel.app' },
+  social: { dir: path.join(ROOT, 'social', 'concepts'), cta: 'thedailydecorinspo.com' },
+  bio: { dir: path.join(ROOT, 'social', 'concepts-bio'), cta: 'thedailydecorinspo.com' },
 };
 const args = process.argv.slice(2);
 const fi = args.indexOf('--format');

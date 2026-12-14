@@ -227,7 +227,7 @@ ${text(p.title[0], { font: 'display', size: 92, x: 500, y: 200, anchor: 'middle'
 ${text(p.title[1], { font: 'display', size: 92, x: 500, y: 298, anchor: 'middle', fill: C.ink, maxWidth: 900 })}
 ${p.panels.map(([t, big, lines, d], i) => panel(350 + i * 362, t, big, lines, d)).join('\n')}
 ${text(p.footer, { font: 'sans', size: 26, x: 500, y: 1452, anchor: 'middle', fill: C.ink2 })}
-${text(`dailydecorinspo.vercel.app/guides/${slug}`, { font: 'sansBold', size: 28, x: 500, y: 1488, anchor: 'middle', fill: C.accent })}
+${text(`thedailydecorinspo.com/guides/${slug}`, { font: 'sansBold', size: 28, x: 500, y: 1488, anchor: 'middle', fill: C.accent })}
 </svg>`;
   const out = path.join(ROOT, `public/images/guides/${slug}-pin.jpg`);
   fs.mkdirSync(path.dirname(out), { recursive: true });

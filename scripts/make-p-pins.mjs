@@ -15,8 +15,8 @@ import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://dailydecorinspo.vercel.app';
-const HOST = 'dailydecorinspo.vercel.app';
+const SITE = 'https://thedailydecorinspo.com';
+const HOST = 'thedailydecorinspo.com';
 const W = 1000, H = 1500, CX = W / 2;
 const AD = '#ad As an Amazon Associate, I earn from qualifying purchases.';
 const LIGHT = { bg: '#f6f7f4', ink: '#14232b', ink2: '#3d5560', accent: '#1f5260', soft: '#e4ebe8', pillInk: '#f3f8f7', muted: '#6b7f88' };

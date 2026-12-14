@@ -48,7 +48,7 @@ async function generatePinA({
 
     <rect x="${WIDTH / 2 - 300}" y="${HEIGHT - 190}" width="600" height="84" rx="42" fill="${C.linen}" />
     ${text('Shop every item in this room', { font: 'sansBold', size: 28, x: WIDTH / 2, y: HEIGHT - 138, anchor: 'middle', fill: C.walnut })}
-    ${text('dailydecorinspo.vercel.app', { font: 'sans', size: 20, x: WIDTH / 2, y: HEIGHT - 66, anchor: 'middle', fill: '#f3e9dc' })}
+    ${text('thedailydecorinspo.com', { font: 'sans', size: 20, x: WIDTH / 2, y: HEIGHT - 66, anchor: 'middle', fill: '#f3e9dc' })}
   </svg>
   `;
 

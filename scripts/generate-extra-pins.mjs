@@ -13,7 +13,7 @@ import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/images/pins/extra');
-const DOMAIN = 'https://dailydecorinspo.vercel.app';
+const DOMAIN = 'https://thedailydecorinspo.com';
 const W = 1000, H = 1500;
 const DISCLOSURE = '#ad As an Amazon Associate, I earn from qualifying purchases.';
 

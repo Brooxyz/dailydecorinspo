@@ -5,6 +5,28 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dailydecorinspo.vercel.app"
+        }
+      ],
+      "destination": "https://thedailydecorinspo.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thedailydecorinspo.com"
+        }
+      ],
+      "destination": "https://thedailydecorinspo.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/gifts/cozy-gifts-for-her/",
       "destination": "/gifts/cozy-gifts/",
       "permanent": true

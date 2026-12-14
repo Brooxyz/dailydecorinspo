@@ -25,7 +25,7 @@ watchEndcards(); // end card centred within 4 px (tools/endcard_check.py), fails
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1920, H = 1080, FPS = 30, LW = 1080, RX = 1080, RW = W - LW, RCX = RX + RW / 2;
-const HOST = 'dailydecorinspo.vercel.app';
+const HOST = 'thedailydecorinspo.com';
 const AD = '#ad As an Amazon Associate, I earn from qualifying purchases.';
 // site look (same as the voiced Shorts)
 const C = { linen: '#f6f7f4', oat: '#e4ebe8', ink: '#14232b', ink2: '#3d5560', muted: '#6b7f88', petrol: '#1f5260', glass: '#8fcfc5', night: '#11181c', onDark: '#f3f8f7', onDark2: '#cfd9dc', onDark3: '#9fb3ba' };

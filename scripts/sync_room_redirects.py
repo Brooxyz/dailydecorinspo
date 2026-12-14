@@ -1,7 +1,7 @@
 """Keep the short room links in vercel.json in sync with rooms.json.
 
 /r/04 and /r/4 (with or without a trailing slash) redirect to the room page, so a video can say
-"room 04" and the link-in-bio search or a DM can send people to dailydecorinspo.vercel.app/r/04.
+"room 04" and the link-in-bio search or a DM can send people to thedailydecorinspo.com/r/04.
 Vercel keeps the query string (?src=instagram etc.) on redirects. Temporary (307) redirects, so a
 code can be reused later. Other redirects in vercel.json are left as they are.
 """

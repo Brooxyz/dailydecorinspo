@@ -39,10 +39,10 @@ export default function PrivacyPage() {
           <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
             Daily Decor Inspo (
             <a
-              href="https://dailydecorinspo.vercel.app"
+              href="https://thedailydecorinspo.com"
               className="text-ink underline underline-offset-4"
             >
-              https://dailydecorinspo.vercel.app
+              https://thedailydecorinspo.com
             </a>
             ) is an interior design inspiration and curated home decor catalog.
             We do not require user registration or collect personal identity

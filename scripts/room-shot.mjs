@@ -9,7 +9,7 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'social', 'concepts', 'shots');
-const SITE = 'https://dailydecorinspo.vercel.app';
+const SITE = 'https://thedailydecorinspo.com';
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const CSS_W = 500, DPR = 1080 / CSS_W, PORT = 9333;
 const nums = process.argv.slice(2).filter((a) => /^\d+$/.test(a));

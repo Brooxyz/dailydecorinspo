@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HOST = 'dailydecorinspo.vercel.app';
+const HOST = 'thedailydecorinspo.com';
 const W = 1080;
 const C = { bg: '#f6f7f4', ink: '#14232b', ink2: '#3d5560', accent: '#1f5260', glass: '#8fcfc5', night: '#11181c', onDark: '#f3f8f7', onDark2: '#cfd9dc', muted: '#6b7f88' };
 const F = { display: 'archBold', sans: 'arch', bold: 'archBold' };
