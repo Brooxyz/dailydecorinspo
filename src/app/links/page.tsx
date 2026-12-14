@@ -13,12 +13,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/links/" },
 };
 
+// The list is made for phones (bio links, ManyChat DMs). A desktop visitor (wide screen + mouse) goes to the
+// full home page instead, query kept, so src/utm still set the Amazon channel tag and GA4 source there.
+// Runs inline before the list paints; location.replace so Back does not loop. ?view=list forces the list.
+const DESKTOP_REDIRECT = `(function(){try{var q=new URLSearchParams(location.search);if(q.get('view')==='list')return;
+if(window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches){document.documentElement.style.visibility='hidden';
+location.replace('/'+location.search+location.hash);}}catch(e){}})();`;
+
 // Our own link-in-bio page (instead of Linktree): room code search first, because most visitors
 // arrive from a video that says "room 04".
 export default function LinksPage() {
   const newest = [...roomsData.rooms].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 4);
   return (
     <div className="max-w-md mx-auto px-4 py-10 space-y-8">
+      <script dangerouslySetInnerHTML={{ __html: DESKTOP_REDIRECT }} />
       <header className="text-center">
         <h1 className="font-display text-3xl text-ink">Daily Decor Inspo</h1>
         <p className="mt-2 text-sm text-ink-2 leading-relaxed">
