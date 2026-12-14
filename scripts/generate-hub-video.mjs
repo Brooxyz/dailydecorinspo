@@ -20,6 +20,8 @@ import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
 import { priceLabel } from './price-labels.mjs';
 import { loadPack, sceneTimes, captionChunks, captionSvg, muxVoice } from './voice.mjs';
+import { watchEndcards } from './endcard-check.mjs';
+watchEndcards(); // end card centred within 4 px (tools/endcard_check.py), fails the run otherwise
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1920, H = 1080, FPS = 30, LW = 1080, RX = 1080, RW = W - LW, RCX = RX + RW / 2;

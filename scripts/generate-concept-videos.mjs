@@ -15,6 +15,8 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
+import { watchEndcards } from './endcard-check.mjs';
+watchEndcards(); // end card centred within 4 px (tools/endcard_check.py), fails the run otherwise
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1080, H = 1920, FPS = 30, CX = W / 2;

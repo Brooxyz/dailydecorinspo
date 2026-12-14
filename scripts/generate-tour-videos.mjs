@@ -33,6 +33,8 @@ import ffmpegPath from 'ffmpeg-static';
 import { text, wrap } from './pin-text.mjs';
 import { priceLabel, lookTier, aLook } from './price-labels.mjs';
 import { loadPack, sceneTimes, captionChunks, captionSvg, muxVoice, NO_VOICE } from './voice.mjs';
+import { watchEndcards } from './endcard-check.mjs';
+watchEndcards(); // end card centred within 4 px (tools/endcard_check.py), fails the run otherwise
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 30, S = 2; // S: the stage is worked at 2x so close-ups stay sharp
