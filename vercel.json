@@ -85,6 +85,11 @@
       "permanent": false
     },
     {
+      "source": "/yt/:path+/",
+      "destination": "/:path+/?src=youtube&utm_source=youtube&utm_medium=social&utm_campaign=page",
+      "permanent": false
+    },
+    {
       "source": "/yt/:path+",
       "destination": "/:path+/?src=youtube&utm_source=youtube&utm_medium=social&utm_campaign=page",
       "permanent": false
@@ -117,6 +122,11 @@
     {
       "source": "/ig/:n(\\d{1,3})/:c([a-z0-9-]{1,30})/",
       "destination": "/:n/?src=instagram&utm_source=instagram&utm_medium=social&utm_campaign=room-:n&utm_content=:c",
+      "permanent": false
+    },
+    {
+      "source": "/ig/:path+/",
+      "destination": "/:path+/?src=instagram&utm_source=instagram&utm_medium=social&utm_campaign=page",
       "permanent": false
     },
     {
@@ -155,6 +165,11 @@
       "permanent": false
     },
     {
+      "source": "/tt/:path+/",
+      "destination": "/:path+/?src=tiktok&utm_source=tiktok&utm_medium=social&utm_campaign=page",
+      "permanent": false
+    },
+    {
       "source": "/tt/:path+",
       "destination": "/:path+/?src=tiktok&utm_source=tiktok&utm_medium=social&utm_campaign=page",
       "permanent": false
@@ -190,6 +205,11 @@
       "permanent": false
     },
     {
+      "source": "/fb/:path+/",
+      "destination": "/:path+/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=page",
+      "permanent": false
+    },
+    {
       "source": "/fb/:path+",
       "destination": "/:path+/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=page",
       "permanent": false
@@ -222,6 +242,11 @@
     {
       "source": "/pin/:n(\\d{1,3})/:c([a-z0-9-]{1,30})/",
       "destination": "/:n/?src=pinterest&utm_source=pinterest&utm_medium=social&utm_campaign=room-:n&utm_content=:c",
+      "permanent": false
+    },
+    {
+      "source": "/pin/:path+/",
+      "destination": "/:path+/?src=pinterest&utm_source=pinterest&utm_medium=social&utm_campaign=page",
       "permanent": false
     },
     {

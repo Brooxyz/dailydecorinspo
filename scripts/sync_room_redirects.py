@@ -29,7 +29,9 @@ def social_rules() -> list[dict]:
                         "destination": f"/:n/?{q}&utm_campaign=room-:n", "permanent": False})
             out.append({"source": f"/{code}/:n(\\d{{1,3}})/:c([a-z0-9-]{{1,30}}){tail}",
                         "destination": f"/:n/?{q}&utm_campaign=room-:n&utm_content=:c", "permanent": False})
-        out.append({"source": f"/{code}/:path+", "destination": f"/:path+/?{q}&utm_campaign=page", "permanent": False})
+        for tail in ("/", ""):  # with the slash first, or /fb/budget-finds/ is not matched
+            out.append({"source": f"/{code}/:path+{tail}", "destination": f"/:path+/?{q}&utm_campaign=page",
+                        "permanent": False})
     return out
 
 
