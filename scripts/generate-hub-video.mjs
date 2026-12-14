@@ -43,7 +43,15 @@ const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3));
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const shortName = (n) => n.replace(/\s*\([^)]*\)/g, '').replace(/,.*$/, '').trim();
 const svg = (inner) => Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`);
-const link = (url, src, content) => `https://${HOST}${url}${url.includes('?') ? '&' : '?'}src=${src}${content ? `&utm_content=${content}` : ''}`;
+// Short social links (vercel.json, scripts/sync_room_redirects.py): /yt/27/hub-week-2 = room 27 with src + utm tags
+const CODES = { youtube: 'yt', instagram: 'ig', tiktok: 'tt', facebook: 'fb', pinterest: 'pin' };
+const link = (url, src, content) => {
+  const code = CODES[src];
+  const room = url.match(/^\/(?:r\/)?(\d{1,3})\/?$/);
+  if (room) return `https://${HOST}/${code}/${room[1]}${content ? `/${content}` : ''}`;
+  if (/^\/links\/?$/.test(url)) return `https://${HOST}/${code}`;
+  return `https://${HOST}/${code}${url.replace(/\/$/, '')}`;
+};
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 // ---- resolve sections and scenes against the site data

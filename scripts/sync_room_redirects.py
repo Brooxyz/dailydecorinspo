@@ -11,12 +11,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Short social links (2026-12-14, user: "the links on our social media look long and silly").
+# /yt = YouTube bio, /yt/41 = room 41, /yt/41/cart = room 41 with utm_content=cart, /yt/gifts/cozy-gifts = any page.
+# Each adds src (Amazon channel tag, src/lib/affiliate.ts) + utm_source/medium/campaign (GA4) and keeps any query.
+# Room links hop once more through /41 (the spoken short link below), so these rules never need a room slug.
+# Pinterest pin CSVs keep the direct room URL (Pinterest dislikes redirecting pin links; the URL is not shown).
+SURFACES = {"yt": "youtube", "ig": "instagram", "tt": "tiktok", "fb": "facebook", "pin": "pinterest"}
+
+
+def social_rules() -> list[dict]:
+    out = []
+    for code, src in SURFACES.items():
+        q = f"src={src}&utm_source={src}&utm_medium=social"
+        for tail in ("", "/"):
+            out.append({"source": f"/{code}{tail}", "destination": f"/links/?{q}&utm_campaign=bio", "permanent": False})
+            out.append({"source": f"/{code}/:n(\\d{{1,3}}){tail}",
+                        "destination": f"/:n/?{q}&utm_campaign=room-:n", "permanent": False})
+            out.append({"source": f"/{code}/:n(\\d{{1,3}})/:c([a-z0-9-]{{1,30}}){tail}",
+                        "destination": f"/:n/?{q}&utm_campaign=room-:n&utm_content=:c", "permanent": False})
+        out.append({"source": f"/{code}/:path+", "destination": f"/:path+/?{q}&utm_campaign=page", "permanent": False})
+    return out
+
 
 def main() -> int:
     rooms = json.loads((ROOT / "src/data/rooms.json").read_text(encoding="utf-8"))["rooms"]
     path = ROOT / "vercel.json"
     cfg = json.loads(path.read_text(encoding="utf-8"))
-    ours = lambda r: r["source"].startswith("/r/") or re.match(r"^/(\d+|:code\(.*?\))/?$", r["source"])
+    social = tuple(f"/{c}" for c in SURFACES)
+    ours = lambda r: (r["source"].startswith("/r/") or re.match(r"^/(\d+|:code\(.*?\))/?$", r["source"])
+                      or r["source"].split("/", 2)[1:2] and "/" + r["source"].split("/", 2)[1] in social)
     kept = [r for r in cfg.get("redirects", []) if not ours(r)]
     short, spoken = [], []
     for room in rooms:
@@ -42,7 +65,8 @@ def main() -> int:
         {"source": "/:code(\\d{1,3})", "destination": "/?notfound=:code#rooms", "permanent": False},
         {"source": "/:code(\\d{1,3})/", "destination": "/?notfound=:code#rooms", "permanent": False},
     ]
-    short += spoken
+    # Social short links first: /yt/41 must not fall into the catch-alls below
+    short = social_rules() + short + spoken
     cfg["redirects"] = kept + short
     new = json.dumps(cfg, indent=2) + "\n"
     if path.read_text(encoding="utf-8") != new:
