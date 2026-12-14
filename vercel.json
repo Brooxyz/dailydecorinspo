@@ -5,25 +5,25 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "dailydecorinspo.vercel.app"
         }
       ],
-      "destination": "https://thedailydecorinspo.com/:path*",
+      "destination": "https://thedailydecorinspo.com/:path",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.thedailydecorinspo.com"
         }
       ],
-      "destination": "https://thedailydecorinspo.com/:path*",
+      "destination": "https://thedailydecorinspo.com/:path",
       "permanent": true
     },
     {
