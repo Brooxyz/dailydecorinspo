@@ -18,6 +18,7 @@
 //
 // usage: node scripts/generate-tour-videos.mjs [roomNumber ...] [--format pin|social|bio|both|all] [--force]
 //        node scripts/generate-tour-videos.mjs --voice <pack id> [roomNumber]   (room defaults to meta.room)
+//        --check-markers  geometry only, no render: lists any numbered marker its card would cover
 //        --keyword LINK  (social/bio/voice only) end card says "Comment LINK for every link" and the file is
 //                        room-NN-kw.mp4, so the normal video stays. Only for a reel that has a live ManyChat
 //                        trigger on that word (manychat-setup.md): a keyword nobody answers loses the viewer.
@@ -74,6 +75,7 @@ const formats = fmtArg === 'both' ? ['pin', 'social'] : fmtArg === 'all' ? ['pin
 let wanted = args.filter((a, i) => /^\d+$/.test(a) && !['--format', '--voice', '--music', '--keyword'].includes(args[i - 1])).map(Number);
 if (PACK && !wanted.length) wanted = [Number(PACK.meta.room)];
 const FORCE = args.includes('--force');
+const CHECK_MARKERS = args.includes('--check-markers'); // geometry only: is any numbered marker under its card? no render
 const kwIdx = args.indexOf('--keyword');
 const KEYWORD = kwIdx >= 0 ? String(args[kwIdx + 1] || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
 if (kwIdx >= 0 && !KEYWORD) { console.error('--keyword needs a word, e.g. --keyword LINK'); process.exit(1); }
@@ -153,6 +155,28 @@ async function renderRoom(room, num, fmt, pack = null) {
   };
   const wide = { x: W / 2, y: H / 2, z: 1 };
   const stops = prods.map((p) => clampCam({ x: p.px + (W / 2 - tx) / ZOOM, y: p.py + (H / 2 - ty) / ZOOM, z: ZOOM }));
+  // the card must never cover its own numbered marker (r 34 + 24 px gap): default card at the bottom of the
+  // safe zone, else at the top of it, else (last resort) pan the camera until the marker clears the card
+  const MK = 34 + 24;
+  const markerAt = (cam, p) => [(p.px - (cam.x - W / cam.z / 2)) * cam.z, (p.py - (cam.y - H / cam.z / 2)) * cam.z];
+  const hitsCard = (y, [sx, sy]) => !(sx + MK < cardX || sx - MK > cardX + cardW || sy + MK < y || sy - MK > y + CARD_H);
+  const cardYs = [], markerProblems = [];
+  prods.forEach((p, i) => {
+    const slots = [cardY, safe.y0 + 10];
+    let pos = markerAt(stops[i], p);
+    let y = slots.find((sl) => !hitsCard(sl, pos));
+    if (y === undefined) {
+      for (let dy = 20; dy < 900 && y === undefined; dy += 20) {
+        const c2 = clampCam({ ...stops[i], y: stops[i].y - dy / stops[i].z });
+        const p2 = markerAt(c2, p);
+        if (!hitsCard(cardY, p2) && p2[1] < H - 34) { stops[i] = c2; pos = p2; y = cardY; }
+      }
+    }
+    const off = pos[0] < 34 || pos[0] > W - 34 || pos[1] < 34 || pos[1] > H - 34;
+    if (y === undefined || off) markerProblems.push(`#${p.number} marker at (${pos[0].toFixed(0)},${pos[1].toFixed(0)}) ${off ? 'off screen' : 'under the card'}`);
+    cardYs.push(y === undefined ? cardY : y);
+  });
+  if (CHECK_MARKERS) return markerProblems;
   // arrive[i]: the camera is on product i; leave[i]: it starts moving on
   let arrive, leave, endStart, DUR;
   if (prodScenes.length) {
@@ -215,7 +239,7 @@ async function renderRoom(room, num, fmt, pack = null) {
       const [sx, sy] = toScreen(p.px, p.py);
       const pulse = 1 + 0.18 * Math.sin(Math.min(1, (tt - arrive[i] + 0.25) / 0.6) * Math.PI);
       const lines = wrap(p.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), { font: FN.sansBold, size: 34, maxWidth: cardW - 300, maxLines: 2 });
-      const y0 = cardY + (1 - a) * 50, tx0 = cardX + 260;
+      const y0 = cardYs[i] + (1 - a) * 50, tx0 = cardX + 260;
       const py0 = y0 + 90 + lines.length * 42 + 20;
       cards += `<g opacity="${a.toFixed(3)}">
         <circle cx="${sx}" cy="${sy}" r="${(34 * pulse).toFixed(1)}" fill="#ffffff" fill-opacity="0.45"/>
@@ -291,13 +315,21 @@ async function renderRoom(room, num, fmt, pack = null) {
 
 const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'rooms.json'), 'utf8')).rooms;
 const list = wanted.length ? wanted : rooms.map((_, i) => i + 1);
+let markerFails = 0;
 for (const n of list) {
   const r = rooms[n - 1];
   if (!r) { console.log(`room ${n} not found`); continue; }
   for (const fmt of formats) {
     if (KEYWORD && fmt === 'pin') continue; // keyword end card is for Reels/Shorts/TikTok only
+    if (CHECK_MARKERS) {
+      const bad = await renderRoom(r, n, fmt, PACK);
+      if (bad.length) markerFails++;
+      console.log(`room ${n} ${fmt}: ${bad.length ? 'FAIL ' + bad.join('; ') : 'ok'}`);
+      continue;
+    }
     const target = path.join(FORMATS[fmt].dir, `room-${String(n).padStart(2, '0')}${KEYWORD ? '-kw' : ''}.mp4`);
     if (!FORCE && !PACK && fs.existsSync(target)) continue;
     console.log('tour', fmt, ...(await renderRoom(r, n, fmt, PACK)));
   }
 }
+if (CHECK_MARKERS) { console.log(`${list.length} rooms, ${markerFails} with a hidden marker`); process.exitCode = markerFails ? 1 : 0; }
