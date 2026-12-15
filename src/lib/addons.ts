@@ -12,5 +12,5 @@ export const rugGripUrl = (tag: string = SITE_TAG) => `https://www.amazon.com/dp
 
 /** Area rugs, runners and floor mats where corner grippers help (not bath mats, desk or yoga mats). */
 export function wantsRugGrip(name: string): boolean {
-  return /\b(rug|rugs|runner|mat)\b/i.test(name) && !/\b(bath|shower|yoga|desk|mouse|place|table|dish|drying|bed)\s?mat/i.test(name);
+  return /\b(rug|rugs|runner|mat)\b/i.test(name) && !/\b(bath|shower|yoga|desk|mouse|place|table|dish|drying|bed)\s?mat/i.test(name) && !/\brug (pad|gripper)s?\b/i.test(name);
 }

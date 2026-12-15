@@ -25,7 +25,7 @@ def main() -> int:
     args = ap.parse_args()
     made = n = 0
     jpg_bytes = webp_bytes = 0
-    for jpg in sorted(PRODUCTS.glob("room-*/*.jpg")):
+    for jpg in sorted([*PRODUCTS.glob("room-*/*.jpg"), *PRODUCTS.glob("fixes/*.jpg")]):  # fixes/ = /fixes/ lists (2026-12-15)
         n += 1
         jpg_bytes += jpg.stat().st_size
         dst_dir = OUT / jpg.parent.name

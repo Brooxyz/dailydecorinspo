@@ -14,6 +14,7 @@ import { GIFT_GUIDES } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
 import { seasonOf, seasonalOrder } from "@/lib/season";
 import { ProductImg } from "@/components/RoomImg";
+import { FIX_LISTS, fixItems } from "@/lib/fixes";
 
 // Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
 const BUILD_MS = Date.now();
@@ -198,6 +199,34 @@ export default function HomePage() {
           })}
         </div>
       </section>
+
+      {/* Renter & small-space fixes: problem-first lists (/fixes/) */}
+      {FIX_LISTS.length > 0 && (
+        <section id="fixes" className="max-w-6xl page-wrap mx-auto px-4 pt-12 pb-8 scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Renter &amp; small-space fixes</h2>
+              <p className="mt-2 text-ink-2">Small problems, simple fixes: no drill, no remodel, measured to fit.</p>
+            </div>
+            <a href="/fixes/" className="text-sm font-semibold text-accent hover:text-accent-hover">All fixes →</a>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {FIX_LISTS.map((l) => (
+              <a key={l.slug} href={`/fixes/${l.slug}/`} className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-3 hover:border-muted transition-colors">
+                <div className="w-20 h-20 shrink-0 rounded-xl bg-well flex items-center justify-center overflow-hidden">
+                  {l.items[0] && (
+                    <ProductImg src={fixItems(l)[0].image} sizes="80px" alt="" loading="lazy" className="w-[84%] h-[84%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
+                  )}
+                </div>
+                <span>
+                  <span className="block font-semibold text-ink leading-snug">{l.short}</span>
+                  <span className="block text-xs text-muted mt-1">{l.items.length} fixes · {l.kicker}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Size guides and budget picks: useful pages that are not rooms */}
       <section id="guides" className="max-w-6xl page-wrap mx-auto px-4 pt-12 pb-8 scroll-mt-20">

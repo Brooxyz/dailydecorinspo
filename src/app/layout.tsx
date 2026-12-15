@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { liveFindTypes } from "@/lib/finds";
+import { FIX_LISTS } from "@/lib/fixes";
 import { ROUNDUPS } from "@/lib/roundups";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with every piece linked on Amazon" }],
   },
   twitter: { card: "summary_large_image", images: ["/images/og-default.jpg"] },
+  // Large image previews in Google Search / Discover (ideas report 2026-12-15, item 6)
+  robots: { index: true, follow: true, "max-image-preview": "large", googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   // Google Search Console ownership (keep it, Google re-checks)
   verification: { google: "LT8aprsiHA1NiYDKkI2QVjEA0LpztWQO4D-IMMGCFkc" },
   other: {
@@ -120,6 +123,9 @@ function Header() {
           </a>
           <a href="/#shop-by-piece" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Shop by piece
+          </a>
+          <a href="/fixes/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+            Fixes
           </a>
           <a href="/guides/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Size guides
@@ -210,6 +216,18 @@ function Footer() {
                 className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink-2 text-xs font-medium hover:text-ink hover:border-muted transition-colors"
               >
                 {t.label}
+              </a>
+            ))}
+          </nav>
+          <p className="text-sm font-semibold text-ink pt-2">Renter &amp; small-space fixes</p>
+          <nav className="flex flex-wrap gap-2" aria-label="Renter and small-space fixes">
+            {[{ slug: "", title: "All fixes" }, ...FIX_LISTS].map((f) => (
+              <a
+                key={f.slug || "all"}
+                href={f.slug ? `/fixes/${f.slug}/` : "/fixes/"}
+                className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink-2 text-xs font-medium hover:text-ink hover:border-muted transition-colors"
+              >
+                {f.title}
               </a>
             ))}
           </nav>

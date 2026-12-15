@@ -154,7 +154,8 @@ async function p2b(p) {
 function siteLink(p) {
   if (!p.link) return null;
   if (!/^\/[a-z0-9\-\/]+\/$/.test(p.link)) throw new Error(`${p.id}: link must be a site path with trailing slash, got ${p.link}`);
-  if (!fs.existsSync(path.join(ROOT, 'src', 'app', ...p.link.split('/').filter(Boolean), 'page.tsx')))
+  const fixSlugs = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'fixes.json'), 'utf8')).map((l) => `/fixes/${l.slug}/`);
+  if (!fixSlugs.includes(p.link) && !fs.existsSync(path.join(ROOT, 'src', 'app', ...p.link.split('/').filter(Boolean), 'page.tsx')))
     throw new Error(`${p.id}: no page for ${p.link} in src/app`);
   return p.link;
 }
@@ -166,7 +167,9 @@ async function p4(p) {
   const footUrl = link ? link.replace(/\/$/, '') : p.url;
   if (link && p.url && p.url !== footUrl) throw new Error(`${p.id}: url ${p.url} does not match link ${link}`);
   if (!link && p.url !== `/${p.room}`) throw new Error(`${p.id}: url ${p.url} is not /${p.room}`);
-  const prod = room.products.find((q) => q.number === p.product);
+  // optional p.image: a site packshot (e.g. a /fixes/ pick) in place of a room product; needs p.link
+  if (p.image && !link) throw new Error(`${p.id}: p.image needs p.link`);
+  const prod = p.image ? { image: p.image } : room?.products.find((q) => q.number === p.product);
   if (!prod) throw new Error(`${p.id}: room ${p.room} product ${p.product} missing`);
   if (p.bullets?.length !== 3) throw new Error(`${p.id}: needs 3 bullets`);
   const [hs, hy] = head(p, c);
@@ -207,7 +210,7 @@ for (const p of spec.pins.filter((x) => !only.length || only.includes(x.id))) {
   const file = path.join(OUT, `${p.id}.jpg`);
   await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } }).composite(r.layers).jpeg({ quality: 88 }).toFile(file);
   if (p.title.length > 100) throw new Error(`${p.id}: title over 100 chars`);
-  const desc = `${p.description}\n\n${p.hashtags}\n\n${AD}`;
+  const desc = p.hashtags ? `${p.description}\n\n${p.hashtags}\n\n${AD}` : `${p.description}\n\n${AD}`;
   if (desc.length > 500) throw new Error(`${p.id}: description over 500 chars (${desc.length})`);
   rows.push({ Title: p.title, 'Media URL': `${SITE}/images/pins/p/${p.id}.jpg?v=1`, 'Pinterest board': r.board, Thumbnail: '',
     Description: desc, Link: `${SITE}${r.link}?utm_source=pinterest&utm_medium=social&utm_campaign=${p.type.toLowerCase()}&utm_content=${p.id}`,

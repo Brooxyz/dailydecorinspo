@@ -38,6 +38,17 @@ export default function LinksPage() {
         <RoomCodeSearch />
       </section>
 
+      <a
+        href="/fixes/"
+        className="flex items-center justify-between gap-3 rounded-2xl border border-accent bg-surface px-4 py-3.5 hover:bg-surface-2 transition-colors"
+      >
+        <span>
+          <span className="block font-semibold text-ink">Renter &amp; small-space fixes</span>
+          <span className="block text-xs text-ink-2 mt-0.5">No-drill, small kitchen and winter draft fixes</span>
+        </span>
+        <span aria-hidden="true" className="text-accent font-semibold">→</span>
+      </a>
+
       <section aria-labelledby="newest">
         <h2 id="newest" className="text-sm font-semibold text-ink mb-3">Newest rooms</h2>
         <ul className="space-y-3">

@@ -7,6 +7,7 @@ import { useRef, useState } from "react";
 const LINKS = [
   { href: "/#rooms", label: "Rooms" },
   { href: "/finds/", label: "Shop by piece" },
+  { href: "/fixes/", label: "Renter & small-space fixes" },
   { href: "/quiz/", label: "Style quiz" },
   { href: "/gifts/", label: "Gift guides" },
   { href: "/guides/", label: "Size guides" },

@@ -4,6 +4,7 @@ import { liveFindTypes } from "@/lib/finds";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { GIFT_GUIDES } from "@/lib/gifts";
+import { FIX_LISTS } from "@/lib/fixes";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -41,11 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/gifts/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
     ...GIFT_GUIDES.map((g) => ({ url: `${BASE}/gifts/${g.slug}/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
   ];
+  const fixes = [
+    { url: `${BASE}/fixes/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
+    ...FIX_LISTS.map((l) => ({ url: `${BASE}/fixes/${l.slug}/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
+  ];
   return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/finds/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${BASE}/budget-finds/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${BASE}/quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/gift-quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/links/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.5 },
-    { url: `${BASE}/disclosure/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 }, ...gifts, ...rooms, ...finds, ...guides, ...picks];
+    { url: `${BASE}/disclosure/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 }, ...gifts, ...fixes, ...rooms, ...finds, ...guides, ...picks];
 }

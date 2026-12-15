@@ -9,7 +9,7 @@ export type CartItem = { number: number; name: string; asin: string; image?: str
 
 /** "Add all to cart" button plus a fold-out list to pick only some of the Amazon items.
  *  Amazon's documented cart form puts the chosen items in the shopper's cart under our tag.
- *  mode "gift": no add-all button, nothing pre-ticked, gift wording. */
+ *  mode "gift": no add-all button, nothing pre-ticked, gift wording. mode "fix": same, wording for /fixes/ lists. */
 export function RoomCart({
   items,
   allLabel = "",
@@ -19,10 +19,12 @@ export function RoomCart({
   items: CartItem[];
   allLabel?: string;
   starter?: string[];
-  mode?: "room" | "gift";
+  mode?: "room" | "gift" | "fix";
 }) {
   const gift = mode === "gift";
-  const [picked, setPicked] = useState<Set<string>>(() => new Set(gift ? [] : items.map((i) => i.asin)));
+  const fix = mode === "fix";
+  const pickOnly = gift || fix;
+  const [picked, setPicked] = useState<Set<string>>(() => new Set(pickOnly ? [] : items.map((i) => i.asin)));
   const chosen = items.filter((i) => picked.has(i.asin)).map((i) => i.asin);
   const toggle = (asin: string) =>
     setPicked((prev) => {
@@ -35,7 +37,7 @@ export function RoomCart({
 
   return (
     <div className="mt-4 space-y-3">
-      {!gift && (
+      {!pickOnly && (
         <a
           href={cartUrl(items.map((i) => i.asin))}
           target="_blank"
@@ -46,7 +48,7 @@ export function RoomCart({
           {allLabel}
         </a>
       )}
-      {!gift && starterSet.length >= 2 && (
+      {!pickOnly && starterSet.length >= 2 && (
         <a
           href={cartUrl(starterSet)}
           target="_blank"
@@ -59,7 +61,7 @@ export function RoomCart({
       )}
       <details className="group rounded-xl border border-line bg-surface">
         <summary className="cursor-pointer list-none px-4 py-2.5 text-sm font-medium text-ink-2 hover:text-ink flex items-center justify-between">
-          {gift ? "Pick gifts to add to your Amazon cart" : "Only want some pieces? Choose them"}
+          {gift ? "Pick gifts to add to your Amazon cart" : fix ? "Pick the fixes you need for your Amazon cart" : "Only want some pieces? Choose them"}
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform group-open:rotate-180">
             <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -95,18 +97,20 @@ export function RoomCart({
               href={cartUrl(chosen)}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
-              data-cta={gift ? "gift_picker_cart" : "selected_cart"}
+              data-cta={gift ? "gift_picker_cart" : fix ? "fix_picker_cart" : "selected_cart"}
               className="mt-3 block w-full text-center py-2.5 px-4 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface-2 transition-colors"
             >
-              Add {chosen.length} selected {chosen.length === 1 ? (gift ? "gift" : "item") : gift ? "gifts" : "items"} to your Amazon cart
+              Add {chosen.length} selected {chosen.length === 1 ? (gift ? "gift" : fix ? "fix" : "item") : gift ? "gifts" : fix ? "fixes" : "items"} to your Amazon cart
             </a>
           ) : (
-            <p className="mt-3 text-sm text-muted">{gift ? "Tick the gifts you like." : "Tick at least one piece."}</p>
+            <p className="mt-3 text-sm text-muted">{gift ? "Tick the gifts you like." : fix ? "Tick the fixes you need." : "Tick at least one piece."}</p>
           )}
         </div>
       </details>
       <p className="text-xs text-muted leading-relaxed">
-        {gift
+        {fix
+          ? "Tip: measure first (each card has a fit check), then check live prices and delivery dates on Amazon."
+          : gift
           ? "Tip: adding gifts to your cart saves your list; check live prices and delivery dates on Amazon before you buy."
           : "Tip: add pieces to your Amazon cart now to save the look, then come back and decide later."}
       </p>

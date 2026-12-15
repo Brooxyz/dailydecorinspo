@@ -20,6 +20,7 @@ import { CHRISTMAS_ROOMS, roomNumber } from "@/lib/season";
 
 const BUILD_MS = Date.now();
 import { RelatedRooms } from "@/components/RelatedRooms";
+import { RoomFixes } from "@/components/RoomFixes";
 import { StickyRoomBar } from "@/components/StickyRoomBar";
 import { ShareRoom } from "@/components/ShareRoom";
 import { cartUrl as buildCartUrl } from "@/lib/affiliate";
@@ -343,6 +344,7 @@ export default async function RoomPage({
 
         <BountyCard category={room.category} />
         {READING_CATEGORIES.includes(room.category) && <ReadingPerks category={room.category} />}
+        <RoomFixes slug={room.slug} />
 
         {/* Disclosure */}
         <div className="mt-10 rounded-2xl border border-line p-5">

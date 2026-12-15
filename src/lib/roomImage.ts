@@ -13,7 +13,7 @@ export const PRODUCT_WIDTHS = [400, 800] as const;
 
 /** "/images/products/room-35/lamp.jpg" -> "…/webp/room-35/lamp-400.webp 400w, …" (empty for anything else) */
 export function productWebpSrcSet(jpg: string): string {
-  const m = jpg.match(/^\/images\/products\/(room-\d+)\/([\w-]+)\.jpg$/);
+  const m = jpg.match(/^\/images\/products\/(room-\d+|fixes)\/([\w-]+)\.jpg$/);
   if (!m) return "";
   return PRODUCT_WIDTHS.map((w) => `/images/products/webp/${m[1]}/${m[2]}-${w}.webp ${w}w`).join(", ");
 }

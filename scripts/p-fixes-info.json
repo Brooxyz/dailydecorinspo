@@ -1,0 +1,105 @@
+{
+  "_doc": "Info pins for the /fixes/ launch (ideas report 2026-12-15, item 5: ~2/week size/rule pins). P4 cheat sheets with p.link to a /fixes/ list and p.image = its packshot. Dates picked so no day passes 2 pins (ledger + pin-queue + held p-jan2 + uploaded room 42/44 pins). Queued with tools/pin_queue.py add, not uploaded. Hashtags from HASHTAGS.md (tools/hashtags.py pick --platform pinterest --series fixes|guide).",
+  "slots": {
+    "a": "13:30",
+    "b": "00:30+1"
+  },
+  "pins": [
+    {
+      "id": "p5-renter-curtains-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2026-12-31",
+      "slot": "a",
+      "link": "/fixes/renter-friendly-no-drill-fixes/",
+      "url": "/fixes/renter-friendly-no-drill-fixes",
+      "image": "/images/products/fixes/tension-curtain-rod.jpg",
+      "board": "Home Decor Size Guides & Tips",
+      "kicker": "Renter-friendly curtains",
+      "onImage": "Hang curtains without drilling a hole",
+      "sub": "Inside-mount rule for a tension rod",
+      "bullets": [
+        "Measure inside the window frame, top corners",
+        "Pick a rod whose range covers that width",
+        "Panels 1.5 to 2 times the window width"
+      ],
+      "cta": "5 no-drill renter fixes, each with a fit check",
+      "title": "How to Hang Curtains Without Drilling: Renter-Friendly Tension Rod Guide",
+      "description": "Renter-friendly curtain hack: measure inside the window frame, pick a tension rod whose range covers that width and use panels 1.5 to 2 times the window width. Tap for 5 no-drill renter fixes with a fit check for each.",
+      "hashtags": "#renterfriendly #homehacks",
+      "keywords": "how to hang curtains without drilling, renter friendly curtains, tension curtain rod, no drill curtain rod, apartment decor ideas"
+    },
+    {
+      "id": "p5-winter-drafts-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2027-01-01",
+      "slot": "a",
+      "link": "/fixes/winter-draft-fixes/",
+      "url": "/fixes/winter-draft-fixes",
+      "image": "/images/products/fixes/under-door-draft-stopper.jpg",
+      "board": "Home Decor Size Guides & Tips",
+      "kicker": "Drafty apartment fixes",
+      "onImage": "Find the draft before you fix it",
+      "sub": "A 5-minute check on a windy day",
+      "bullets": [
+        "Hold a candle or incense by door and window edges",
+        "Smoke pulls sideways? That gap needs a seal",
+        "Light under the door means a draft stopper"
+      ],
+      "cta": "5 winter draft fixes, no tools beyond scissors",
+      "title": "How to Find and Fix Drafts in an Apartment: 5 Winter Draft Fixes",
+      "description": "How to find drafts in a drafty apartment: hold a candle or incense stick along door and window edges on a windy day; where the smoke pulls sideways, seal the gap. Light under the door means you need a draft stopper. Tap for 5 winter draft fixes.",
+      "hashtags": "#renterfriendly #homehacks",
+      "keywords": "how to find drafts, drafty apartment, door draft stopper, winter draft fixes, keep house warm in winter"
+    },
+    {
+      "id": "p5-fridge-gap-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2027-01-08",
+      "slot": "a",
+      "link": "/fixes/small-kitchen-storage-fixes/",
+      "url": "/fixes/small-kitchen-storage-fixes",
+      "image": "/images/products/fixes/slim-rolling-cart.jpg",
+      "board": "Home Decor Size Guides & Tips",
+      "kicker": "Small kitchen storage",
+      "onImage": "Measure the gap beside your fridge",
+      "sub": "Before you buy a slim rolling cart",
+      "bullets": [
+        "Measure the gap at the floor and at the top",
+        "Buy a cart about 1/2 in narrower than the gap",
+        "Keep it shallower than your counter depth"
+      ],
+      "cta": "5 small kitchen fixes, no remodel needed",
+      "title": "Small Kitchen Storage: How to Measure the Gap Beside the Fridge",
+      "description": "Small kitchen storage idea: measure the gap beside your fridge at the floor and at the top, buy a slim rolling cart about 1/2 inch narrower and keep it shallower than the counter. Tap for 5 small kitchen fixes with fit checks.",
+      "hashtags": "#renterfriendly #homehacks",
+      "keywords": "small kitchen storage ideas, slim rolling cart, gap between fridge and wall storage, small kitchen organization, apartment kitchen ideas"
+    },
+    {
+      "id": "p5-rug-pad-a",
+      "type": "P4",
+      "variant": "A",
+      "date": "2027-01-10",
+      "slot": "a",
+      "link": "/fixes/winter-draft-fixes/",
+      "url": "/fixes/winter-draft-fixes",
+      "image": "/images/products/fixes/felt-rubber-rug-pad.jpg",
+      "board": "Home Decor Size Guides & Tips",
+      "kicker": "Rug pad size guide",
+      "onImage": "What size rug pad do you need?",
+      "sub": "So the edges stay flat and hidden",
+      "bullets": [
+        "About 1 in smaller than the rug on each side",
+        "Felt plus rubber on wood, tile and laminate",
+        "Trim with scissors if the pad peeks out"
+      ],
+      "cta": "Rug pad and 4 more cold-floor and draft fixes",
+      "title": "Rug Pad Size Guide: What Size Rug Pad Do You Need?",
+      "description": "Rug pad size guide: pick a pad about 1 inch smaller than the rug on each side so it stays hidden, use felt plus rubber on hardwood, tile and laminate, and trim with scissors if it peeks out. Tap for 5 winter fixes for cold floors and drafts.",
+      "hashtags": "#decoratingtips #homedecorideas",
+      "keywords": "rug pad size guide, what size rug pad, felt rug pad, non slip rug pad for hardwood floors, rug size guide"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 /** Two small share buttons under the room title: save the room to a Pinterest board, or copy the
  *  short /r/NN link to send to a partner or roommate. */
-export function ShareRoom({ pageUrl, imageUrl, title, shortUrl }: { pageUrl: string; imageUrl: string; title: string; shortUrl: string }) {
+export function ShareRoom({ pageUrl, imageUrl, title, shortUrl, copyLabel = "Copy room link" }: { pageUrl: string; imageUrl: string; title: string; shortUrl: string; copyLabel?: string }) {
   const [copied, setCopied] = useState(false);
   const pinUrl =
     "https://pinterest.com/pin/create/button/?url=" +
@@ -45,7 +45,7 @@ export function ShareRoom({ pageUrl, imageUrl, title, shortUrl }: { pageUrl: str
           <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
           <path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
         </svg>
-        {copied ? "Copied! Share with your partner or roommate" : "Copy room link"}
+        {copied ? "Copied! Share with your partner or roommate" : copyLabel}
       </button>
     </div>
   );
