@@ -1,0 +1,10 @@
+# Vercel CLI does not read .gitignore: without this file every deploy uploaded these too (~1 GB each),
+# which filled the free 10 GB deployment storage (2026-12-16). Vercel builds from src/ + public/ itself.
+social/
+out/
+reports/
+.claude/
+CLAUDE.md
+scripts/__pycache__/
+*.pyc
+tsconfig.tsbuildinfo
