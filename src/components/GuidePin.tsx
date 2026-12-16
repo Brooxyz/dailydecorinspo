@@ -9,7 +9,7 @@ export function GuidePin({ path, image, title, description }: { path: string; im
     "&media=" +
     encodeURIComponent(`${SITE_URL}${image}`) +
     "&description=" +
-    encodeURIComponent(`${title}: ${description} #ad`);
+    encodeURIComponent(`${title}: ${description} #ad As an Amazon Associate, I earn from qualifying purchases.`);
   return (
     <p className="mt-4">
       <a
