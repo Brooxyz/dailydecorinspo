@@ -160,14 +160,17 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
         </p>
       )}
       <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="text-xs text-muted">{isEtsy ? "Handmade on Etsy" : soldOut && p.backup ? "Similar in-stock pick" : "Today's price on Amazon"}</span>
+        {/* the plain Amazon case needs no side label: the button says it (one line, report 2026-12-16 "See photos & price" wrapped) */}
+        {(isEtsy || (soldOut && p.backup)) && (
+          <span className="min-w-0 text-xs text-muted">{isEtsy ? "Handmade on Etsy" : "Similar in-stock pick"}</span>
+        )}
         <a
           href={href}
           target="_blank"
           rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
-          className="py-2 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+          className={`py-2 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm text-center whitespace-nowrap shrink-0 hover:bg-accent-hover transition-colors ${isEtsy || (soldOut && p.backup) ? "" : "flex-1"}`}
         >
-          {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "See photos & price"}
+          {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "Check price on Amazon"}
         </a>
       </div>
       <a href={`#product-${p.number}`} onClick={onJump} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">
