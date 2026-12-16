@@ -343,10 +343,6 @@
  "B0DG1HSPZD": [
   "gold"
  ],
- "B0DDH784G4": [
-  "black",
-  "gold"
- ],
  "B091PYL8BV": [
   "white",
   "gold"
@@ -365,17 +361,14 @@
   "white",
   "gold"
  ],
+ "B0C3R4NGCP": [
+  "black"
+ ],
  "B0H4TKY7WG": [
   "white"
  ],
  "B019NYMBTG": [
   "white",
-  "pink"
- ],
- "B075K78Y5L": [
-  "pink"
- ],
- "B0FH6DPD66": [
   "pink"
  ],
  "B0CPGPP6V8": [
@@ -386,5 +379,69 @@
  ],
  "B0DZFW1QS1": [
   "gold"
+ ],
+ "B0F4JV7PPT": [
+  "cream"
+ ],
+ "B0BRKKG59X": [
+  "cream"
+ ],
+ "B0D2MFQJ2S": [
+  "white"
+ ],
+ "B0FBWF53DF": [
+  "gold"
+ ],
+ "B0FM75VQJV": [
+  "gold"
+ ],
+ "B0DYNNJWG1": [
+  "wood"
+ ],
+ "B09VYXT3ZC": [
+  "cream"
+ ],
+ "B07H7FZ3FX": [
+  "cream",
+  "wood"
+ ],
+ "B09B94RL1R": [
+  "white"
+ ],
+ "B081QFYRVF": [
+  "black"
+ ],
+ "B0F52WR1MC": [
+  "grey"
+ ],
+ "B08YP31Q9R": [
+  "black"
+ ],
+ "B09N9BYKV8": [
+  "cream"
+ ],
+ "B0F6XRMGKS": [
+  "green"
+ ],
+ "B08DG3SHFD": [
+  "white",
+  "green"
+ ],
+ "B0919KS43J": [
+  "white",
+  "green"
+ ],
+ "B0CSVNYZYQ": [
+  "white",
+  "green"
+ ],
+ "B07R21HCMT": [
+  "green"
+ ],
+ "B0B8SBXTBD": [
+  "green"
+ ],
+ "B0G3TRT26J": [
+  "green"
  ]
 }

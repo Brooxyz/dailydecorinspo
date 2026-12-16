@@ -10,6 +10,9 @@ export const FIND_TYPES = [
   { slug: "rugs", label: "Rugs", title: "Best Amazon Rugs & Runners", re: /\brug|runner/i },
   { slug: "mirrors", label: "Mirrors", title: "Best Amazon Wall Mirrors for Small Spaces", re: /mirror(?!ed shel)/i },
   { slug: "wall-art", label: "Wall Art", title: "Best Amazon Wall Art Sets for a Styled Look", re: /wall art|wall decor|\bart\b|print|canvas|painting|poster|still life/i },
+  // added 2026-12-16 (round 2 content fill): candles and closet storage get their own roundups, ahead of lighting and storage
+  { slug: "candles", label: "Candles & Holders", title: "Best Amazon Candles, Flameless Candles & Candle Holders", re: /candle(?! warmer)|\btapers?\b/i },
+  { slug: "closet-storage", label: "Closet & Under-Bed", title: "Best Amazon Closet & Under-Bed Storage", re: /closet|hangers?\b|under-bed|drawer (storage )?organizer|shoe storage box/i },
   { slug: "lighting", label: "Lighting", title: "Best Amazon Lamps, Pendants & Cozy Lighting", re: /\blamps?\b|\blight(s|ing)?\b(?! (greige|gr[ae]y|blue|pink|wood|beige))|sconce|pendant|lantern|candle/i },
   { slug: "furniture", label: "Furniture", title: "Best Budget Amazon Furniture for Small Rooms", re: /desk(?! pad)|chair|(?<!por)table(?!cloth| runner)|bench|nightstand|crib|headboard|sofa|rocker|bean bag|stool|cabinet|ladder|rack|luggage/i },
   { slug: "bedding-throws", label: "Bedding & Throws", title: "Best Amazon Bedding, Throws & Pillows", re: /comforter|duvet|sheet|blanket|throw|pillow|quilt|bedding|canopy/i },

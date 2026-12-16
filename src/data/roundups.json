@@ -114,5 +114,42 @@
     ],
     "intro": "Throws, side tables, shelves, pillows and soft light for a reading corner you will actually use, all small-budget pieces.",
     "board": "Cozy Reading Nooks & Corners"
+  },
+  {
+    "slug": "tiny-budget-finds-under-15",
+    "title": "Tiny-Budget Home Finds",
+    "kicker": "Smallest-budget Amazon finds",
+    "max": 15,
+    "categories": [
+      "bathroom",
+      "bedroom",
+      "coffee-bar",
+      "desktop-setup",
+      "dining-nook",
+      "dorm-room",
+      "entryway",
+      "home-bar",
+      "home-gym",
+      "kids-room",
+      "kitchen",
+      "laundry-room",
+      "living-room",
+      "nursery",
+      "reading-nook",
+      "vanity"
+    ],
+    "intro": "The smallest-budget pieces from every room we styled: pillow covers, candle holders, string lights, desk pads and small organizers that still change how a room looks.",
+    "board": "Small Bedroom Hacks"
+  },
+  {
+    "slug": "coffee-bar-finds-under-30",
+    "title": "Budget Coffee Bar Finds",
+    "kicker": "Amazon coffee bar finds",
+    "max": 30,
+    "categories": [
+      "coffee-bar"
+    ],
+    "intro": "Mug trees, syrup pumps, frothers, canisters and trays for a coffee corner that looks like a cafe, all small-budget pieces.",
+    "board": "Coffee Bar Ideas"
   }
 ]

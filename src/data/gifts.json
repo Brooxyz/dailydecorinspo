@@ -826,26 +826,6 @@
         "roomTitle": "Warm Neutral Kitchen Counter"
       },
       {
-        "asin": "B0DPGJQDN2",
-        "name": "Amber Glass Soap Dispenser Set with Silicone Tray",
-        "description": "Two 16.8oz dark amber glass pump bottles with matte black stainless pumps on a matte black silicone tray",
-        "image": "/images/products/room-06/dispenser.jpg",
-        "priceRange": "$28-34",
-        "rating": 4.6,
-        "room": "small-bathroom-hacks-spa-06",
-        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
-      },
-      {
-        "asin": "B0HCJ86PL5",
-        "name": "Natural Turkish Cotton Waffle Hand Towels (3-Pack)",
-        "description": "Raw-undyed cream 100% Turkish cotton 32x16 honeycomb waffle-weave spa hand towel set",
-        "image": "/images/products/room-06/towels.jpg",
-        "priceRange": "$28-32",
-        "rating": 4.4,
-        "room": "small-bathroom-hacks-spa-06",
-        "roomTitle": "Small Bathroom Hacks & Spa Inspo"
-      },
-      {
         "asin": "B0DS7T4JJZ",
         "name": "Faux Eucalyptus Stems in Glass Vase",
         "description": "13.5\" artificial eucalyptus with faux water, zero-care greenery",
@@ -1187,7 +1167,7 @@
     "group": "person",
     "label": "Host & entertainer",
     "kicker": "For the friend who always hosts",
-    "intro": "Gifts for the person whose home is where everyone ends up: insulated ice buckets, marble coasters, a marble serving tray, snack bowls, cloth napkins and a hot-air popcorn popper for game day.",
+    "intro": "Gifts for the person whose home is where everyone ends up: an insulated ice bucket, a glass drink dispenser, marble coasters, a marble serving tray, snack bowls, cloth napkins and a hot-air popcorn popper for game day.",
     "board": "Home Bar Cart Ideas",
     "items": [
       {
@@ -1199,16 +1179,6 @@
         "rating": 4.5,
         "room": "festive-gold-home-bar-cart-19",
         "roomTitle": "Festive Gold Home Bar Cart Corner"
-      },
-      {
-        "asin": "B0DDH784G4",
-        "name": "2L Double-Wall Insulated Ice Bucket with Lid & Tongs (Black & Gold)",
-        "description": "Cylindrical stainless-steel double-wall ice bucket in matte black and brushed gold with matching lid and tongs",
-        "image": "/images/products/room-37/ice-bucket.jpg",
-        "priceRange": "$29-36",
-        "rating": 4.7,
-        "room": "new-years-eve-hosting-bar-37",
-        "roomTitle": "New Year's Eve Hosting Bar Corner"
       },
       {
         "asin": "B091PYL8BV",
@@ -1259,6 +1229,16 @@
         "rating": 4.3,
         "room": "game-day-hosting-snack-station-42",
         "roomTitle": "Game Day Hosting Kitchen Island Snack Station"
+      },
+      {
+        "asin": "B0C3R4NGCP",
+        "name": "2-Gallon Clear Glass Beverage Dispenser with Black Metal Stand",
+        "description": "2-gallon clear glass mason-style beverage dispenser with brushed 18/8 stainless steel spigot, metal lid, and black wire stand",
+        "image": "/images/products/room-42/beverage-dispenser.jpg",
+        "priceRange": "$35-43",
+        "rating": 4.6,
+        "room": "game-day-hosting-snack-station-42",
+        "roomTitle": "Game Day Hosting Kitchen Island Snack Station"
       }
     ]
   },
@@ -1268,7 +1248,7 @@
     "group": "type",
     "label": "Valentine's Day",
     "kicker": "Cozy date night at home",
-    "intro": "Valentine's Day gifts for a movie night or dinner at home: a mini projector, popcorn tubs, wine red velvet pillow covers, a blush velvet pouf, rose pink taper candles with brass holders and a candle warmer lamp.",
+    "intro": "Valentine's Day gifts for a movie night or dinner at home: a mini projector, popcorn tubs, stoneware dinner plates, a textured linen tablecloth, rose pink taper candles with brass holders and a candle warmer lamp.",
     "board": "Valentine's Day Decor Ideas",
     "items": [
       {
@@ -1288,26 +1268,6 @@
         "image": "/images/products/room-44/popcorn-bowls.jpg",
         "priceRange": "$11-16",
         "rating": 4.5,
-        "room": "valentines-movie-night-living-room-44",
-        "roomTitle": "Valentine's Movie Night Living Room Corner"
-      },
-      {
-        "asin": "B075K78Y5L",
-        "name": "2-Pack 18 x 18-Inch Wine Red Velvet Throw Pillow Covers",
-        "description": "Pair of 18 x 18-inch solid deep burgundy wine-red plush velvet square throw pillow covers",
-        "image": "/images/products/room-44/pillow-covers.jpg",
-        "priceRange": "$15-20",
-        "rating": 4.6,
-        "room": "valentines-movie-night-living-room-44",
-        "roomTitle": "Valentine's Movie Night Living Room Corner"
-      },
-      {
-        "asin": "B0FH6DPD66",
-        "name": "17.7-Inch Blush Pink Button-Tufted Round Velvet Storage Ottoman",
-        "description": "Round 17.7 x 17.7 x 17.5-inch blush-pink velvet storage ottoman with a button-tufted removable lid and dark wood feet",
-        "image": "/images/products/room-44/tufted-pouf.jpg",
-        "priceRange": "$55-65",
-        "rating": 4.7,
         "room": "valentines-movie-night-living-room-44",
         "roomTitle": "Valentine's Movie Night Living Room Corner"
       },
@@ -1340,6 +1300,239 @@
         "rating": 4.6,
         "room": "moody-designer-living-room-corner-26",
         "roomTitle": "Moody Designer Living Room Corner"
+      },
+      {
+        "asin": "B0F4JV7PPT",
+        "name": "Glazed Stoneware Dinner Plates, 10.5-Inch, Set of 4 (Ivory)",
+        "description": "Set of four modern warm ivory-cream glazed ceramic stoneware dinner plates with clean raised rims",
+        "image": "/images/products/room-32/dinner-plates.jpg",
+        "priceRange": "$25-32",
+        "rating": 4.6,
+        "room": "romantic-valentines-date-night-dining-32",
+        "roomTitle": "Romantic Valentine's Date-Night Dining Nook"
+      },
+      {
+        "asin": "B0BRKKG59X",
+        "name": "Textured Cotton-Linen Tablecloth with Tassels, 60 x 84 in (Beige)",
+        "description": "Water-resistant warm oatmeal-beige woven rectangular tablecloth finished with soft knotted ivory fringe tassels",
+        "image": "/images/products/room-32/tablecloth.jpg",
+        "priceRange": "$22-28",
+        "rating": 4.6,
+        "room": "romantic-valentines-date-night-dining-32",
+        "roomTitle": "Romantic Valentine's Date-Night Dining Nook"
+      }
+    ]
+  },
+  {
+    "slug": "mothers-day-gifts",
+    "title": "Mother's Day Gifts for the Home",
+    "group": "type",
+    "label": "Mother's Day",
+    "kicker": "Plan ahead for Mother's Day",
+    "intro": "Early Mother's Day gift ideas for a mom who loves a pretty, calm home: faux tulips that never wilt, a fluted amber soap dispenser, fluted glass jars, a textured ceramic vase, a waffle-knit throw and a woven serving tray.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B0D2MFQJ2S",
+        "name": "Faux White Tulips in Glass Vase",
+        "description": "Real-touch white tulip bouquet already arranged in a tall clear vase",
+        "image": "/images/products/room-17/tulips.jpg",
+        "priceRange": "$30-33",
+        "rating": 4.6,
+        "room": "soft-pink-makeup-vanity-17",
+        "roomTitle": "Soft Pink & Gold Makeup Vanity Corner"
+      },
+      {
+        "asin": "B0FBWF53DF",
+        "name": "16 oz Fluted Amber Glass Hand Soap Dispenser (Brushed Gold Pump)",
+        "description": "Vertically striped warm amber glass apothecary soap bottle topped with a rustproof brushed-gold pump",
+        "image": "/images/products/room-34/soap-dispenser.jpg",
+        "priceRange": "$12-17",
+        "rating": 4.5,
+        "room": "small-bathroom-vanity-refresh-34",
+        "roomTitle": "Small Bathroom Vanity Counter Refresh"
+      },
+      {
+        "asin": "B0FM75VQJV",
+        "name": "Fluted Clear Glass Apothecary Jars with Gold Lids (3-Pack)",
+        "description": "Three vertically ribbed clear glass vanity canisters with matte brushed-gold knob lids for cotton balls and swabs",
+        "image": "/images/products/room-34/fluted-jars.jpg",
+        "priceRange": "$14-19",
+        "rating": 4.5,
+        "room": "small-bathroom-vanity-refresh-34",
+        "roomTitle": "Small Bathroom Vanity Counter Refresh"
+      },
+      {
+        "asin": "B0DYNNJWG1",
+        "name": "Rustic Textured Matte Ceramic Vase, 7.4 in",
+        "description": "Distressed stone-look matte ceramic vase that adds organic warmth to dark wood surfaces",
+        "image": "/images/products/room-26/vase.jpg",
+        "priceRange": "$27-31",
+        "rating": 4.7,
+        "room": "moody-designer-living-room-corner-26",
+        "roomTitle": "Moody Designer Living Room Corner"
+      },
+      {
+        "asin": "B09VYXT3ZC",
+        "name": "PHF Cotton Waffle Knit Throw Blanket (Beige)",
+        "description": "Lightweight 100% cotton waffle throw with fringed ends",
+        "image": "/images/products/room-13/throw.jpg",
+        "priceRange": "$21-26",
+        "rating": 4.5,
+        "room": "welcoming-neutral-guest-room-13",
+        "roomTitle": "Welcoming Neutral Guest Bedroom"
+      },
+      {
+        "asin": "B07H7FZ3FX",
+        "name": "Hand-Woven Natural Rattan Rectangular Serving Tray with Handles",
+        "description": "Warm tan 14.5 x 10.2 inch woven rattan serving tray with raised edges and integrated side handles",
+        "image": "/images/products/room-30/serving-tray.jpg",
+        "priceRange": "$26-32",
+        "rating": 4.5,
+        "room": "cozy-winter-hot-cocoa-coffee-station-30",
+        "roomTitle": "Cozy Winter Hot Cocoa & Coffee Station"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-teens",
+    "title": "Gifts for Teens Who Love Their Room",
+    "group": "person",
+    "label": "Teen",
+    "kicker": "For a room they actually want to hang out in",
+    "intro": "Gifts for teens and college students who care about their space: a smart speaker, a wire wall grid for photos, a felt board, a cordless lamp, LED pillar candles and velvet pillow covers.",
+    "board": "Dorm Room Ideas",
+    "items": [
+      {
+        "asin": "B09B94RL1R",
+        "name": "Amazon Echo Dot (5th Gen) Smart Speaker (Glacier White)",
+        "description": "Compact spherical Glacier White fabric smart speaker with hands-free timers, music and focus routines for small desks",
+        "image": "/images/products/room-33/echo-dot.jpg",
+        "priceRange": "$75-85",
+        "rating": 4.7,
+        "room": "tiny-apartment-closet-office-cloffice-33",
+        "roomTitle": "Tiny Apartment Closet Office (Cloffice)"
+      },
+      {
+        "asin": "B081QFYRVF",
+        "name": "ODOXIA Matte Black Wire Wall Grid Panel Set",
+        "description": "2-pack matte black metal wire grid wall organizer panels with wooden clips, S-hooks & hanging display",
+        "image": "/images/products/room-04/grid.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.7,
+        "room": "warm-aesthetic-wfh-desk-setup-04",
+        "roomTitle": "Warm Aesthetic WFH Desk Setup"
+      },
+      {
+        "asin": "B0F52WR1MC",
+        "name": "Felt Bulletin Board",
+        "description": "Modular design pin board for photos and notes",
+        "image": "/images/products/room-01/board.jpg",
+        "priceRange": "$20-30",
+        "rating": 4.4,
+        "room": "cozy-minimalist-bedroom-01",
+        "roomTitle": "Cozy Minimalist Bedroom"
+      },
+      {
+        "asin": "B08YP31Q9R",
+        "name": "Cordless Rechargeable Matte Black Minimalist LED Table Lamp",
+        "description": "Dimmable matte-black aluminum cordless bar lamp with slender stem and flared conical downward-glowing shade",
+        "image": "/images/products/room-37/bar-lamp.jpg",
+        "priceRange": "$27-33",
+        "rating": 4.3,
+        "room": "new-years-eve-hosting-bar-37",
+        "roomTitle": "New Year's Eve Hosting Bar Corner"
+      },
+      {
+        "asin": "B09N9BYKV8",
+        "name": "Eywamage Clear Glass LED Pillar Candles Set of 3",
+        "description": "Set of 3 staggered clear glass cylinder real-wax flickering LED pillar candles with remote & timer",
+        "image": "/images/products/room-05/candles.jpg",
+        "priceRange": "$22-28",
+        "rating": 4.6,
+        "room": "cozy-fall-living-room-05",
+        "roomTitle": "Cozy Fall Apartment Living Room"
+      },
+      {
+        "asin": "B0F6XRMGKS",
+        "name": "Olive Green Velvet Throw Pillow Covers, 18 x 18 in, Set of 2",
+        "description": "Rich olive-green velvet square pillow covers that bring moody depth to a sofa corner",
+        "image": "/images/products/room-26/pillows.jpg",
+        "priceRange": "$9-12",
+        "rating": 4.5,
+        "room": "moody-designer-living-room-corner-26",
+        "roomTitle": "Moody Designer Living Room Corner"
+      }
+    ]
+  },
+  {
+    "slug": "faux-plant-gifts",
+    "title": "Faux Plant Gifts for Anyone Without a Green Thumb",
+    "group": "type",
+    "label": "Faux plants",
+    "kicker": "Greenery that never needs water",
+    "intro": "Faux plant gifts for anyone who wants green without the watering: a pothos in a white pot, a eucalyptus herb pot, a pair of eucalyptus pots, olive branches, a fiddle leaf fig and a 3 ft olive tree.",
+    "board": "Christmas Gift Ideas",
+    "items": [
+      {
+        "asin": "B08DG3SHFD",
+        "name": "11-Inch Faux Green Pothos Plant in Matte White Ceramic Pot",
+        "description": "Compact upright artificial green heart-leaf pothos plant potted with white pebbles inside a smooth matte-white cylindrical ceramic planter",
+        "image": "/images/products/room-39/faux-plant.jpg",
+        "priceRange": "$14-19",
+        "rating": 4.4,
+        "room": "january-reset-under-bed-closet-storage-39",
+        "roomTitle": "January Reset Under-Bed & Closet Storage"
+      },
+      {
+        "asin": "B0919KS43J",
+        "name": "9-Inch Faux Green Eucalyptus Herb Plant in White Ceramic Pot",
+        "description": "Compact tabletop artificial sage-green eucalyptus plant potted in a rounded matte-white geometric textured ceramic planter",
+        "image": "/images/products/room-40/herb-planter.jpg",
+        "priceRange": "$24-30",
+        "rating": 4.7,
+        "room": "smart-kitchen-counter-echo-spot-40",
+        "roomTitle": "Smart Kitchen Counter with Echo Spot"
+      },
+      {
+        "asin": "B0CSVNYZYQ",
+        "name": "Winlyn Faux Eucalyptus in White Pots (Set of 2)",
+        "description": "Small artificial eucalyptus plants in dotted ceramic pots",
+        "image": "/images/products/room-13/plants.jpg",
+        "priceRange": "$19-23",
+        "rating": 4.8,
+        "room": "welcoming-neutral-guest-room-13",
+        "roomTitle": "Welcoming Neutral Guest Bedroom"
+      },
+      {
+        "asin": "B07R21HCMT",
+        "name": "SHACOS Faux Olive Branches, 28\", 4 Pcs",
+        "description": "Lifelike olive stems with small fruit for an easy vase of greenery",
+        "image": "/images/products/room-22/olive-branches.jpg",
+        "priceRange": "$21-23",
+        "rating": 4.5,
+        "room": "warm-neutral-kitchen-counter-22",
+        "roomTitle": "Warm Neutral Kitchen Counter"
+      },
+      {
+        "asin": "B0B8SBXTBD",
+        "name": "Artificial Fiddle Leaf Fig Tree, 4 ft",
+        "description": "Lifelike faux fiddle leaf fig in a plain white pot, zero watering",
+        "image": "/images/products/room-16/fig.jpg",
+        "priceRange": "$48-53",
+        "rating": 4.4,
+        "room": "minimal-home-workout-corner-16",
+        "roomTitle": "Calm Minimal Home Workout Corner"
+      },
+      {
+        "asin": "B0G3TRT26J",
+        "name": "Faux Olive Tree, 3 ft",
+        "description": "Lifelike 3 ft faux olive tree in a white pot",
+        "image": "/images/products/room-19/olive-tree.jpg",
+        "priceRange": "$40-44",
+        "rating": 4.4,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
       }
     ]
   }

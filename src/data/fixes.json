@@ -677,5 +677,451 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "small-living-room-fixes",
+    "title": "Small Living Room Fixes: 5 Space-Saving Upgrades",
+    "short": "Small living room",
+    "kicker": "More room to live in",
+    "intro": "Five small living room fixes for a tight apartment: corner shelves for the dead corner, a side table that slides under the sofa, a floor lamp with a shelf, a slim wood ledge and a damage-free picture ledge.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "living"
+    ],
+    "items": [
+      {
+        "asin": "B0C9QHK4HS",
+        "name": "Corner Wall Display Shelves",
+        "problem": "Corners sit empty while every flat surface is full.",
+        "fit": "4-tier corner floating shelves in rustic black wood",
+        "description": "4-tier radial corner floating shelves in rustic black wood",
+        "image": "/images/products/room-02/shelves.jpg",
+        "priceRange": "$25-35",
+        "rooms": [
+          "moody-earth-tone-bedroom-02"
+        ]
+      },
+      {
+        "asin": "B08VDQN8H5",
+        "name": "VASAGLE C-Shaped Side Table",
+        "problem": "No room for an end table next to the sofa or chair.",
+        "fit": "C-shaped wood and steel table that slides under a sofa or chair",
+        "description": "Minimalist wood & steel end table sliding under chair for coffee, laptop & books",
+        "image": "/images/products/room-03/table.jpg",
+        "priceRange": "$25-35",
+        "rooms": [
+          "cozy-boucle-reading-nook-03"
+        ]
+      },
+      {
+        "asin": "B0D2GWCPBB",
+        "name": "Wood Tripod Floor Lamp with Shelf & Linen Shade",
+        "problem": "A lamp and a side table both need floor space you do not have.",
+        "fit": "wood tripod floor lamp with a built-in shelf and linen shade",
+        "description": "Natural wood tripod with a small shelf and a soft linen drum shade",
+        "image": "/images/products/room-23/lamp.jpg",
+        "priceRange": "$50-54",
+        "rooms": [
+          "cozy-winter-reading-nook-23"
+        ]
+      },
+      {
+        "asin": "B0DGGQZ4HQ",
+        "name": "upsimples Natural Wood Floating Shelves",
+        "problem": "Books and small decor clutter the coffee table.",
+        "fit": "light wood floating ledge shelves",
+        "description": "Light wood picture-ledge shelves for books and small decor",
+        "image": "/images/products/room-23/shelves.jpg",
+        "priceRange": "$24-26",
+        "rooms": [
+          "cozy-winter-reading-nook-23"
+        ]
+      },
+      {
+        "asin": "B07226MHP7",
+        "name": "Command Picture Ledge Display Shelf",
+        "problem": "You want a gallery of art but cannot put holes in the wall.",
+        "fit": "damage-free wall-mounted picture ledge",
+        "description": "Damage-free wall-mounted picture ledge floating display shelf for books & art",
+        "image": "/images/products/room-03/shelves.jpg",
+        "priceRange": "$18-25",
+        "rooms": [
+          "cozy-boucle-reading-nook-03"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "laundry-room-fixes",
+    "title": "Small Laundry Room Fixes: 5 Ways to Organize a Tiny Laundry Nook",
+    "short": "Laundry room fixes",
+    "kicker": "Tiny laundry nook, sorted",
+    "intro": "Five laundry room fixes for a closet-size laundry nook: glass detergent dispensers, pod jars, a fold-flat drying rack, a pipe rod for hanging shirts and a slim cart for the gap beside the washer.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "bath"
+    ],
+    "items": [
+      {
+        "asin": "B0BW3R6134",
+        "name": "Glass Laundry Detergent Dispensers with Labels, 64 oz (2 Pcs)",
+        "problem": "Bulky detergent jugs crowd the top of the machine.",
+        "fit": "2 x 64 oz glass pump dispensers with labels",
+        "description": "Two glass pump jugs labeled for detergent and softener",
+        "image": "/images/products/room-20/dispensers.jpg",
+        "priceRange": "$27-30",
+        "rooms": [
+          "bright-organized-laundry-room-20"
+        ]
+      },
+      {
+        "asin": "B0CFQXKJ5N",
+        "name": "Glass Laundry Pod Jars with Bamboo Lids, Set of 2",
+        "problem": "Pods and scent beads sit in torn bags.",
+        "fit": "2 airtight glass jars with bamboo lids",
+        "description": "Airtight glass jars with bamboo lids for pods and scent beads",
+        "image": "/images/products/room-20/jars.jpg",
+        "priceRange": "$20-22",
+        "rooms": [
+          "bright-organized-laundry-room-20"
+        ]
+      },
+      {
+        "asin": "B0CJ6F72JT",
+        "name": "Wall-Mounted Collapsible Drying Rack, 40 in (White)",
+        "problem": "No space for a floor drying rack.",
+        "fit": "40 in wall-mounted rack that folds flat",
+        "description": "Fold-flat white wall drying rack with steel rods",
+        "image": "/images/products/room-20/drying-rack.jpg",
+        "priceRange": "$50-55",
+        "rooms": [
+          "bright-organized-laundry-room-20"
+        ]
+      },
+      {
+        "asin": "B07H79VSDQ",
+        "name": "OROPY Industrial Pipe Clothes Rod, 38.4 in (Black)",
+        "problem": "Shirts wrinkle while they wait to be hung.",
+        "fit": "38.4 in black pipe clothes rod for air-drying",
+        "description": "Black pipe hanging bar for air-drying shirts",
+        "image": "/images/products/room-20/rod.jpg",
+        "priceRange": "$17-19",
+        "rooms": [
+          "bright-organized-laundry-room-20"
+        ]
+      },
+      {
+        "asin": "B0D12P57GC",
+        "name": "Slim Rolling Storage Cart, 7.1 in (White)",
+        "problem": "The gap between the washer and the wall is wasted.",
+        "fit": "7.1 in slim rolling cart",
+        "description": "Skinny white cart that slides between washer and wall",
+        "image": "/images/products/room-20/cart.jpg",
+        "priceRange": "$29-32",
+        "rooms": [
+          "bright-organized-laundry-room-20"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "home-office-cable-fixes",
+    "title": "Home Office Cable Fixes: 5 Ways to Hide the Cord Mess",
+    "short": "Desk cable mess",
+    "kicker": "Clean desk, hidden cords",
+    "intro": "Five home office fixes for the tangle under and around the desk: a clamp-on cable tray, a rattan box for the power strip, a wire wall grid, a pegboard and a monitor light bar that frees up desk space.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "work"
+    ],
+    "items": [
+      {
+        "asin": "B09L62NFJ2",
+        "name": "No-Drill Clamp-On Under-Desk Steel Cable Management Tray (Black)",
+        "problem": "Cords and power bricks hang under the desk.",
+        "fit": "15.7 in steel under-desk tray with clamps; no drilling",
+        "description": "Matte-black 15.7-inch open-wire steel under-desk cord tray with dual thumb-screw C-clamps for zero-drill cable hiding",
+        "image": "/images/products/room-33/cable-tray.jpg",
+        "priceRange": "$15-20",
+        "rooms": [
+          "tiny-apartment-closet-office-cloffice-33"
+        ]
+      },
+      {
+        "asin": "B0CMLQNX3V",
+        "name": "Handmade Rattan Cable Management Box with Lid (Natural)",
+        "problem": "The router and power strip are an eyesore.",
+        "fit": "woven rattan box with a hinged lid and side cord slots",
+        "description": "Woven rattan cord organizer box with hinged lid and side slots to hide Wi-Fi routers and power strips",
+        "image": "/images/products/room-28/cable-box.jpg",
+        "priceRange": "$20-24",
+        "rooms": [
+          "clutter-free-small-entryway-28"
+        ]
+      },
+      {
+        "asin": "B081QFYRVF",
+        "name": "ODOXIA Matte Black Wire Wall Grid Panel Set",
+        "problem": "Notes, chargers and small tools pile up on the desk.",
+        "fit": "2-pack matte black wire wall grid panels with clips and S-hooks",
+        "description": "2-pack matte black metal wire grid wall organizer panels with wooden clips, S-hooks & hanging display",
+        "image": "/images/products/room-04/grid.jpg",
+        "priceRange": "$15-20",
+        "rooms": [
+          "warm-aesthetic-wfh-desk-setup-04"
+        ]
+      },
+      {
+        "asin": "B0D4YSWNFT",
+        "name": "White Wall Pegboard Organizer Kit with 4 Panels & 20 Accessories",
+        "problem": "No drawers for supplies in a small office corner.",
+        "fit": "25.2 x 25.2 in 4-panel white pegboard with shelves, bins and hooks",
+        "description": "Modular 25.2 x 25.2 inch matte-white 4-panel wall pegboard with matching white shelves, storage bins and hooks",
+        "image": "/images/products/room-33/pegboard.jpg",
+        "priceRange": "$36-44",
+        "rooms": [
+          "tiny-apartment-closet-office-cloffice-33"
+        ]
+      },
+      {
+        "asin": "B0CLNGTPLW",
+        "name": "Asymmetric LED Monitor Light Bar with Wireless Dimmer (Matte Black)",
+        "problem": "A desk lamp takes up space you need for work.",
+        "fit": "LED light bar that clips onto the monitor, with a wireless dimmer",
+        "description": "No-glare matte-black cylindrical LED screen light bar with weighted monitor clip and round wireless rotary dimmer puck",
+        "image": "/images/products/room-33/monitor-light.jpg",
+        "priceRange": "$30-36",
+        "rooms": [
+          "tiny-apartment-closet-office-cloffice-33"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "renter-bathroom-upgrades",
+    "title": "Renter Bathroom Upgrades: 5 No-Drill Fixes That Feel Like a Remodel",
+    "short": "Renter bathroom upgrades",
+    "kicker": "Spa look, deposit intact",
+    "intro": "Five renter bathroom upgrades with no drilling and no plumber: a curved tension shower rod, a hotel-style shower curtain, a filtered rain showerhead, stick-on shower baskets and a teak bath mat.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "bath"
+    ],
+    "items": [
+      {
+        "asin": "B0845HDBJ2",
+        "name": "Curved No-Drill Tension Shower Curtain Rod (Brushed Nickel)",
+        "problem": "The shower feels cramped and you cannot drill into tile.",
+        "fit": "curved tension shower rod; adjusts to fit, no drilling",
+        "description": "Adjustable curved brushed-nickel tension rod that adds elbow room in rental tubs with zero drilling",
+        "image": "/images/products/room-29/tension-rod.jpg",
+        "priceRange": "$90-100",
+        "rooms": [
+          "15-minute-spa-rental-bathroom-29"
+        ]
+      },
+      {
+        "asin": "B0DZGWLF8J",
+        "name": "No-Hook Waffle-Weave Shower Curtain with Snap-In Liner (Ivory)",
+        "problem": "A plastic liner makes the bathroom look like a rental.",
+        "fit": "72 x 72 in waffle-weave curtain with built-in rings and a snap-in liner",
+        "description": "Hotel-style warm ivory 72x72 waffle-weave fabric shower curtain with built-in rings and removable snap-in liner",
+        "image": "/images/products/room-29/shower-curtain.jpg",
+        "priceRange": "$25-32",
+        "rooms": [
+          "15-minute-spa-rental-bathroom-29"
+        ]
+      },
+      {
+        "asin": "B0H73QYD4P",
+        "name": "Filtered 12-Inch Rain Showerhead & Handheld Combo (Brushed Nickel)",
+        "problem": "Weak water pressure from the old showerhead.",
+        "fit": "12 in rain showerhead and handheld combo with a built-in filter; tool-free install",
+        "description": "Tool-free high-pressure 12-inch square rainfall showerhead with docked handheld wand and built-in water filter",
+        "image": "/images/products/room-29/showerhead.jpg",
+        "priceRange": "$65-75",
+        "rooms": [
+          "15-minute-spa-rental-bathroom-29"
+        ]
+      },
+      {
+        "asin": "B0BLSCY6PR",
+        "name": "EUDELE 5-Pack Adhesive Matte Black Shower Caddies",
+        "problem": "Bottles crowd the tub edge.",
+        "fit": "5-pack adhesive matte black shower baskets with razor hooks",
+        "description": "Rustproof powder-coated stainless steel floating wire shower organizer baskets with razor hooks",
+        "image": "/images/products/room-06/caddy.jpg",
+        "priceRange": "$18-24",
+        "rooms": [
+          "small-bathroom-hacks-spa-06"
+        ]
+      },
+      {
+        "asin": "B0BFPNB7GZ",
+        "name": "Oiled Teak Wood Crisscross Slatted Bath Mat (32 x 20 in)",
+        "problem": "A soggy bath mat that never dries.",
+        "fit": "32 x 20 in teak slatted bath mat with non-slip pads",
+        "description": "Water-resistant natural teak wood bath mat with alternating crisscross slats and non-slip pads for spa warmth",
+        "image": "/images/products/room-29/bath-mat.jpg",
+        "priceRange": "$75-85",
+        "rooms": [
+          "15-minute-spa-rental-bathroom-29"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pet-friendly-washable-rugs",
+    "title": "Pet-Friendly Rugs: 5 Washable Rugs and Runners",
+    "short": "Pet-friendly washable rugs",
+    "kicker": "Muddy paws, no panic",
+    "intro": "Five washable rugs for homes with pets: an area rug, three runners for entries, halls and laundry rooms, and a bath mat. When paws track mud in, they go in the washing machine.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "living",
+      "bedrooms",
+      "bath"
+    ],
+    "items": [
+      {
+        "asin": "B0GHY1D4P1",
+        "name": "Washable Vintage Area Rug, 5 x 7 ft (Beige)",
+        "problem": "Pet accidents ruin rugs you cannot clean.",
+        "fit": "5 x 7 ft low-pile washable area rug",
+        "description": "Low-pile beige and ivory rug with a soft faded vintage pattern, machine washable",
+        "image": "/images/products/room-25/rug.jpg",
+        "priceRange": "$35-39",
+        "rooms": [
+          "no-drill-boutique-hotel-bedroom-25"
+        ]
+      },
+      {
+        "asin": "B0D89V1RX1",
+        "name": "Vintage Washable Runner Rug 2x6 (Beige)",
+        "problem": "Muddy paws hit the entry rug first.",
+        "fit": "2 x 6 ft washable runner with non-slip backing",
+        "description": "Distressed beige medallion runner with non-slip backing, machine washable for busy entries",
+        "image": "/images/products/room-09/runner.jpg",
+        "priceRange": "$14-20",
+        "rooms": [
+          "warm-farmhouse-entryway-09"
+        ]
+      },
+      {
+        "asin": "B0D7V24YVG",
+        "name": "Washable Vintage Hallway Runner Rug, 2 x 6 ft (Sage & Beige)",
+        "problem": "The hallway runner shows every pet path.",
+        "fit": "2 x 6 ft non-slip low-pile washable runner",
+        "description": "Non-slip low-pile washable runner rug in muted sage green and warm beige for narrow hallways",
+        "image": "/images/products/room-28/runner.jpg",
+        "priceRange": "$35-39",
+        "rooms": [
+          "clutter-free-small-entryway-28"
+        ]
+      },
+      {
+        "asin": "B0D1DRN7YL",
+        "name": "Washable Non-Slip Laundry Room Runner Rug, 2x6 (Beige)",
+        "problem": "Pet bowls and laundry share one splashy floor.",
+        "fit": "2 x 6 ft flat-woven washable runner that stays put",
+        "description": "Flat-woven beige runner that stays put and goes in the wash",
+        "image": "/images/products/room-20/runner.jpg",
+        "priceRange": "$26-29",
+        "rooms": [
+          "bright-organized-laundry-room-20"
+        ]
+      },
+      {
+        "asin": "B0B5QX9WM5",
+        "name": "Plush Non-Slip Washable Microfiber Bath Mat, 32 x 20 in (Pure Beige)",
+        "problem": "Wet paws after a bath soak the floor.",
+        "fit": "32 x 20 in non-slip washable microfiber bath mat",
+        "description": "Soft high-pile solid oatmeal-beige washable microfiber bath rug with rounded corners",
+        "image": "/images/products/room-34/bath-mat.jpg",
+        "priceRange": "$21-27",
+        "rooms": [
+          "small-bathroom-vanity-refresh-34"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "bedroom-storage-fixes",
+    "title": "Small Bedroom Storage Fixes: 5 Ways to Hide the Clutter",
+    "short": "Small bedroom storage",
+    "kicker": "Calm bedroom, hidden clutter",
+    "intro": "Five small bedroom storage fixes: fabric cube bins, a cube bookshelf to hold them, a blanket ladder, a nightstand with a drawer and lidded baskets for the small things.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "bedrooms"
+    ],
+    "items": [
+      {
+        "asin": "B07TXL7CPQ",
+        "name": "6-Pack Collapsible Fabric Cube Storage Bins (Light Grey)",
+        "problem": "Clothes and extras pile up on chairs and floors.",
+        "fit": "6-pack collapsible fabric cube bins with handles",
+        "description": "Set of six structured square light-grey fabric cube storage baskets with silver-rimmed oval cutout front handles",
+        "image": "/images/products/room-39/storage-cubes.jpg",
+        "priceRange": "$22-28",
+        "rooms": [
+          "january-reset-under-bed-closet-storage-39"
+        ]
+      },
+      {
+        "asin": "B074NH61RT",
+        "name": "White Cube Bookshelf",
+        "problem": "Nowhere to put the cube bins.",
+        "fit": "5-cube open bookcase; stackable",
+        "description": "5-cube open shelf bookcase organizer, stackable clean white modern design",
+        "image": "/images/products/room-01/bookshelf.jpg",
+        "priceRange": "$25-35",
+        "rooms": [
+          "cozy-minimalist-bedroom-01"
+        ]
+      },
+      {
+        "asin": "B0CCYSBM36",
+        "name": "5-Tier Rustic Wooden Blanket Ladder (5.3 ft)",
+        "problem": "Throws and blankets end up on the bed or floor.",
+        "fit": "5.3 ft leaning wood blanket ladder; no wall mounting",
+        "description": "Leaning wood quilt ladder for throws & towels, no wall mounting",
+        "image": "/images/products/room-01/ladder.jpg",
+        "priceRange": "$33-38",
+        "rooms": [
+          "cozy-minimalist-bedroom-01"
+        ]
+      },
+      {
+        "asin": "B0BRQBVKBB",
+        "name": "Lerliuo Rattan Nightstand with Drawer",
+        "problem": "An open nightstand always looks messy.",
+        "fit": "rattan nightstand with a drawer and an open shelf",
+        "description": "Natural wood side table with open shelf, cane-front drawer & tapered legs",
+        "image": "/images/products/room-13/nightstand.jpg",
+        "priceRange": "$34-42",
+        "rooms": [
+          "welcoming-neutral-guest-room-13"
+        ]
+      },
+      {
+        "asin": "B0CZCL3XQ6",
+        "name": "Lidded Woven Seagrass Storage Baskets, Set of 2 (Natural)",
+        "problem": "Chargers, lotions and small things scatter.",
+        "fit": "2 lidded woven seagrass baskets",
+        "description": "Two nested natural hand-woven seagrass rectangular boxes with fitted lids for small entry clutter",
+        "image": "/images/products/room-28/baskets.jpg",
+        "priceRange": "$20-24",
+        "rooms": [
+          "clutter-free-small-entryway-28"
+        ]
+      }
+    ]
   }
 ]

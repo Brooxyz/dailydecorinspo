@@ -13,12 +13,13 @@ export type QuizGift = Product & { guides: string[]; colors: string[]; room?: st
 // Who it's for -> the gift guides that suit them (first = best fit)
 const WHO = [
   { id: "partner", label: "My partner", guides: ["cozy-gifts", "valentines-day-gifts", "self-care-gifts", "gifts-for-the-home-cook"] },
-  { id: "parent", label: "Mom or dad", guides: ["cozy-gifts", "gifts-for-the-home-cook", "gifts-for-coffee-lovers", "gifts-for-book-lovers", "housewarming-gifts"] },
+  { id: "parent", label: "Mom or dad", guides: ["cozy-gifts", "mothers-day-gifts", "gifts-for-the-home-cook", "gifts-for-coffee-lovers", "gifts-for-book-lovers", "housewarming-gifts"] },
   { id: "friend", label: "A friend", guides: ["self-care-gifts", "cozy-gifts", "gifts-for-coffee-lovers", "gifts-for-hosts", "cozy-stocking-stuffers"] },
   { id: "coworker", label: "Coworker or Secret Santa", guides: ["cozy-stocking-stuffers", "desk-and-dorm-gifts", "gifts-for-coffee-lovers", "gifts-for-the-home-cook"] },
   { id: "kid", label: "A kid or new parent", guides: ["gifts-for-kids-and-new-parents"] },
-  { id: "student", label: "A student", guides: ["desk-and-dorm-gifts", "cozy-stocking-stuffers"] },
-  { id: "mover", label: "Someone who just moved", guides: ["housewarming-gifts", "gifts-for-hosts", "gifts-for-the-home-cook"] },
+  { id: "teen", label: "A teen", guides: ["gifts-for-teens", "cozy-stocking-stuffers", "desk-and-dorm-gifts"] },
+  { id: "student", label: "A student", guides: ["desk-and-dorm-gifts", "gifts-for-teens", "cozy-stocking-stuffers"] },
+  { id: "mover", label: "Someone who just moved", guides: ["housewarming-gifts", "gifts-for-hosts", "faux-plant-gifts", "gifts-for-the-home-cook"] },
 ];
 const LOVES = [
   { id: "cozy", label: "Cozy nights in", guide: "cozy-gifts" },
@@ -29,6 +30,7 @@ const LOVES = [
   { id: "selfcare", label: "Self-care and workouts", guide: "self-care-gifts" },
   { id: "desk", label: "Their desk or study space", guide: "desk-and-dorm-gifts" },
   { id: "decor", label: "Decorating their home", guide: "housewarming-gifts" },
+  { id: "plants", label: "Plants and greenery", guide: "faux-plant-gifts" },
   { id: "holiday", label: "Holiday decorating", guide: "christmas-decor-gifts" },
   { id: "valentine", label: "A Valentine's night in", guide: "valentines-day-gifts" },
   { id: "unsure", label: "Not sure, surprise me", guide: "" },
