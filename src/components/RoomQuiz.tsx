@@ -145,7 +145,9 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
 
       {step === 4 && (
         <>
-          <h2 className="mt-3 font-display text-2xl text-ink">Rooms that match your style</h2>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">Your style</p>
+          <h2 className="font-display text-3xl text-ink leading-tight">{styleName(space, vibe, budget)}</h2>
+          <p className="mt-1 text-ink-2">Three rooms that match it:</p>
           <p className="mt-1 text-sm text-muted">
             Matched for: {ROOM_GROUPS.find((g) => g.id === space)?.label} · {VIBES.find((v) => v.id === vibe)?.label} · {BUDGETS.find((b) => b.id === budget)?.label}
           </p>
@@ -237,6 +239,23 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
       )}
     </div>
   );
+}
+
+const VIBE_NAME: Record<string, string> = {
+  "light-airy": "Light & Airy", "warm-wood": "Warm Wood", greenery: "Sage Green", moody: "Moody Dark",
+  "warm-neutral": "Warm Neutral", festive: "Festive", winter: "Cozy Winter", romantic: "Blush Romantic",
+};
+const SPACE_NAME: Record<string, string> = {
+  bedrooms: "Bedroom", living: "Living Room", kitchen: "Kitchen & Dining", bath: "Bath & Laundry",
+};
+const BUDGET_NAME: Record<string, string> = { "Budget-friendly look": "Budget-Smart", "Investment look": "Investment" };
+
+/** "Your style" heading, e.g. "Warm Wood Living Room" or "Budget-Smart Light & Airy Kitchen" (self-reference: the result feels like theirs) */
+function styleName(space: string | null, vibe: string | null, budget: string | null): string {
+  const room = (space && SPACE_NAME[space]) || ROOM_GROUPS.find((g) => g.id === space)?.label || "Space";
+  const v = (vibe && VIBE_NAME[vibe]) || "";
+  const b = (budget && BUDGET_NAME[budget]) || "";
+  return [b, v, room].filter(Boolean).join(" ");
 }
 
 /** Pieces a result can show (3 are drawn per round): the 6 cheapest for a budget answer, otherwise the whole room in order. */

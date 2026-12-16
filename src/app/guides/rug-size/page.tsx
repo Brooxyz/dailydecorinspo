@@ -96,7 +96,19 @@ export default function RugSizeGuide() {
       </div>
 
       <h2 className="font-display text-3xl text-ink mt-12">Rug size chart</h2>
-      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+      {/* Phones: stacked cards (no sideways scroll); sm and up: the real table */}
+      <ul className="mt-4 space-y-3 sm:hidden" aria-label="Rug size chart">
+        {CHART.map((c) => (
+          <li key={c.space} className="rounded-2xl border border-line p-4 text-sm">
+            <p className="font-semibold text-ink">{c.space}</p>
+            <dl className="mt-2 space-y-1.5 text-ink-2">
+              <div><dt className="inline font-semibold text-ink">Rug size: </dt><dd className="inline">{c.size}</dd></div>
+              <div><dt className="inline font-semibold text-ink">Placement: </dt><dd className="inline">{c.rule}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 hidden sm:block overflow-x-auto rounded-2xl border border-line">
         <table className="w-full text-sm">
           <thead className="bg-surface-2 text-left text-ink">
             <tr>

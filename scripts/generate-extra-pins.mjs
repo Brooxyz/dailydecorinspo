@@ -100,8 +100,21 @@ async function productPin(room, p, out) {
 }
 
 // Click-scent title (port of tools/room_titles.py room_headline, 2026-12-16): "{room title}: N exact Amazon pieces · Room #NN"
+const SPACE = { bathroom: ['Bathroom', ['bathroom', 'bath', 'spa']], bedroom: ['Bedroom', ['bedroom']], 'coffee-bar': ['Coffee Bar', ['coffee', 'cafe']],
+  'desktop-setup': ['Desk Setup', ['desk', 'workspace', 'office']], 'dining-nook': ['Dining Nook', ['dining', 'table', 'breakfast']], 'dorm-room': ['Dorm Room', ['dorm']],
+  entryway: ['Entryway', ['entryway', 'entry', 'mudroom', 'foyer']], 'home-bar': ['Home Bar', ['bar']], 'home-gym': ['Home Gym', ['gym', 'workout']],
+  'kids-room': ['Kids Room', ['kids', 'playroom', 'kid']], kitchen: ['Kitchen', ['kitchen', 'pantry', 'snack']], 'laundry-room': ['Laundry Room', ['laundry']],
+  'living-room': ['Living Room', ['living', 'sofa', 'couch', 'tv', 'lounge']], nursery: ['Nursery', ['nursery', 'baby']],
+  'reading-nook': ['Reading Nook', ['reading', 'nook', 'book']], vanity: ['Vanity', ['vanity', 'makeup', 'dressing']] };
 function roomHeadline(room, num, n, kind = 'Amazon') {
   const tails = [`: ${n} exact ${kind} pieces \u00b7 Room #${num}`, `: ${n} ${kind} pieces \u00b7 Room #${num}`, ` \u00b7 Room #${num}`];
+  const constraint = (room.constraint || '').trim();
+  if (constraint) { // "{Space}, {Constraint}: N exact Amazon pieces" (same logic as room_titles.py)
+    const [label, words] = SPACE[room.category] || ['Room', []];
+    const heads = words.some(w => constraint.toLowerCase().includes(w)) ? [constraint]
+      : [...(room.title.trim().length <= 40 ? [`${room.title.trim()}, ${constraint}`] : []), `${label}, ${constraint}`];
+    for (const h of heads) for (const t of tails) if (h.length + t.length <= 100) return h + t;
+  }
   for (const t of tails) if (room.title.length + t.length <= 100) return room.title + t;
   return room.title.slice(0, 100 - tails[2].length - 3).trimEnd() + '...' + tails[2];
 }

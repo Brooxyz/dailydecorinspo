@@ -137,8 +137,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             We couldn&apos;t find room &quot;{notFound}&quot;. Here are all our rooms: search by name or code above.
           </p>
         )}
-        {/* Wraps onto several lines, so every category stays visible on every screen width */}
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter rooms by type">
+        {/* Phones: one swipeable row (the wrapped chips took ~a full screen before the first room); wraps from sm up */}
+        <div className="flex gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by type">
           {tabs.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -147,7 +147,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => pickCategory(cat.id)}
-                className={`px-4 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
+                className={`shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
                   isActive
                     ? "bg-accent text-accent-ink border-accent"
                     : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
@@ -160,8 +160,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             );
           })}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter rooms by color palette">
-          <span className="text-sm text-muted mr-1">Palette</span>
+        <div className="mt-3 flex items-center gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by color palette">
+          <span className="shrink-0 text-sm text-muted mr-1">Palette</span>
           {[{ id: "all", label: "Any", swatch: [] as string[], count: 0 }, ...moodCounts].map((m) => {
             const isActive = selectedMood === m.id;
             return (
@@ -170,7 +170,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedMood(m.id)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors border ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors border ${
                   isActive ? "bg-surface-2 text-ink border-accent" : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
                 }`}
               >
