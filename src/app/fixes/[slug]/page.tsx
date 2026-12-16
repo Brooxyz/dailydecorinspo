@@ -6,10 +6,14 @@ import { ShareRoom } from "@/components/ShareRoom";
 import { EmailSignup } from "@/components/EmailSignup";
 import { SITE_URL } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
+import { fillTitle } from "@/lib/seoTitle";
+
+// h1 / <title> / JSON-LD use the AI-search title when a list has one (seoTitle); cards, pins and emails keep `title`
+const pageTitle = (l: FixList) => (l.seoTitle ? fillTitle(l.seoTitle, { count: l.items.length }) : l.title);
 
 const fixArticle = (l: FixList) => ({
   path: `/fixes/${l.slug}/`,
-  title: l.title,
+  title: pageTitle(l),
   description: l.intro,
   image: fixShareImage(l.slug),
   published: l.published || FIXES_PUBLISHED,
@@ -25,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!l) return {};
   const meta = articleMeta(fixArticle(l));
   return {
-    title: `${l.title} (Amazon Finds) — Daily Decor Inspo`,
+    title: l.seoTitle ? `${pageTitle(l)} — Daily Decor Inspo` : `${l.title} (Amazon Finds) — Daily Decor Inspo`,
     description: l.intro,
     ...meta,
     openGraph: { ...meta.openGraph, images: [{ url: fixShareImage(l.slug), width: 1200, height: 630, alt: l.title }] },
@@ -41,7 +45,7 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: l.title,
+    name: pageTitle(l),
     itemListElement: items.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -58,7 +62,7 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/fixes/" className="text-sm text-muted hover:text-ink">All renter &amp; small-space fixes</a>
       <p className="mt-4 text-sm font-semibold text-sage">{l.kicker}</p>
-      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{l.title}</h1>
+      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{pageTitle(l)}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{l.intro}</p>
       <p className="mt-4 text-xs text-muted">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}

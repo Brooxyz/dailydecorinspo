@@ -12,11 +12,18 @@ const BUILD_MS = Date.now();
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
 import { SITE_URL } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
+import { fillTitle } from "@/lib/seoTitle";
+import type { GiftGuide } from "@/lib/gifts";
+
+// "Best-Sellers" only where every pick was checked on a best-seller list; room-based guides say "Amazon Finds"
+const sourceLabel = (g: GiftGuide) => (g.items.some((p) => p.room) ? "Amazon Finds" : "Amazon Best-Sellers");
+// h1 / <title> / JSON-LD use the AI-search title when a guide has one (seoTitle); cards and pins keep `title`
+const pageTitle = (g: GiftGuide) => (g.seoTitle ? fillTitle(g.seoTitle, { count: g.items.length, label: sourceLabel(g) }) : g.title);
 
 // Gift guides went live 2026-12-01 (Article Rich Pin date)
-const giftArticle = (g: { slug: string; title: string; intro: string }) => ({
+const giftArticle = (g: GiftGuide) => ({
   path: `/gifts/${g.slug}/`,
-  title: g.title,
+  title: pageTitle(g),
   description: g.intro,
   image: `/images/pins/gifts/${g.slug}.jpg`,
   published: "2026-12-01",
@@ -31,8 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = GIFT_GUIDES.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    // "Best-Sellers" only where every pick was checked on a best-seller list; room-based guides say "Amazon Finds"
-    title: `${g.title} (${g.items.some((p) => p.room) ? "Amazon Finds" : "Amazon Best-Sellers"}) — Daily Decor Inspo`,
+    title: g.seoTitle ? `${pageTitle(g)} — Daily Decor Inspo` : `${g.title} (${sourceLabel(g)}) — Daily Decor Inspo`,
     description: g.intro,
     ...articleMeta(giftArticle(g)),
   };
@@ -49,7 +55,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: g.title,
+    name: pageTitle(g),
     itemListElement: items.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -64,7 +70,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
       <p className="mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
-      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{g.title}</h1>
+      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{pageTitle(g)}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{g.intro}</p>
       {/* Disclosure above the first affiliate link */}
       <p className="mt-4 text-xs text-muted">

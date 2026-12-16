@@ -21,6 +21,7 @@ type RawFix = {
 export type FixList = {
   slug: string;
   title: string;
+  seoTitle?: string; // page title for search/AI answers: shopper words + {count} + {year} (src/lib/seoTitle.ts)
   short: string;
   kicker: string;
   intro: string;

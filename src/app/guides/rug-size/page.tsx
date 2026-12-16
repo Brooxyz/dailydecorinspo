@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GuidePin } from "@/components/GuidePin";
 import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
+import { BUILD_YEAR } from "@/lib/seoTitle";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
 import { GuideList } from "@/components/GuideParts";
@@ -20,7 +21,7 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "What Size Rug Do I Need? Rug Size Guide + Calculator — Daily Decor Inspo",
+  title: `What Size Rug Do I Need? Living Room, Bedroom & Dining Rug Size Guide (${BUILD_YEAR}) — Daily Decor Inspo`,
   description:
     "Rug sizes for living rooms, bedrooms, dining rooms and hallways: how much floor to leave, where furniture legs go, and a calculator for your room.",
   ...articleMeta(ART),
@@ -85,8 +86,10 @@ export default function RugSizeGuide() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
-        The most common rug mistake is buying one that is too small. A rug should hold the furniture together, not
-        float in the middle of the floor. Measure the space, then use the chart or the calculator below.
+        {/* answer first: AI search quotes the opening line (reports-private/ai-search/2026-12-16-chatgpt-5-prompts.md) */}
+        Most living rooms need an 8&apos; x 10&apos; rug, so the front legs of the sofa and chairs sit on it; a small
+        living room takes a 5&apos; x 8&apos; or 6&apos; x 9&apos;. The most common mistake is a rug that is too small and floats
+        in the middle of the floor. Measure the space, then use the chart or the calculator below.
       </p>
 
       <div className="mt-8">
