@@ -72,9 +72,10 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
           (r.tier === budget ? 4 : budget === "Investment look" && r.tier === "Mid-range look" ? 1 : 0),
       }))
       .sort((a, b) => b.score - a.score);
-    // close matches: within 2 points of the third-best room, at most 8
+    // close matches: the best 6, plus any within 2 points of the third-best room (at most 8); the first round
+    // still leads with the best match because pickFresh keeps rank order
     const floor = (ranked[2]?.score ?? 0) - 2;
-    const pool = ranked.filter((x) => x.score >= floor).slice(0, 8).map((x) => x.r);
+    const pool = ranked.slice(0, Math.min(8, Math.max(6, ranked.filter((x) => x.score >= floor).length))).map((x) => x.r);
     const seen = loadSeen();
     const picked = pickFresh(pool, 3, (r) => `room:${r.slug}`, seen);
     const pieces: Record<string, QuizPiece[]> = {};
