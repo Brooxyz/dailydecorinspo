@@ -74,8 +74,12 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
       .sort((a, b) => b.score - a.score);
     // close matches: the best 6, plus any within 2 points of the third-best room (at most 8); the first round
     // still leads with the best match because pickFresh keeps rank order
-    const floor = (ranked[2]?.score ?? 0) - 2;
-    const pool = ranked.slice(0, Math.min(8, Math.max(6, ranked.filter((x) => x.score >= floor).length))).map((x) => x.r);
+    // in-space rooms first (2026-12-16): an off-space room never outranks one from the chosen space;
+    // only when fewer than 6 rooms exist in the space do the best others top it up
+    const inSpace = ranked.filter((x) => x.r.group === space);
+    const base = inSpace.length >= 6 ? inSpace : [...inSpace, ...ranked.filter((x) => x.r.group !== space)];
+    const floor = (base[2]?.score ?? 0) - 2;
+    const pool = base.slice(0, Math.min(8, Math.max(6, base.filter((x) => x.score >= floor).length))).map((x) => x.r);
     const seen = loadSeen();
     const picked = pickFresh(pool, 3, (r) => `room:${r.slug}`, seen);
     const pieces: Record<string, QuizPiece[]> = {};
@@ -134,6 +138,9 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
       {step === 4 && (
         <>
           <h2 className="mt-3 font-display text-2xl text-ink">Rooms that match your style</h2>
+          <p className="mt-1 text-sm text-muted">
+            Matched for: {ROOM_GROUPS.find((g) => g.id === space)?.label} · {VIBES.find((v) => v.id === vibe)?.label} · {BUDGETS.find((b) => b.id === budget)?.label}
+          </p>
           <div className="mt-5 grid gap-6 sm:grid-cols-3">
             {results.map((r) => (
               <div key={r.slug} className="rounded-2xl border border-line bg-surface overflow-hidden flex flex-col">

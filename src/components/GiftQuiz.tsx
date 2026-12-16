@@ -236,7 +236,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
             {results.map((p, i) => (
-              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} />
+              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} hideNumber />
             ))}
           </div>
           <PrimeTrial where="quiz" className="mt-5" />

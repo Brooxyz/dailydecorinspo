@@ -27,6 +27,26 @@
       "permanent": true
     },
     {
+      "source": "/rooms",
+      "destination": "/#rooms",
+      "permanent": true
+    },
+    {
+      "source": "/rooms/",
+      "destination": "/#rooms",
+      "permanent": true
+    },
+    {
+      "source": "/picks",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/picks/",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
       "source": "/gifts/cozy-gifts-for-her/",
       "destination": "/gifts/cozy-gifts/",
       "permanent": true

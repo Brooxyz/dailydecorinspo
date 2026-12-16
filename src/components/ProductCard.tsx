@@ -33,7 +33,8 @@ const backupUrl = (b: ProductBackup) => backupLink(b.asin);
 
 /** `starter`: marks the room's first piece with a small "Start here" pill (set from room-notes.json `starter`) */
 /** `gripTag`: tracking ID for the rug-gripper badge (gift pages pass the guide tag; default is the site tag) */
-export function ProductCard({ product, starter = false, gripTag }: { product: Product; starter?: boolean; gripTag?: string }) {
+/** `hideNumber`: lists with no numbered room photo (rotating picks, quiz results) leave the 1/2/3/4 badge out */
+export function ProductCard({ product, starter = false, gripTag, hideNumber = false }: { product: Product; starter?: boolean; gripTag?: string; hideNumber?: boolean }) {
   const isEtsy = product.store === "etsy";
   const soldOut = !isEtsy && product.inStock === false;
   const backup = isEtsy ? undefined : product.backup;
@@ -65,9 +66,11 @@ export function ProductCard({ product, starter = false, gripTag }: { product: Pr
           />
         </a>
         <div className="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
-          <span className="w-8 h-8 rounded-full bg-[#14232b] flex items-center justify-center text-white text-sm font-semibold">
-            {product.number}
-          </span>
+          {!hideNumber && (
+            <span className="w-8 h-8 rounded-full bg-[#14232b] flex items-center justify-center text-white text-sm font-semibold">
+              {product.number}
+            </span>
+          )}
           {starter && (
             <span className="rounded-full bg-accent text-accent-ink px-2.5 py-1 text-xs font-semibold">Start here</span>
           )}
@@ -115,7 +118,7 @@ export function ProductCard({ product, starter = false, gripTag }: { product: Pr
               rel={rel}
               className="flex-1 text-center py-2.5 px-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
             >
-              {isEtsy ? "Shop on Etsy" : soldOut && backup ? "See a similar pick" : "See photos & price on Amazon"}
+              {isEtsy ? "Shop on Etsy" : soldOut && backup ? "See a similar pick" : "Check price on Amazon"}
             </a>
             {oneTapCart && (
               <a

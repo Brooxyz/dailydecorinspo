@@ -52,5 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/gift-quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/links/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.5 },
+    { url: `${BASE}/about/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
     { url: `${BASE}/disclosure/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 }, ...gifts, ...fixes, ...rooms, ...finds, ...guides, ...picks];
 }

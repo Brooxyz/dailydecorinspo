@@ -21,7 +21,7 @@ const MOODS = [
   { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
 ];
 
-const MOBILE_FIRST = 6; // phones show this many cards, then "See all N rooms" (shorter home, 2026-12-08)
+const FIRST_SHOWN = 12; // every screen size shows this many cards, then "Show all N rooms" (a search or filter shows all matches)
 const MID_AFTER = 12; // cards before the mid-list slot (email signup); 12 fills whole rows at 1, 2, 3 or 4 columns
 
 export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number }) {
@@ -101,6 +101,9 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
           (selectedCategory === "all" || groupOf(room.category) === selectedCategory) &&
           (selectedMood === "all" || moodOf(room.slug).includes(selectedMood))
       );
+
+  // Limit only the plain, unfiltered list; any search, type or palette filter shows every match
+  const limited = !showAll && !q && selectedCategory === "all" && selectedMood === "all" && filteredRooms.length > FIRST_SHOWN;
 
   return (
     <>
@@ -205,8 +208,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
       <section className="max-w-6xl page-wrap mx-auto px-4 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6">
           {filteredRooms.map((room, i) => {
-            // phones, before "See all": only the first MOBILE_FIRST cards (the rest stay in the HTML for sm+ and SEO)
-            const mobileHidden = !showAll && i >= MOBILE_FIRST ? "max-sm:hidden" : "";
+            // before "Show all": only the first FIRST_SHOWN cards (the rest stay in the HTML for SEO)
+            const mobileHidden = limited && i >= FIRST_SHOWN ? "hidden" : "";
             return (
               <Fragment key={room.id}>
                 <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden} phoneBlank={!!mobileHidden} />
@@ -215,17 +218,17 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             );
           })}
 
-          {!showAll && filteredRooms.length > MOBILE_FIRST && (
+          {limited && (
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="sm:hidden w-full min-h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm hover:border-muted transition-colors"
+              className="col-span-full w-full min-h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm hover:border-muted transition-colors"
             >
-              See all {filteredRooms.length} rooms
+              Show all {filteredRooms.length} rooms
             </button>
           )}
 
-          <div className={`${!showAll && filteredRooms.length > MOBILE_FIRST ? "max-sm:hidden" : ""} rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8`}>
+          <div className={`${limited ? "hidden" : ""} rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8`}>
             <div className="text-center max-w-xs flex flex-col items-center">
               <p className="font-display text-2xl text-ink">A new room every few days</p>
               <p className="text-sm text-ink-2 mt-3 leading-relaxed">

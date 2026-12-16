@@ -26,7 +26,7 @@ export function BudgetGifts({ items }: { items: (GiftItem & { guide: string })[]
             <span className="mt-3 px-1 text-sm font-semibold text-ink leading-snug line-clamp-2">{p.name}</span>
             <span className="px-1 text-xs text-ink-2 mt-1">{priceTier(p.priceRange)}</span>
             <span className="mt-auto px-1 pt-3 pb-1 text-xs font-semibold text-accent underline underline-offset-2">
-              See photos & price on Amazon
+              Check price on Amazon
             </span>
           </a>
         ))}

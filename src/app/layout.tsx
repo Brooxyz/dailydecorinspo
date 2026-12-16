@@ -179,7 +179,7 @@ function Header() {
           <KeepHandy variant="label" className="sm:hidden" />
           <div className="hidden sm:block"><ThemeToggle /></div>
           <span className="hidden md:block w-px h-6 bg-line" aria-hidden="true" />
-          <KeepHandy variant="header" className="hidden sm:block" />
+          <KeepHandy variant="header" className="hidden sm:block lg:hidden" />
         </div>
       </div>
     </header>
@@ -261,6 +261,9 @@ function Footer() {
           <div className="flex items-center gap-5 text-xs text-muted">
             <a href="/guides/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Decorating guides
+            </a>
+<a href="/about/" className="hover:text-ink underline underline-offset-2 transition-colors">
+              About
             </a>
 <a href="/disclosure/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Affiliate disclosure

@@ -58,10 +58,27 @@ export function useSaved(): Saved | null {
   return saved;
 }
 
-/** Rooms this visitor has not seen before. First visit: none (everything is new, so nothing is "new"). */
+const SESSION_KEY = "ddi-new-rooms-session";
+
+/** Rooms this visitor has not seen before. First visit: none (everything is new, so nothing is "new").
+ *  The first answer of a browser session is kept in sessionStorage, so the banner survives in-session navigation. */
 export function takeNewRooms(allSlugs: string[]): string[] {
+  try {
+    const snap = sessionStorage.getItem(SESSION_KEY);
+    if (snap) {
+      const parsed = JSON.parse(snap);
+      if (Array.isArray(parsed)) return parsed.filter((s): s is string => typeof s === "string" && allSlugs.includes(s));
+    }
+  } catch {
+    /* storage blocked: fall through to the plain behaviour */
+  }
   const seen = read<string[] | null>(SEEN_KEY, null);
   write(SEEN_KEY, allSlugs);
-  if (!seen) return [];
-  return allSlugs.filter((s) => !seen.includes(s));
+  const fresh = seen ? allSlugs.filter((s) => !seen.includes(s)) : [];
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(fresh));
+  } catch {
+    /* ignore */
+  }
+  return fresh;
 }

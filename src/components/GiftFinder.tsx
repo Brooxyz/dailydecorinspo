@@ -6,23 +6,31 @@ import { ProductImg } from "@/components/RoomImg";
 // "Who is it for?" tiles: one per gift guide, showing the guide's first packshots. Used on the home page (compact row)
 // and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, on the cream well like the room product cards.
 export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" }) {
-  const pics = g.items.slice(0, size === "lg" ? 4 : 1);
+  // lg: a full 2x2 needs 4 pictures; with fewer, show 2 side by side (or 1) so no cell is ever blank
+  const count = size === "lg" ? (g.items.length >= 4 ? 4 : g.items.length >= 2 ? 2 : 1) : 1;
+  const pics = g.items.slice(0, count);
+  const gridCls = size !== "lg" || count === 1 ? "" : count === 2 ? "grid grid-cols-2 grid-rows-1" : "grid grid-cols-2 grid-rows-2";
   return (
     <a
       href={`/gifts/${g.slug}/`}
       data-cta={size === "sm" ? "gift_tile_home" : "gift_tile"}
       className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-2.5 hover:border-muted transition-colors focus-visible:outline-2 focus-visible:outline-accent"
     >
-      <div className={`rounded-xl bg-well overflow-hidden aspect-square ${size === "lg" ? "grid grid-cols-2 grid-rows-2" : ""}`}>
+      {/* each picture sits in its own relative cell with an absolutely placed image, so a lazy image that has not
+          loaded yet (no intrinsic size) can never collapse its row or column */}
+      <div className={`rounded-xl bg-well overflow-hidden aspect-square ${gridCls}`}>
         {pics.map((p) => (
-          <ProductImg
-            key={p.image}
-            src={p.image}
-            sizes={size === "lg" ? "(min-width: 1024px) 140px, 25vw" : "(min-width: 1024px) 200px, 45vw"}
-            alt=""
-            loading="lazy"
-            className={`w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none ${size === "lg" ? "p-1" : "p-2"}`}
-          />
+          <span key={p.image} className={`relative block ${count === 1 || size !== "lg" ? "w-full h-full" : "min-h-0 min-w-0"}`}>
+            <ProductImg
+              src={p.image}
+              sizes={size === "lg" ? "(min-width: 1024px) 140px, 25vw" : "(min-width: 1024px) 200px, 45vw"}
+              alt=""
+              loading="lazy"
+              width={400}
+              height={400}
+              className={`absolute inset-0 w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300 motion-reduce:transition-none ${size === "lg" && count > 1 ? "p-1" : "p-2"}`}
+            />
+          </span>
         ))}
       </div>
       <span className={`block px-1 pt-3 font-semibold text-ink leading-snug ${size === "lg" ? "text-base" : "text-sm"}`}>{g.label}</span>
