@@ -42,6 +42,27 @@ export function toggleSaved(kind: keyof Saved, id: string): boolean {
   return !has;
 }
 
+/** Add shared rooms / products to this browser's list (new ones first, no duplicates). */
+export function mergeSaved(add: Saved) {
+  const s = getSaved();
+  s.rooms = [...add.rooms.filter((x) => !s.rooms.includes(x)), ...s.rooms];
+  s.products = [...add.products.filter((x) => !s.products.includes(x)), ...s.products];
+  write(SAVED_KEY, s);
+  window.dispatchEvent(new Event(EVENT));
+}
+
+const FIRST_SAVE_KEY = "ddi-first-save-toast";
+export const FIRST_SAVE_EVENT = "ddi-first-save";
+
+/** Call just before the visitor's save is written: fires the one-time "copy your list link" toast on the first save ever. */
+export function noteFirstSave() {
+  const s = getSaved();
+  if (s.rooms.length + s.products.length > 0) return;
+  if (read<string | null>(FIRST_SAVE_KEY, null)) return;
+  write(FIRST_SAVE_KEY, "1");
+  window.dispatchEvent(new Event(FIRST_SAVE_EVENT));
+}
+
 /** Live view of the saved lists; null until mounted (avoids a hydration mismatch). */
 export function useSaved(): Saved | null {
   const [saved, setSaved] = useState<Saved | null>(null);

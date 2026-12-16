@@ -4,6 +4,8 @@ import { SITE_URL } from "@/lib/site";
 import { articleJsonLd, SITE_NAME } from "@/lib/article";
 import { ProductImg } from "@/components/RoomImg";
 import { EmailSignup } from "@/components/EmailSignup";
+import { FixesFilter, type FixCardSlot } from "@/components/FixesFilter";
+import { ROOM_GROUPS } from "@/lib/groups";
 import { ShareRoom } from "@/components/ShareRoom";
 
 const TITLE = "Renter & Small-Space Fixes";
@@ -35,28 +37,13 @@ export default function FixesHub() {
     hasPart: FIX_LISTS.map((l) => ({ "@type": "ItemList", name: l.title, url: `${SITE_URL}/fixes/${l.slug}/`, numberOfItems: l.items.length })),
   };
   const article = articleJsonLd({ path: "/fixes/", title: TITLE, description: DESCRIPTION, image: fixShareImage(), published: FIXES_PUBLISHED });
-  return (
-    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
-      <p className="text-sm font-semibold text-sage">Small problems, simple fixes</p>
-      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{TITLE}</h1>
-      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
-        No drill, no remodel, no deposit at risk. Pick the problem you have; each list has five fixes, what each one
-        solves and what to measure first. Every item is a real Amazon find we checked, in stock and in the exact
-        version shown.
-      </p>
-      <p className="mt-3 text-xs text-muted">
-        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
-        <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
-      </p>
-
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
-        {FIX_LISTS.map((l) => {
+  const cards: FixCardSlot[] = FIX_LISTS.map((l) => {
           const items = fixItems(l);
-          return (
+          return {
+            key: l.slug,
+            groups: l.groups ?? [],
+            node: (
             <a
-              key={l.slug}
               href={`/fixes/${l.slug}/`}
               className="group flex flex-col rounded-2xl border border-line bg-surface p-4 hover:border-muted transition-colors"
             >
@@ -79,9 +66,27 @@ export default function FixesHub() {
               </ul>
               <span className="mt-auto pt-4 text-sm font-semibold text-accent group-hover:text-accent-hover">See the {items.length} fixes →</span>
             </a>
-          );
-        })}
-      </div>
+            ),
+          };
+        });
+  const pills = ROOM_GROUPS.filter((g) => cards.some((c) => c.groups.includes(g.id))).map((g) => ({ id: g.id, label: g.label }));
+  return (
+    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
+      <p className="text-sm font-semibold text-sage">Small problems, simple fixes</p>
+      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{TITLE}</h1>
+      <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
+        No drill, no remodel, no deposit at risk. Pick the problem you have; each list has five fixes, what each one
+        solves and what to measure first. Every item is a real Amazon find we checked, in stock and in the exact
+        version shown.
+      </p>
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
+        <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
+      </p>
+
+      <FixesFilter pills={pills} cards={cards} />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2 items-start">
         <div className="rounded-2xl bg-surface-2 p-5">

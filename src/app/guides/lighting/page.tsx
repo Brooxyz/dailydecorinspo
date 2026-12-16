@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GuidePin } from "@/components/GuidePin";
+import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { LightCalculator } from "@/components/LightCalculator";
 import { MatchList } from "@/components/MatchList";
@@ -72,9 +74,11 @@ export default function LightingGuide() {
 
       <div className="mt-8">
         <LightCalculator />
+        <div className="mt-6"><EmailSignup compact /></div>
         <MatchList title="Lamps and fixtures from our rooms" note="Check the fixture width and cord length on each listing against the numbers above." items={lightMatches()} />
       </div>
 
+      <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
       <GuideList
         title="Over a dining table"
         figure={<PendantDiningDiagram />}

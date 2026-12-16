@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GuidePin } from "@/components/GuidePin";
+import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
@@ -90,6 +92,7 @@ export default function RugSizeGuide() {
       <div className="mt-8">
         <RugCalculator rugs={rugMatches()} />
         <RugGripTip where="guide" />
+        <div className="mt-6"><EmailSignup compact /></div>
       </div>
 
       <h2 className="font-display text-3xl text-ink mt-12">Rug size chart</h2>
@@ -113,6 +116,7 @@ export default function RugSizeGuide() {
           </tbody>
         </table>
       </div>
+      <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
 
       <GuideList
         title="Living room"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuidePin } from "@/components/GuidePin";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import roomsData from "@/data/rooms.json";
 import { PaletteChecker, type PaletteExample } from "@/components/PaletteChecker";
@@ -172,6 +173,7 @@ export default function ColorPaletteGuide() {
         <li>Check paint and fabric under your own bulbs: 2700K warm light shifts every color.</li>
       </ol>
       <SixtyThirtyTenBar />
+      <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
 
       <h2 className="font-display text-3xl text-ink mt-12">What the research says</h2>
       <div className="mt-4 space-y-5 text-ink-2 leading-relaxed">

@@ -5,14 +5,95 @@ import { RoomCard } from "@/components/RoomCard";
 import { ProductCard, type Product } from "@/components/ProductCard";
 import { KeepHandy } from "@/components/KeepHandy";
 import { EmailSignup } from "@/components/EmailSignup";
-import { useSaved } from "@/lib/visitor";
+import { useEffect, useRef, useState } from "react";
+import { useSaved, mergeSaved, type Saved } from "@/lib/visitor";
+import { encodeSaved, decodeSaved } from "@/lib/shareList";
+import { SITE_URL } from "@/lib/site";
+import { track } from "@/lib/analytics";
 import { cartUrl } from "@/lib/affiliate";
 
 const rooms = roomsData.rooms;
 
+/** Copy / share the list as a link, so it survives leaving an in-app browser (Pinterest, Instagram, TikTok). */
+function ShareListBar({ list }: { list: Saved }) {
+  const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function"), []);
+  const url = `${SITE_URL}/saved/?${encodeSaved(list)}`;
+
+  useEffect(() => {
+    if (manual) inputRef.current?.select();
+  }, [manual]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setManual(false);
+      setTimeout(() => setCopied(false), 2500);
+      track("share_list", { method: "copy" });
+    } catch {
+      setManual(true);
+    }
+  };
+  const share = async () => {
+    try {
+      await navigator.share({ title: "My Daily Decor Inspo list", url });
+      track("share_list", { method: "share" });
+    } catch {
+      /* dismissed */
+    }
+  };
+  const btn = "inline-flex items-center justify-center min-h-11 px-5 rounded-full border border-line bg-surface text-sm font-semibold text-ink hover:border-muted transition-colors";
+  return (
+    <div className="rounded-2xl border border-line bg-surface-2 p-5 max-w-xl">
+      <p className="text-sm text-ink-2 leading-relaxed">
+        Saved items live only in this browser. Copy a link to your list to open it anywhere, or send it to yourself.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-3">
+        <button type="button" onClick={copy} className={btn} aria-live="polite">
+          {copied ? "Link copied" : "Copy link to my list"}
+        </button>
+        {canShare && (
+          <button type="button" onClick={share} className={btn}>
+            Share / send to myself
+          </button>
+        )}
+      </div>
+      {manual && (
+        <div className="mt-3">
+          <label htmlFor="saved-link" className="text-xs text-muted">Copy this link:</label>
+          <input id="saved-link" ref={inputRef} readOnly value={url} onFocus={(e) => e.currentTarget.select()} className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink" />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SavedList() {
-  const saved = useSaved();
-  if (!saved) return <div className="min-h-[40vh]" />;
+  const own = useSaved();
+  // A shared list arrives as /saved/?r=..&p=..; read client-side because the page is a static export
+  const [shared, setShared] = useState<Saved | null>(null);
+  const [merged, setMerged] = useState(false);
+  useEffect(() => {
+    setShared(decodeSaved(window.location.search));
+  }, []);
+  if (!own) return <div className="min-h-[40vh]" />;
+  const saved = shared ?? own;
+
+  const leaveShared = () => {
+    window.history.replaceState(null, "", "/saved/");
+    setShared(null);
+  };
+  const saveShared = () => {
+    if (!shared) return;
+    mergeSaved(shared);
+    track("save_shared_list", { rooms: shared.rooms.length, products: shared.products.length });
+    setMerged(true);
+    leaveShared();
+  };
 
   const savedRooms = saved.rooms.map((s) => rooms.find((r) => r.slug === s)).filter((r) => r !== undefined);
   const savedProducts = saved.products
@@ -41,6 +122,24 @@ export function SavedList() {
 
   return (
     <div className="space-y-14">
+      {shared ? (
+        <div className="rounded-2xl border border-line bg-surface-2 p-5 max-w-xl">
+          <p className="text-sm text-ink-2 leading-relaxed">You are viewing a list someone shared. It is read-only until you save it.</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" onClick={saveShared} className="inline-flex items-center min-h-11 px-5 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:bg-accent-hover transition-colors">
+              Save these to this browser
+            </button>
+            <button type="button" onClick={leaveShared} className="inline-flex items-center min-h-11 px-5 rounded-full border border-line bg-surface text-sm font-semibold text-ink hover:border-muted transition-colors">
+              View my own list
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {merged && <p role="status" className="text-sm font-semibold text-ink">Saved to this browser.</p>}
+          <ShareListBar list={own} />
+        </>
+      )}
       {/* FTC: one disclosure above every saved link and the cart button (round 2) */}
       <p className="text-xs text-ink-2">
         <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.

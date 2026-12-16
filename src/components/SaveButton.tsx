@@ -1,6 +1,8 @@
 "use client";
 
-import { toggleSaved, useSaved, type Saved } from "@/lib/visitor";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { toggleSaved, noteFirstSave, useSaved, FIRST_SAVE_EVENT, type Saved } from "@/lib/visitor";
 import { track } from "@/lib/analytics";
 
 function Heart({ filled }: { filled: boolean }) {
@@ -31,7 +33,10 @@ export function SaveButton({
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!on) track("save_item", { kind, id: id.slice(0, 100) });
+    if (!on) {
+      track("save_item", { kind, id: id.slice(0, 100) });
+      noteFirstSave();
+    }
     toggleSaved(kind, id);
   };
   const aria = on ? `Remove ${label} from saved` : `Save ${label}`;
@@ -68,11 +73,45 @@ export function SaveButton({
   );
 }
 
+/** Small non-blocking note after the visitor's very first save (once ever, ~4 s, no animation so reduced-motion
+ *  settings are respected). Rendered by SavedLink, which exists once in the header. */
+function FirstSaveToast() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const show = () => {
+      if (window.location.pathname.startsWith("/saved")) return;
+      setOpen(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setOpen(false), 4000);
+    };
+    window.addEventListener(FIRST_SAVE_EVENT, show);
+    return () => {
+      window.removeEventListener(FIRST_SAVE_EVENT, show);
+      clearTimeout(timer);
+    };
+  }, []);
+  if (!open) return null;
+  return createPortal(
+    <div role="status" className="fixed z-50 bottom-24 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:left-6 sm:max-w-sm rounded-2xl border border-line bg-surface text-ink shadow-lg p-4 text-sm leading-relaxed flex items-start gap-3">
+      <p className="flex-1">
+        Saved. Your list is under <a href="/saved/" className="font-semibold underline underline-offset-2">Saved</a> — copy its link so you don&apos;t lose it.
+      </p>
+      <button type="button" onClick={() => setOpen(false)} aria-label="Dismiss" className="shrink-0 w-8 h-8 -mt-1 -mr-1 rounded-full text-muted hover:text-ink">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>,
+    document.body
+  );
+}
+
 /** Header link to the Saved page with a live count. */
 export function SavedLink() {
   const saved = useSaved();
   const n = saved ? saved.rooms.length + saved.products.length : 0;
   return (
+    <>
+    <FirstSaveToast />
     <a href="/saved/" className="relative text-sm font-medium text-ink-2 hover:text-ink transition-colors flex flex-col sm:flex-row items-center justify-center sm:gap-1.5 min-h-11 -my-1" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
       <Heart filled={n > 0} />
       <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Saved</span>
@@ -83,5 +122,6 @@ export function SavedLink() {
         </span>
       )}
     </a>
+    </>
   );
 }

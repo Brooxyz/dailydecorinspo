@@ -7,6 +7,8 @@ import { ProductImg } from "@/components/RoomImg";
 export type Product = {
   number: number;
   name: string;
+  /** Short, human display name for cards (2-6 words); `name` stays the full exact listing title */
+  shortName?: string;
   description: string;
   image: string;
   priceRange: string;
@@ -100,11 +102,14 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
 
       <div className="p-4 flex flex-col flex-1 justify-between gap-4">
         <div>
-          <h3 className="font-semibold text-ink text-base leading-snug">
+          <h3 className="font-semibold text-ink text-base leading-snug" title={product.name}>
             <a href={href} target="_blank" rel={rel} className="hover:underline underline-offset-2">
-              {product.name}
+              {product.shortName ?? product.name}
             </a>
           </h3>
+          {product.shortName && product.shortName !== product.name && (
+            <p className="text-xs text-muted mt-1 line-clamp-1" title={product.name}>{product.name}</p>
+          )}
           <p className="text-sm text-muted mt-1.5 line-clamp-2 leading-relaxed">{product.description}</p>
           {isEtsy && <p className="text-xs text-ink-2 mt-2 italic">From our own handmade Etsy shop</p>}
         </div>

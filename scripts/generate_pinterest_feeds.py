@@ -9,6 +9,9 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from room_titles import room_headline  # click-scent titles + "Room #NN" (CONTENT_FORMULA.md, 2026-12-16)
 
 STOREFRONT_ROOT = Path(__file__).resolve().parent.parent
 ROOMS_PATH = STOREFRONT_ROOT / "src" / "data" / "rooms.json"
@@ -119,11 +122,7 @@ def build_pin_records(rooms: list[dict], broken_rooms: set[str]) -> list[dict]:
             if short_key == "a":
                 # Rooms with an own-shop Etsy anchor are not "budget Amazon finds"
                 finds = "finds" if has_etsy(room) else "Amazon finds"
-                title = (
-                    f"{room['title']} Ideas (Shop the Look)"
-                    if has_etsy(room)
-                    else f"{room['title']} Ideas on a Budget (Amazon Finds)"
-                )
+                title = room_headline(room, idx + 1, len(room["products"]), "curated" if has_etsy(room) else "Amazon")
                 desc = (
                     f"Tap to shop all {len(room['products'])} {finds} in this photo, with the exact links "
                     f"(a {look_tier(room['products'])}). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
@@ -132,7 +131,9 @@ def build_pin_records(rooms: list[dict], broken_rooms: set[str]) -> list[dict]:
                 pub_dt = base_dt
             else:
                 amazon_word = "" if has_etsy(room) else "Amazon "
-                title = f"Shop the Exact Look: {len(room['products'])} {amazon_word}Finds for {room['title']}"
+                title = f"Shop the Exact Look in Room #{room_num}: {len(room['products'])} {amazon_word}Finds, {room['title']}"
+                if len(title) > 100:
+                    title = f"Shop the Exact Look: {len(room['products'])} {amazon_word}Finds \u00b7 Room #{room_num}"
                 # Pinterest truncates descriptions over 500 chars, which would cut the
                 # #ad disclosure at the end — drop list items until it fits.
                 item_lines = [

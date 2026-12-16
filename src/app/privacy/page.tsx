@@ -101,8 +101,8 @@ export default function PrivacyPage() {
             4. Email Updates & Saved Items
           </h2>
           <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
-            If you sign up for new-room emails, your email address is stored by our email provider, Kit
-            (kit.com), and used only to tell you when a new room is published. You confirm your address before
+            If you sign up for our weekly email (new rooms and renter fixes), your email address is stored by our email provider, Kit
+            (kit.com), and used only to send you that email. You confirm your address before
             anything is sent, every email has an unsubscribe link, and we never sell or share the list. The
             rooms and pieces you save with the heart button, and the rooms you have already seen, are kept only
             in your own browser (local storage) and are never sent to us.

@@ -11,15 +11,16 @@ export type QuizPiece = { name: string; image: string; asin: string; href: strin
 export type QuizLink = { href: string; label: string };
 export type QuizRoom = { slug: string; title: string; image: string; code: string; group: string; moods: string[]; tier: string; category: string; pieces: QuizPiece[] };
 
+// Swatches: the first two colors of each mood match the home page palette filter (RoomsExplorer MOODS); the third is a mid tone
 const VIBES = [
-  { id: "light-airy", label: "Light & airy" },
-  { id: "warm-wood", label: "Warm wood" },
-  { id: "greenery", label: "Greenery & sage" },
-  { id: "moody", label: "Moody & dark" },
-  { id: "warm-neutral", label: "Warm neutral" },
-  { id: "festive", label: "Festive & holiday" },
-  { id: "winter", label: "Cozy winter" },
-  { id: "romantic", label: "Romantic & blush" },
+  { id: "light-airy", label: "Light & airy", swatch: ["#f1ebe2", "#e0d3c1", "#c9bba6"] },
+  { id: "warm-wood", label: "Warm wood", swatch: ["#c39a74", "#7a5238", "#a37652"] },
+  { id: "greenery", label: "Greenery & sage", swatch: ["#a7b49a", "#5f7357", "#82946f"] },
+  { id: "moody", label: "Moody & dark", swatch: ["#5b5550", "#2a2420", "#403a35"] },
+  { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c", "#d0c0aa"] },
+  { id: "festive", label: "Festive & holiday", swatch: ["#9b2d30", "#2f5d3a", "#d4af37"] },
+  { id: "winter", label: "Cozy winter", swatch: ["#e9eef2", "#8fa3b3", "#b8a58f"] },
+  { id: "romantic", label: "Romantic & blush", swatch: ["#f2d4d4", "#d9a5a5", "#a86f78"] },
 ];
 const BUDGETS = [
   { id: "Budget-friendly look", label: "Budget-friendly" },
@@ -118,7 +119,14 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
           <legend className="font-display text-2xl text-ink">Pick your vibe</legend>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {VIBES.map((v) => (
-              <button key={v.id} type="button" className={option(false)} onClick={() => setVibe(v.id)}>{v.label}</button>
+              <button key={v.id} type="button" className={option(false)} onClick={() => setVibe(v.id)}>
+                <span className="block">{v.label}</span>
+                <span aria-hidden="true" className="mt-2 flex gap-1.5">
+                  {v.swatch.map((c) => (
+                    <span key={c} className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: c }} />
+                  ))}
+                </span>
+              </button>
             ))}
           </div>
         </fieldset>

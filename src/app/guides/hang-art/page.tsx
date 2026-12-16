@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GuidePin } from "@/components/GuidePin";
+import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { ArtCalculator } from "@/components/ArtCalculator";
 import { MatchList } from "@/components/MatchList";
@@ -61,9 +63,11 @@ export default function HangArtGuide() {
 
       <div className="mt-8">
         <ArtCalculator />
+        <div className="mt-6"><EmailSignup compact /></div>
         <MatchList title="Art and mirrors from our rooms" note="Sizes are on each listing; use the calculator above to place them." items={artMatches()} />
       </div>
 
+      <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
       <GuideList
         title="Height"
         figure={<ArtHeightDiagram />}

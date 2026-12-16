@@ -99,6 +99,13 @@ async function productPin(room, p, out) {
     .composite([{ input: Buffer.from(svg), top: 0, left: 0 }, { input: img, left: 90, top: 170 }]).jpeg({ quality: 90 }).toFile(out);
 }
 
+// Click-scent title (port of tools/room_titles.py room_headline, 2026-12-16): "{room title}: N exact Amazon pieces · Room #NN"
+function roomHeadline(room, num, n, kind = 'Amazon') {
+  const tails = [`: ${n} exact ${kind} pieces \u00b7 Room #${num}`, `: ${n} ${kind} pieces \u00b7 Room #${num}`, ` \u00b7 Room #${num}`];
+  for (const t of tails) if (room.title.length + t.length <= 100) return room.title + t;
+  return room.title.slice(0, 100 - tails[2].length - 3).trimEnd() + '...' + tails[2];
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const rooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/rooms.json'), 'utf8')).rooms;
@@ -119,13 +126,13 @@ async function main() {
       const f = `room-${num}-collage.jpg`;
       await collagePin(room, num, amazon, path.join(OUT, f));
       manifest.push({ ...base, id: `r${num}-collage`, type: 'collage', image: `/images/pins/extra/${f}`, link: roomLink('collage'),
-        title: clip(`The Exact ${amazon.length} Amazon Finds in This ${room.title}`, 100),
+        title: roomHeadline(room, num, amazon.length),
         description: `Not look-alikes: the exact pieces in our ${room.title}, ${aLook(room.products)}. Tap for the exact links to all ${room.products.length} items.\n\n${tags}\n\n${DISCLOSURE}` });
     }
     const zf = `room-${num}-zoom.jpg`;
     await zoomPin(room, num, path.join(OUT, zf));
     manifest.push({ ...base, id: `r${num}-zoom`, type: 'zoom', image: `/images/pins/extra/${zf}`, link: roomLink('zoom'),
-      title: clip(`${room.title} Ideas (Shop the Exact Items)`, 100),
+      title: roomHeadline(room, num, room.products.length, amazon.length ? 'Amazon' : 'curated'),
       description: `Tap to shop all ${room.products.length} pieces in this ${(cat.label || 'room').toLowerCase()}, with the exact Amazon links (${aLook(room.products)}). ${room.subtitle}.\n\n${tags}\n\n${DISCLOSURE}` });
 
     // Single-product pins are off (2026-11-28): room images get the clicks; set PRODUCT_PINS=1 to make them again

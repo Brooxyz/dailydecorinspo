@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { track } from "@/lib/analytics";
 import newsletter from "@/data/newsletter.json";
 
-/** "Get each new room by email" box. Posts straight to the Kit form (double opt-in, unsubscribe in every
+/** "New rooms and renter fixes by email" box. Posts straight to the Kit form (double opt-in, unsubscribe in every
  *  email). Stays hidden until a form ID is set in src/data/newsletter.json. The emails themselves link to
  *  this site only, never straight to Amazon. */
 export function EmailSignup({ compact = false }: { compact?: boolean }) {
@@ -29,19 +29,18 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <section id={compact ? undefined : "newsletter"} className={compact ? "" : "max-w-6xl page-wrap mx-auto px-4 pb-12 scroll-mt-24"} aria-label="New rooms by email">
-      <div className="rounded-2xl bg-surface-2 border border-line p-6 sm:p-8 grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center">
+    <section id={compact ? undefined : "newsletter"} className={compact ? "" : "max-w-6xl page-wrap mx-auto px-4 pb-12 scroll-mt-24"} aria-label="New rooms and renter fixes by email">
+      <div className={`rounded-2xl bg-surface-2 border border-line ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8"} grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center`}>
         <div>
-          <p className="font-display text-2xl sm:text-3xl text-ink leading-tight">Get the free room planner + each new room by email</p>
+          <p className={`font-display text-ink leading-tight ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>New rooms and renter fixes, once a week</p>
           <p className="mt-2 text-sm text-ink-2 leading-relaxed">
-            Sign up and confirm your email to download the printable room planner (a measuring sheet and palette card to
-            fill in before you shop). After that: one short email when a new room goes live, with every piece and its
-            link. Unsubscribe anytime.
+            One short email a week: the newest room with every piece and its link, plus a simple fix for a small-space or
+            renter problem. Confirm your email once; unsubscribe anytime.
           </p>
         </div>
         {state === "done" ? (
           <p role="status" className="text-ink font-semibold">
-            Almost done: check your inbox and tap the button in our email to confirm and download the planner.
+            Almost done: check your inbox and tap the button in our email to confirm.
           </p>
         ) : (
           <form action={action} method="post" onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3">
@@ -60,7 +59,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
               disabled={state === "sending"}
               className="px-6 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors disabled:opacity-60"
             >
-              {state === "sending" ? "Signing up..." : "Send me the planner"}
+              {state === "sending" ? "Signing up..." : "Sign me up"}
             </button>
           </form>
         )}

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GuidePin } from "@/components/GuidePin";
+import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
 import { curtainMatches } from "@/lib/matches";
@@ -60,8 +62,10 @@ export default function CurtainGuide() {
 
       <div className="mt-8">
         <CurtainCalculator curtains={curtainMatches()} />
+        <div className="mt-6"><EmailSignup compact /></div>
       </div>
 
+      <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
       <GuideList
         title="Rod height"
         figure={<CurtainHeightDiagram />}
