@@ -20,7 +20,7 @@ export function priceTier(range: string | undefined): string {
 
 /** Label shown in place of a product's price: Etsy keeps its own price, Amazon items get a word label */
 export function priceLabel(p: { priceRange?: string; store?: string }): string {
-  return p.store === "etsy" ? p.priceRange || "" : priceTier(p.priceRange);
+  return p.store === "etsy" ? "Handmade investment piece" : priceTier(p.priceRange); // never show a price (CLAUDE.md rule 1), Etsy included
 }
 
 type PricedItem = { priceRange?: string; store?: string };

@@ -160,7 +160,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
         </p>
       )}
       <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="text-xs text-muted">{isEtsy ? p.priceRange : soldOut && p.backup ? "Similar in-stock pick" : "Today's price on Amazon"}</span>
+        <span className="text-xs text-muted">{isEtsy ? "Handmade on Etsy" : soldOut && p.backup ? "Similar in-stock pick" : "Today's price on Amazon"}</span>
         <a
           href={href}
           target="_blank"

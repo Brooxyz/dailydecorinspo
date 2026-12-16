@@ -135,7 +135,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
               <span className="w-6 h-6 rounded-full bg-accent ring-[3px] ring-white shadow-md shrink-0" />
               <span className="min-w-0 rounded-lg bg-surface px-3 py-1.5 shadow-lg text-xs leading-tight text-ink max-w-[9.5rem] sm:max-w-[11rem]">
                 <span className="font-semibold line-clamp-2">{tag.name}</span>
-                <span className="text-muted">{tag.store === "etsy" ? `${tag.priceRange} on Etsy` : `${priceLabel(tag)} on Amazon`}</span>
+                <span className="text-muted">{tag.store === "etsy" ? "Handmade on Etsy" : `${priceLabel(tag)} on Amazon`}</span>
               </span>
             </a>
           )}
