@@ -237,7 +237,7 @@ export default async function RoomPage({
           <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
         </p>
         <p className="mt-1 text-xs text-muted">
-          The room photo is AI-styled; every piece in it is a real Amazon listing we matched by hand to the exact variant.{" "}
+          {hasEtsy ? "The room photo is AI-styled; every piece in it is a real listing (the sink from an Etsy maker, the rest on Amazon) we matched by hand to the exact variant." : "The room photo is AI-styled; every piece in it is a real Amazon listing we matched by hand to the exact variant."}{" "}
           <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
         </p>
       </div>
@@ -333,7 +333,7 @@ export default async function RoomPage({
         <p className="mt-2 mb-6 text-xs text-muted">
           <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
           <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
-          {roomCode(room.slug) && <span className="ml-2">Room code {roomCode(room.slug)}</span>}
+          {roomCode(room.slug) && <span className="ml-2">Room #{roomCode(room.slug)}</span>}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

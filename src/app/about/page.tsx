@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Daily Decor Inspo",
   description:
-    "Daily Decor Inspo shows AI-styled room ideas where every visible piece links to its exact Amazon listing, checked by hand.",
+    "Daily Decor Inspo shows AI-styled room ideas where every visible piece links to its exact listing, almost always on Amazon, checked by hand.",
   alternates: { canonical: "/about/" },
 };
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
           <h2 className="font-display text-xl font-semibold text-ink">What this site is</h2>
           <p className="text-ink-2 leading-relaxed">
             Daily Decor Inspo is a collection of styled room ideas. Every piece you can see in a room photo links to
-            its exact listing on Amazon, so you can copy a look one item at a time or the whole room at once.
+            its exact listing (on Amazon, except two marble sinks from an Etsy maker), so you can copy a look one item at a time or the whole room at once.
           </p>
         </section>
 

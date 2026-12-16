@@ -73,7 +73,7 @@ export default function HomePage() {
               what it is, then add one item or the whole room to your Amazon cart.
             </span>
           </p>
-          <p className="mt-2 text-xs text-muted">AI-styled rooms · every piece a real, hand-matched Amazon listing</p>
+          <p className="mt-2 text-xs text-muted">AI-styled rooms · every piece a real product, hand-matched to its exact listing</p>
           <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
             <a
               href="#rooms"
