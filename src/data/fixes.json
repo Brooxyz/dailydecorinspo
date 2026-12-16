@@ -73,6 +73,10 @@
           "sage-woodland-nursery-14"
         ]
       }
+    ],
+    "groups": [
+      "bedrooms",
+      "living"
     ]
   },
   {
@@ -145,6 +149,9 @@
           "smart-kitchen-counter-echo-spot-40"
         ]
       }
+    ],
+    "groups": [
+      "kitchen"
     ]
   },
   {
@@ -217,6 +224,456 @@
         "rooms": [
           "cozy-winter-reading-nook-23",
           "cozy-minimalist-bedroom-01"
+        ]
+      }
+    ],
+    "groups": [
+      "living",
+      "bedrooms"
+    ]
+  },
+  {
+    "slug": "small-bathroom-storage-fixes",
+    "title": "Small Bathroom Storage Fixes: 5 Ways to Clear the Counter",
+    "short": "Small bathroom storage",
+    "kicker": "More storage, same tiny bathroom",
+    "intro": "Five small-bathroom storage fixes for a crowded counter and shower: shelves over the toilet, no-drill shower shelves, a tray for daily things, a stick-on towel ring and a clear drawer caddy. Most go up without tools.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "bath"
+    ],
+    "items": [
+      {
+        "asin": "B0B6J6SF3T",
+        "name": "AmazerBath 3-Tier Bamboo Over-the-Toilet Storage Rack",
+        "problem": "Use the empty wall above the toilet for towels and spare rolls.",
+        "fit": "freestanding 3-tier bamboo rack that stands over the toilet; no wall mounting",
+        "description": "Freestanding slatted natural light-bamboo 3-tier vertical bathroom organizer shelf above toilet",
+        "image": "/images/products/room-06/shelf.jpg",
+        "priceRange": "$62-72",
+        "rooms": [
+          "small-bathroom-hacks-spa-06"
+        ]
+      },
+      {
+        "asin": "B0DBZWJM5V",
+        "name": "Clear Adhesive Corner Shower Caddies, 2-Pack (No Drill)",
+        "problem": "Get bottles off the tub edge without drilling into tile.",
+        "fit": "2-pack two-tier clear corner shelves on adhesive strips, with side hooks",
+        "description": "Two-tier clear rustproof acrylic corner shower shelves with strong no-drill adhesive strips and side hooks",
+        "image": "/images/products/room-29/shower-caddies.jpg",
+        "priceRange": "$22-28",
+        "rooms": [
+          "15-minute-spa-rental-bathroom-29"
+        ]
+      },
+      {
+        "asin": "B08PL5H3B3",
+        "name": "Bamboo Vanity Tray & Glass Apothecary Jar Set (2 Jars)",
+        "problem": "Corral cotton swabs and daily bits so the counter looks tidy.",
+        "fit": "bamboo tray with two glass jars and fitted bamboo lids",
+        "description": "Rounded natural bamboo bathroom countertop tray with two clear glass cotton-swab jars and fitted bamboo lids",
+        "image": "/images/products/room-29/vanity-tray.jpg",
+        "priceRange": "$18-22",
+        "rooms": [
+          "15-minute-spa-rental-bathroom-29"
+        ]
+      },
+      {
+        "asin": "B08DHW3TQV",
+        "name": "Self-Adhesive Oval Stainless Hand Towel Ring (Brushed Gold)",
+        "problem": "Hang a hand towel next to the sink with no holes.",
+        "fit": "self-adhesive oval towel ring in brushed gold",
+        "description": "Modern no-drill pill-plate brushed-gold oval towel holder that mounts cleanly beside rental bathroom sinks",
+        "image": "/images/products/room-34/towel-ring.jpg",
+        "priceRange": "$13-18",
+        "rooms": [
+          "small-bathroom-vanity-refresh-34"
+        ]
+      },
+      {
+        "asin": "B0D3KNHBZV",
+        "name": "Vtopmart 3 Tier Clear Makeup Organizer with Drawers",
+        "problem": "Stack makeup and skincare up instead of out.",
+        "fit": "3-tier clear organizer with two pull-out drawers",
+        "description": "Clear acrylic caddy for brushes and lipsticks with two pull-out drawers",
+        "image": "/images/products/room-17/organizer.jpg",
+        "priceRange": "$17-19",
+        "rooms": [
+          "soft-pink-makeup-vanity-17"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dorm-room-fixes",
+    "title": "Dorm Room Fixes: 5 Small-Space Upgrades That Need No Tools",
+    "short": "Dorm room fixes",
+    "kicker": "Dorm-approved: no nails, no drilling",
+    "intro": "Five dorm room fixes that work around strict rules: a shelf that clips to the bed, a mirror that hangs on the door, lights with photo clips, lidded bins for under the bed and a desk lamp with USB ports. Nothing needs a nail.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "bedrooms",
+      "work"
+    ],
+    "items": [
+      {
+        "asin": "B09XLWZ1T1",
+        "name": "BedShelfie Clip-On Bedside Shelf (Black)",
+        "problem": "No room for a nightstand next to a lofted or narrow bed.",
+        "fit": "clips onto the bed frame; holds a phone, glasses and a drink, with a cable catch",
+        "description": "Clip-on shelf with a cable catch for a phone, glasses and a drink",
+        "image": "/images/products/room-21/bedside-shelf.jpg",
+        "priceRange": "$20-22",
+        "rooms": [
+          "sage-cozy-dorm-room-21"
+        ]
+      },
+      {
+        "asin": "B0B8C1279V",
+        "name": "Over-the-Door Full Length Mirror, 47x14 (Black)",
+        "problem": "Get a full-length mirror without drilling into dorm walls.",
+        "fit": "47 x 14 in black frame; hangs over any door",
+        "description": "Black-framed full-length mirror that hangs on any door",
+        "image": "/images/products/room-21/door-mirror.jpg",
+        "priceRange": "$40-44",
+        "rooms": [
+          "sage-cozy-dorm-room-21"
+        ]
+      },
+      {
+        "asin": "B07MQ5D79Q",
+        "name": "Photo Clip String Lights, 17 ft (Warm White)",
+        "problem": "Make bare cinder-block walls feel warm and personal.",
+        "fit": "17 ft warm white lights with clips for photos and notes",
+        "description": "Warm white fairy lights with clips for photos and notes",
+        "image": "/images/products/room-21/string-lights.jpg",
+        "priceRange": "$8-10",
+        "rooms": [
+          "sage-cozy-dorm-room-21"
+        ]
+      },
+      {
+        "asin": "B0FKH9LY3F",
+        "name": "Fabric Storage Bins with Lids, Set of 6 (Beige)",
+        "problem": "Turn the space under the bed into closed storage.",
+        "fit": "set of 6 lidded fabric bins with handles",
+        "description": "Lidded beige cubes with leather handles for under-bed storage",
+        "image": "/images/products/room-21/bins.jpg",
+        "priceRange": "$26-29",
+        "rooms": [
+          "sage-cozy-dorm-room-21"
+        ]
+      },
+      {
+        "asin": "B09HBHQ7KG",
+        "name": "LED Desk Lamp with USB Charging Ports (Black)",
+        "problem": "Too few outlets and no good light at the desk.",
+        "fit": "dimmable LED lamp with outlets and USB ports in the base",
+        "description": "Dimmable desk lamp with outlets and USB ports in the base",
+        "image": "/images/products/room-21/desk-lamp.jpg",
+        "priceRange": "$21-23",
+        "rooms": [
+          "sage-cozy-dorm-room-21"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cozy-winter-lighting-fixes",
+    "title": "Cozy Winter Lighting: 5 Warm-Glow Fixes for Dark Evenings",
+    "short": "Cozy winter lighting",
+    "kicker": "Long nights, warmer light",
+    "intro": "Five cozy lighting fixes for early winter sunsets: a candle warmer lamp, a cordless table lamp, flameless candles on a remote, fairy lights and wall sconces that need no wiring. Soft, warm light without overhead glare.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "living",
+      "bedrooms"
+    ],
+    "items": [
+      {
+        "asin": "B0DZFW1QS1",
+        "name": "Gold Candle Warmer Lamp with Timer and Dimmer",
+        "problem": "Enjoy candle scent without an open flame.",
+        "fit": "height-adjustable lamp with a timer and dimmer that melts jar candles from above",
+        "description": "Height-adjustable brass candle warmer lamp that melts jar candles cleanly with warm dimming light",
+        "image": "/images/products/room-26/candle-warmer.jpg",
+        "priceRange": "$17-20",
+        "rooms": [
+          "moody-designer-living-room-corner-26"
+        ]
+      },
+      {
+        "asin": "B0HHJ95764",
+        "name": "Cordless Rechargeable Brushed Gold Mushroom Table Lamp",
+        "problem": "Add a warm lamp where there is no outlet.",
+        "fit": "cordless and rechargeable, with stepless dimming",
+        "description": "Portable stepless-dimming metal mushroom lamp with brushed gold finish for wire-free ambient glow",
+        "image": "/images/products/room-26/mushroom-lamp.jpg",
+        "priceRange": "$25-28",
+        "rooms": [
+          "moody-designer-living-room-corner-26"
+        ]
+      },
+      {
+        "asin": "B0CJBY1Z3S",
+        "name": "Real-Wax Flickering Flameless LED Pillar Candles with Remote, Set of 3 (Ivory)",
+        "problem": "Get the candle glow on a shelf or mantel without the fire risk.",
+        "fit": "set of 3 real-wax LED pillars with flickering flames and a remote",
+        "description": "Three staggered smooth ivory real-wax battery pillar candles with melted rims, warm flickering LED flames and remote",
+        "image": "/images/products/room-35/flameless-candles.jpg",
+        "priceRange": "$25-31",
+        "rooms": [
+          "cozy-christmas-bedroom-retreat-35"
+        ]
+      },
+      {
+        "asin": "B07GN7F516",
+        "name": "33-Ft 100-LED Warm White Copper-Wire Fairy String Lights with Remote",
+        "problem": "Soften a dark corner, headboard or garland.",
+        "fit": "33 ft, 100 warm white LEDs on copper wire; battery-powered with timer and remote",
+        "description": "Battery-operated dimmable warm-white micro-LED copper fairy string lights with timer and remote for garlands",
+        "image": "/images/products/room-35/fairy-lights.jpg",
+        "priceRange": "$11-15",
+        "rooms": [
+          "cozy-christmas-bedroom-retreat-35"
+        ]
+      },
+      {
+        "asin": "B0BXNHKBPD",
+        "name": "Rechargeable Brass Wall Sconces with Linen Shades and Remote, Set of 2",
+        "problem": "Swap harsh ceiling light for wall light with no electrician.",
+        "fit": "set of 2 rechargeable brass sconces with linen shades and a dimming remote",
+        "description": "Battery-powered plug-in-free sconces with a slim brass rod, cream linen shades and dimming remote",
+        "image": "/images/products/room-25/sconces.jpg",
+        "priceRange": "$60-66",
+        "rooms": [
+          "no-drill-boutique-hotel-bedroom-25"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "small-closet-storage-fixes",
+    "title": "Small Closet Fixes: 5 Ways to Fit More Without a Bigger Closet",
+    "short": "Small closet storage",
+    "kicker": "Double the space you already have",
+    "intro": "Five small closet fixes that make room without a remodel: slim hangers, hanging shelves, under-bed bags, drawer dividers and clear shoe boxes. Every piece works in a rental and moves with you.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "bedrooms"
+    ],
+    "items": [
+      {
+        "asin": "B0756D8W87",
+        "name": "50-Pack Slim Non-Slip Velvet Closet Storage Hangers (Grey & Silver)",
+        "problem": "Bulky hangers eat half the rod.",
+        "fit": "50-pack ultra-slim non-slip velvet hangers with 360-degree hooks",
+        "description": "Ultra-slim contoured light-grey flocked velvet clothes hangers with notched shoulders, pant bar and 360-degree silver hooks",
+        "image": "/images/products/room-39/velvet-hangers.jpg",
+        "priceRange": "$25-33",
+        "rooms": [
+          "january-reset-under-bed-closet-storage-39"
+        ]
+      },
+      {
+        "asin": "B07SYPLVTG",
+        "name": "6-Shelf Hanging Closet Storage Organizer with Side Pockets (Grey)",
+        "problem": "No shelves in the closet for sweaters and folded things.",
+        "fit": "6-shelf hanging organizer with side pockets; hooks over the rod",
+        "description": "Tall rectangular 6-tier light-grey fabric hanging closet shelf organizer with two top chrome hooks and mesh side pockets",
+        "image": "/images/products/room-39/hanging-organizer.jpg",
+        "priceRange": "$13-19",
+        "rooms": [
+          "january-reset-under-bed-closet-storage-39"
+        ]
+      },
+      {
+        "asin": "B07JGWSB8T",
+        "name": "Under-Bed Fabric Storage Bags with Clear Window, 2-Pack (Light Grey)",
+        "problem": "Off-season clothes and bedding take up the closet.",
+        "fit": "2-pack low-profile under-bed bags with clear zip-top windows",
+        "description": "Two stacked low-profile light-grey breathable fabric under-bed storage bags with clear zip-top windows and stitched front handles",
+        "image": "/images/products/room-39/underbed-bins.jpg",
+        "priceRange": "$10-15",
+        "rooms": [
+          "january-reset-under-bed-closet-storage-39"
+        ]
+      },
+      {
+        "asin": "B0833YRXKT",
+        "name": "6-Piece Foldable Fabric Drawer Storage Organizer Bins (Grey)",
+        "problem": "Socks and small things turn drawers into a jumble.",
+        "fit": "6 foldable fabric drawer bins in three sizes",
+        "description": "Nested set of six heathered light-grey fabric drawer organizer dividers with dark-grey piped top edges in three sizes",
+        "image": "/images/products/room-39/drawer-organizers.jpg",
+        "priceRange": "$14-20",
+        "rooms": [
+          "january-reset-under-bed-closet-storage-39"
+        ]
+      },
+      {
+        "asin": "B0B42B6NZF",
+        "name": "6-Pack Clear Stackable Drop-Front Shoe Storage Boxes (White Frame)",
+        "problem": "Shoes pile up on the closet floor.",
+        "fit": "6 clear stackable drop-front boxes with magnetic doors",
+        "description": "Six transparent stackable drop-front shoe storage boxes with crisp white plastic frames and clear magnetic front doors",
+        "image": "/images/products/room-39/shoe-boxes.jpg",
+        "priceRange": "$32-40",
+        "rooms": [
+          "january-reset-under-bed-closet-storage-39"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "small-entryway-fixes",
+    "title": "Small Entryway Fixes: 5 Drop-Zone Upgrades for a Tight Hallway",
+    "short": "Small entryway fixes",
+    "kicker": "No mudroom? Make one",
+    "intro": "Five small entryway fixes for a narrow hall or a door that opens straight into the living room: stick-on hooks, a key and mail organizer, a boot tray, a slim mirror and an umbrella stand.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "living"
+    ],
+    "items": [
+      {
+        "asin": "B0FHVXZRBT",
+        "name": "Adhesive Wood & Black Wall Hooks, 4-Pack (Carbon Brown)",
+        "problem": "Coats and bags end up on the nearest chair.",
+        "fit": "4-pack heavy-duty adhesive wood hooks; no drilling",
+        "description": "No-drill heavy-duty adhesive dark walnut wood wall hooks with matte black hooks for bags and coats",
+        "image": "/images/products/room-28/wall-hooks.jpg",
+        "priceRange": "$16-20",
+        "rooms": [
+          "clutter-free-small-entryway-28"
+        ]
+      },
+      {
+        "asin": "B0DRCFNJFT",
+        "name": "Wall-Mounted Wood Mail & Key Organizer with Drawer (Brown)",
+        "problem": "Keys and mail get lost the moment you walk in.",
+        "fit": "wall-mounted wood mail slot with a small drawer and six key hooks",
+        "description": "Compact warm brown wood wall mail slot with small storage drawer and six key hooks",
+        "image": "/images/products/room-28/key-shelf.jpg",
+        "priceRange": "$24-28",
+        "rooms": [
+          "clutter-free-small-entryway-28"
+        ]
+      },
+      {
+        "asin": "B01HJON6RI",
+        "name": "23.75-Inch Black All-Weather Rectangular Boot Storage Tray",
+        "problem": "Wet boots leave puddles by the door.",
+        "fit": "23.75 x 15.5 in all-weather tray with a raised lip",
+        "description": "23.75 x 15.5 x 1.25-inch matte black rectangular weather-resistant boot tray with raised lip and diamond-quilted tread base",
+        "image": "/images/products/room-43/boot-tray.jpg",
+        "priceRange": "$15-20",
+        "rooms": [
+          "winter-mudroom-drop-zone-43"
+        ]
+      },
+      {
+        "asin": "B0HNN2XWW7",
+        "name": "Arched Thin-Frame Black Wall Mirror, 20 x 30 in",
+        "problem": "A narrow entry feels dark and cramped.",
+        "fit": "20 x 30 in thin black arched wall mirror",
+        "description": "Slim matte-black arched wall mirror that bounces light and opens up narrow entry hallways",
+        "image": "/images/products/room-28/mirror.jpg",
+        "priceRange": "$23-27",
+        "rooms": [
+          "clutter-free-small-entryway-28"
+        ]
+      },
+      {
+        "asin": "B09MFMRZJH",
+        "name": "16.5-Inch Matte Black Perforated Round Metal Umbrella Holder Stand",
+        "problem": "Wet umbrellas lean against the wall and drip.",
+        "fit": "16.5 in round matte black metal stand",
+        "description": "16.5 x 6.7-inch freestanding round cylindrical matte black metal umbrella holder stand with perforated cutout pattern",
+        "image": "/images/products/room-43/umbrella-stand.jpg",
+        "priceRange": "$24-31",
+        "rooms": [
+          "winter-mudroom-drop-zone-43"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rental-kitchen-upgrades",
+    "title": "Rental Kitchen Upgrades: 5 Changes You Can Undo on Move-Out Day",
+    "short": "Rental kitchen upgrades",
+    "kicker": "Landlord-friendly kitchen refresh",
+    "intro": "Five rental kitchen upgrades that look built in but come off clean: peel-and-stick backsplash tiles, magnetic under-cabinet lights, cord organizers, a countertop riser and a two-tier counter shelf.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-16",
+    "groups": [
+      "kitchen"
+    ],
+    "items": [
+      {
+        "asin": "B0GZPBYN3H",
+        "name": "Peel-and-Stick Cream White Subway Backsplash Tiles, 3 x 6 in",
+        "problem": "Dated or stained backsplash you are not allowed to retile.",
+        "fit": "3 x 6 in cream peel-and-stick subway tiles; no grout",
+        "description": "Renter-safe textured cream-white peel-and-stick subway tiles that install with zero grout",
+        "image": "/images/products/room-27/backsplash.jpg",
+        "priceRange": "$47-53",
+        "rooms": [
+          "renter-friendly-warm-kitchen-counter-27"
+        ]
+      },
+      {
+        "asin": "B0CX5DNVJ6",
+        "name": "Rechargeable Magnetic Under-Cabinet LED Light Bars, 10 in, 2-Pack",
+        "problem": "Dark counters under the cabinets at night.",
+        "fit": "2-pack 10 in rechargeable magnetic LED bars with motion sensor, warm 3000K",
+        "description": "No-drill wireless motion-sensor LED bars with warm 3000K light that transform a rental kitchen at night",
+        "image": "/images/products/room-27/light-bars.jpg",
+        "priceRange": "$16-20",
+        "rooms": [
+          "renter-friendly-warm-kitchen-counter-27"
+        ]
+      },
+      {
+        "asin": "B0BCX3KPYM",
+        "name": "Silicone Appliance Cord Organizers, 6-Pack (Neutral)",
+        "problem": "Appliance cords sprawl across the counter.",
+        "fit": "6-pack peel-and-stick silicone cord keepers",
+        "description": "Peel-and-stick silicone cord keepers in white, grey and black to tuck away mixer and kettle cords",
+        "image": "/images/products/room-27/cord-wraps.jpg",
+        "priceRange": "$8-11",
+        "rooms": [
+          "renter-friendly-warm-kitchen-counter-27"
+        ]
+      },
+      {
+        "asin": "B0F9NZRR3P",
+        "name": "Acacia Wood Countertop Riser Stand, 8.7 x 4 in",
+        "problem": "Soap and sponges leave rings on the counter.",
+        "fit": "8.7 x 4 in footed acacia wood riser",
+        "description": "Compact footed acacia wood pedestal tray to elevate soap, sponges or oils off the counter",
+        "image": "/images/products/room-27/wood-riser.jpg",
+        "priceRange": "$11-14",
+        "rooms": [
+          "renter-friendly-warm-kitchen-counter-27"
+        ]
+      },
+      {
+        "asin": "B0CH7THK5D",
+        "name": "2-Tier White Wood & Metal Kitchen Countertop Organizer Shelf",
+        "problem": "Spices and jars crowd the counter edge.",
+        "fit": "2-tier white wood and metal countertop shelf",
+        "description": "Clean two-tier powder-coated matte white metal countertop spice and jar organizer with perforated shelves",
+        "image": "/images/products/room-40/counter-organizer.jpg",
+        "priceRange": "$26-34",
+        "rooms": [
+          "smart-kitchen-counter-echo-spot-40"
         ]
       }
     ]

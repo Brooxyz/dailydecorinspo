@@ -12,22 +12,25 @@ export type QuizGift = Product & { guides: string[]; colors: string[]; room?: st
 
 // Who it's for -> the gift guides that suit them (first = best fit)
 const WHO = [
-  { id: "partner", label: "My partner", guides: ["cozy-gifts", "self-care-gifts", "gifts-for-the-home-cook"] },
-  { id: "parent", label: "Mom or dad", guides: ["cozy-gifts", "gifts-for-the-home-cook", "gifts-for-book-lovers", "housewarming-gifts"] },
-  { id: "friend", label: "A friend", guides: ["self-care-gifts", "cozy-gifts", "cozy-stocking-stuffers"] },
-  { id: "coworker", label: "Coworker or Secret Santa", guides: ["cozy-stocking-stuffers", "desk-and-dorm-gifts", "gifts-for-the-home-cook"] },
+  { id: "partner", label: "My partner", guides: ["cozy-gifts", "valentines-day-gifts", "self-care-gifts", "gifts-for-the-home-cook"] },
+  { id: "parent", label: "Mom or dad", guides: ["cozy-gifts", "gifts-for-the-home-cook", "gifts-for-coffee-lovers", "gifts-for-book-lovers", "housewarming-gifts"] },
+  { id: "friend", label: "A friend", guides: ["self-care-gifts", "cozy-gifts", "gifts-for-coffee-lovers", "gifts-for-hosts", "cozy-stocking-stuffers"] },
+  { id: "coworker", label: "Coworker or Secret Santa", guides: ["cozy-stocking-stuffers", "desk-and-dorm-gifts", "gifts-for-coffee-lovers", "gifts-for-the-home-cook"] },
   { id: "kid", label: "A kid or new parent", guides: ["gifts-for-kids-and-new-parents"] },
   { id: "student", label: "A student", guides: ["desk-and-dorm-gifts", "cozy-stocking-stuffers"] },
-  { id: "mover", label: "Someone who just moved", guides: ["housewarming-gifts", "gifts-for-the-home-cook"] },
+  { id: "mover", label: "Someone who just moved", guides: ["housewarming-gifts", "gifts-for-hosts", "gifts-for-the-home-cook"] },
 ];
 const LOVES = [
   { id: "cozy", label: "Cozy nights in", guide: "cozy-gifts" },
-  { id: "cook", label: "Cooking, coffee or hosting", guide: "gifts-for-the-home-cook" },
+  { id: "cook", label: "Cooking", guide: "gifts-for-the-home-cook" },
+  { id: "coffee", label: "Coffee", guide: "gifts-for-coffee-lovers" },
+  { id: "hosting", label: "Hosting and parties", guide: "gifts-for-hosts" },
   { id: "books", label: "Reading", guide: "gifts-for-book-lovers" },
   { id: "selfcare", label: "Self-care and workouts", guide: "self-care-gifts" },
   { id: "desk", label: "Their desk or study space", guide: "desk-and-dorm-gifts" },
   { id: "decor", label: "Decorating their home", guide: "housewarming-gifts" },
   { id: "holiday", label: "Holiday decorating", guide: "christmas-decor-gifts" },
+  { id: "valentine", label: "A Valentine's night in", guide: "valentines-day-gifts" },
   { id: "unsure", label: "Not sure, surprise me", guide: "" },
 ];
 const SIZES = [

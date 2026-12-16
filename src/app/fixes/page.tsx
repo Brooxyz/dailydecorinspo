@@ -8,10 +8,10 @@ import { ShareRoom } from "@/components/ShareRoom";
 
 const TITLE = "Renter & Small-Space Fixes";
 const DESCRIPTION =
-  "Small home problems, simple fixes: no-drill upgrades for renters, more space in a small kitchen and quick ways to stop winter drafts. Every item is a real Amazon find we checked.";
+  "Small home problems, simple fixes: no-drill upgrades for renters, small bathroom, closet, kitchen and entryway storage, dorm room fixes, cozy winter lighting and draft stoppers. Every item is a real Amazon find we checked.";
 
 export const metadata: Metadata = {
-  title: `${TITLE}: No-Drill, Small Kitchen and Draft Fixes — ${SITE_NAME}`,
+  title: `${TITLE}: No-Drill, Small Bathroom, Closet, Dorm & Kitchen Fixes — ${SITE_NAME}`,
   description: DESCRIPTION,
   alternates: { canonical: "/fixes/" },
   openGraph: {

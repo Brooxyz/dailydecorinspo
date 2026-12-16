@@ -27,6 +27,7 @@ export type FixList = {
   board: string;
   published: string;
   items: RawFix[];
+  groups?: string[]; // quiz space ids (src/lib/groups.ts) this list helps; the quiz result links it
 };
 export type FixItem = Product & { problem: string; fit: string; rooms: { slug: string; title: string }[] };
 

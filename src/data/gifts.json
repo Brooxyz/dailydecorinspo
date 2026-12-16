@@ -1079,5 +1079,268 @@
     ],
     "group": "type",
     "label": "Holiday decorator"
+  },
+  {
+    "slug": "gifts-for-coffee-lovers",
+    "title": "Gifts for Coffee Lovers",
+    "group": "person",
+    "label": "Coffee lover",
+    "kicker": "Coffee bar favorites",
+    "intro": "Gifts for anyone who starts the day at the coffee bar: a mug warmer that keeps the last sip hot, a milk frother, syrup pumps, a coffee station shelf, mug trees and stoneware mugs. Every piece is styled in one of our coffee corners.",
+    "board": "Coffee Bar Ideas",
+    "items": [
+      {
+        "asin": "B0CCP46DK9",
+        "name": "Electric Coffee Mug Warmer Pad with Auto Shut-Off (Wood Grain)",
+        "description": "Low-profile square dark walnut wood-grain mug warmer with round black heating plate and temperature display",
+        "image": "/images/products/room-30/mug-warmer.jpg",
+        "priceRange": "$18-22",
+        "rating": 4.7,
+        "room": "cozy-winter-hot-cocoa-coffee-station-30",
+        "roomTitle": "Cozy Winter Hot Cocoa & Coffee Station"
+      },
+      {
+        "asin": "B074ZL35DH",
+        "name": "Electric Handheld Milk Frother Wand with Stand (Matte Black)",
+        "description": "Ergonomic matte-black handheld milk frother with stainless steel whisk and circular wire counter stand",
+        "image": "/images/products/room-30/milk-frother.jpg",
+        "priceRange": "$24-29",
+        "rating": 4.4,
+        "room": "cozy-winter-hot-cocoa-coffee-station-30",
+        "roomTitle": "Cozy Winter Hot Cocoa & Coffee Station"
+      },
+      {
+        "asin": "B0BZJ1C172",
+        "name": "Glass Coffee Syrup Dispenser Set with Gold Pumps & Bamboo Tray (2-Pack)",
+        "description": "Two 16.9 oz clear glass syrup bottles with brushed gold pumps, minimalist labels and a rounded bamboo tray",
+        "image": "/images/products/room-30/syrup-dispensers.jpg",
+        "priceRange": "$20-25",
+        "rating": 4.5,
+        "room": "cozy-winter-hot-cocoa-coffee-station-30",
+        "roomTitle": "Cozy Winter Hot Cocoa & Coffee Station"
+      },
+      {
+        "asin": "B0D1YN96V1",
+        "name": "2-Tier Wooden Countertop Coffee Station Organizer (Rustic Brown)",
+        "description": "Compact 2-tier rustic warm brown wood tray shelf with matte-black side metal frame for coffee bar counters",
+        "image": "/images/products/room-30/coffee-shelf.jpg",
+        "priceRange": "$25-30",
+        "rating": 4.7,
+        "room": "cozy-winter-hot-cocoa-coffee-station-30",
+        "roomTitle": "Cozy Winter Hot Cocoa & Coffee Station"
+      },
+      {
+        "asin": "B0CHVD1NXP",
+        "name": "MyLifeUNIT Wooden Mug Tree Holder",
+        "description": "Brown wood countertop mug tree with 6 hooks, anti-slip base",
+        "image": "/images/products/room-10/mugtree.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.7,
+        "room": "cozy-sage-coffee-bar-10",
+        "roomTitle": "Cozy Farmhouse Coffee Bar Corner"
+      },
+      {
+        "asin": "B0BPM78SNC",
+        "name": "Gold Countertop Mug Holder Tree with White Marble Base (8 Hooks)",
+        "description": "18.5-inch warm gold stainless-steel 8-hook coffee mug rack with a weighted 5.9-inch round white marble base",
+        "image": "/images/products/room-41/mug-tree.jpg",
+        "priceRange": "$30-36",
+        "rating": 4.6,
+        "room": "galentines-coffee-bar-41",
+        "roomTitle": "Blush Pink and Gold Galentine's Coffee Bar"
+      },
+      {
+        "asin": "B097NHLL8R",
+        "name": "Sango Stoneware Coffee Mugs, Set of 4 (Rustic Colors)",
+        "description": "Big 17.5 oz speckled mugs for tea or cocoa while you read",
+        "image": "/images/products/room-23/mugs.jpg",
+        "priceRange": "$30-32",
+        "rating": 4.7,
+        "room": "cozy-winter-reading-nook-23",
+        "roomTitle": "Cozy Winter Reading Nook"
+      },
+      {
+        "asin": "B08TF5CTQW",
+        "name": "14 oz Speckled White Ceramic Campfire Coffee Mugs (Set of 4)",
+        "description": "Thick-walled speckled warm white stoneware mugs with fine black speckles, black lip rim and chunky handles",
+        "image": "/images/products/room-30/coffee-mugs.jpg",
+        "priceRange": "$25-30",
+        "rating": 4.6,
+        "room": "cozy-winter-hot-cocoa-coffee-station-30",
+        "roomTitle": "Cozy Winter Hot Cocoa & Coffee Station"
+      },
+      {
+        "asin": "B0BXLBKJDJ",
+        "name": "12 oz Blush Pink Ceramic Sugar Bowl with Lid and Spoon",
+        "description": "Compact glossy blush-pink 12 oz ceramic coffee bar sugar container with fitted knob lid and matching ceramic spoon",
+        "image": "/images/products/room-41/sugar-bowl.jpg",
+        "priceRange": "$10-15",
+        "rating": 4.7,
+        "room": "galentines-coffee-bar-41",
+        "roomTitle": "Blush Pink and Gold Galentine's Coffee Bar"
+      }
+    ]
+  },
+  {
+    "slug": "gifts-for-hosts",
+    "title": "Gifts for Hosts and Entertainers",
+    "group": "person",
+    "label": "Host & entertainer",
+    "kicker": "For the friend who always hosts",
+    "intro": "Gifts for the person whose home is where everyone ends up: insulated ice buckets, marble coasters, a marble serving tray, snack bowls, cloth napkins and a hot-air popcorn popper for game day.",
+    "board": "Home Bar Cart Ideas",
+    "items": [
+      {
+        "asin": "B0DG1HSPZD",
+        "name": "Hammered Gold Insulated Ice Bucket with Lid, 3 L",
+        "description": "Double-wall gold ice bucket with a hammered finish and tongs",
+        "image": "/images/products/room-19/ice-bucket.jpg",
+        "priceRange": "$31-34",
+        "rating": 4.5,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B0DDH784G4",
+        "name": "2L Double-Wall Insulated Ice Bucket with Lid & Tongs (Black & Gold)",
+        "description": "Cylindrical stainless-steel double-wall ice bucket in matte black and brushed gold with matching lid and tongs",
+        "image": "/images/products/room-37/ice-bucket.jpg",
+        "priceRange": "$29-36",
+        "rating": 4.7,
+        "room": "new-years-eve-hosting-bar-37",
+        "roomTitle": "New Year's Eve Hosting Bar Corner"
+      },
+      {
+        "asin": "B091PYL8BV",
+        "name": "White Marble Look Coasters with Gold Holder, Set of 6",
+        "description": "Absorbent white marble-look coasters in a gold stand",
+        "image": "/images/products/room-19/coasters.jpg",
+        "priceRange": "$13-14",
+        "rating": 4.6,
+        "room": "festive-gold-home-bar-cart-19",
+        "roomTitle": "Festive Gold Home Bar Cart Corner"
+      },
+      {
+        "asin": "B0C78JFG7D",
+        "name": "Black Marble Rectangular Serving Tray with Gold Leaf Handles (20.5 x 10.3 in)",
+        "description": "Solid black marble bar serving tray with natural veining and sleek metallic gold side handles",
+        "image": "/images/products/room-37/serving-tray.jpg",
+        "priceRange": "$52-64",
+        "rating": 4.4,
+        "room": "new-years-eve-hosting-bar-37",
+        "roomTitle": "New Year's Eve Hosting Bar Corner"
+      },
+      {
+        "asin": "B072JVNQQB",
+        "name": "Set of 6 White Porcelain 10-Ounce Kitchen Snack Bowls",
+        "description": "Set of six 10-ounce smooth bright white curved porcelain small serving and snack bowls",
+        "image": "/images/products/room-42/snack-bowls.jpg",
+        "priceRange": "$30-38",
+        "rating": 4.8,
+        "room": "game-day-hosting-snack-station-42",
+        "roomTitle": "Game Day Hosting Kitchen Island Snack Station"
+      },
+      {
+        "asin": "B0D3X6NJWS",
+        "name": "Set of 4 18 x 18-Inch Navy Multistripe Cotton Cloth Napkins",
+        "description": "Set of four 18 x 18-inch woven 100% cotton cloth dinner napkins in navy blue with crisp white multi-stripe weave",
+        "image": "/images/products/room-42/cloth-napkins.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.7,
+        "room": "game-day-hosting-snack-station-42",
+        "roomTitle": "Game Day Hosting Kitchen Island Snack Station"
+      },
+      {
+        "asin": "B00006IUWA",
+        "name": "Yellow and White Countertop Hot Air Popcorn Popper",
+        "description": "Compact white countertop electric hot-air popcorn popper with clear angled chute cover and top butter-melting measuring cup",
+        "image": "/images/products/room-42/popcorn-popper.jpg",
+        "priceRange": "$31-39",
+        "rating": 4.3,
+        "room": "game-day-hosting-snack-station-42",
+        "roomTitle": "Game Day Hosting Kitchen Island Snack Station"
+      }
+    ]
+  },
+  {
+    "slug": "valentines-day-gifts",
+    "title": "Valentine's Day Gifts for the Home",
+    "group": "type",
+    "label": "Valentine's Day",
+    "kicker": "Cozy date night at home",
+    "intro": "Valentine's Day gifts for a movie night or dinner at home: a mini projector, popcorn tubs, wine red velvet pillow covers, a blush velvet pouf, rose pink taper candles with brass holders and a candle warmer lamp.",
+    "board": "Valentine's Day Decor Ideas",
+    "items": [
+      {
+        "asin": "B0H4TKY7WG",
+        "name": "White Portable Mini Projector with 180-Degree Swivel Stand and Remote",
+        "description": "Compact white cylindrical smart portable mini projector on a 180-degree swivel cradle base with black remote control",
+        "image": "/images/products/room-44/mini-projector.jpg",
+        "priceRange": "$88-98",
+        "rating": 4.5,
+        "room": "valentines-movie-night-living-room-44",
+        "roomTitle": "Valentine's Movie Night Living Room Corner"
+      },
+      {
+        "asin": "B019NYMBTG",
+        "name": "4-Pack Red and White Striped Reusable Popcorn Containers",
+        "description": "Set of four 7.8-inch tall reusable white plastic movie-night popcorn buckets with classic red vertical stripes",
+        "image": "/images/products/room-44/popcorn-bowls.jpg",
+        "priceRange": "$11-16",
+        "rating": 4.5,
+        "room": "valentines-movie-night-living-room-44",
+        "roomTitle": "Valentine's Movie Night Living Room Corner"
+      },
+      {
+        "asin": "B075K78Y5L",
+        "name": "2-Pack 18 x 18-Inch Wine Red Velvet Throw Pillow Covers",
+        "description": "Pair of 18 x 18-inch solid deep burgundy wine-red plush velvet square throw pillow covers",
+        "image": "/images/products/room-44/pillow-covers.jpg",
+        "priceRange": "$15-20",
+        "rating": 4.6,
+        "room": "valentines-movie-night-living-room-44",
+        "roomTitle": "Valentine's Movie Night Living Room Corner"
+      },
+      {
+        "asin": "B0FH6DPD66",
+        "name": "17.7-Inch Blush Pink Button-Tufted Round Velvet Storage Ottoman",
+        "description": "Round 17.7 x 17.7 x 17.5-inch blush-pink velvet storage ottoman with a button-tufted removable lid and dark wood feet",
+        "image": "/images/products/room-44/tufted-pouf.jpg",
+        "priceRange": "$55-65",
+        "rating": 4.7,
+        "room": "valentines-movie-night-living-room-44",
+        "roomTitle": "Valentine's Movie Night Living Room Corner"
+      },
+      {
+        "asin": "B0CPGPP6V8",
+        "name": "10-Inch Dripless Unscented Taper Candles, 4-Pack (Rose Pink)",
+        "description": "Set of four smooth dusty rose-pink 10-inch dripless wax taper candles for warm dining ambiance",
+        "image": "/images/products/room-32/taper-candles.jpg",
+        "priceRange": "$9-13",
+        "rating": 4.4,
+        "room": "romantic-valentines-date-night-dining-32",
+        "roomTitle": "Romantic Valentine's Date-Night Dining Nook"
+      },
+      {
+        "asin": "B0DSJ13CGX",
+        "name": "Brushed Brass Metal Taper Candle Holders (Set of 3)",
+        "description": "Three staggered-height slender brushed brass-gold candlestick holders with flared conical bases",
+        "image": "/images/products/room-32/candle-holders.jpg",
+        "priceRange": "$9-14",
+        "rating": 4.6,
+        "room": "romantic-valentines-date-night-dining-32",
+        "roomTitle": "Romantic Valentine's Date-Night Dining Nook"
+      },
+      {
+        "asin": "B0DZFW1QS1",
+        "name": "Gold Candle Warmer Lamp with Timer and Dimmer",
+        "description": "Height-adjustable brass candle warmer lamp that melts jar candles cleanly with warm dimming light",
+        "image": "/images/products/room-26/candle-warmer.jpg",
+        "priceRange": "$17-20",
+        "rating": 4.6,
+        "room": "moody-designer-living-room-corner-26",
+        "roomTitle": "Moody Designer Living Room Corner"
+      }
+    ]
   }
 ]

@@ -54,5 +54,65 @@
     ],
     "intro": "Pillows, plants, lighting and decor that warm up a living room, entry or reading corner, all small-budget pieces.",
     "board": "Cozy Fall Apartment Decor"
+  },
+  {
+    "slug": "entryway-laundry-finds-under-35",
+    "title": "Budget Entryway & Laundry Room Finds",
+    "kicker": "Amazon entryway finds",
+    "max": 35,
+    "categories": [
+      "entryway",
+      "laundry-room"
+    ],
+    "intro": "Hooks, runners, mirrors, baskets and laundry jars that make a small entry or laundry room work harder, all small-budget pieces.",
+    "board": "Entryway Decor Ideas"
+  },
+  {
+    "slug": "home-office-dorm-finds-under-40",
+    "title": "Budget Home Office & Dorm Finds",
+    "kicker": "Amazon desk and dorm finds",
+    "max": 40,
+    "categories": [
+      "desktop-setup",
+      "dorm-room",
+      "home-gym"
+    ],
+    "intro": "Desk lamps, desk pads, cable fixes, storage bins and workout basics for a desk corner, dorm room or home gym, all small-budget pieces.",
+    "board": "Aesthetic Desk Setups"
+  },
+  {
+    "slug": "dining-hosting-finds-under-35",
+    "title": "Budget Dining & Hosting Finds",
+    "kicker": "Amazon dining and bar finds",
+    "max": 35,
+    "categories": [
+      "dining-nook",
+      "home-bar"
+    ],
+    "intro": "Candle holders, glassware, tablecloths, coasters and serving pieces for a dining nook or bar cart that looks ready for guests, all small-budget pieces.",
+    "board": "Dining Nook Ideas"
+  },
+  {
+    "slug": "kids-room-nursery-finds-under-40",
+    "title": "Budget Kids Room & Nursery Finds",
+    "kicker": "Amazon kids and nursery finds",
+    "max": 40,
+    "categories": [
+      "kids-room",
+      "nursery"
+    ],
+    "intro": "Book ledges, rope baskets, soft rugs, wall art and night lights for a kids room or nursery, all small-budget pieces.",
+    "board": "Kids Room Ideas"
+  },
+  {
+    "slug": "reading-nook-finds-under-40",
+    "title": "Budget Reading Nook Finds",
+    "kicker": "Amazon reading nook finds",
+    "max": 40,
+    "categories": [
+      "reading-nook"
+    ],
+    "intro": "Throws, side tables, shelves, pillows and soft light for a reading corner you will actually use, all small-budget pieces.",
+    "board": "Cozy Reading Nooks & Corners"
   }
 ]

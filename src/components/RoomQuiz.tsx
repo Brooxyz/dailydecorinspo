@@ -7,6 +7,7 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { track } from "@/lib/analytics";
 
 export type QuizPiece = { name: string; image: string; asin: string; href: string; label: string; max: number; number: number };
+export type QuizLink = { href: string; label: string };
 export type QuizRoom = { slug: string; title: string; image: string; code: string; group: string; moods: string[]; tier: string; category: string; pieces: QuizPiece[] };
 
 const VIBES = [
@@ -16,6 +17,8 @@ const VIBES = [
   { id: "moody", label: "Moody & dark" },
   { id: "warm-neutral", label: "Warm neutral" },
   { id: "festive", label: "Festive & holiday" },
+  { id: "winter", label: "Cozy winter" },
+  { id: "romantic", label: "Romantic & blush" },
 ];
 const BUDGETS = [
   { id: "Budget-friendly look", label: "Budget-friendly" },
@@ -24,7 +27,7 @@ const BUDGETS = [
 ];
 
 /** Three taps (space, vibe, budget) and the three closest rooms. Runs fully in the browser. */
-export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
+export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Record<string, QuizLink[]> }) {
   const [space, setSpace] = useState<string | null>(null);
   const [vibe, setVibe] = useState<string | null>(null);
   const [budget, setBudget] = useState<string | null>(null);
@@ -155,6 +158,19 @@ export function RoomQuiz({ rooms }: { rooms: QuizRoom[] }) {
               </div>
             ))}
           </div>
+          {(links[space!] ?? []).length > 0 && (
+            <div className="mt-8 rounded-2xl bg-surface-2 p-5">
+              <h3 className="font-display text-xl text-ink">More for this space</h3>
+              <p className="text-sm text-ink-2 mt-1">Problem-first fixes and budget picks, all real Amazon finds we checked.</p>
+              <nav className="mt-4 flex flex-wrap gap-2" aria-label="Fixes and budget picks for this space">
+                {links[space!].map((l) => (
+                  <a key={l.href} href={l.href} data-cta="quiz_more" className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:text-ink hover:border-muted">
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => { setSpace(null); setVibe(null); setBudget(null); }}

@@ -7,7 +7,15 @@ import { SITE_TAG } from "@/lib/affiliate";
 import { groupOf, isSeasonal } from "@/lib/groups";
 import { roomCode } from "@/lib/site";
 import { categoryLabel } from "@/lib/categories";
-import { RoomQuiz, type QuizRoom } from "@/components/RoomQuiz";
+import { RoomQuiz, type QuizRoom, type QuizLink } from "@/components/RoomQuiz";
+import { FIX_LISTS } from "@/lib/fixes";
+import { ROUNDUPS } from "@/lib/roundups";
+
+// Theme moods from the room text (2026-12-16): Valentine's / Galentine's rooms and winter rooms get their own vibe
+const themeMoods = (r: { title: string; subtitle?: string; tags?: string[] }) => {
+  const t = `${r.title} ${r.subtitle ?? ""} ${(r.tags ?? []).join(" ")}`;
+  return [...(/valentine|galentine|date night|romantic/i.test(t) ? ["romantic"] : []), ...(/winter|hot cocoa|snow/i.test(t) ? ["winter"] : [])];
+};
 
 export const metadata: Metadata = {
   title: "Find Your Amazon Room Style in 30 Seconds — Daily Decor Inspo",
@@ -23,7 +31,7 @@ export default function QuizPage() {
     code: roomCode(r.slug),
     group: groupOf(r.category),
     // "festive" is not a palette mood: every Christmas / holiday room gets it, so new ones join the quiz on their own
-    moods: [...((palettes as Record<string, { moods?: string[] }>)[r.slug]?.moods ?? []), ...(isSeasonal(r) ? ["festive"] : [])],
+    moods: [...((palettes as Record<string, { moods?: string[] }>)[r.slug]?.moods ?? []), ...(isSeasonal(r) ? ["festive"] : []), ...themeMoods(r)],
     tier: lookTier(r.products as Product[]),
     category: categoryLabel(r.category),
     // Shop-now pieces under each result (2026-12-08): in-stock Amazon items, room order, cheapest-first for budget answers
@@ -40,6 +48,11 @@ export default function QuizPage() {
         number: p.number,
       })),
   }));
+  // "More for this space" under the result: fixes lists and budget picks for the chosen space (2026-12-16)
+  const links: Record<string, QuizLink[]> = {};
+  for (const l of FIX_LISTS) for (const g of l.groups ?? []) (links[g] ||= []).push({ href: `/fixes/${l.slug}/`, label: l.short });
+  for (const r of ROUNDUPS)
+    for (const g of new Set(r.categories.map(groupOf))) (links[g] ||= []).push({ href: `/picks/${r.slug}/`, label: r.title });
   return (
     <section className="max-w-3xl mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Find your Amazon room style in 30 seconds</h1>
@@ -49,7 +62,7 @@ export default function QuizPage() {
         <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <div className="mt-8">
-        <RoomQuiz rooms={rooms} />
+        <RoomQuiz rooms={rooms} links={links} />
       </div>
     </section>
   );

@@ -68,7 +68,8 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
         <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
       </p>
-      <ChristmasShipCue buildMs={BUILD_MS} className="mt-2 max-w-2xl md:max-w-lg" />
+      {/* Valentine's guide: no Christmas delivery cue */}
+      {!/valentine/.test(g.slug) && <ChristmasShipCue buildMs={BUILD_MS} className="mt-2 max-w-2xl md:max-w-lg" />}
       <PrimeTrial where="guide" className="mt-2 max-w-2xl md:max-w-lg" />
       {pickItems.length >= 2 && (
         <div className="mt-6 max-w-xl">
