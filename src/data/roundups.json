@@ -28,16 +28,13 @@
   },
   {
     "slug": "kitchen-coffee-bar-finds-under-30",
-    "title": "Budget Kitchen & Coffee Bar Finds",
+    "title": "Budget Kitchen Counter Finds",
     "kicker": "Amazon kitchen finds",
     "max": 30,
     "categories": [
-      "kitchen",
-      "coffee-bar",
-      "dining-nook",
-      "home-bar"
+      "kitchen"
     ],
-    "intro": "Canisters, mugs, trays and counter decor for a kitchen or coffee corner that looks put together, all small-budget pieces.",
+    "intro": "Canisters, utensil crocks, cutting boards, soap dispensers and counter organizers for a kitchen that looks put together, all small-budget pieces. Coffee corner pieces have their own page.",
     "board": "Kitchen Decor Ideas"
   },
   {
@@ -149,7 +146,7 @@
     "categories": [
       "coffee-bar"
     ],
-    "intro": "Mug trees, syrup pumps, frothers, canisters and trays for a coffee corner that looks like a cafe, all small-budget pieces.",
+    "intro": "Mug trees, syrup pumps, frothers, mug warmers and coffee station shelves for a coffee corner that looks like a cafe, all small-budget pieces. Kitchen counter pieces have their own page.",
     "board": "Coffee Bar Ideas"
   }
 ]

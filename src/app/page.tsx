@@ -15,6 +15,8 @@ import { GiftFinderStrip } from "@/components/GiftFinder";
 import { seasonOf, seasonalOrder } from "@/lib/season";
 import { ProductImg } from "@/components/RoomImg";
 import { FIX_LISTS, fixItems } from "@/lib/fixes";
+import { RotatingPicks } from "@/components/RotatingPicks";
+import { slimItem, type RotItem } from "@/lib/rotate";
 
 // Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
 const BUILD_MS = Date.now();
@@ -43,6 +45,17 @@ export default function HomePage() {
     return { slug: r.slug, title: r.title, roomImage: r.roomImage, tags };
   });
   const finds = findsBySlug();
+  // Pool for "Fresh picks today": up to 3 in-stock Amazon pieces per room (newest rooms first, each ASIN once),
+  // slimmed to card fields so the home page HTML stays light
+  const freshSeen = new Set<string>();
+  const freshPool: RotItem[] = [...rooms].reverse().flatMap((r) =>
+    (r.products as Product[])
+      .filter((p) => p.store !== "etsy" && p.inStock !== false && !!p.amazonUrl)
+      .map((p) => ({ ...p, asin: p.asin || p.amazonUrl!.match(/\/dp\/([A-Z0-9]{10})/)?.[1], roomSlug: r.slug, roomTitle: r.title }))
+      .filter((p) => !!p.asin && !freshSeen.has(p.asin) && (freshSeen.add(p.asin), true))
+      .slice(0, 3)
+      .map(slimItem)
+  );
 
   return (
     <>
@@ -162,6 +175,16 @@ export default function HomePage() {
         />
       </div>
       </div>
+
+      {/* Fresh picks today (2026-12-16): one draw per day from every room, so a return visit shows new pieces */}
+      <section id="fresh-picks" className="max-w-6xl page-wrap mx-auto px-4 pt-4 pb-10 scroll-mt-20">
+        <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Fresh picks today</h2>
+        <p className="mt-2 text-ink-2">Four pieces from our rooms, a new set every day. Each one is the exact item shown in its room.</p>
+        <p className="mt-2 mb-6 text-xs text-muted">
+          <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+        </p>
+        <RotatingPicks pool={freshPool} count={4} mode="daily" where="home_fresh" />
+      </section>
 
       {/* Shop by piece: roundup pages built from every room */}
       <section id="shop-by-piece" className="max-w-6xl page-wrap mx-auto px-4 pb-8 scroll-mt-20">

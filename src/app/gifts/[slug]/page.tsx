@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { TOOL_TAG } from "@/lib/affiliate";
 import { ProductCard } from "@/components/ProductCard";
+import { RotatingPicks } from "@/components/RotatingPicks";
+import { slimItem, type RotItem } from "@/lib/rotate";
+import { seeded } from "@/lib/rotate";
 import { RoomCart } from "@/components/RoomCart";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { ChristmasShipCue } from "@/components/ChristmasShipCue";
@@ -89,6 +92,13 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
           </div>
         ))}
       </div>
+      {/* Rotating "More gift ideas" from the other guides (2026-12-16): the static HTML has a per-guide draw,
+          the browser swaps in gifts this visitor has not seen yet */}
+      <section className="mt-12" aria-labelledby="more-gift-ideas">
+        <h2 id="more-gift-ideas" className="font-display text-2xl text-ink">More gift ideas you might like</h2>
+        <p className="text-sm text-ink-2 mt-1 mb-5">From our other gift guides; tap for a new set.</p>
+        <RotatingPicks pool={morePool(g.slug, items)} count={4} where="gift_guide" gripTag={TOOL_TAG} />
+      </section>
       <div className="mt-10 bg-surface-2 rounded-2xl p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was in stock and well
@@ -107,4 +117,26 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       </nav>
     </section>
   );
+}
+
+/** Gifts from the other guides (each once, none from this guide), in a per-guide order so each page's static draw differs. */
+function morePool(slug: string, own: { asin?: string; name: string }[]): RotItem[] {
+  const skip = new Set(own.map((p) => p.asin ?? p.name));
+  const seen = new Set<string>();
+  const pool: RotItem[] = [];
+  for (const o of GIFT_GUIDES) {
+    if (o.slug === slug) continue;
+    for (const p of giftItems(o)) {
+      const k = p.asin ?? p.name;
+      if (skip.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      pool.push(slimItem({ ...p, roomSlug: p.room, roomTitle: p.roomTitle }));
+    }
+  }
+  const rand = seeded([...slug].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0), 7));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
 }

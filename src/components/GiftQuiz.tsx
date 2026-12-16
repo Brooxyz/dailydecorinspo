@@ -7,6 +7,7 @@ import { PrimeTrial } from "@/components/PrimeTrial";
 import { EmailSignup } from "@/components/EmailSignup";
 import { track } from "@/lib/analytics";
 import { priceTier } from "@/lib/price";
+import { loadSeen, markSeen, pickFresh } from "@/lib/rotate";
 
 export type QuizGift = Product & { guides: string[]; colors: string[]; room?: string; roomTitle?: string };
 
@@ -113,7 +114,17 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
   const pool = ranked.slice(0, 24);
   const colorChoices = COLORS.filter((c) => pool.filter((g) => g.colors.includes(c.id)).length >= 3);
   const inColor = colors.length ? pool.filter((g) => g.colors.some((c) => colors.includes(c))) : [];
-  const results = colors.length && inColor.length ? inColor.slice(0, 6) : ranked.slice(0, 6);
+  // Rotating results (2026-12-16): 6 drawn from the best 18 (or the color matches), unseen gifts first,
+  // so a return visit or "Show me different gifts" brings new ideas (src/lib/rotate.ts)
+  const [round, setRound] = useState(0);
+  const results = useMemo(() => {
+    if (step !== 4) return [] as QuizGift[];
+    const base = colors.length && inColor.length ? inColor : ranked.slice(0, 18);
+    return pickFresh(base, 6, (g) => g.asin || g.image, loadSeen());
+  }, [step, ranked, colors.join(","), round]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (results.length) markSeen(results.map((g) => g.asin || g.image));
+  }, [results]);
   const toggleColor = (id: string) => {
     const next = colors.includes(id) ? colors.filter((x) => x !== id) : [...colors, id];
     setColors(next);
@@ -229,7 +240,14 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
             ))}
           </div>
           <PrimeTrial where="quiz" className="mt-5" />
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <button
+              type="button"
+              onClick={() => { setRound((n) => n + 1); track("quiz_shuffle", { quiz: "gift", who: who!, love: love!, size: size! }); }}
+              className="rounded-full border border-line bg-surface px-4 py-2 font-semibold text-ink hover:border-muted"
+            >
+              Show me different gifts
+            </button>
             <button type="button" onClick={restart} className="text-ink-2 underline underline-offset-2 hover:text-ink">
               Start over
             </button>

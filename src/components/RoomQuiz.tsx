@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { loadSeen, markSeen, pickFresh } from "@/lib/rotate";
 import { RoomImg, ProductImg } from "@/components/RoomImg";
 import { ROOM_GROUPS } from "@/lib/groups";
 import { EmailSignup } from "@/components/EmailSignup";
@@ -56,21 +57,35 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
     stepRef.current?.focus({ preventScroll: false });
   }, [step]);
 
-  const results =
-    step === 4
-      ? rooms
-          .map((r) => ({
-            r,
-            score:
-              (r.group === space ? 6 : 0) +
-              (r.moods.includes(vibe!) ? 3 : 0) +
-              // budget outweighs vibe (2026-12-08): "Budget-friendly" used to return Mid-range rooms that matched the vibe
-              (r.tier === budget ? 4 : budget === "Investment look" && r.tier === "Mid-range look" ? 1 : 0),
-          }))
-          .sort((a, b) => b.score - a.score)
-          .slice(0, 3)
-          .map((x) => x.r)
-      : [];
+  // "Show me different picks" (2026-12-16): each round draws 3 rooms from the close matches and 3 pieces per room
+  // from its pool, preferring rooms and products this browser has not been shown yet (src/lib/rotate.ts)
+  const [round, setRound] = useState(0);
+  const { results, pieces } = useMemo(() => {
+    if (step !== 4) return { results: [] as QuizRoom[], pieces: {} as Record<string, QuizPiece[]> };
+    const ranked = rooms
+      .map((r) => ({
+        r,
+        score:
+          (r.group === space ? 6 : 0) +
+          (r.moods.includes(vibe!) ? 3 : 0) +
+          // budget outweighs vibe (2026-12-08): "Budget-friendly" used to return Mid-range rooms that matched the vibe
+          (r.tier === budget ? 4 : budget === "Investment look" && r.tier === "Mid-range look" ? 1 : 0),
+      }))
+      .sort((a, b) => b.score - a.score);
+    // close matches: within 2 points of the third-best room, at most 8
+    const floor = (ranked[2]?.score ?? 0) - 2;
+    const pool = ranked.filter((x) => x.score >= floor).slice(0, 8).map((x) => x.r);
+    const seen = loadSeen();
+    const picked = pickFresh(pool, 3, (r) => `room:${r.slug}`, seen);
+    const pieces: Record<string, QuizPiece[]> = {};
+    for (const r of picked) pieces[r.slug] = pickFresh(piecePool(r, budget), 3, (p) => p.asin, seen);
+    return { results: picked, pieces };
+  }, [step, rooms, space, vibe, budget, round]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!results.length) return;
+    markSeen([...results.map((r) => `room:${r.slug}`), ...Object.values(pieces).flat().map((p) => p.asin)]);
+  }, [results, pieces]);
 
   const option = (active: boolean) =>
     `w-full text-left rounded-2xl border px-5 py-4 font-medium transition-colors ${
@@ -130,7 +145,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
                   <p className="text-xs text-muted mt-1">{r.category} · {r.tier}</p>
                   {/* Top pieces with a direct Amazon button: one tap from the quiz to Amazon (2026-12-08) */}
                   <ul className="mt-4 space-y-3" aria-label={`Top pieces from ${r.title}`}>
-                    {topPieces(r, budget).map((p) => (
+                    {(pieces[r.slug] ?? []).map((p) => (
                       <li key={`${p.asin}-${p.number}`} className="flex items-center gap-3" data-asin={p.asin} data-cta="quiz_product">
                         <span className="w-14 h-14 shrink-0 rounded-lg bg-well overflow-hidden flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -171,13 +186,22 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
               </nav>
             </div>
           )}
-          <button
-            type="button"
-            onClick={() => { setSpace(null); setVibe(null); setBudget(null); }}
-            className="mt-6 text-sm text-ink-2 underline underline-offset-2 hover:text-ink"
-          >
-            Take the quiz again
-          </button>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button
+              type="button"
+              onClick={() => { setRound((n) => n + 1); track("quiz_shuffle", { quiz: "room", space: space!, vibe: vibe!, budget: budget! }); }}
+              className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-muted"
+            >
+              Show me different picks
+            </button>
+            <button
+              type="button"
+              onClick={() => { setSpace(null); setVibe(null); setBudget(null); }}
+              className="text-sm text-ink-2 underline underline-offset-2 hover:text-ink"
+            >
+              Take the quiz again
+            </button>
+          </div>
           <div className="mt-10">
             <EmailSignup compact />
           </div>
@@ -199,8 +223,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
   );
 }
 
-/** Three pieces to show under a result: cheapest first for a budget answer, otherwise the room's first pieces. */
-function topPieces(r: QuizRoom, budget: string | null): QuizPiece[] {
-  const list = budget === "Budget-friendly look" ? [...r.pieces].sort((a, b) => a.max - b.max) : [...r.pieces].sort((a, b) => a.number - b.number);
-  return list.slice(0, 3);
+/** Pieces a result can show (3 are drawn per round): the 6 cheapest for a budget answer, otherwise the whole room in order. */
+function piecePool(r: QuizRoom, budget: string | null): QuizPiece[] {
+  return budget === "Budget-friendly look" ? [...r.pieces].sort((a, b) => a.max - b.max).slice(0, 6) : [...r.pieces].sort((a, b) => a.number - b.number);
 }
