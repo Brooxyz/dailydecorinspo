@@ -125,6 +125,9 @@ body {
   background: var(--canvas);
   color: var(--ink-2);
   transition: background-color 0.25s ease, color 0.25s ease;
+  /* safety net: nothing may widen the page sideways on phones (a stray 1000px overflow pushed the
+     fixed header menu off-screen on the home page, 12-16). clip, not hidden: sticky headers keep working */
+  overflow-x: clip;
 }
 /* set for two frames by ThemeToggle while the theme flips, so every element repaints at once */
 .theme-switching, .theme-switching * {

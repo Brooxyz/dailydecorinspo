@@ -137,8 +137,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             We couldn&apos;t find room &quot;{notFound}&quot;. Here are all our rooms: search by name or code above.
           </p>
         )}
-        {/* Phones: one swipeable row (the wrapped chips took ~a full screen before the first room); wraps from sm up */}
-        <div className="flex gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by type">
+        {/* Phones: one swipeable row (the wrapped chips took ~a full screen before the first room); wraps from sm up. `relative` keeps the sr-only spans inside the scroll box: without it they widened the page to ~1000px and the header menu opened off-screen (12-16) */}
+        <div className="relative flex gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by type">
           {tabs.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -160,7 +160,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             );
           })}
         </div>
-        <div className="mt-3 flex items-center gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by color palette">
+        <div className="relative mt-3 flex items-center gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by color palette">
           <span className="shrink-0 text-sm text-muted mr-1">Palette</span>
           {[{ id: "all", label: "Any", swatch: [] as string[], count: 0 }, ...moodCounts].map((m) => {
             const isActive = selectedMood === m.id;
