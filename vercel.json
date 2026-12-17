@@ -827,6 +827,16 @@
       "permanent": false
     },
     {
+      "source": "/r/45",
+      "destination": "/room/new-year-walking-pad-workout-corner-45/",
+      "permanent": false
+    },
+    {
+      "source": "/r/45/",
+      "destination": "/room/new-year-walking-pad-workout-corner-45/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false
@@ -2530,6 +2540,38 @@
     {
       "source": "/44/",
       "destination": "/room/valentines-movie-night-living-room-44/",
+      "permanent": false
+    },
+    {
+      "source": "/45",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/new-year-walking-pad-workout-corner-45/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/45",
+      "destination": "/room/new-year-walking-pad-workout-corner-45/",
+      "permanent": false
+    },
+    {
+      "source": "/45/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/new-year-walking-pad-workout-corner-45/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/45/",
+      "destination": "/room/new-year-walking-pad-workout-corner-45/",
       "permanent": false
     },
     {

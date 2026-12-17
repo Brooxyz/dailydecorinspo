@@ -22,7 +22,7 @@ export const FIND_TYPES = [
   { slug: "kitchen-coffee", label: "Kitchen & Coffee", title: "Best Amazon Kitchen & Coffee Bar Finds", re: /\bmugs?\b|coffee|sugar bowl|cutting board|fruit bowl|kitchen|cookbook|backsplash|utensil|frother|serving tray|mug warmer|cocoa|dinner plate|dinnerware|salad plate|tablecloth|table runner|placemat|napkin|charger plate/i },
   { slug: "bath", label: "Bath", title: "Best Amazon Bathroom Upgrades: Faucets, Towels & Mats", re: /faucet|towel|bath mat|shower/i },
   { slug: "bar-entertaining", label: "Bar & Entertaining", title: "Best Amazon Bar Cart & Entertaining Finds", re: /popcorn|projector|beverage dispenser|cocktail|decanter|ice bucket|whiskey|\bwine\b|coupe|bar cart|coaster|champagne/i },
-  { slug: "home-gym", label: "Home Gym", title: "Best Amazon Home Gym Basics for Small Spaces", re: /resistance band|yoga|foam roller|dumbbell|kettlebell/i },
+  { slug: "home-gym", label: "Home Gym", title: "Best Amazon Home Gym Basics for Small Spaces", re: /resistance band|yoga|foam roller|dumbbell|kettlebell|treadmill|walking pad|water bottle|body weight scale/i },
   { slug: "desk-accessories", label: "Desk Accessories", title: "Best Amazon Desk Accessories for a Calm Workspace", re: /monitor|desk pad|bulletin|wall grid|keyboard|echo dot|smart speaker|cable tray/i },
 ] as const;
 

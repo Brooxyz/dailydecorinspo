@@ -4035,5 +4035,101 @@
   "moods": [
    "warm-wood"
   ]
+ },
+ "new-year-walking-pad-workout-corner-45": {
+  "colors": [
+   {
+    "lab": [
+     85.7,
+     -0.5,
+     2.1
+    ],
+    "hex": "#d7d6d2",
+    "share": 46,
+    "L": 86,
+    "C": 2,
+    "h": 103,
+    "name": "light grey"
+   },
+   {
+    "lab": [
+     71.7,
+     -1.1,
+     5.1
+    ],
+    "hex": "#b2b0a6",
+    "share": 20,
+    "L": 72,
+    "C": 5,
+    "h": 102,
+    "name": "greige"
+   },
+   {
+    "lab": [
+     73.7,
+     6.5,
+     22.9
+    ],
+    "hex": "#d0b08b",
+    "share": 10,
+    "L": 74,
+    "C": 24,
+    "h": 74,
+    "name": "sand"
+   },
+   {
+    "lab": [
+     39.7,
+     -0.6,
+     -0.5
+    ],
+    "hex": "#5c5e5e",
+    "share": 8,
+    "L": 40,
+    "C": 1,
+    "h": null,
+    "name": "charcoal"
+   },
+   {
+    "lab": [
+     54.9,
+     -1.6,
+     9.1
+    ],
+    "hex": "#878474",
+    "share": 6,
+    "L": 55,
+    "C": 9,
+    "h": 100,
+    "name": "greige"
+   }
+  ],
+  "accent": {
+   "hex": "#8e9b8d",
+   "share": 1,
+   "L": 63,
+   "C": 10,
+   "h": 141,
+   "name": "sage"
+  },
+  "top3": [
+   46,
+   20,
+   10
+  ],
+  "lightnessRange": 46,
+  "avgChroma": 7.0,
+  "neutralShare": 83,
+  "warmShare": 14,
+  "coolShare": 2,
+  "hueSpread": 0,
+  "scheme": "neutral",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "medium",
+  "moods": [
+   "light-airy",
+   "greenery"
+  ]
  }
 }

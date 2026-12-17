@@ -2914,5 +2914,68 @@
    5.2
   ],
   "share": 0.66
+ },
+ "new-year-walking-pad-workout-corner-45#1": {
+  "hex": "#636363",
+  "lab": [
+   41.9,
+   0.1,
+   -0.2
+  ],
+  "share": 0.57
+ },
+ "new-year-walking-pad-workout-corner-45#2": {
+  "hex": "#323232",
+  "lab": [
+   20.9,
+   0.0,
+   0.0
+  ],
+  "share": 0.69
+ },
+ "new-year-walking-pad-workout-corner-45#3": {
+  "hex": "#a2aca4",
+  "lab": [
+   69.4,
+   -4.9,
+   2.8
+  ],
+  "share": 0.68
+ },
+ "new-year-walking-pad-workout-corner-45#4": {
+  "hex": "#b8b5b4",
+  "lab": [
+   73.9,
+   0.5,
+   1.2
+  ],
+  "share": 0.36
+ },
+ "new-year-walking-pad-workout-corner-45#5": {
+  "hex": "#9ca48a",
+  "lab": [
+   66.1,
+   -7.7,
+   12.7
+  ],
+  "share": 0.79
+ },
+ "new-year-walking-pad-workout-corner-45#6": {
+  "hex": "#26282e",
+  "lab": [
+   16.2,
+   0.3,
+   -4.0
+  ],
+  "share": 0.62
+ },
+ "new-year-walking-pad-workout-corner-45#7": {
+  "hex": "#3e3f3e",
+  "lab": [
+   26.4,
+   -0.3,
+   0.3
+  ],
+  "share": 0.26
  }
 }

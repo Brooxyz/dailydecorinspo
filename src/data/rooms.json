@@ -4226,6 +4226,97 @@
           "rating": 4.7
         }
       ]
+    },
+    {
+      "id": "new-year-walking-pad-workout-corner-45",
+      "slug": "new-year-walking-pad-workout-corner-45",
+      "title": "New Year Walking Pad Workout Corner",
+      "subtitle": "A small-apartment workout corner in sage green, black and light oak, built around a slim walking pad, a yoga mat holder, a kettlebell and a smart scale.",
+      "constraint": "Small Apartment Corner, New Year Fitness",
+      "category": "home-gym",
+      "tags": ["walking pad workout corner", "small apartment home gym", "new year fitness corner", "sage green workout room", "compact home gym setup", "amazon home gym finds"],
+      "roomImage": "/images/rooms/room-45.jpg",
+      "createdAt": "2026-12-17",
+      "totalPrice": "$302-372",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 30, "y": 83},
+          "name": "Jet Black Slim Walking Pad Treadmill with Remote",
+          "shortName": "Walking Pad Treadmill",
+          "description": "Jet black slim flat walking pad treadmill with remote control and front display, small enough to slide under a desk or bed (42.9 x 19.7 x 4.3 in)",
+          "image": "/images/products/room-45/walking-pad-treadmill.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0HTFJHC54?tag=dailydecorins-20",
+          "priceRange": "$150-180",
+          "rating": 4.8
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 67, "y": 77},
+          "name": "Black Cast Iron Kettlebell (15 lb)",
+          "shortName": "15 lb Cast Iron Kettlebell",
+          "description": "Solid one-piece matte black painted cast iron 15-lb kettlebell with flat base and wide textured handle",
+          "image": "/images/products/room-45/cast-iron-kettlebell.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0061ZLTYY?tag=dailydecorins-20",
+          "priceRange": "$18-24",
+          "rating": 4.7
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 38, "y": 39},
+          "name": "Sage Green Thick Yoga Mat with Carry Strap (1/2 Inch)",
+          "shortName": "Sage Thick Yoga Mat",
+          "description": "Solid sage green 1/2-inch thick non-slip foam yoga mat with carry strap (72 x 24 in)",
+          "image": "/images/products/room-45/sage-yoga-mat.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B091FXWSGJ?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.4
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 38, "y": 33},
+          "name": "Wall-Mounted Yoga Mat Holder with Wood Shelf and Hooks",
+          "shortName": "Wall Yoga Mat Holder",
+          "description": "Wall-mounted yoga mat holder with a natural wood floating shelf, black metal 3-tier mat arms and 4 bottom hooks (color: Carbonized Black)",
+          "image": "/images/products/room-45/wall-yoga-mat-holder.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0987L8X3J?tag=dailydecorins-20",
+          "priceRange": "$24-30",
+          "rating": 4.6
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 42, "y": 23},
+          "name": "Sage Green Stainless Steel Insulated Water Bottle (32 oz)",
+          "shortName": "Sage 32 oz Water Bottle",
+          "description": "Matte sage green double-wall insulated 32-oz stainless steel water bottle with matching sage 2-in-1 straw and spout lid and carry handle",
+          "image": "/images/products/room-45/sage-insulated-water-bottle.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FKH13SZ7?tag=dailydecorins-20",
+          "priceRange": "$16-22",
+          "rating": 4.5
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 82, "y": 86},
+          "name": "Black Tempered Glass Smart Digital Body Weight Scale",
+          "shortName": "Smart Body Scale",
+          "description": "Square black tempered glass Bluetooth smart body weight scale with four metal sensor pads, LED readout and app tracking",
+          "image": "/images/products/room-45/black-smart-body-scale.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B01N1UX8RW?tag=dailydecorins-20",
+          "priceRange": "$22-28",
+          "rating": 4.6
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 75, "y": 31},
+          "name": "Black Aluminum Frame Round Wall Mirror (30 Inch)",
+          "shortName": "30 in Round Black Mirror",
+          "description": "Large 30-inch circular wall mirror with slim brushed matte black aluminum alloy frame and crisp float glass",
+          "image": "/images/products/room-45/black-round-wall-mirror.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B09TR1PMJX?tag=dailydecorins-20",
+          "priceRange": "$50-60",
+          "rating": 4.8
+        }
+      ]
     }
   ]
 }
