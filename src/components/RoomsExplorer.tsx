@@ -105,6 +105,16 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
   // Limit only the plain, unfiltered list; any search, type or palette filter shows every match
   const limited = !showAll && !q && selectedCategory === "all" && selectedMood === "all" && filteredRooms.length > FIRST_SHOWN;
 
+  const showAllButton = (
+    <button
+      type="button"
+      onClick={() => setShowAll(true)}
+      className="col-span-full w-full min-h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm hover:border-muted transition-colors"
+    >
+      Show all {filteredRooms.length} rooms
+    </button>
+  );
+
   return (
     <>
       <section className="max-w-6xl page-wrap mx-auto px-4 pt-4 pb-6">
@@ -213,20 +223,18 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             return (
               <Fragment key={room.id}>
                 <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden} phoneBlank={!!mobileHidden} />
-                {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && <div className={`col-span-full ${mobileHidden}`}>{midSlot}</div>}
+                {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && (
+                  <>
+                    {/* user 12-17: "Show all" sits right under the first cards, the email box below it */}
+                    {limited && filteredRooms.length >= MID_AFTER && showAllButton}
+                    <div className={`col-span-full ${mobileHidden}`}>{midSlot}</div>
+                  </>
+                )}
               </Fragment>
             );
           })}
 
-          {limited && (
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="col-span-full w-full min-h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm hover:border-muted transition-colors"
-            >
-              Show all {filteredRooms.length} rooms
-            </button>
-          )}
+          {limited && !(midSlot && filteredRooms.length >= MID_AFTER) && showAllButton}
 
           <div className={`${limited ? "hidden" : ""} rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8`}>
             <div className="text-center max-w-xs flex flex-col items-center">
