@@ -8,10 +8,10 @@ import { productWebpSrcSet } from "@/lib/roomImage";
 
 type Room = (typeof roomsData.rooms)[number];
 
-export function RoomCard({ room, isNew = false, className = "", phoneBlank = false }: { room: Room; isNew?: boolean; className?: string; phoneBlank?: boolean }) {
+export function RoomCard({ room, isNew = false, className = "", phoneBlank = false, dataCard = false }: { room: Room; isNew?: boolean; className?: string; phoneBlank?: boolean; dataCard?: boolean }) {
   return (
     // The heart sits beside the link, not inside it (a button inside a link is invalid HTML)
-    <div className={`relative ${className}`}>
+    <div className={`relative ${className}`} data-room-card={dataCard ? "" : undefined}>
       <a
         href={`/room/${room.slug}/`}
         className="group block rounded-2xl overflow-hidden bg-surface border border-line hover:border-muted transition-colors"

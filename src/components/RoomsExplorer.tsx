@@ -120,7 +120,20 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
   const showAllButton = (
     <button
       type="button"
-      onClick={() => setShowAll(true)}
+      onClick={(e) => {
+        // user 12-17: the card disappears, so bring the first newly opened room to the top of the screen
+        const grid = e.currentTarget.parentElement!;
+        const cards = () => Array.from(grid.children).filter((c) => c.matches("[data-room-card]")) as HTMLElement[];
+        const shown = cards().filter((c) => c.offsetParent !== null).length;
+        setShowAll(true);
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const target = cards()[shown];
+          if (!target) return;
+          const y = target.getBoundingClientRect().top + window.scrollY - 96; // below the sticky header
+          window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+        }));
+      }}
       aria-label={`Show all ${filteredRooms.length} rooms`}
       className="group relative w-full h-full min-h-[420px] rounded-2xl overflow-hidden border border-line hover:border-muted bg-surface text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
@@ -262,8 +275,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             const mobileHidden = limited && i >= FIRST_SHOWN ? "hidden" : "";
             return (
               <Fragment key={room.id}>
-                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden || edgeHide} phoneBlank={!!mobileHidden} />
-                {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && (
+                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden || edgeHide} phoneBlank={!!mobileHidden} dataCard />
+                {midSlot && limited && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && (
                   <>
                     {/* user 12-17: "Show all" sits right under the first cards, the email box below it */}
                     {limited && filteredRooms.length >= MID_AFTER && showAllButton}
@@ -290,6 +303,9 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
               <KeepHandy className="mt-5 items-center" />
             </div>
           </div>
+
+          {/* opened or filtered list: rooms run on without a break, the email signup moves to the end */}
+          {midSlot && !limited && <div className="col-span-full">{midSlot}</div>}
         </div>
       </section>
     </>
