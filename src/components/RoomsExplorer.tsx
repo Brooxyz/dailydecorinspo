@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
+import { RoomImg } from "@/components/RoomImg";
 import palettes from "@/data/palettes.json";
 import { KeepHandy } from "@/components/KeepHandy";
 import { ROOM_GROUPS } from "@/lib/groups";
@@ -21,8 +22,10 @@ const MOODS = [
   { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
 ];
 
-const FIRST_SHOWN = 15; // cards before "Show all N rooms" (user 12-17: 15 fills the rows at 1, 3 and 5 columns; edgeHide trims 2 and 4 columns)
-const MID_AFTER = 15; // cards before the mid-list slot (email signup); same as FIRST_SHOWN
+// User 12-17: up to 14 room cards, then a "See all" card in the last grid cell (3x3 collage of rooms not shown yet).
+// Rooms per width so the card closes a full row: 1/3/5 columns 14, 2 columns 13, 4 columns 11.
+const FIRST_SHOWN = 14;
+const MID_AFTER = 14; // the email signup follows the "See all" card
 
 export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number }) {
   // Seasonal order (lib/season.ts): first paint uses the build date, then the visitor's own date decides
@@ -105,13 +108,48 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
   // Limit only the plain, unfiltered list; any search, type or palette filter shows every match
   const limited = !showAll && !q && selectedCategory === "all" && selectedMood === "all" && filteredRooms.length > FIRST_SHOWN;
 
+  // 9 rooms for the collage: from the ones not shown yet, re-picked on every visit (after hydration, so SSR stays stable)
+  const hiddenPool = filteredRooms.slice(FIRST_SHOWN);
+  const [pick, setPick] = useState<number[]>(() => hiddenPool.slice(0, 9).map((_, k) => k));
+  useEffect(() => {
+    const idx = hiddenPool.map((_, k) => k);
+    for (let k = idx.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+    setPick(idx.slice(0, 9));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hiddenPool.length]);
   const showAllButton = (
     <button
       type="button"
       onClick={() => setShowAll(true)}
-      className="col-span-full w-full min-h-12 rounded-full border border-line bg-surface text-ink font-semibold text-sm hover:border-muted transition-colors"
+      aria-label={`Show all ${filteredRooms.length} rooms`}
+      className="group relative w-full h-full min-h-[420px] rounded-2xl overflow-hidden border border-line hover:border-muted bg-surface text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      Show all {filteredRooms.length} rooms
+      <div className="absolute inset-0 grid grid-cols-3 grid-rows-[repeat(3,minmax(0,1fr))] gap-0.5 bg-black">
+        {pick.map((k) => hiddenPool[k] && (
+          <div key={hiddenPool[k].id} className="relative overflow-hidden">
+            <RoomImg
+              src={hiddenPool[k].roomImage}
+              sizes="140px"
+              alt=""
+              width={1000}
+              height={1500}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition-colors" />
+      <div className="relative h-full flex flex-col items-center justify-center text-center p-6">
+       <div className="rounded-2xl bg-black/60 backdrop-blur-sm px-6 py-6 flex flex-col items-center shadow-2xl">
+        <span className="font-display text-white text-4xl leading-none">{filteredRooms.length}</span>
+        <span className="font-display text-white text-2xl leading-tight mt-1">rooms to shop</span>
+        <span className="text-white/80 text-sm mt-2">{hiddenPool.length} more beyond this page</span>
+        <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent text-accent-ink px-5 min-h-11 font-semibold text-sm shadow-lg group-hover:gap-3 transition-all">
+          Show all rooms <span aria-hidden="true">&rarr;</span>
+        </span>
+       </div>
+      </div>
     </button>
   );
 
@@ -219,8 +257,8 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6">
           {filteredRooms.map((room, i) => {
             // before "Show all": only the first FIRST_SHOWN cards (the rest stay in the HTML for SEO)
-            // full rows at every width: 2 columns show 14, 4 columns show 12 (sm 2 col, lg 3, xl 4, 3xl 5)
-            const edgeHide = !limited ? "" : i === 14 ? "sm:max-lg:hidden xl:max-3xl:hidden" : i >= 12 && i < 14 ? "xl:max-3xl:hidden" : "";
+            // full rows with the "See all" card last: 2 columns 13 rooms, 4 columns 11 (sm 2 col, lg 3, xl 4, 3xl 5)
+            const edgeHide = !limited ? "" : i === 13 ? "sm:max-lg:hidden xl:max-3xl:hidden" : i >= 11 && i < 13 ? "xl:max-3xl:hidden" : "";
             const mobileHidden = limited && i >= FIRST_SHOWN ? "hidden" : "";
             return (
               <Fragment key={room.id}>
