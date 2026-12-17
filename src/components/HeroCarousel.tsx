@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { priceLabel } from "@/lib/price";
 import { RoomImg } from "@/components/RoomImg";
-import { seasonOf, seasonalOrder } from "@/lib/season";
+import { seasonOf, roomNumber, CHRISTMAS_ROOMS, JANUARY_ROOMS, type Season } from "@/lib/season";
 
 export type HeroRoom = {
   slug: string;
@@ -15,24 +15,42 @@ export type HeroRoom = {
 
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
+const SEASON_SHARE = 0.7; // chance that the next slot (and so the first photo) is a seasonal room
+const AUTO_MS = 6000;      // auto-advance interval for the main photo
+
+function shuffle<T>(a: T[]): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Random order with seasonal rooms over-weighted: ~70% of the first slots are seasonal, never all of them. */
+function weightedOrder<T extends { slug: string }>(rooms: T[], season: Season): T[] {
+  const pin = new Set(season === "christmas" ? CHRISTMAS_ROOMS : season === "january" ? JANUARY_ROOMS : []);
+  const seasonal = shuffle(rooms.filter((r) => pin.has(roomNumber(r.slug))));
+  const other = shuffle(rooms.filter((r) => !pin.has(roomNumber(r.slug))));
+  const out: T[] = [];
+  while (seasonal.length || other.length) {
+    const takeSeasonal = seasonal.length && (!other.length || Math.random() < SEASON_SHARE);
+    out.push((takeSeasonal ? seasonal : other).shift()!);
+  }
+  return out;
+}
+
 /** Hero collage that pages through every room: the current room sits large in the middle with a live
  *  product tag, the previous and next rooms sit small behind it. Arrows, keyboard and swipe all page. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
-  // The first room (seasonal at build time) renders in the static HTML so the hero photo paints without JS
-  // (LCP, 2026-12-08 round 2). After mount only the REST is shuffled, so the visible photo never swaps; the
-  // first room changes only if the visitor's own date is in a different season than the build.
-  // The side photos wait for the shuffle (they would otherwise download a photo that is replaced at once).
+  // The build-time first room renders in the static HTML (the photo paints without JS). After mount the order is
+  // redrawn on every visit (2026-12-17, user: "the middle photo never changes"): each slot is a seasonal room with
+  // probability SEASON_SHARE while seasonal rooms are left, otherwise any other room, so Christmas rooms lead most
+  // visits but not all. Then the main photo advances on its own every AUTO_MS until the visitor pages it themself.
+  // The side photos wait for the draw (they would otherwise download a photo that is replaced at once).
   const [rooms, setRooms] = useState(given);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const ordered = seasonalOrder(given, seasonOf(Date.now()));
-    const first = ordered[0];
-    const rest = given.filter((r) => r.slug !== first.slug);
-    for (let i = rest.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [rest[i], rest[j]] = [rest[j], rest[i]];
-    }
-    setRooms([first, ...rest]);
+    setRooms(weightedOrder(given, seasonOf(Date.now())));
     setReady(true);
   }, [given]);
   const n = rooms.length;
@@ -44,6 +62,20 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
     setIndex((i) => wrap(i + step, n));
     setVisits((v) => v + 1);
   }, [n]);
+
+  // Auto-advance: stops for good once the visitor pages by hand; pauses on hover/focus and in a hidden tab;
+  // off when the visitor asks for reduced motion.
+  const [auto, setAuto] = useState(true);
+  const paused = useRef(false);
+  useEffect(() => {
+    if (!ready || !auto || n < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => {
+      if (!paused.current && !document.hidden) go(1);
+    }, AUTO_MS);
+    return () => window.clearInterval(t);
+  }, [ready, auto, n, go]);
+  const userGo = useCallback((step: number) => { setAuto(false); go(step); }, [go]);
 
   // Warm the cache for the rooms one more step away, so paging never shows a blank photo
   useEffect(() => {
@@ -68,22 +100,26 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       aria-roledescription="carousel"
       aria-label="Browse the rooms"
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); userGo(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); userGo(1); }
       }}
+      onMouseEnter={() => { paused.current = true; }}
+      onMouseLeave={() => { paused.current = false; }}
+      onFocus={() => { paused.current = true; }}
+      onBlur={() => { paused.current = false; }}
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
         const dx = e.changedTouches[0].clientX - touchX.current;
         touchX.current = null;
-        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > 40) userGo(dx < 0 ? 1 : -1);
       }}
     >
       {/* hero-stage: on hover the side cards fan out and the main card lifts (globals.css, mouse devices only) */}
       <div className="hero-stage relative h-[340px] sm:h-[540px]">
         <button
           type="button"
-          onClick={() => go(-1)}
+          onClick={() => userGo(-1)}
           tabIndex={-1}
           aria-hidden="true"
           className="hero-float-a hero-side hero-side-l absolute left-0 top-10 w-[38%] aspect-[2/3] rounded-2xl overflow-hidden bg-surface-2 shadow-lg rotate-[-3deg] hidden sm:block opacity-90 hover:opacity-100"
@@ -92,7 +128,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         </button>
         <button
           type="button"
-          onClick={() => go(1)}
+          onClick={() => userGo(1)}
           tabIndex={-1}
           aria-hidden="true"
           className="hero-float-b hero-side hero-side-r absolute right-0 bottom-0 w-[34%] aspect-[2/3] rounded-2xl overflow-hidden bg-surface-2 shadow-lg rotate-[3deg] hidden sm:block opacity-90 hover:opacity-100"
@@ -143,7 +179,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
           {/* Arrows sit on the edges of the main photo; on phones just outside it, clear of the product tag (2026-12-08) */}
           <button
             type="button"
-            onClick={() => go(-1)}
+            onClick={() => userGo(-1)}
             aria-label="Previous room"
             className="absolute z-20 left-0 top-1/2 -translate-x-[calc(100%+6px)] sm:-translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/95 text-ink shadow-lg ring-1 ring-line flex items-center justify-center hover:bg-surface transition-colors"
           >
@@ -151,7 +187,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
           </button>
           <button
             type="button"
-            onClick={() => go(1)}
+            onClick={() => userGo(1)}
             aria-label="Next room"
             className="absolute z-20 right-0 top-1/2 translate-x-[calc(100%+6px)] sm:translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/95 text-ink shadow-lg ring-1 ring-line flex items-center justify-center hover:bg-surface transition-colors"
           >
