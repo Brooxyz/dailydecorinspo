@@ -21,8 +21,8 @@ const MOODS = [
   { id: "warm-neutral", label: "Warm neutral", swatch: ["#e6dccd", "#b9a48c"] },
 ];
 
-const FIRST_SHOWN = 12; // every screen size shows this many cards, then "Show all N rooms" (a search or filter shows all matches)
-const MID_AFTER = 12; // cards before the mid-list slot (email signup); 12 fills whole rows at 1, 2, 3 or 4 columns
+const FIRST_SHOWN = 15; // cards before "Show all N rooms" (user 12-17: 15 fills the rows at 1, 3 and 5 columns; edgeHide trims 2 and 4 columns)
+const MID_AFTER = 15; // cards before the mid-list slot (email signup); same as FIRST_SHOWN
 
 export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number }) {
   // Seasonal order (lib/season.ts): first paint uses the build date, then the visitor's own date decides
@@ -219,10 +219,12 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6">
           {filteredRooms.map((room, i) => {
             // before "Show all": only the first FIRST_SHOWN cards (the rest stay in the HTML for SEO)
+            // full rows at every width: 2 columns show 14, 4 columns show 12 (sm 2 col, lg 3, xl 4, 3xl 5)
+            const edgeHide = !limited ? "" : i === 14 ? "sm:max-lg:hidden xl:max-3xl:hidden" : i >= 12 && i < 14 ? "xl:max-3xl:hidden" : "";
             const mobileHidden = limited && i >= FIRST_SHOWN ? "hidden" : "";
             return (
               <Fragment key={room.id}>
-                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden} phoneBlank={!!mobileHidden} />
+                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden || edgeHide} phoneBlank={!!mobileHidden} />
                 {midSlot && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && (
                   <>
                     {/* user 12-17: "Show all" sits right under the first cards, the email box below it */}
