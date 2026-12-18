@@ -5,7 +5,7 @@
 //   january:   Dec 26 to Jan 15            -> JANUARY_ROOMS first
 //   none:      the rest of the year        -> newest first, as before
 export const CHRISTMAS_ROOMS = [35, 36, 24, 18, 19, 38, 30];
-export const JANUARY_ROOMS = [39, 40, 31, 28, 27, 29, 20];
+export const JANUARY_ROOMS = [45, 39, 31, 28, 43, 40, 27, 29, 20]; // 12-18: + 45 New Year walking pad, 43 winter mudroom
 
 export type Season = "christmas" | "january" | "none";
 
