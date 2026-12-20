@@ -25,7 +25,7 @@ import { StickyRoomBar } from "@/components/StickyRoomBar";
 import { ShareRoom } from "@/components/ShareRoom";
 import { cartUrl as buildCartUrl } from "@/lib/affiliate";
 import { roomCode } from "@/lib/site";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, seoTitle, metaDescription } from "@/lib/site";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -46,9 +46,9 @@ export async function generateMetadata({
   if (!room) return {};
 
   return {
-    title: `${room.title} — Shop the Amazon Look | Daily Decor Inspo`,
+    title: seoTitle(`${room.title}: Shop the Look`, " | "),
     alternates: { canonical: `/room/${room.slug}/` },
-    description: `Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. ${lookTier(room.products as Product[])}.`,
+    description: metaDescription(`Shop ${room.products.length} ${(room.products as Product[]).some((p) => p.store === "etsy") ? "curated" : "budget-friendly Amazon"} finds from this ${categoryLabel(room.category).toLowerCase()} design. ${room.subtitle}. ${lookTier(room.products as Product[])}.`),
     // Article metadata: Pinterest uses it for rich pins (site name, bold title and description on the pin)
     openGraph: {
       type: "article",
@@ -270,7 +270,7 @@ export default async function RoomPage({
             </p>
             <nav aria-label="Jump to a piece" className="-mx-4 px-4 flex gap-2 overflow-x-auto pb-1 pt-1">
               {(room.products as Product[]).map((p) => (
-                <a key={p.number} href={`#product-${p.number}`} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
+                <a key={p.number} href={`#product-${p.number}`} data-ev="strip_tap" data-ev-label={String(p.number)} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <ProductImg src={p.image} sizes="64px" alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
                   <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-[#14232b] text-white text-xs font-semibold leading-4 text-center">{p.number}</span>
@@ -294,10 +294,10 @@ export default async function RoomPage({
                 </span>
                 <SaveButton kind="rooms" id={room.slug} label={room.title} variant="pill" />
               </div>
-              <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-[1.05] tracking-tight">
+              <h1 className="font-display text-4xl sm:text-5xl max-lg:text-2xl max-lg:leading-tight font-medium text-ink leading-[1.05] tracking-tight">
                 {room.title}
               </h1>
-              <p className="text-ink-2 mt-3 text-lg leading-relaxed">{room.subtitle}</p>
+              <p className="text-ink-2 mt-3 text-lg max-lg:text-base max-lg:mt-2 leading-relaxed">{room.subtitle}</p>
               <ShareRoom
                 pageUrl={pageUrl}
                 imageUrl={`${SITE_URL}${room.roomImage}`}
@@ -346,7 +346,7 @@ export default async function RoomPage({
           {roomCode(room.slug) && <span className="ml-2">Room #{roomCode(room.slug)}</span>}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
           {room.products.map((product) => (
             <ProductCard key={product.number} product={product as Product} starter={product.number === starterNumber} />
           ))}

@@ -53,7 +53,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <h2 className="sr-only">All {items.length} picks</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-3 sm:gap-6 mt-8">
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
             <ProductCard product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} />

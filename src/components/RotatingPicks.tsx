@@ -41,7 +41,7 @@ export function RotatingPicks({
 
   return (
     <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {items.map((p, i) => (
           <div key={id(p)} className="flex flex-col gap-2 min-w-0">
             <ProductCard product={{ ...p, number: i + 1 }} gripTag={gripTag} hideNumber />

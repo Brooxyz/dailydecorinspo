@@ -44,6 +44,8 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             aria-label={`${p.number}. ${p.name}, ${priceLabel(p)}`}
             aria-expanded={open === p.number}
             aria-controls="hotspot-card"
+            data-ev="hotspot_open"
+            data-ev-label={String(p.number)}
             style={{ left: `${p.hotspot.x}%`, top: `${p.hotspot.y}%`, pointerEvents: "auto" }}
             className="group/hs absolute -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center hover:z-20 focus-visible:z-20"
           >

@@ -7,6 +7,15 @@ import { useEffect, useState } from "react";
  *  footer is on screen. Research: reports-private/mobil-arastirma-2026-12-20.md. */
 export function StickyRoomBar({ code, pieces, href, label }: { code: string; pieces: number; href: string; label: string }) {
   const [footerOn, setFooterOn] = useState(false);
+  // Instagram / Facebook in-app browser: Amazon opens there signed out with its own cookie jar, so a cart filled
+  // there stays in the app's browser. One line tells how to open the page in the phone's browser (2026-12-20,
+  // reports-private/iyilestirme-listesi-2026-12-20.md item 3). Set after mount: the server never knows the app.
+  const [inApp, setInApp] = useState("");
+
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    setInApp(/Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB/i.test(ua) ? "Facebook" : "");
+  }, []);
 
   useEffect(() => {
     const footer = document.querySelector("footer");
@@ -29,9 +38,15 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
         show ? "translate-y-0" : "translate-y-full pointer-events-none"
       }`}
     >
+      {inApp && (
+        <p className="mb-1 text-center text-xs text-ink-2 truncate" data-ev-hint="in_app">
+          In {inApp}? <span aria-hidden="true">⋯</span><span className="sr-only">Menu</span> → Open in browser keeps your Amazon cart.
+        </p>
+      )}
       <div className="flex items-center gap-2">
         <a
           href="#shop-items"
+          data-ev="see_pieces"
           tabIndex={show ? 0 : -1}
           className="shrink-0 py-3 px-4 rounded-full border border-line text-ink text-sm font-semibold hover:bg-surface-2 transition-colors"
         >

@@ -186,7 +186,7 @@ export function SavedList() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {savedProducts.map(({ p, room }) => (
               <div key={p.image} className="flex flex-col gap-2">
-                <ProductCard product={p} />
+                <ProductCard product={p} stack />
                 <a href={`/room/${room.slug}/#product-${p.number}`} className="text-xs text-muted hover:text-ink underline-offset-4 hover:underline px-1">
                   From {room.title}
                 </a>

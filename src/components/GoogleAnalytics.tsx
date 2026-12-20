@@ -75,8 +75,40 @@ export function GoogleAnalytics() {
         transport_type: "beacon",
       });
     };
+    // Engagement events (2026-12-20, reports-private/iyilestirme-listesi-2026-12-20.md item 2): any element marked
+    // data-ev="name" sends that event on tap, so we can see what story visitors do before (or instead of) an
+    // Amazon click. Marked today: hotspot_open (photo dots, only when opening), strip_tap (phone strip under the
+    // photo), see_pieces (bottom bar). Plus scroll_half once per page when half the page has been seen.
+    const base = () => ({
+      room_id: window.location.pathname.match(/^\/room\/([^/]+)/)?.[1] || "",
+      page_path: window.location.pathname,
+      source,
+      utm_campaign: stored("utm_campaign"),
+      utm_content: stored("utm_content"),
+    });
+    const onEv = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest?.("[data-ev]");
+      if (!el || el.getAttribute("aria-expanded") === "true") return;
+      window.gtag?.("event", el.getAttribute("data-ev") || "tap", { ...base(), ev_label: el.getAttribute("data-ev-label") || "" });
+    };
+    let halfSent = false;
+    const onScroll = () => {
+      if (halfSent) return;
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight * 0.5 && doc.scrollHeight > window.innerHeight * 1.5) {
+        halfSent = true;
+        window.gtag?.("event", "scroll_half", base());
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("click", onEv, true);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("click", onEv, true);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   if (!GA_MEASUREMENT_ID) return null;
