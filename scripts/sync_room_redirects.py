@@ -19,10 +19,22 @@ ROOT = Path(__file__).resolve().parent.parent
 SURFACES = {"yt": "youtube", "ig": "instagram", "tt": "tiktok", "fb": "facebook", "pin": "pinterest"}
 
 
+# Story links (675876e, 2026-12-20): Vercel fills only one param per query value, so the generic room-:n-:c rule
+# would give utm_campaign=room-N. These explicit rules put the story kind into utm_campaign (GA4 Session campaign)
+# and must come before the generic /:n/:c rule.
+STORY_SURFACES = ("ig", "fb")
+STORY_KINDS = ("story-reel", "story-video", "story-photo")
+
+
 def social_rules() -> list[dict]:
     out = []
     for code, src in SURFACES.items():
         q = f"src={src}&utm_source={src}&utm_medium=social"
+        if code in STORY_SURFACES:
+            for kind in STORY_KINDS:
+                out.append({"source": f"/{code}/:n(\\d{{1,3}})/{kind}{{/}}?",
+                            "destination": f"/:n/?{q}&utm_campaign=room-:n-{kind}&utm_content={kind}",
+                            "permanent": False})
         for tail in ("", "/"):
             out.append({"source": f"/{code}{tail}", "destination": f"/links/?{q}&utm_campaign=bio", "permanent": False})
             out.append({"source": f"/{code}/:n(\\d{{1,3}}){tail}",

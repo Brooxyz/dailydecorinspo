@@ -37,7 +37,7 @@ export function MobileMenu() {
         id="site-menu"
         popover="auto"
         onToggle={(e) => setOpen((e.nativeEvent as ToggleEvent).newState === "open")}
-        className="lg:hidden fixed inset-auto top-16 right-2 left-auto m-0 w-60 rounded-2xl border border-line bg-surface p-2 shadow-xl text-ink"
+        className="lg:hidden fixed inset-auto top-14 sm:top-16 right-2 left-auto m-0 w-60 rounded-2xl border border-line bg-surface p-2 shadow-xl text-ink"
       >
         <nav aria-label="Site menu">
           <ul>

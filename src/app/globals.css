@@ -302,3 +302,21 @@ html {
     .page-wrap p:is(.text-xs, .text-sm) { max-width: 34em; }
   }
 }
+
+/* Room page, phones and tablets (2026-12-20, reports-private/mobil-arastirma-2026-12-20.md): the room photo is as wide
+   as the screen allows while the whole photo plus the bottom shop bar still fit the visible screen
+   (11rem = header 3.5rem + #ad line + bottom bar + gap). Full width on a normal phone; smaller inside a short in-app
+   browser, but never under 240px. The whole photo scales, so the hotspot dots stay aligned. Corners go square when
+   the photo touches both screen edges. */
+@media (max-width: 1023.98px) {
+  .room-hero-m {
+    --hero-w: min(100vw, max(240px, calc((100svh - 11rem) * 2 / 3)), 640px);
+    --hero-r: clamp(0px, calc(100vw - var(--hero-w)), 1rem);
+    width: var(--hero-w);
+    margin-inline: calc(50% - var(--hero-w) / 2);
+  }
+}
+/* "Tap a number to shop it" hint on the room photo: shows, then fades out (no loop) */
+@keyframes tap-hint-out { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.tap-hint { animation: tap-hint-out 6s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) { .tap-hint { animation: none; opacity: 0.9; } }

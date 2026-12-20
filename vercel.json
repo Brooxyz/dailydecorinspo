@@ -152,21 +152,6 @@
       "permanent": false
     },
     {
-      "source": "/fb/:n(\\d{1,3})/story-reel{/}?",
-      "destination": "/:n/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=room-:n-story-reel&utm_content=story-reel",
-      "permanent": false
-    },
-    {
-      "source": "/fb/:n(\\d{1,3})/story-video{/}?",
-      "destination": "/:n/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=room-:n-story-video&utm_content=story-video",
-      "permanent": false
-    },
-    {
-      "source": "/fb/:n(\\d{1,3})/story-photo{/}?",
-      "destination": "/:n/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=room-:n-story-photo&utm_content=story-photo",
-      "permanent": false
-    },
-    {
       "source": "/ig",
       "destination": "/links/?src=instagram&utm_source=instagram&utm_medium=social&utm_campaign=bio",
       "permanent": false
@@ -244,6 +229,21 @@
     {
       "source": "/tt/:path+",
       "destination": "/:path+/?src=tiktok&utm_source=tiktok&utm_medium=social&utm_campaign=page",
+      "permanent": false
+    },
+    {
+      "source": "/fb/:n(\\d{1,3})/story-reel{/}?",
+      "destination": "/:n/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=room-:n-story-reel&utm_content=story-reel",
+      "permanent": false
+    },
+    {
+      "source": "/fb/:n(\\d{1,3})/story-video{/}?",
+      "destination": "/:n/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=room-:n-story-video&utm_content=story-video",
+      "permanent": false
+    },
+    {
+      "source": "/fb/:n(\\d{1,3})/story-photo{/}?",
+      "destination": "/:n/?src=facebook&utm_source=facebook&utm_medium=social&utm_campaign=room-:n-story-photo&utm_content=story-photo",
       "permanent": false
     },
     {

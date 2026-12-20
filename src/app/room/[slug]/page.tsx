@@ -225,22 +225,21 @@ export default async function RoomPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Back Navigation */}
-      <div className="max-w-6xl page-wrap mx-auto px-4 pt-6">
-        <a href="/#rooms" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors">
+      {/* Phones (mobile first screen, 2026-12-20, reports-private/mobil-arastirma-2026-12-20.md): visitors come from a
+          reel or story in the in-app browser, so the room photo comes first and big; the back link and the trust
+          line move below the photo, only the #ad line stays above it (it must precede the first affiliate link). */}
+      <div className="max-w-6xl page-wrap mx-auto px-4 pt-2 lg:pt-6">
+        <a href="/#rooms" className="max-lg:hidden inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           All rooms
         </a>
         {/* FTC: disclosure before the first affiliate link on the page (hotspots and cart buttons sit above the grid) */}
-        <p className="mt-2 text-xs text-muted">
+        <p className="lg:mt-2 text-xs text-muted max-lg:text-center max-lg:mx-auto">
           <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
         </p>
-        <p className="mt-1 text-xs text-muted sm:hidden">
-          AI-styled photo · real, hand-matched {hasEtsy ? "listings" : "Amazon listings"} ·{" "}
-          <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
-        </p>
-        <p className="mt-1 text-xs text-muted max-sm:hidden">
+        <p className="mt-1 text-xs text-muted max-lg:hidden">
           {hasEtsy ? "The room photo is AI-styled; every piece in it is a real listing (the sink from an Etsy maker, the rest on Amazon) we matched by hand to the exact variant." : "The room photo is AI-styled; every piece in it is a real Amazon listing we matched by hand to the exact variant."}{" "}
           <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
         </p>
@@ -251,33 +250,40 @@ export default async function RoomPage({
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] gap-8 lg:gap-12 items-start">
           {/* Room Image with shoppable hotspots */}
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
-          <div id="room-hero" className="relative z-20 rounded-2xl shadow-xl max-lg:w-full max-lg:max-w-[calc(max(200px,min(52dvh,100dvh_-_410px))*2/3)] max-lg:mx-auto lg:sticky lg:top-24 xl:justify-self-start xl:w-full xl:max-w-[min(100%,832px,calc((100dvh-7.5rem)*2/3))]">
-            <RoomImg src={room.roomImage} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 560px, calc(100vw - 32px)" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-2xl" />
+          <div id="room-hero" className="room-hero-m relative z-20 rounded-[var(--hero-r,1rem)] shadow-xl lg:sticky lg:top-24 xl:justify-self-start xl:w-full xl:max-w-[min(100%,832px,calc((100dvh-7.5rem)*2/3))]">
+            <RoomImg src={room.roomImage} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 560px, 100vw" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover rounded-[var(--hero-r,1rem)]" />
+            {/* Phones: one-time hint that the numbers are tappable; fades out on its own (no layout shift: it sits on the photo) */}
+            <span aria-hidden="true" className="tap-hint lg:hidden pointer-events-none absolute z-[5] left-3 top-3 rounded-full bg-[#14232b]/75 px-3 py-1 text-xs font-semibold text-white">
+              Tap a number to shop it
+            </span>
 
             <RoomHotspots products={room.products as Product[]} />
           </div>
 
-          {/* Phones: the photo height follows the visible screen so the title, strip and button fit the first screen (dots stay aligned: the whole photo scales) */}
-          <p className="lg:hidden -mt-4 text-center font-display text-lg font-medium text-ink leading-snug">{room.title}</p>
-          <nav aria-label="Jump to a piece" className="lg:hidden -mt-4 -mx-4 px-4 flex gap-2 overflow-x-auto pb-1">
-            {(room.products as Product[]).map((p) => (
-              <a key={p.number} href={`#product-${p.number}`} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <ProductImg src={p.image} sizes="64px" alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
-                <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-[#14232b] text-white text-xs font-semibold leading-4 text-center">{p.number}</span>
-              </a>
-            ))}
-          </nav>
-          {/* Phones: people arriving from a pin already saw the photo; take them straight to the pieces */}
-          <a
-            href="#shop-items"
-            className="lg:hidden -mt-4 flex items-center justify-center gap-2 rounded-full bg-accent text-accent-ink py-3 text-sm font-semibold"
-          >
-            Shop every piece
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
+          {/* Phones: title, the trust line and a strip of every piece right under the photo; the bottom bar
+              (StickyRoomBar) carries the shop buttons from the first screen on */}
+          <div className="lg:hidden -mt-5 space-y-2">
+            <p className="mx-auto text-center font-display text-lg font-medium text-ink leading-snug">{room.title}</p>
+            <p className="mx-auto text-center text-xs text-muted">
+              AI-styled photo · real {hasEtsy ? "listings" : "Amazon pieces"} ·{" "}
+              <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
+            </p>
+            <nav aria-label="Jump to a piece" className="-mx-4 px-4 flex gap-2 overflow-x-auto pb-1 pt-1">
+              {(room.products as Product[]).map((p) => (
+                <a key={p.number} href={`#product-${p.number}`} className="relative shrink-0 w-16 h-16 rounded-xl border border-line bg-white overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <ProductImg src={p.image} sizes="64px" alt={p.name} width={64} height={64} loading="lazy" className="w-full h-full object-contain p-1" />
+                  <span className="absolute top-0.5 left-0.5 min-w-4 h-4 px-1 rounded-full bg-[#14232b] text-white text-xs font-semibold leading-4 text-center">{p.number}</span>
+                </a>
+              ))}
+            </nav>
+            <a href="/#rooms" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors min-h-11">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              All rooms
+            </a>
+          </div>
 
           {/* Room Info */}
           <div className="space-y-6 lg:pt-4">
