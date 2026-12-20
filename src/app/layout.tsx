@@ -251,7 +251,7 @@ function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-ink transition-colors flex items-center gap-1.5"
+                className="min-h-6 hover:text-ink transition-colors flex items-center gap-1.5"
               >
                 <s.Icon />
                 {s.name}

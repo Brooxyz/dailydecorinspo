@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import roomsData from "@/data/rooms.json";
+import { SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
 import { NewSinceVisit } from "@/components/NewSinceVisit";
@@ -57,8 +58,26 @@ export default function HomePage() {
       .map(slimItem)
   );
 
+  // WebSite + Organization (item 7, reports-private/iyilestirme-listesi-2026-12-20.md): site name and logo for search
+  // results, sameAs ties our social profiles to the site. No Offer/price data (we show no Amazon prices).
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Daily Decor Inspo", publisher: { "@id": `${SITE_URL}/#org` } },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#org`,
+        name: "Daily Decor Inspo",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon.png`,
+        sameAs: SOCIAL_LINKS.map((s) => s.href),
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
       {/* Hero: a real room with a real, shoppable tag */}
       <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 pb-14 sm:pt-16 sm:pb-20 grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
         <div className="max-w-xl">

@@ -68,17 +68,17 @@ export function RoomCart({
         </summary>
         <div className="px-4 pb-4">
           <div className="flex gap-4 text-xs mb-2">
-            <button type="button" className="underline underline-offset-2 text-ink-2 hover:text-ink" onClick={() => setPicked(new Set(items.map((i) => i.asin)))}>
+            <button type="button" className="min-h-6 py-1 underline underline-offset-2 text-ink-2 hover:text-ink" onClick={() => setPicked(new Set(items.map((i) => i.asin)))}>
               Select all
             </button>
-            <button type="button" className="underline underline-offset-2 text-ink-2 hover:text-ink" onClick={() => setPicked(new Set())}>
+            <button type="button" className="min-h-6 py-1 underline underline-offset-2 text-ink-2 hover:text-ink" onClick={() => setPicked(new Set())}>
               Clear
             </button>
           </div>
           <ul className="space-y-1.5">
             {items.map((i) => (
               <li key={i.asin}>
-                <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+                <label className="flex items-center gap-2.5 min-h-7 text-sm text-ink cursor-pointer">
                   <input type="checkbox" className="accent-[var(--accent)] shrink-0" checked={picked.has(i.asin)} onChange={() => toggle(i.asin)} />
                   {i.image && (
                     // eslint-disable-next-line @next/next/no-img-element

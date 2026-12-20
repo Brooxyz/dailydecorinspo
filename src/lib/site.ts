@@ -19,3 +19,18 @@ export const SOCIAL_LINKS = [
 
 /** Google Analytics 4 measurement ID (public, it is in every page's HTML anyway). Empty = GA off. */
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-7JZ6J4VTKK";
+
+/** <title> with the site name only when it still fits Google's ~60-character title display (item 4,
+ *  reports-private/iyilestirme-listesi-2026-12-20.md); the page's own words come first and are never cut. */
+export function seoTitle(title: string, sep = " — "): string {
+  const full = `${title}${sep}Daily Decor Inspo`;
+  return full.length <= 60 ? full : title;
+}
+
+/** Meta description cut at a word boundary to ~155 characters (Google shows about that much). */
+export function metaDescription(text: string, max = 155): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "")}…`;
+}

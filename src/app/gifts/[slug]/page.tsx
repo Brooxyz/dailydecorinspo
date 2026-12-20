@@ -10,7 +10,7 @@ import { ChristmasShipCue } from "@/components/ChristmasShipCue";
 
 const BUILD_MS = Date.now();
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, seoTitle, metaDescription } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { fillTitle } from "@/lib/seoTitle";
 import type { GiftGuide } from "@/lib/gifts";
@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = GIFT_GUIDES.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    title: g.seoTitle ? `${pageTitle(g)} — Daily Decor Inspo` : `${g.title} (${sourceLabel(g)}) — Daily Decor Inspo`,
-    description: g.intro,
+    title: seoTitle(g.seoTitle ? pageTitle(g) : `${g.title} (${sourceLabel(g)})`),
+    description: metaDescription(g.intro),
     ...articleMeta(giftArticle(g)),
   };
 }
@@ -65,11 +65,11 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
     })),
   };
   return (
-    <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
+    <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 pb-10 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(giftArticle(g))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
-      <p className="mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
+      <p className="mt-3 sm:mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-1">{pageTitle(g)}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{g.intro}</p>
       {/* Disclosure above the first affiliate link */}
@@ -81,12 +81,12 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       {!/valentine/.test(g.slug) && <ChristmasShipCue buildMs={BUILD_MS} className="mt-2 max-w-2xl md:max-w-lg" />}
       <PrimeTrial where="guide" className="mt-2 max-w-2xl md:max-w-lg" />
       {pickItems.length >= 2 && (
-        <div className="mt-6 max-w-xl">
+        <div className="mt-4 sm:mt-6 max-w-xl">
           <RoomCart items={pickItems} mode="gift" />
         </div>
       )}
       <h2 className="sr-only">All {items.length} gifts</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-3 sm:gap-6 mt-5 sm:mt-8">
         {items.map((p) => (
           <div key={p.asin ?? p.name} className="flex flex-col gap-2">
             <ProductCard product={p} gripTag={TOOL_TAG} />

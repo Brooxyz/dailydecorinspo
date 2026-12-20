@@ -4,7 +4,7 @@ import { FixCard } from "@/components/FixCard";
 import { RoomCart } from "@/components/RoomCart";
 import { ShareRoom } from "@/components/ShareRoom";
 import { EmailSignup } from "@/components/EmailSignup";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, seoTitle, metaDescription } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { fillTitle } from "@/lib/seoTitle";
 
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!l) return {};
   const meta = articleMeta(fixArticle(l));
   return {
-    title: l.seoTitle ? `${pageTitle(l)} — Daily Decor Inspo` : `${l.title} (Amazon Finds) — Daily Decor Inspo`,
-    description: l.intro,
+    title: seoTitle(l.seoTitle ? pageTitle(l) : `${l.title} (Amazon Finds)`),
+    description: metaDescription(l.intro),
     ...meta,
     openGraph: { ...meta.openGraph, images: [{ url: fixShareImage(l.slug), width: 1200, height: 630, alt: l.title }] },
     twitter: { card: "summary_large_image", images: [fixShareImage(l.slug)] },
