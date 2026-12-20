@@ -70,7 +70,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
       <p className="mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
-      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{pageTitle(g)}</h1>
+      <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-1">{pageTitle(g)}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{g.intro}</p>
       {/* Disclosure above the first affiliate link */}
       <p className="mt-4 text-xs text-muted">

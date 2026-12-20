@@ -320,3 +320,10 @@ html {
 @keyframes tap-hint-out { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 .tap-hint { animation: tap-hint-out 6s ease-in forwards; }
 @media (prefers-reduced-motion: reduce) { .tap-hint { animation: none; opacity: 0.9; } }
+
+/* Phones (mobile overhaul 2026-12-20): filter / jump chips in one swipeable row instead of 2-3 wrapped rows, so the
+   first products reach the first screen. The cut-off chip at the edge shows the row scrolls. */
+@media (max-width: 639.98px) {
+  .chip-row { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding-inline: 1rem; padding-bottom: 0.25rem; scrollbar-width: thin; }
+  .chip-row > * { flex-shrink: 0; white-space: nowrap; }
+}

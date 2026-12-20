@@ -42,7 +42,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/" className="text-sm text-muted hover:text-ink">All rooms</a>
-      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">
+      <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-4">
         {items.length} {r.title}
       </h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">

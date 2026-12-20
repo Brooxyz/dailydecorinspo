@@ -44,7 +44,7 @@ export default function GiftsIndex() {
 
       <GiftQuizCard className="mt-6 sm:max-w-md" />
 
-      <nav aria-label="Jump to a section" className="mt-5 flex flex-wrap gap-2 text-sm">
+      <nav aria-label="Jump to a section" className="chip-row mt-5 flex flex-wrap gap-2 text-sm">
         {JUMPS.map(([href, label]) => (
           <a
             key={href}

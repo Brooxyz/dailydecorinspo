@@ -13,8 +13,9 @@ export function FixesFilter({ pills, cards }: { pills: { id: string; label: stri
   const shown = cards.filter((c) => active === "all" || c.groups.includes(active));
   return (
     <>
-      {ready && (
-        <div role="group" aria-label="Filter fixes by space" className="mt-8 flex flex-wrap gap-2">
+      {/* rendered on the server too (invisible until the buttons work), so the list does not jump when they appear */}
+      {(
+        <div role="group" aria-label="Filter fixes by space" aria-hidden={!ready} className={`chip-row mt-8 flex flex-wrap gap-2 ${ready ? "" : "invisible"}`}>
           {[{ id: "all", label: "All" }, ...pills].map((p) => (
             <button
               key={p.id}

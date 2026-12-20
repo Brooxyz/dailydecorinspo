@@ -23,19 +23,43 @@ location.replace('/'+location.search+location.hash);}}catch(e){}})();`;
 // Our own link-in-bio page (instead of Linktree): room code search first, because most visitors
 // arrive from a video that says "room 04".
 export default function LinksPage() {
-  const newest = [...roomsData.rooms].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 4);
+  const newest = [...roomsData.rooms].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 6);
   return (
-    <div className="max-w-md mx-auto px-4 py-10 space-y-8">
+    // Mobile overhaul 2026-12-20 (reports-private/mobil-arastirma-2026-12-20.md): people tap the bio link right after a
+    // reel, so the newest rooms come first as big photos they can recognize; the code search stays above them.
+    <div className="max-w-md mx-auto px-4 pt-5 pb-10 space-y-6">
       <script dangerouslySetInnerHTML={{ __html: DESKTOP_REDIRECT }} />
       <header className="text-center">
-        <h1 className="font-display text-3xl text-ink">Daily Decor Inspo</h1>
-        <p className="mt-2 text-sm text-ink-2 leading-relaxed">
+        <h1 className="font-display text-2xl text-ink">Daily Decor Inspo</h1>
+        <p className="mt-1 text-sm text-ink-2 leading-relaxed">
           Shop curated Amazon rooms piece by piece.
         </p>
       </header>
 
       <section aria-label="Find a room">
         <RoomCodeSearch />
+      </section>
+
+
+      <section aria-labelledby="newest">
+        <h2 id="newest" className="text-sm font-semibold text-ink mb-3">Newest rooms</h2>
+        <ul className="grid grid-cols-2 gap-3">
+          {newest.map((r, i) => (
+            <li key={r.slug}>
+              <a href={`/room/${r.slug}/`} className="group block rounded-2xl border border-line bg-surface overflow-hidden hover:border-muted transition-colors">
+                <span className="relative block">
+                  <RoomImg src={r.roomImage} sizes="(min-width: 448px) 200px, calc(50vw - 22px)" alt="" width={400} height={600}
+                    loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} className="w-full aspect-[2/3] object-cover" />
+                  <span className="absolute top-2 left-2 rounded-full bg-[#14232b]/80 px-2 py-0.5 text-xs font-semibold text-white">Room #{roomCode(r.slug)}</span>
+                </span>
+                <span className="block px-2.5 py-2">
+                  <span className="block text-sm font-medium text-ink leading-snug line-clamp-2">{r.title}</span>
+                  <span className="block text-xs text-muted mt-0.5">{categoryLabel(r.category)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <a
@@ -48,27 +72,6 @@ export default function LinksPage() {
         </span>
         <span aria-hidden="true" className="text-accent font-semibold">→</span>
       </a>
-
-      <section aria-labelledby="newest">
-        <h2 id="newest" className="text-sm font-semibold text-ink mb-3">Newest rooms</h2>
-        <ul className="space-y-3">
-          {newest.map((r) => (
-            <li key={r.slug}>
-              <a
-                href={`/room/${r.slug}/`}
-                className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-2.5 pr-4 hover:border-muted transition-colors"
-              >
-                <RoomImg src={r.roomImage} sizes="56px" alt="" loading="lazy" width={56} height={80} className="w-14 h-20 rounded-xl object-cover shrink-0" />
-                <span className="min-w-0">
-                  <span className="inline-block rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-ink-2">Room #{roomCode(r.slug)}</span>
-                  <span className="block font-medium text-ink leading-snug mt-1">{r.title}</span>
-                  <span className="block text-xs text-muted mt-0.5">{categoryLabel(r.category)}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-2">
         {[

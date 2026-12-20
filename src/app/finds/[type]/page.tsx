@@ -77,7 +77,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         <span aria-hidden="true"> / </span>
         <span className="text-ink-2">{t.label}</span>
       </nav>
-      <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-4">{t.title}</h1>
+      <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-4">{t.title}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem]">
         {items.length} {inText(t.label)} picks from our styled rooms, all well-reviewed on Amazon and sorted by rating.
         Each card shows the room it was styled in, so you can see it in a real space before you buy.

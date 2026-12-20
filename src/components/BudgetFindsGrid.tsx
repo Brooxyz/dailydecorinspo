@@ -13,7 +13,7 @@ export function BudgetFindsGrid({ items }: { items: BudgetFind[] }) {
   const shown = group === "all" ? items : items.filter((i) => i.group === group);
   return (
     <>
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by room type">
+      <div className="chip-row mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by room type">
         {tabs.map((t) => (
           <button
             key={t.id}
