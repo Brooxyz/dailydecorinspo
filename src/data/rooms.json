@@ -4317,6 +4317,97 @@
           "rating": 4.8
         }
       ]
+    },
+    {
+      "id": "fresh-start-dusty-blue-dorm-room-46",
+      "slug": "fresh-start-dusty-blue-dorm-room-46",
+      "title": "Fresh Start Dusty Blue Dorm Room",
+      "subtitle": "A calm Twin XL dorm corner in dusty blue, warm oat, light wood and matte white, with smart under-bed, over-door and rolling-cart storage for spring semester.",
+      "constraint": "Twin XL Dorm, Spring Semester Move-Back",
+      "category": "dorm-room",
+      "tags": ["dusty blue dorm room", "fresh start dorm refresh", "spring semester dorm ideas", "twin xl dorm bedding", "small dorm storage solutions", "college dorm desk nook", "amazon dorm essentials"],
+      "roomImage": "/images/rooms/room-46.jpg",
+      "createdAt": "2026-12-21",
+      "totalPrice": "$191-241",
+      "products": [
+        {
+          "number": 1,
+          "hotspot": {"x": 28, "y": 72},
+          "name": "Dusty Blue Twin XL Quilted Comforter Set (2-Piece)",
+          "shortName": "Dusty Blue Comforter",
+          "description": "Soft brushed microfiber quilted Twin/Twin XL comforter (68 x 88 in) and matching standard pillow sham in muted dusty blue with corner duvet tabs.",
+          "image": "/images/products/room-46/dusty-blue-twin-xl-comforter.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0GS7Z8F2P?tag=dailydecorins-20",
+          "priceRange": "$26-33",
+          "rating": 4.5
+        },
+        {
+          "number": 2,
+          "hotspot": {"x": 30, "y": 84},
+          "name": "Beige Linen Under-Bed Storage Containers (2-Pack, 60L)",
+          "shortName": "Under-Bed Storage Bins",
+          "description": "Set of two 6-inch low-profile structured under-bed storage bins in warm beige linen fabric with clear zippered tops, reinforced side walls, and stitched fabric pull handles.",
+          "image": "/images/products/room-46/beige-under-bed-storage-bins.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CPSZT8FM?tag=dailydecorins-20",
+          "priceRange": "$26-33",
+          "rating": 4.7
+        },
+        {
+          "number": 3,
+          "hotspot": {"x": 82, "y": 38},
+          "name": "Beige 4-Pocket Over-the-Door Hanging Closet Organizer",
+          "shortName": "Over-the-Door Organizer",
+          "description": "Warm beige non-woven fabric over-the-door hanging organizer with four deep tapered storage pockets, clear front viewing windows, and metal over-door hooks.",
+          "image": "/images/products/room-46/beige-over-door-closet-organizer.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07MHYJXN6?tag=dailydecorins-20",
+          "priceRange": "$15-19",
+          "rating": 4.7
+        },
+        {
+          "number": 4,
+          "hotspot": {"x": 85, "y": 76},
+          "name": "White 3-Tier Metal Rolling Storage Cart",
+          "shortName": "White Rolling Cart",
+          "description": "Matte white powder-coated steel 3-tier rolling utility cart with perforated metal mesh baskets, curved side push handles, and four 2-inch caster wheels.",
+          "image": "/images/products/room-46/white-rolling-utility-cart.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B081KBXT5N?tag=dailydecorins-20",
+          "priceRange": "$34-42",
+          "rating": 4.7
+        },
+        {
+          "number": 5,
+          "hotspot": {"x": 38, "y": 60},
+          "name": "White Wood Clip-On Bedside Shelf",
+          "shortName": "White Bedside Shelf",
+          "description": "Minimalist matte white wooden clip-on bedside tray shelf with raised lip border, dual cord-pass slots, and white screw-clamp brackets for headboard-free dorm bed frames.",
+          "image": "/images/products/room-46/white-clip-on-bedside-shelf.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B07NRV39WC?tag=dailydecorins-20",
+          "priceRange": "$38-48",
+          "rating": 4.6
+        },
+        {
+          "number": 6,
+          "hotspot": {"x": 65, "y": 53},
+          "name": "Natural Wood Tripod Table Lamp with White Linen Shade",
+          "shortName": "Wood Tripod Lamp",
+          "description": "Compact minimalist table lamp with three tapered light natural wood tripod legs and a cylindrical white linen fabric drum shade (15.6 in tall).",
+          "image": "/images/products/room-46/wood-tripod-table-lamp.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0C1NP6GG8?tag=dailydecorins-20",
+          "priceRange": "$26-33",
+          "rating": 4.5
+        },
+        {
+          "number": 7,
+          "hotspot": {"x": 14, "y": 64},
+          "name": "Oatmeal Linen 100% Cotton Waffle-Weave Throw Blanket (50 x 70 in)",
+          "shortName": "Cotton Waffle Throw",
+          "description": "Warm oatmeal linen 100% cotton waffle-weave throw blanket with crisp dimensional honeycomb texture and neatly hemmed borders.",
+          "image": "/images/products/room-46/oatmeal-cotton-waffle-throw.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0FYP298PZ?tag=dailydecorins-20",
+          "priceRange": "$26-33",
+          "rating": 4.5
+        }
+      ]
     }
   ]
 }

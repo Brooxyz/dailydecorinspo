@@ -867,6 +867,16 @@
       "permanent": false
     },
     {
+      "source": "/r/46",
+      "destination": "/room/fresh-start-dusty-blue-dorm-room-46/",
+      "permanent": false
+    },
+    {
+      "source": "/r/46/",
+      "destination": "/room/fresh-start-dusty-blue-dorm-room-46/",
+      "permanent": false
+    },
+    {
       "source": "/r/:code",
       "destination": "/?notfound=:code#rooms",
       "permanent": false
@@ -2602,6 +2612,38 @@
     {
       "source": "/45/",
       "destination": "/room/new-year-walking-pad-workout-corner-45/",
+      "permanent": false
+    },
+    {
+      "source": "/46",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/fresh-start-dusty-blue-dorm-room-46/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/46",
+      "destination": "/room/fresh-start-dusty-blue-dorm-room-46/",
+      "permanent": false
+    },
+    {
+      "source": "/46/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "src"
+        }
+      ],
+      "destination": "/room/fresh-start-dusty-blue-dorm-room-46/?src=shorturl",
+      "permanent": false
+    },
+    {
+      "source": "/46/",
+      "destination": "/room/fresh-start-dusty-blue-dorm-room-46/",
       "permanent": false
     },
     {

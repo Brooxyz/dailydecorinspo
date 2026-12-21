@@ -2977,5 +2977,68 @@
    0.3
   ],
   "share": 0.26
+ },
+ "fresh-start-dusty-blue-dorm-room-46#1": {
+  "hex": "#98abbf",
+  "lab": [
+   69.2,
+   -2.5,
+   -12.3
+  ],
+  "share": 0.43
+ },
+ "fresh-start-dusty-blue-dorm-room-46#2": {
+  "hex": "#ddd9d1",
+  "lab": [
+   86.7,
+   0.0,
+   4.2
+  ],
+  "share": 0.62
+ },
+ "fresh-start-dusty-blue-dorm-room-46#3": {
+  "hex": "#cdb79d",
+  "lab": [
+   75.6,
+   3.7,
+   16.3
+  ],
+  "share": 0.59
+ },
+ "fresh-start-dusty-blue-dorm-room-46#4": {
+  "hex": "#aeadaa",
+  "lab": [
+   70.9,
+   -0.4,
+   2.1
+  ],
+  "share": 0.29
+ },
+ "fresh-start-dusty-blue-dorm-room-46#5": {
+  "hex": "#d3d3d3",
+  "lab": [
+   84.7,
+   0.0,
+   0.0
+  ],
+  "share": 0.74
+ },
+ "fresh-start-dusty-blue-dorm-room-46#6": {
+  "hex": "#d2cfc9",
+  "lab": [
+   83.2,
+   -0.2,
+   3.5
+  ],
+  "share": 0.61
+ },
+ "fresh-start-dusty-blue-dorm-room-46#7": {
+  "hex": "#a89d92",
+  "lab": [
+   65.5,
+   1.9,
+   7.6
+  ],
+  "share": 0.27
  }
 }

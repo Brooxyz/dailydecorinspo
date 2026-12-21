@@ -4131,5 +4131,100 @@
    "light-airy",
    "greenery"
   ]
+ },
+ "fresh-start-dusty-blue-dorm-room-46": {
+  "colors": [
+   {
+    "lab": [
+     74.7,
+     1.3,
+     9.6
+    ],
+    "hex": "#c2b6a6",
+    "share": 30,
+    "L": 75,
+    "C": 10,
+    "h": 82,
+    "name": "cream"
+   },
+   {
+    "lab": [
+     63.4,
+     2.9,
+     13.4
+    ],
+    "hex": "#a89782",
+    "share": 19,
+    "L": 63,
+    "C": 14,
+    "h": 78,
+    "name": "honey"
+   },
+   {
+    "lab": [
+     89.2,
+     -0.0,
+     3.7
+    ],
+    "hex": "#e3e0d9",
+    "share": 13,
+    "L": 89,
+    "C": 4,
+    "h": 91,
+    "name": "white"
+   },
+   {
+    "lab": [
+     45.4,
+     4.1,
+     14.4
+    ],
+    "hex": "#7b6854",
+    "share": 11,
+    "L": 45,
+    "C": 15,
+    "h": 74,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     17.3,
+     5.6,
+     12.3
+    ],
+    "hex": "#382719",
+    "share": 10,
+    "L": 17,
+    "C": 13,
+    "h": 66,
+    "name": "walnut"
+   }
+  ],
+  "accent": {
+   "hex": "#9ab1c7",
+   "share": 3,
+   "L": 71,
+   "C": 14,
+   "h": 259,
+   "name": "blue"
+  },
+  "top3": [
+   30,
+   19,
+   13
+  ],
+  "lightnessRange": 72,
+  "avgChroma": 12.7,
+  "neutralShare": 59,
+  "warmShare": 39,
+  "coolShare": 3,
+  "hueSpread": 179,
+  "scheme": "contrasting accent",
+  "temperature": "warm",
+  "saturation": "muted",
+  "contrast": "high",
+  "moods": [
+   "warm-neutral"
+  ]
  }
 }
