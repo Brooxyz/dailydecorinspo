@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const SF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOOL = path.resolve(SF, '..', 'tools', 'endcard_check.py');
+const VIDEO_TOOL = path.resolve(SF, '..', 'tools', 'video_check.py');
 const DIRS = ['social', 'public/videos'];
 
 function newVideos(dir, since, out = []) {
@@ -37,5 +38,10 @@ export function watchEndcards() {
     console.log(`end card check: ${lines[lines.length - 1] || 'no output'}`);
     bad.forEach((l) => console.log(`  FAIL ${l}`));
     if (bad.length || r.status === null) process.exitCode = 1;
+    // Size, length, sound and black screen (tools/video_check.py); a silent render is only a warning.
+    if (!fs.existsSync(VIDEO_TOOL)) return;
+    const v = spawnSync('python', [VIDEO_TOOL, ...files, '--summary'], { encoding: 'utf8' });
+    console.log((v.stdout || '').trim() || 'video check: no output');
+    if (v.status !== 0) process.exitCode = 1;
   });
 }
