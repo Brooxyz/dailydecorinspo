@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(r.createdAt),
     changeFrequency: "monthly" as const,
     priority: 0.8,
+    // room photo + product photos, so Google Images can find them (image sitemap)
+    images: [r.roomImage, ...r.products.map((p) => p.image)].map((src) => `${BASE}${src}`),
   }));
   const finds = liveFindTypes().map((t) => ({
     url: `${BASE}/finds/${t.slug}/`,

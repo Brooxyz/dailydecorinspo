@@ -6,6 +6,7 @@ import { FIX_LISTS } from "@/lib/fixes";
 import { ROUNDUPS } from "@/lib/roundups";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { NavLink } from "@/components/NavLink";
 import { MobileMenu } from "@/components/MobileMenu";
 import { SavedLink } from "@/components/SaveButton";
 import { KeepHandy } from "@/components/KeepHandy";
@@ -115,27 +116,27 @@ function Header() {
 
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
           {/* Gift guides first and in the accent color */}
-          <a href="/gifts/" className="whitespace-nowrap text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
+          <NavLink href="/gifts/" match={["/gifts/", "/gift-quiz/"]} current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-semibold text-accent hover:text-accent-hover transition-colors">
             Gifts
-          </a>
-          <a href="/#rooms" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+          </NavLink>
+          <NavLink href="/#rooms" match={["/room/"]} current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Rooms
-          </a>
-          <a href="/#shop-by-piece" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+          </NavLink>
+          <NavLink href="/#shop-by-piece" match={["/finds/"]} current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Shop by piece
-          </a>
-          <a href="/fixes/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+          </NavLink>
+          <NavLink href="/fixes/" current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Fixes
-          </a>
-          <a href="/guides/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+          </NavLink>
+          <NavLink href="/guides/" current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Size guides
-          </a>
-          <a href="/budget-finds/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+          </NavLink>
+          <NavLink href="/budget-finds/" match={["/budget-finds/", "/picks/"]} current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Budget finds
-          </a>
-          <a href="/quiz/" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+          </NavLink>
+          <NavLink href="/quiz/" current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Style quiz
-          </a>
+          </NavLink>
         </nav>
 
         <div className="ml-auto flex items-center gap-2 max-[374px]:gap-3 sm:gap-5">

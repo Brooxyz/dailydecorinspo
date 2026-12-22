@@ -1,17 +1,18 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { NavLink } from "@/components/NavLink";
 
 // Phone / tablet header menu (below lg, where the page links do not fit). Native popover: light dismiss,
 // Esc to close, focus returns to the button; a tap on a link closes it too (same-page #rooms links do not navigate away).
-const LINKS = [
-  { href: "/#rooms", label: "Rooms" },
+const LINKS: { href: string; label: string; match?: string[] }[] = [
+  { href: "/#rooms", label: "Rooms", match: ["/room/"] },
   { href: "/finds/", label: "Shop by piece" },
   { href: "/fixes/", label: "Renter & small-space fixes" },
   { href: "/quiz/", label: "Style quiz" },
-  { href: "/gifts/", label: "Gift guides" },
+  { href: "/gifts/", label: "Gift guides", match: ["/gifts/", "/gift-quiz/"] },
   { href: "/guides/", label: "Size guides" },
-  { href: "/budget-finds/", label: "Budget finds" },
+  { href: "/budget-finds/", label: "Budget finds", match: ["/budget-finds/", "/picks/"] },
 ];
 
 export function MobileMenu() {
@@ -43,13 +44,15 @@ export function MobileMenu() {
           <ul>
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a
+                <NavLink
                   href={l.href}
+                  match={l.match}
+                  current="bg-surface-2 font-semibold"
                   onClick={() => ref.current?.hidePopover?.()}
                   className="flex items-center min-h-11 px-3 rounded-xl text-base font-medium hover:bg-surface-2 transition-colors"
                 >
                   {l.label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>

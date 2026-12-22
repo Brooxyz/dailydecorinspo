@@ -134,6 +134,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
           </svg>
         </button>
       </div>
+      {p.facts && <p className="text-xs font-medium text-ink-2 mt-2">{p.facts.join(", ")}</p>}
       <p className="text-xs text-muted mt-2 leading-relaxed line-clamp-2">{p.description}</p>
       <div className="mt-3 flex items-center gap-2 text-xs text-ink-2">
         {isEtsy ? (

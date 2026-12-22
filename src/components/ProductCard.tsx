@@ -10,6 +10,8 @@ export type Product = {
   /** Short, human display name for cards (2-6 words); `name` stays the full exact listing title */
   shortName?: string;
   description: string;
+  /** Short buying facts (pack count, size, how it mounts), written by tools/product_facts.py from the listing */
+  facts?: string[];
   image: string;
   priceRange: string;
   rating?: number;
@@ -114,6 +116,10 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
           </h3>
           {product.shortName && product.shortName !== product.name && (
             <p className={`text-xs text-muted mt-1 line-clamp-1 ${row("max-sm:hidden")}`} title={product.name}>{product.name}</p>
+          )}
+          {/* Size and pack count ahead of the prose: what shoppers check first for home decor (2026-12-22) */}
+          {product.facts && (
+            <p className={`text-sm font-medium text-ink-2 mt-1.5 leading-snug ${row("max-sm:text-xs max-sm:mt-1")}`}>{product.facts.join(", ")}</p>
           )}
           <p className={`text-sm text-muted mt-1.5 line-clamp-2 leading-relaxed ${row("max-sm:text-xs max-sm:mt-1")}`}>{product.description}</p>
           {isEtsy && <p className="text-xs text-ink-2 mt-2 italic">From our own handmade Etsy shop</p>}
