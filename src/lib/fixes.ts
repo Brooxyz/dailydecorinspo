@@ -57,3 +57,28 @@ export function fixItems(l: FixList): FixItem[] {
 }
 
 export const fixShareImage = (slug?: string) => `/images/pins/fixes/${slug ?? "fixes"}.jpg`;
+
+/** One checked product by ASIN, from the fix lists first, then from the rooms (used by the two problem pages:
+ *  /fixes/ugly-things/ and /fixes/move-out/). Guide tracking ID; throws at build time on a wrong ASIN. */
+export type Piece = { asin: string; name: string; image: string; url: string };
+export function pieceByAsin(asin: string): Piece {
+  const p =
+    FIX_LISTS.flatMap((l) => l.items).find((x) => x.asin === asin) ??
+    roomsData.rooms.flatMap((r) => r.products as Product[]).find((x) => x.amazonUrl?.includes(`/dp/${asin}`));
+  if (!p) throw new Error(`pieceByAsin: ${asin} is not on the site`);
+  return { asin, name: p.name, image: p.image, url: withTag(`https://www.amazon.com/dp/${asin}`, TOOL_TAG)! };
+}
+
+/** The two pages that sort the fixes another way (hub cards, menu, sitemap, share images) */
+export const FIX_PAGES = [
+  {
+    slug: "ugly-things",
+    title: "Start From the Ugly Thing",
+    summary: "Beige carpet, orange oak, the boob light. Pick what you're stuck with and see what works around it.",
+  },
+  {
+    slug: "move-out",
+    title: "The Move-Out Page",
+    summary: "How renter fixes come off the wall, what it can leave behind, and a checklist to print.",
+  },
+];

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FIX_LISTS, fixItems, fixShareImage, FIXES_PUBLISHED } from "@/lib/fixes";
+import { FIX_LISTS, FIX_PAGES, fixItems, fixShareImage, FIXES_PUBLISHED } from "@/lib/fixes";
 import { SITE_URL } from "@/lib/site";
 import { articleJsonLd, SITE_NAME } from "@/lib/article";
 import { ProductImg } from "@/components/RoomImg";
@@ -85,6 +85,17 @@ export default function FixesHub() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
         <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
       </p>
+
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        {FIX_PAGES.map((p) => (
+          <li key={p.slug}>
+            <a href={`/fixes/${p.slug}/`} className="block h-full rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors">
+              <span className="block font-display text-xl text-ink leading-snug">{p.title}</span>
+              <span className="block text-sm text-ink-2 mt-1.5 leading-relaxed">{p.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <FixesFilter pills={pills} cards={cards} />
 

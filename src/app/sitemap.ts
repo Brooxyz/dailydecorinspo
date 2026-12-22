@@ -4,7 +4,7 @@ import { liveFindTypes } from "@/lib/finds";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { GIFT_GUIDES } from "@/lib/gifts";
-import { FIX_LISTS } from "@/lib/fixes";
+import { FIX_LISTS, FIX_PAGES } from "@/lib/fixes";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const fixes = [
     { url: `${BASE}/fixes/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
+    ...FIX_PAGES.map((p) => ({ url: `${BASE}/fixes/${p.slug}/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...FIX_LISTS.map((l) => ({ url: `${BASE}/fixes/${l.slug}/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
   ];
   return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },

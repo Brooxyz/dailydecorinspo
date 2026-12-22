@@ -41,3 +41,8 @@ async function make(name, kicker, title, images) {
 
 for (const l of lists) await make(l.slug, l.kicker, l.title, l.items.map((p) => p.image));
 await make('fixes', 'Small problems, simple fixes', 'Renter & Small-Space Fixes', lists.map((l) => l.items[0]?.image).filter(Boolean).concat(lists[0]?.items[1]?.image ? [lists[0].items[1].image] : []));
+
+// The two problem pages (src/lib/fixes.ts FIX_PAGES)
+const byAsin = Object.fromEntries(lists.flatMap((l) => l.items).map((p) => [p.asin, p.image]));
+await make('ugly-things', 'Beige carpet, orange oak, boob lights', 'Start From the Ugly Thing', ['B0GHY1D4P1', 'B0D2GWCPBB', 'B0GZPBYN3H', 'B0B933YMLQ'].map((a) => byAsin[a]));
+await make('move-out', 'For renters who want the deposit back', 'How Renter Fixes Come Off', ['B07ZPB382G', 'B0FHVXZRBT', 'B0H73QYD4P', 'B0C4DVXGH7'].map((a) => byAsin[a]));

@@ -327,3 +327,11 @@ html {
   .chip-row { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding-inline: 1rem; padding-bottom: 0.25rem; scrollbar-width: thin; }
   .chip-row > * { flex-shrink: 0; white-space: nowrap; }
 }
+
+/* Print a page that has a [data-print-sheet] block: only that block goes on paper (/fixes/move-out/ checklist) */
+@media print {
+  :has([data-print-sheet]) > :not([data-print-sheet], :has([data-print-sheet])) { display: none !important; }
+  [data-print-sheet] { margin: 0 !important; border: 0 !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; }
+  [data-print-sheet] * { color: #000 !important; }
+  body:has([data-print-sheet]) { background: #fff !important; }
+}
