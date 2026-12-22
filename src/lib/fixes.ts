@@ -30,6 +30,7 @@ export type FixList = {
   modified?: string; // set when the list or its advice changes
   items: RawFix[];
   advice?: { title: string; items: string[] }; // buying advice under the picks
+  more?: { lead: string; label: string; href: string }; // one next-step link under the advice
   faq?: { q: string; a: string }[]; // questions shoppers search, also FAQPage JSON-LD
   groups?: string[]; // quiz space ids (src/lib/groups.ts) this list helps; the quiz result links it
 };

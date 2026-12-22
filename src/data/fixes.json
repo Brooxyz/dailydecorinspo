@@ -1,5 +1,118 @@
 [
   {
+    "slug": "winter-decor-after-christmas",
+    "title": "Winter Decor After Christmas: 5 Swaps for a Bare Room",
+    "seoTitle": "Winter Decor After Christmas: {count} Swaps for a Bare Room",
+    "short": "Winter decor after Christmas",
+    "kicker": "The tree is down, now what?",
+    "intro": "To decorate after Christmas, replace what the tree gave the room: height, light and texture. Fill the empty corner with a tall plant or lamp, swap red and plaid for cream and beige, and keep the candles. These five picks last all winter.",
+    "board": "Home Decor Size Guides & Tips",
+    "published": "2026-12-22",
+    "groups": [
+      "living",
+      "bedrooms"
+    ],
+    "items": [
+      {
+        "asin": "B0D5HK2KHW",
+        "name": "Faux Olive Tree in White Planter, 5 ft",
+        "problem": "The corner where the tree stood looks empty.",
+        "fit": "5 ft tall, for a corner or beside a sofa",
+        "description": "Artificial olive tree with a wood trunk in a tall white planter, no watering",
+        "image": "/images/products/room-09/tree.jpg",
+        "priceRange": "$40-50",
+        "rooms": [
+          "warm-farmhouse-entryway-09"
+        ]
+      },
+      {
+        "asin": "B0D2GWCPBB",
+        "name": "Wood Tripod Floor Lamp with Shelf & Linen Shade",
+        "problem": "The room went dark when the string lights came down.",
+        "fit": "Floor lamp with a small shelf for a book or mug",
+        "description": "Natural wood tripod lamp with a small shelf and a soft linen drum shade",
+        "image": "/images/products/room-23/lamp.jpg",
+        "priceRange": "$50-54",
+        "rooms": [
+          "cozy-winter-reading-nook-23"
+        ]
+      },
+      {
+        "asin": "B0FLPB3P59",
+        "name": "Cotton Waffle Weave Pillow Covers, 18 x 18 in, Set of 2 (Beige)",
+        "problem": "Red plaid pillows still say December.",
+        "fit": "Fits 18 x 18 in pillow inserts you already own",
+        "description": "Soft waffle-textured cotton covers in a warm beige",
+        "image": "/images/products/room-25/pillow-covers.jpg",
+        "priceRange": "$15-17",
+        "rooms": [
+          "no-drill-boutique-hotel-bedroom-25"
+        ]
+      },
+      {
+        "asin": "B0B933YMLQ",
+        "name": "Cream Ribbed Faux Fur Throw Blanket, 55 x 70 in",
+        "problem": "The sofa feels flat without the holiday blanket.",
+        "fit": "55 x 70 in, covers one person head to toe or a sofa arm",
+        "description": "Heavyweight cream faux fur throw with a wide ribbed texture",
+        "image": "/images/products/room-44/throw-blanket.jpg",
+        "priceRange": "$32-40",
+        "rooms": [
+          "valentines-movie-night-living-room-44"
+        ]
+      },
+      {
+        "asin": "B0CFPYX5VP",
+        "name": "Rustic Wood Candle Lantern, Large",
+        "problem": "The mantel looks bare without the garland.",
+        "fit": "One tall piece for a mantel, hearth or console",
+        "description": "Arched wood lantern with a glass hurricane and a metal ring",
+        "image": "/images/products/room-18/lantern.jpg",
+        "priceRange": "$25-28",
+        "rooms": [
+          "cozy-neutral-christmas-corner-18"
+        ]
+      }
+    ],
+    "advice": {
+      "title": "What to put away and what to keep",
+      "items": [
+        "Put away anything that only makes sense in December: the tree, stockings, ornaments, Santa and red plaid.",
+        "Keep what is just winter: plain greenery, pinecones, candles, white lights, knit and faux fur.",
+        "Fix the tree corner first. It is the biggest gap, and it needs height: a tall plant, a floor lamp or a chair with a lamp behind it.",
+        "Leave the mantel simpler than it was. One tall piece on one side and something low on the other is enough.",
+        "Replace the light you lost. A lamp in the dark corner does more for a January room than new accessories."
+      ]
+    },
+    "faq": [
+      {
+        "q": "How do you decorate after Christmas?",
+        "a": "Take down everything tied to the holiday, then add back height, light and texture. A tall plant or floor lamp fills the tree corner, cream and beige textiles replace red and plaid, and candles or a lantern keep the evenings warm."
+      },
+      {
+        "q": "What winter decor can stay up after Christmas?",
+        "a": "Plain greenery without red bows or ornaments, pinecones, white string lights, candles, lanterns, and knit or faux fur throws. If it would look normal in a cabin in February, it can stay."
+      },
+      {
+        "q": "What do you put where the Christmas tree was?",
+        "a": "Something tall, because the tree gave the corner its height. A 5 to 6 ft faux tree, a floor lamp or a reading chair with a lamp all work. If you moved furniture to fit the tree, try moving it back first."
+      },
+      {
+        "q": "When should you take down Christmas decorations?",
+        "a": "There is no fixed rule. Many people wait until January 5 or 6, the end of the twelve days of Christmas, while others clear it on New Year's Day. A real tree should go sooner if it is dry and dropping needles, because a dry tree is a fire risk."
+      },
+      {
+        "q": "How long can winter decor stay up?",
+        "a": "Neutral winter decor can stay through February. Swap it out when you start opening the windows."
+      }
+    ],
+    "more": {
+      "lead": "More warm light for dark evenings: see our",
+      "label": "cozy winter lighting fixes",
+      "href": "/fixes/cozy-winter-lighting-fixes/"
+    }
+  },
+  {
     "slug": "renter-friendly-no-drill-fixes",
     "title": "Renter-Friendly Fixes: 5 No-Drill Upgrades",
     "seoTitle": "Renter-Friendly No-Drill Fixes ({year}): {count} Amazon Finds That Leave No Holes",
@@ -1080,7 +1193,12 @@
         "q": "How do you wash a washable rug?",
         "a": "Follow the care label first. For most washable rugs that means shaking out the hair, a gentle cycle with cold water and a mild detergent, no bleach or fabric softener, and air drying until the rug is fully dry."
       }
-    ]
+    ],
+    "more": {
+      "lead": "Not sure about the size? See the",
+      "label": "rug size chart",
+      "href": "/guides/rug-size/#rug-sizes"
+    }
   },
   {
     "slug": "bedroom-storage-fixes",

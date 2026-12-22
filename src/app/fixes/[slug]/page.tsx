@@ -88,10 +88,12 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <p className="text-ink-2 mt-4 leading-relaxed">
-            Not sure about the size? See the{" "}
-            <a href="/guides/rug-size/#rug-sizes" className="underline text-ink">rug size chart</a>.
-          </p>
+          {l.more && (
+            <p className="text-ink-2 mt-4 leading-relaxed">
+              {l.more.lead}{" "}
+              <a href={l.more.href} className="underline text-ink">{l.more.label}</a>.
+            </p>
+          )}
         </div>
       )}
       {l.faq && (
