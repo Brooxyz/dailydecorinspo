@@ -981,7 +981,7 @@
     "title": "Pet-Friendly Rugs: 5 Washable Rugs and Runners",
     "short": "Pet-friendly washable rugs",
     "kicker": "Muddy paws, no panic",
-    "intro": "Five washable rugs for homes with pets: an area rug, three runners for entries, halls and laundry rooms, and a bath mat. When paws track mud in, they go in the washing machine.",
+    "intro": "The easiest rug to live with when you have a dog or cat is low pile or flat woven, patterned and machine washable. All five picks here are washable: an area rug, a round rug and three runners for the entry, hallway and laundry room.",
     "board": "Home Decor Size Guides & Tips",
     "published": "2026-12-16",
     "groups": [
@@ -1000,6 +1000,18 @@
         "priceRange": "$35-39",
         "rooms": [
           "no-drill-boutique-hotel-bedroom-25"
+        ]
+      },
+      {
+        "asin": "B0DC64M2YN",
+        "name": "Lahome Sylvie 4 ft Round Boho Floral Rug",
+        "problem": "One spot on the floor takes all the naps and fur.",
+        "fit": "4 ft round washable rug with non-slip backing",
+        "description": "Washable pastel floral medallion rug with non-slip backing",
+        "image": "/images/products/room-11/rug.jpg",
+        "priceRange": "$26-32",
+        "rooms": [
+          "boho-kids-reading-nook-11"
         ]
       },
       {
@@ -1037,18 +1049,36 @@
         "rooms": [
           "bright-organized-laundry-room-20"
         ]
+      }
+    ],
+    "seoTitle": "Pet-Friendly Washable Rugs ({year}): {count} Picks for Dogs and Cats",
+    "modified": "2026-12-22",
+    "advice": {
+      "title": "How to choose a rug when you have pets",
+      "items": [
+        "Pick low pile or a flat weave. Loop pile is the one to skip: claws catch the loops and one snag can pull a run.",
+        "Choose a pattern or a mid-tone color close to your pet's fur. Solid white and solid black show every hair.",
+        "Skip jute and sisal if your cat scratches: the rough texture feels like a scratching post, and most natural-fiber rugs cannot go in the washer.",
+        "Look for a non-slip backing, or add a rug pad, so the rug stays put when a dog runs across it.",
+        "Check your washer before you buy. Runners and small rugs fit most home machines; a 5 x 7 needs a roomy drum, and larger rugs may mean a trip to the laundromat."
+      ]
+    },
+    "faq": [
+      {
+        "q": "What type of rug is best for dogs?",
+        "a": "A low-pile or flat-woven rug that is machine washable, in a pattern that hides fur and paw prints. Avoid loop pile, because claws can catch in the loops."
       },
       {
-        "asin": "B0B5QX9WM5",
-        "name": "Plush Non-Slip Washable Microfiber Bath Mat, 32 x 20 in (Pure Beige)",
-        "problem": "Wet paws after a bath soak the floor.",
-        "fit": "32 x 20 in non-slip washable microfiber bath mat",
-        "description": "Soft high-pile solid oatmeal-beige washable microfiber bath rug with rounded corners",
-        "image": "/images/products/room-34/bath-mat.jpg",
-        "priceRange": "$21-27",
-        "rooms": [
-          "small-bathroom-vanity-refresh-34"
-        ]
+        "q": "What rugs should cat owners avoid?",
+        "a": "Loop pile, jute and sisal. Loops snag on claws, and rough natural fibers invite scratching. A thin, tightly woven rug gives claws less to hold on to."
+      },
+      {
+        "q": "How do I clean a pet accident on a rug?",
+        "a": "Blot up as much as you can with paper towels, without scrubbing. Then use an enzyme cleaner made for pet stains and let it sit as long as the label says. Skip ammonia-based cleaners: urine contains ammonia, so the smell can draw your pet back to the same spot."
+      },
+      {
+        "q": "How do you wash a washable rug?",
+        "a": "Follow the care label first. For most washable rugs that means shaking out the hair, a gentle cycle with cold water and a mild detergent, no bleach or fabric softener, and air drying until the rug is fully dry."
       }
     ]
   },

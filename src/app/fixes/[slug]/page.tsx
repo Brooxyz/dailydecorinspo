@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { FIX_LISTS, fixItems, fixShareImage, FIXES_PUBLISHED, type FixList } from "@/lib/fixes";
+import { GuideFaq } from "@/components/GuideParts";
 import { FixCard } from "@/components/FixCard";
 import { RoomCart } from "@/components/RoomCart";
 import { ShareRoom } from "@/components/ShareRoom";
@@ -17,6 +18,7 @@ const fixArticle = (l: FixList) => ({
   description: l.intro,
   image: fixShareImage(l.slug),
   published: l.published || FIXES_PUBLISHED,
+  modified: l.modified,
 });
 
 export function generateStaticParams() {
@@ -78,6 +80,25 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
           <FixCard key={p.asin} item={p} />
         ))}
       </div>
+      {l.advice && (
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl text-ink mt-12">{l.advice.title}</h2>
+          <ul className="mt-3 space-y-2 text-ink-2 leading-relaxed list-disc pl-5">
+            {l.advice.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <p className="text-ink-2 mt-4 leading-relaxed">
+            Not sure about the size? See the{" "}
+            <a href="/guides/rug-size/#rug-sizes" className="underline text-ink">rug size chart</a>.
+          </p>
+        </div>
+      )}
+      {l.faq && (
+        <div className="max-w-2xl">
+          <GuideFaq items={l.faq} />
+        </div>
+      )}
       <div className="mt-10 bg-surface-2 rounded-2xl p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was in stock and well

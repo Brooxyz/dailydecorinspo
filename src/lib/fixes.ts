@@ -27,7 +27,10 @@ export type FixList = {
   intro: string;
   board: string;
   published: string;
+  modified?: string; // set when the list or its advice changes
   items: RawFix[];
+  advice?: { title: string; items: string[] }; // buying advice under the picks
+  faq?: { q: string; a: string }[]; // questions shoppers search, also FAQPage JSON-LD
   groups?: string[]; // quiz space ids (src/lib/groups.ts) this list helps; the quiz result links it
 };
 export type FixItem = Product & { problem: string; fit: string; rooms: { slug: string; title: string }[] };
