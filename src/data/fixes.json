@@ -858,12 +858,10 @@
         "name": "Command Picture Ledge Display Shelf",
         "problem": "You want a gallery of art but cannot put holes in the wall.",
         "fit": "damage-free wall-mounted picture ledge",
-        "description": "Damage-free wall-mounted picture ledge floating display shelf for books & art",
+        "description": "White damage-free wall-mounted picture ledge floating display shelf for books & art",
         "image": "/images/products/room-03/shelves.jpg",
-        "priceRange": "$18-25",
-        "rooms": [
-          "cozy-boucle-reading-nook-03"
-        ]
+        "priceRange": "$36-42",
+        "rooms": []
       }
     ]
   },

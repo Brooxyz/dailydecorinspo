@@ -222,7 +222,7 @@
       "tags": ["reading nook", "boucle chair", "cozy corner", "warm minimalism", "amazon finds"],
       "roomImage": "/images/rooms/room-03.jpg",
       "createdAt": "2026-11-04",
-      "totalPrice": "$655-734",
+      "totalPrice": "$697-776",
       "products": [
         {
           "number": 1,
@@ -271,13 +271,15 @@
         {
           "number": 5,
           "hotspot": {"x": 40, "y": 38.5},
-          "name": "Command Picture Ledge Display Shelf",
-          "shortName": "Picture Ledge Display Shelf",
-          "description": "White damage-free wall-mounted picture ledge floating display shelf for books & art",
-          "image": "/images/products/room-03/shelves.jpg",
-          "amazonUrl": "https://www.amazon.com/dp/B07226MHP7?tag=dailydecorins-20",
-          "priceRange": "$36-42",
-          "rating": 4.7
+          "name": "Axeman Oak Picture Ledge Shelves, 36 in, Set of 2 (Natural Oak)",
+          "shortName": "Oak Picture Ledge Shelves",
+          "description": "Two solid oak wall ledges with a low front lip that holds frames and face-out books",
+          "facts": ["Set of 2", "36 in long"],
+          "image": "/images/products/room-03/oak-ledges.jpg",
+          "amazonUrl": "https://www.amazon.com/dp/B0CWTQW4DR?tag=dailydecorins-20",
+          "priceRange": "$78-84",
+          "rating": 4.6,
+          "backup": {"name": "Heimlove Picture Ledge Shelves, 36 in, Set of 2 (Natural Oak)", "asin": "B0D9Q61FRY"}
         },
         {
           "number": 6,
