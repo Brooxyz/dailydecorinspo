@@ -217,7 +217,7 @@
       "tags": ["reading nook", "boucle chair", "cozy corner", "warm minimalism", "amazon finds"],
       "roomImage": "/images/rooms/room-03.jpg",
       "createdAt": "2026-11-04",
-      "totalPrice": "$629-714",
+      "totalPrice": "$637-717",
       "products": [
         {
           "number": 1,
@@ -249,7 +249,7 @@
           "description": "Minimalist wood & steel end table sliding under chair for coffee, laptop & books",
           "image": "/images/products/room-03/table.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B08VDQN8H5?tag=dailydecorins-20",
-          "priceRange": "$25-35",
+          "priceRange": "$33-38",
           "rating": 4.5
         },
         {
@@ -279,7 +279,7 @@
           "hotspot": {"x": 88, "y": 40},
           "name": "Alupssuc 5ft Artificial Faux Olive Tree",
           "shortName": "Faux Olive Tree",
-          "description": "Realistic 5-foot potted faux olive tree with slim wood trunk, lifelike leaves, fruits & moss",
+          "description": "Realistic 5-foot potted faux olive tree with slender trunks, lifelike leaves, olives & moss in an off-white planter",
           "image": "/images/products/room-03/tree.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0G1VVWGBS?tag=dailydecorins-20",
           "priceRange": "$42-56",
@@ -3267,7 +3267,7 @@
       "tags": ["small bathroom vanity", "bathroom counter organization", "arched gold mirror", "fluted glass apothecary jars", "amazon bathroom finds"],
       "roomImage": "/images/rooms/room-34.jpg",
       "createdAt": "2026-12-03",
-      "totalPrice": "$147-184",
+      "totalPrice": "$157-189",
       "products": [
         {
           "number": 1,
@@ -3277,7 +3277,7 @@
           "description": "Vertical 20 x 30 inch arched shatter-proof vanity wall mirror with a slim brushed-gold metal frame",
           "image": "/images/products/room-34/vanity-mirror.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0C7L1F76C?tag=dailydecorins-20",
-          "priceRange": "$65-75",
+          "priceRange": "$75-80",
           "rating": 4.7
         },
         {
