@@ -17,13 +17,13 @@ export const UGLY_THINGS: UglyThing[] = [
     line: "Put a rug on it. Yes, on carpet.",
     steps: [
       "Pick a flat, low-pile rug with a pattern or a border, so the edge looks deliberate.",
-      "Go clearly darker or clearly lighter than the carpet. Almost the same beige looks like a stain.",
-      "Get at least the front legs of the bed or sofa on it. Furniture is what stops a rug from creeping on carpet.",
+      "Make sure you can see where it ends. A plain beige rug on beige carpet looks like a stain.",
+      "Get at least the front legs of the bed or sofa on it. Furniture is what stops a rug from creeping on carpet. A small round one belongs in a reading corner.",
     ],
     skip: "A shag rug on carpet. Two soft layers wrinkle and trip people.",
-    pieces: ["B0DC64M2YN"],
+    pieces: ["B0GHY1D4P1", "B0DC64M2YN"],
     rooms: [
-      { slug: "fresh-start-dusty-blue-dorm-room-46", note: "pale carpet, blue bedding pulls the eye up", has: true },
+      { slug: "no-drill-boutique-hotel-bedroom-25", note: "a low-pile patterned rug, partly under the bed" },
       { slug: "boho-kids-reading-nook-11", note: "the round patterned rug" },
     ],
   },
@@ -37,7 +37,7 @@ export const UGLY_THINGS: UglyThing[] = [
     ],
     skip: "Gray. Next to orange wood it turns blue.",
     pieces: ["B0GZPBYN3H", "B0CKQNP26P"],
-    rooms: [{ slug: "renter-friendly-warm-kitchen-counter-27", note: "honey-colored cabinets, cream tile", has: true }],
+    rooms: [{ slug: "renter-friendly-warm-kitchen-counter-27", note: "plain cream tile and white next to the cabinets" }],
   },
   {
     id: "boob-light", chip: "The boob light", name: "The boob light on the ceiling",
@@ -76,7 +76,7 @@ export const UGLY_THINGS: UglyThing[] = [
     ],
     skip: "A gray sofa to match. That's a waiting room.",
     pieces: ["B0D2GWCPBB", "B0BRQBVKBB"],
-    rooms: [{ slug: "january-reset-under-bed-closet-storage-39", note: "gray plank floor, kept all light and plain", has: true }],
+    rooms: [{ slug: "january-reset-under-bed-closet-storage-39", note: "gray plank floor with nothing warm on it. Tidy, but cold", has: true }],
   },
   {
     id: "popcorn-ceiling", chip: "Popcorn ceiling", name: "Popcorn ceiling",
@@ -177,7 +177,7 @@ export const UGLY_THINGS: UglyThing[] = [
 ];
 
 export const UGLY_FAQ = [
-  { q: "Can you put a rug on top of carpet?", a: "Yes. Use a flat, low-pile rug that is clearly darker or lighter than the carpet, and stand furniture on its edges so it stays in place." },
+  { q: "Can you put a rug on top of carpet?", a: "Yes. Use a flat, low-pile rug that is clearly different from the carpet in color or pattern, and stand furniture on its edges so it stays in place." },
   { q: "What colors go with orange oak cabinets?", a: "Cream, white, black and deep green. More yellow wood makes the oak look more orange, and gray next to it can look blue." },
   { q: "What can renters do about an ugly ceiling light?", a: "Leave it off and use two or three lamps with the same warm 2700K bulb, or hang a plug-in pendant from a ceiling hook if your lease allows a small hole." },
 ];

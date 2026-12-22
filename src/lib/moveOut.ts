@@ -6,7 +6,7 @@ export type MoveOutGroup = { id: string; title: string; lead: string; rows: Move
 
 export const MOVE_OUT: MoveOutGroup[] = [
   {
-    id: "lifts-off", title: "Lifts off, leaves nothing",
+    id: "lifts-off", title: "Lifts off, no glue, no holes",
     lead: "Pressure, hooks, clamps and things that just stand there. Five minutes, no tools.",
     rows: [
       { asin: "B0C4DVXGH7", short: "Tension curtain rod", off: "Hold it with both hands and twist it shorter.", leaves: "Sometimes two gray rubber marks. Wipe with dish soap." },
@@ -22,7 +22,7 @@ export const MOVE_OUT: MoveOutGroup[] = [
     lead: "Every ripped wall has the same cause: someone pulled it toward themselves. Pull along the wall, and warm the glue first unless the row says otherwise.",
     rows: [
       { asin: "B07ZPB382G", short: "Picture strips", off: "Lift the frame off from the bottom. Hold the strip on the wall and stretch its tab straight down, slowly, until it lets go. No heat needed.", leaves: "Nothing when it stretches. Paint when you yank it." },
-      { asin: "B07226MHP7", short: "Adhesive picture ledge", off: "Take everything off it, then stretch each tab straight down, slowly.", leaves: "Same as the strips." },
+      { asin: "B07226MHP7", short: "Adhesive picture ledge", off: "Take everything off it, then stretch each tab straight down, slowly. No heat needed.", leaves: "Same as the strips." },
       { asin: "B0FHVXZRBT", short: "Wood stick-on hooks", off: "Warm for about 30 seconds with a hair dryer. Slide dental floss behind the hook and saw down.", leaves: "Glue. Roll it off with your thumb, then a little rubbing alcohol on a cloth." },
       { asin: "B0DC655Q71", short: "Stick-on curtain brackets", off: "Curtains and rod down first. Then warm, floss, peel.", leaves: "Glue, and on weak paint a chip. They held a lot of weight." },
       { asin: "B08DHW3TQV", short: "Stick-on towel ring", off: "Warm, floss, peel.", leaves: "Glue on tile, which wipes off. Go slower on paint." },
