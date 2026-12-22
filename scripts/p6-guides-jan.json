@@ -1,0 +1,231 @@
+{
+  "_doc": "Jan 16-30 2027 drawn guide pins (P6), agreed with Gemini Neon 2026-12-22 (CRO_PLAN.md). Numbers from src/app/guides/*; curtain counts = ceil(2 x rod / 52 in) rounded up to pairs, as CurtainCalculator does, art = 60-75% of sofa. Changed from its list: 60-30-10 dropped (already scheduled Jan 9), curtain length swapped for panel count (length pin is Jan 3). Search phrases are proposals, not checked live.",
+  "slots": {
+    "a": "13:30",
+    "b": "00:30+1"
+  },
+  "pins": [
+    {
+      "id": "p6-rug-bed-a",
+      "type": "P6",
+      "variant": "A",
+      "date": "2027-01-16",
+      "slot": "a",
+      "link": "/guides/rug-size/",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "rug size under bed",
+      "kicker": "Bedroom rug size guide",
+      "onImage": "What size rug goes under your bed?",
+      "panels": [
+        {
+          "diagram": "bed-twin",
+          "label": "Twin bed",
+          "big": "5' x 8'",
+          "note": "Turn it sideways, under the lower two-thirds of the bed"
+        },
+        {
+          "diagram": "bed-queen",
+          "label": "Queen bed",
+          "big": "8' x 10'",
+          "note": "About 30 in of soft rug to step onto on each side"
+        },
+        {
+          "diagram": "bed-king",
+          "label": "King bed",
+          "big": "9' x 12'",
+          "note": "Nightstands can sit on the bare floor, off the rug"
+        }
+      ],
+      "cta": "Try your room in the free rug calculator",
+      "title": "Rug Size Under Bed: Twin, Queen & King Bedroom Rug Placement Guide",
+      "description": "What size rug goes under your bed? A 5 x 8 ft rug for a twin, 8 x 10 for a queen and 9 x 12 for a king, turned sideways under the lower two-thirds of the bed. Tap for the full chart and a free rug size calculator for your room.",
+      "hashtags": "#bedroomdecor #rugsizeguide",
+      "keywords": "rug size under bed, bedroom rug placement, queen bed rug size, king bed rug size, bedroom rug ideas"
+    },
+    {
+      "id": "p6-gallery-wall-a",
+      "type": "P6",
+      "variant": "A",
+      "date": "2027-01-19",
+      "slot": "a",
+      "link": "/guides/hang-art/",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "gallery wall layout",
+      "kicker": "Gallery wall spacing",
+      "onImage": "How far apart should frames hang?",
+      "panels": [
+        {
+          "diagram": "gallery-grid",
+          "label": "Grid",
+          "big": "2-3 in gaps",
+          "note": "Same gap across and down; even spacing beats matching frames"
+        },
+        {
+          "diagram": "gallery-sofa",
+          "label": "Above a sofa",
+          "big": "6-10 in up",
+          "note": "Keep the group about two-thirds as wide as the sofa"
+        },
+        {
+          "diagram": "gallery-mixed",
+          "label": "Mixed sizes",
+          "big": "Eye level",
+          "note": "Center of the whole group 57-60 in from the floor"
+        }
+      ],
+      "cta": "Get your nail height from the free calculator",
+      "title": "Gallery Wall Layout Guide: Frame Spacing, Height & Above-Sofa Rules",
+      "description": "Gallery wall layout without the guesswork: 2 to 3 inches between frames, the center of the group 57 to 60 inches from the floor, or 6 to 10 inches above a sofa. Tap for the free nail height calculator and more layout tips.",
+      "hashtags": "#gallerywall #walldecor",
+      "keywords": "gallery wall layout, gallery wall spacing, how to hang a gallery wall, living room wall decor, picture hanging guide"
+    },
+    {
+      "id": "p6-island-pendants-a",
+      "type": "P6",
+      "variant": "A",
+      "date": "2027-01-21",
+      "slot": "a",
+      "link": "/guides/lighting/",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "kitchen island pendant spacing",
+      "kicker": "Kitchen island lighting",
+      "onImage": "How many pendants over your island?",
+      "panels": [
+        {
+          "diagram": "island-2",
+          "label": "Up to about 9 ft",
+          "big": "2 pendants",
+          "note": "Two shades light most kitchen islands evenly"
+        },
+        {
+          "diagram": "island-3",
+          "label": "Over about 9 ft",
+          "big": "3 pendants",
+          "note": "Space them evenly along a long island"
+        },
+        {
+          "diagram": "island-dims",
+          "label": "Height",
+          "big": "30-36 in",
+          "note": "Counter to the bottom of the shade; stay 6 in or more in from each end"
+        }
+      ],
+      "cta": "Size your fixture with the free calculator",
+      "title": "Kitchen Island Pendant Lights: How Many, How High & Spacing Guide",
+      "description": "How many pendant lights over a kitchen island? Two for islands up to about 9 feet, three for longer ones, 30 to 36 inches above the counter and at least 6 inches in from each end. Tap for the free fixture size calculator.",
+      "hashtags": "#kitchenlighting #kitchenisland",
+      "keywords": "kitchen island pendant spacing, kitchen island lighting, pendant light height, kitchen lighting ideas, pendant lights over island"
+    },
+    {
+      "id": "p6-curtain-panels-a",
+      "type": "P6",
+      "variant": "A",
+      "date": "2027-01-24",
+      "slot": "a",
+      "link": "/guides/curtain-size/",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "how many curtain panels do i need",
+      "kicker": "Curtain panel chart",
+      "onImage": "How many curtain panels do you need?",
+      "panels": [
+        {
+          "diagram": "curtain-2",
+          "label": "Rod up to 52 in",
+          "big": "2 panels",
+          "note": "One on each side, full enough to close"
+        },
+        {
+          "diagram": "curtain-4",
+          "label": "Rod up to 104 in",
+          "big": "4 panels",
+          "note": "Two on each side, plus a bracket in the middle of the rod"
+        },
+        {
+          "diagram": "curtain-6",
+          "label": "Rod up to 156 in",
+          "big": "6 panels",
+          "note": "Three on each side for a patio door or a wall of windows"
+        }
+      ],
+      "cta": "52 in wide panels. Try your window in the calculator",
+      "title": "How Many Curtain Panels Do I Need? Chart by Curtain Rod Width",
+      "description": "How many curtain panels do you need? Total panel width should be about twice the rod width. With 52 inch panels that means 2 for a rod up to 52 inches, 4 up to 104 and 6 up to 156. Tap for the free curtain calculator for your window.",
+      "hashtags": "#curtainideas #windowtreatments",
+      "keywords": "how many curtain panels do i need, curtain size guide, curtain fullness, living room curtains, window treatments"
+    },
+    {
+      "id": "p6-art-over-sofa-a",
+      "type": "P6",
+      "variant": "A",
+      "date": "2027-01-27",
+      "slot": "a",
+      "link": "/guides/hang-art/",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "what size art over couch",
+      "kicker": "Wall art size chart",
+      "onImage": "What size art goes over your couch?",
+      "panels": [
+        {
+          "diagram": "sofa-72",
+          "label": "72 in sofa",
+          "big": "43-54 in",
+          "note": "Total art width, one piece or a group of frames"
+        },
+        {
+          "diagram": "sofa-84",
+          "label": "84 in sofa",
+          "big": "50-63 in",
+          "note": "About two-thirds of the sofa, the easy rule to remember"
+        },
+        {
+          "diagram": "sofa-96",
+          "label": "96 in sofa",
+          "big": "58-72 in",
+          "note": "Two or three large frames fill it more easily than one"
+        }
+      ],
+      "cta": "Then get your nail height: free calculator",
+      "title": "What Size Art Over Couch? Wall Art Size Chart for 72, 84 & 96 in Sofas",
+      "description": "What size art goes over a couch? About two-thirds of the sofa width: 43 to 54 inches for a 72 inch sofa, 50 to 63 for an 84 and 58 to 72 for a 96. Hang it about 8 inches above the back. Tap for the free nail height calculator.",
+      "hashtags": "#livingroomdecor #wallart",
+      "keywords": "what size art over couch, wall art size guide, art above sofa, living room wall decor, large wall art"
+    },
+    {
+      "id": "p6-dining-rug-a",
+      "type": "P6",
+      "variant": "A",
+      "date": "2027-01-30",
+      "slot": "a",
+      "link": "/guides/rug-size/",
+      "board": "Home Decor Size Guides & Tips",
+      "searchPhrase": "dining room rug size",
+      "kicker": "Dining room rug size guide",
+      "onImage": "What size rug under a dining table?",
+      "panels": [
+        {
+          "diagram": "dining-round",
+          "label": "Table for 4",
+          "big": "8' round",
+          "note": "Round rug under a round table, or 8' x 8' under a square one"
+        },
+        {
+          "diagram": "dining-six",
+          "label": "Table for 6",
+          "big": "8' x 10'",
+          "note": "Fits a table of about 72 x 40 in"
+        },
+        {
+          "diagram": "dining-rule",
+          "label": "Any table",
+          "big": "Add 24 in",
+          "note": "On every side, so chairs stay on the rug when pulled out"
+        }
+      ],
+      "cta": "Try your table in the free rug calculator",
+      "title": "Dining Room Rug Size Guide: What Size Rug Goes Under Your Table",
+      "description": "Dining room rug size made simple: add 24 inches to every side of the table so chairs stay on the rug when pulled out. That is an 8 foot round for a table for 4 and 8 x 10 for a table for 6. Tap for the free rug size calculator.",
+      "hashtags": "#diningroom #rugsizeguide",
+      "keywords": "dining room rug size, rug under dining table, dining rug ideas, 8x10 dining rug, round dining table rug"
+    }
+  ]
+}

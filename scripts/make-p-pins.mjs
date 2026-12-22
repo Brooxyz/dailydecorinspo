@@ -4,6 +4,8 @@
 //   P2b gift quiz: collage of picks from several guides -> /gift-quiz
 //   P4  cheat sheet: kicker + question, one product tile, 3 numbered tips, cta -> room page, or p.link (a site page
 //       such as /guides/rug-size/; must exist in src/app); footer shows p.url (short /NN) or the p.link path
+//   P6  drawn guide: kicker + question, 3 to-scale diagrams (guide-diagrams.mjs) with the number beside each -> p.link.
+//       The two best pins of Dec 2026 were drawn diagrams, so guides use P6, not P4 text lists.
 // Teaser on the image (<= 8 words), never prices or ratings; #ad on the image and in every description.
 // spec: scripts/p-pins.json. Output: public/images/pins/p/<id>.jpg (deploy before upload) and
 // ../pinterest-uploads/p-pins.csv (bulk-create columns; add it with tools/pin_queue.py or upload directly).
@@ -13,6 +15,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
+import { DIAGRAMS, DEFS } from './guide-diagrams.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thedailydecorinspo.com';
@@ -195,6 +198,28 @@ async function p4(p) {
     link: link || `/room/${room.slug}/`, board: p.board || cats[room.category]?.board };
 }
 
+async function p6(p) {
+  const c = LIGHT, link = siteLink(p);
+  if (!link || !p.board) throw new Error(`${p.id}: P6 needs link and board`);
+  if (p.panels?.length !== 3) throw new Error(`${p.id}: needs 3 panels`);
+  const [hs, hy] = head(p, c);
+  if (hy > 290) throw new Error(`${p.id}: title takes more than 2 lines`);
+  let s = DEFS + `<rect width="${W}" height="${H}" fill="${c.bg}"/>` + hs;
+  p.panels.forEach((q, i) => {
+    const y = hy + 44 + i * 324;
+    if (!DIAGRAMS[q.diagram]) throw new Error(`${p.id}: no diagram ${q.diagram}`);
+    s += `<rect x="50" y="${y}" width="900" height="310" rx="26" fill="#ffffff"/>` +
+      `<g transform="translate(70 ${y + 20})"><svg width="360" height="270" viewBox="0 0 360 270"><rect width="360" height="270" rx="16" fill="${c.soft}"/>${DIAGRAMS[q.diagram]()}</svg></g>` +
+      text(q.label, { font: F.bold, size: 32, x: 465, y: y + 72, fill: c.accent, maxWidth: 455 }) +
+      text(q.big, { font: F.display, size: 66, x: 465, y: y + 146, fill: c.ink, maxWidth: 455 });
+    const lines = wrap(q.note, { font: F.sans, size: 31, maxWidth: 455, maxLines: 3 });
+    lines.forEach((l, k) => { s += text(l, { font: F.sans, size: 31, x: 465, y: y + 200 + k * 39, fill: c.ink2 }); });
+  });
+  s += text(p.cta, { font: F.bold, size: 32, x: CX, y: hy + 44 + 958 + 42, anchor: 'middle', fill: c.ink, maxWidth: 880 });
+  s += foot(link.replace(/\/$/, ''), c, 1360);
+  return { layers: [{ input: Buffer.from(svgDoc(s)), left: 0, top: 0 }], link, board: p.board };
+}
+
 const svgDoc = (inner) => `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const publish = (p) => {
   const [hm, plus] = spec.slots[p.slot].split('+');
@@ -205,7 +230,7 @@ const publish = (p) => {
 
 const rows = [];
 for (const p of spec.pins.filter((x) => !only.length || only.includes(x.id))) {
-  const r = await ({ P1: p1, P2: p2, P2b: p2b, P4: p4 })[p.type](p);
+  const r = await ({ P1: p1, P2: p2, P2b: p2b, P4: p4, P6: p6 })[p.type](p);
   if (!r.board) throw new Error(`${p.id}: no board`);
   const file = path.join(OUT, `${p.id}.jpg`);
   await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } }).composite(r.layers).jpeg({ quality: 88 }).toFile(file);
