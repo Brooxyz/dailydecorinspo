@@ -72,6 +72,29 @@ export function RugLivingDiagram() {
   );
 }
 
+/** Small rug sizes next to a sofa, one scale for all: 0.9 units = 1 inch */
+export function RugScaleDiagram() {
+  const k = 0.9;
+  const rugs: [string, number, number, number, number][] = [
+    ["2x4", 48, 24, 103, 26],
+    ["2x6", 72, 24, 160, 26],
+    ["4x6", 72, 48, 28, 90],
+    ["5x8", 96, 60, 126, 84],
+  ];
+  return (
+    <Fig h={160} label="2x4, 2x6, 4x6 and 5x8 rugs drawn to the same scale as an 84 inch sofa" caption="All drawn to the same scale">
+      <rect x={12} y={18} width={84 * k} height={36 * k} rx={6} {...piece} />
+      <T x={12 + 42 * k} y={67}>84 in sofa</T>
+      {rugs.map(([name, w, h, x, y]) => (
+        <g key={name}>
+          <rect x={x} y={y} width={w * k} height={h * k} rx={2} {...rug} />
+          <T x={x + (w * k) / 2} y={y + h * k + 13}>{name}</T>
+        </g>
+      ))}
+    </Fig>
+  );
+}
+
 export function RugBedroomDiagram() {
   return (
     <Fig label="Bed from above with a rug turned sideways under the lower two-thirds" caption="Rug under the lower two-thirds of the bed">

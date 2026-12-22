@@ -9,7 +9,7 @@ import { GuideList } from "@/components/GuideParts";
 import { RugGripTip } from "@/components/RugGripTip";
 import { rugMatches } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
-import { RugLivingDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
+import { RugLivingDiagram, RugScaleDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
 import { RoomImg } from "@/components/RoomImg";
 
 const ART = {
@@ -18,12 +18,13 @@ const ART = {
   description: "Living room, bedroom, dining and hallway rug sizes in one place.",
   image: "/images/guides/rug-size-pin.jpg",
   published: "2026-11-29",
+  modified: "2026-12-22",
 };
 
 export const metadata: Metadata = {
   title: `What Size Rug Do I Need? Living Room, Bedroom & Dining Rug Size Guide (${BUILD_YEAR}) — Daily Decor Inspo`,
   description:
-    "Rug sizes for living rooms, bedrooms, dining rooms and hallways: how much floor to leave, where furniture legs go, and a calculator for your room.",
+    "Rug sizes for living rooms, bedrooms, dining rooms and hallways, plus what 2x4, 2x6, 4x6 and 5x8 rugs measure in inches and cm. Chart and free calculator.",
   ...articleMeta(ART),
 };
 
@@ -39,6 +40,23 @@ const CHART: { space: string; size: string; rule: string }[] = [
   { space: "Dining table for 6", size: "8' x 10' (244 x 305 cm)", rule: "Chairs stay on the rug when pulled out" },
   { space: "Hallway or entry", size: "2'-3' (60-90 cm) wide runner", rule: "8-12 in (20-30 cm) narrower than the hall, 1-2 ft (30-60 cm) shorter" },
 ];
+
+// Rug sizes by name (2026-12-22): Search Console shows this page for "2x4 rug size", "2x6 rug size", "4x6 rug in cm",
+// "4x6 vs 5x8 rug", which the page did not answer before.
+const SIZES: { size: string; inches: string; cm: string; fits: string }[] = [
+  { size: "2x3", inches: "24 x 36 in", cm: "61 x 91 cm", fits: "Inside a front door, in front of a sink" },
+  { size: "2x4", inches: "24 x 48 in", cm: "61 x 122 cm", fits: "Kitchen sink, double vanity, laundry machines" },
+  { size: "2x6", inches: "24 x 72 in", cm: "61 x 183 cm", fits: "Short hallway, galley kitchen, open side of a bed" },
+  { size: "2x8", inches: "24 x 96 in", cm: "61 x 244 cm", fits: "Longer hallway or galley kitchen" },
+  { size: "3x5", inches: "36 x 60 in", cm: "91 x 152 cm", fits: "Entryway, small home office, foot of a twin bed" },
+  { size: "4x6", inches: "48 x 72 in", cm: "122 x 183 cm", fits: "Reading nook, entryway, foot of a bed, loveseat with a small table" },
+  { size: "5x8", inches: "60 x 96 in", cm: "152 x 244 cm", fits: "Small living room, twin bed" },
+  { size: "6x9", inches: "72 x 108 in", cm: "183 x 274 cm", fits: "Apartment living room, full bed" },
+  { size: "8x10", inches: "96 x 120 in", cm: "244 x 305 cm", fits: "Most living rooms, queen bed, table for 6" },
+  { size: "9x12", inches: "108 x 144 in", cm: "274 x 366 cm", fits: "Large living room, king bed" },
+];
+
+const roomHref = (n: number) => `/room/${roomsData.rooms.find((r) => r.slug.endsWith(`-${String(n).padStart(2, "0")}`))?.slug}/`;
 
 const FAQ = [
   {
@@ -56,6 +74,18 @@ const FAQ = [
   {
     q: "How much floor should show around a rug?",
     a: "12 to 18 inches (30-46 cm) in most rooms; in a small room 8 to 12 inches (20-30 cm) is fine. A rug that touches the walls looks like wall-to-wall carpet that does not fit.",
+  },
+  {
+    q: "How big is a 4x6 rug?",
+    a: "A 4x6 rug measures about 48 x 72 inches (4 x 6 feet), or 122 x 183 cm, and covers 24 square feet. That is shorter than most sofas, so it suits a reading nook, an entryway or the foot of a bed better than a full seating area.",
+  },
+  {
+    q: "4x6 vs 5x8 rug: which one should I buy?",
+    a: "Buy the 5x8 for a small living room or a twin bed: it covers 40 square feet against 24, so the front legs of a sofa can sit on it. Buy the 4x6 for one chair, an entryway, a loveseat with a small table, or to layer on top of a larger rug.",
+  },
+  {
+    q: "What are 2x4 and 2x6 rugs used for?",
+    a: "A 2x4 rug (24 x 48 inches, 61 x 122 cm) fits in front of a kitchen sink, a double vanity or the laundry machines. A 2x6 (24 x 72 inches, 61 x 183 cm) is a short runner for a hallway, a galley kitchen or the open side of a bed.",
   },
 ];
 
@@ -132,6 +162,44 @@ export default function RugSizeGuide() {
         </table>
       </div>
       <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
+
+      <h2 id="rug-sizes" className="font-display text-3xl text-ink mt-12 scroll-mt-24">2x4, 2x6, 4x6 and 5x8 rugs: how big are they?</h2>
+      <p className="text-ink-2 mt-3 leading-relaxed">
+        Rug names are in feet, so a 4x6 rug is about 48 x 72 inches (122 x 183 cm). Real rugs often run an inch or two
+        smaller or larger than the name, so check the exact measurements on the listing.
+      </p>
+      <div className="mt-4 max-w-md">
+        <RugScaleDiagram />
+      </div>
+      <div className="mt-4 rounded-2xl border border-line overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-surface-2 text-left text-ink">
+            <tr>
+              <th className="p-3 font-semibold">Size</th>
+              <th className="p-3 font-semibold">Inches and cm</th>
+              <th className="p-3 font-semibold">Good for</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line text-ink-2">
+            {SIZES.map((s) => (
+              <tr key={s.size}>
+                <th scope="row" className="p-3 text-left align-top font-semibold text-ink">{s.size}</th>
+                <td className="p-3 align-top whitespace-nowrap">
+                  {s.inches}
+                  <span className="block text-muted">{s.cm}</span>
+                </td>
+                <td className="p-3 align-top">{s.fits}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-ink-2 mt-4 leading-relaxed">
+        See them in a room: a <a href={roomHref(15)} className="underline text-ink">4x6 jute rug</a>, a{" "}
+        <a href={roomHref(1)} className="underline text-ink">5x8 shag rug</a> and a{" "}
+        <a href={roomHref(28)} className="underline text-ink">2x6 hallway runner</a>. By a door, pick a low pile so the
+        door clears it.
+      </p>
 
       <GuideList
         title="Living room"
@@ -219,7 +287,7 @@ export default function RugSizeGuide() {
       <p className="mt-12 rounded-2xl border border-line p-5 text-xs text-muted leading-relaxed">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases. Room photos
         are AI-styled; the products in them are real Amazon listings. Sizes here are common design rules of thumb, so
-        measure your own space before you buy. Updated November 29, 2026.
+        measure your own space before you buy. Updated December 22, 2026.
       </p>
     </article>
   );
