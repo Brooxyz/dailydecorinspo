@@ -91,6 +91,21 @@ export function GoogleAnalytics() {
       if (!el || el.getAttribute("aria-expanded") === "true") return;
       window.gtag?.("event", el.getAttribute("data-ev") || "tap", { ...base(), ev_label: el.getAttribute("data-ev-label") || "" });
     };
+    // real_visitor (2026-12-22): once per session, on the first real tap, key press or wheel/touch scroll. GA4 counted
+    // about 195 of 313 sessions from Meta and cloud data-center cities (link checkers that run the page but never
+    // touch it), so judge channels by this event, not by sessions.
+    const TOUCHES = ["pointerdown", "touchmove", "wheel", "keydown"] as const;
+    const stopTouch = () => TOUCHES.forEach((t) => window.removeEventListener(t, onTouch, true));
+    const onTouch = (e: Event) => {
+      if (!e.isTrusted || navigator.webdriver) return;
+      stopTouch();
+      if (stored("realVisitor")) return;
+      try {
+        sessionStorage.setItem("realVisitor", "1");
+      } catch {}
+      window.gtag?.("event", "real_visitor", base());
+    };
+    TOUCHES.forEach((t) => window.addEventListener(t, onTouch, { capture: true, passive: true }));
     let halfSent = false;
     const onScroll = () => {
       if (halfSent) return;
@@ -105,6 +120,7 @@ export function GoogleAnalytics() {
     document.addEventListener("click", onEv, true);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      stopTouch();
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("click", onEv, true);
       window.removeEventListener("scroll", onScroll);

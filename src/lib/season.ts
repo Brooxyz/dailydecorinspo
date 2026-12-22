@@ -33,3 +33,9 @@ export const shipCueLive = (ms: number) => {
   const d = new Date(ms);
   return d.getMonth() === 11 && d.getDate() <= 24;
 };
+
+/** From Dec 20 "order early" is too late: the cue switches to last-minute wording. */
+export const shipCueLate = (ms: number) => {
+  const d = new Date(ms);
+  return d.getMonth() === 11 && d.getDate() >= 20;
+};
