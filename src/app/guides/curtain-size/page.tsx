@@ -4,7 +4,7 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
 import { curtainMatches } from "@/lib/matches";
-import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable } from "@/components/GuideParts";
 import { CurtainHeightDiagram, CurtainWidthDiagram, CurtainLengthDiagram, CurtainFullnessDiagram } from "@/components/GuideDiagrams";
 
 const ART = {
@@ -13,16 +13,33 @@ const ART = {
   description: "Rod height, rod width, panel length and panel count for your window.",
   image: "/images/guides/curtain-size-pin.jpg",
   published: "2026-11-29",
+  modified: "2026-12-22",
 };
 
 export const metadata: Metadata = {
   title: "How to Hang Curtains: Rod Height, Width & Length Calculator — Daily Decor Inspo",
   description:
-    "Hang curtains high and wide: rod height, rod width, which panel length to buy and how many panels, with a calculator for your window.",
+    "Hang curtains high and wide: what size curtain rod you need by window width, which panel length to buy and how many panels. Free calculator.",
   ...articleMeta(ART),
 };
 
+// Curtain rod by window width (2026-12-22, Search Console: "what size curtain rod do i need", "how wide should a curtain
+// rod be"). Same rules as CurtainCalculator: 8-12 in past the frame per side; panels = 2x rod / 52 in, rounded up to pairs.
+const cm = (i: number) => Math.round(i * 2.54);
+const ROD_ROWS = [24, 30, 36, 48, 60, 72, 96].map((w): [string, string?][] => {
+  const n = Math.ceil(((w + 20) * 2) / 52);
+  return [
+    [`${w} in`, `${cm(w)} cm`],
+    [`${w + 16} to ${w + 24} in`, `${cm(w + 16)} to ${cm(w + 24)} cm`],
+    [`${n + (n % 2)} panels`],
+  ];
+});
+
 const FAQ = [
+  {
+    q: "What size curtain rod do I need?",
+    a: "Measure the outside width of the window frame and add 16 to 24 inches (41-61 cm): 8 to 12 inches for each side. A 36-inch window needs a rod of 52 to 60 inches (132-152 cm), a 48-inch window 64 to 72 inches (163-183 cm) and a 72-inch window 88 to 96 inches (224-244 cm). Adjustable rods list a range, so check that your number falls inside it.",
+  },
   {
     q: "How high should I hang curtains?",
     a: "At least 4 inches (10 cm) above the window frame, and higher if you can: halfway to the ceiling or just under it makes the window and the ceiling look taller. Leave 1 to 2 inches (3-5 cm) under the ceiling or crown molding for the brackets.",
@@ -37,7 +54,7 @@ const FAQ = [
   },
   {
     q: "How many curtain panels do I need?",
-    a: "The total width of the panels should be about twice the rod width so they look full when closed. A 68-inch rod needs about 136 inches (345 cm) of fabric: three 52-inch panels, or four for a fuller look.",
+    a: "The total width of the panels should be about twice the rod width so they look full when closed. A 68-inch rod needs about 136 inches (345 cm) of fabric. That is more than two 52-inch panels, and curtains look even in pairs, so buy four: two on each side.",
   },
 ];
 
@@ -83,6 +100,12 @@ export default function CurtainGuide() {
           "Rods longer than about 5 feet need a center bracket, or they sag.",
         ]}
       />
+      <h2 id="rod-size" className="font-display text-3xl text-ink mt-10 scroll-mt-24">What size curtain rod do I need?</h2>
+      <p className="text-ink-2 mt-3 leading-relaxed">
+        Find the outside width of your window frame. The rod is the length between the two finials, without the finials.
+      </p>
+      <SizeTable head={["Window width", "Curtain rod", "52 in panels"]} rows={ROD_ROWS} />
+
       <GuideList
         title="Panel length"
         figure={<CurtainLengthDiagram />}
@@ -108,7 +131,7 @@ export default function CurtainGuide() {
         intro="Each room lists the exact curtains we used, with their length."
       />
       <GuideFaq items={FAQ} />
-      <GuideDisclosure updated="November 29, 2026" />
+      <GuideDisclosure updated="December 22, 2026" />
     </article>
   );
 }

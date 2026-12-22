@@ -5,7 +5,7 @@ import { articleMeta, articleJsonLd } from "@/lib/article";
 import { LightCalculator } from "@/components/LightCalculator";
 import { MatchList } from "@/components/MatchList";
 import { lightMatches } from "@/lib/matches";
-import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable } from "@/components/GuideParts";
 import { PendantDiningDiagram, IslandDiagram, LayersDiagram, BulbColorBar } from "@/components/GuideDiagrams";
 
 const ART = {
@@ -14,12 +14,13 @@ const ART = {
   description: "Chandeliers, island pendants, ceiling lights and bulb colors.",
   image: "/images/guides/lighting-pin.jpg",
   published: "2026-11-29",
+  modified: "2026-12-22",
 };
 
 export const metadata: Metadata = {
-  title: "Light Fixture Size & Height Guide: Chandeliers, Pendants & Bulb Colors — Daily Decor Inspo",
+  title: "What Size Light Fixture Do I Need? Room Size Chart, Chandeliers & Pendants — Daily Decor Inspo",
   description:
-    "Chandelier and pendant size, hanging height over tables and islands, how many pendants, and the right bulb color (2700K vs 3000K) for each room.",
+    "Ceiling light size by room, chandelier and pendant width, hanging height over tables and islands, and the right bulb color for each room.",
   ...articleMeta(ART),
 };
 
@@ -30,7 +31,21 @@ const BULBS: { k: string; look: string; use: string }[] = [
   { k: "5000K+", look: "Cool, bluish daylight", use: "Workshops; too harsh for living spaces" },
 ];
 
+// Ceiling light by room size (2026-12-22, Search Console: "what size light fixture for bedroom", "ceiling light size
+// guide"). Same rule as LightCalculator: length + width in feet = fixture width in inches.
+const ROOM_ROWS = ([[8, 10, "Small bedroom, home office"], [10, 12, "Bedroom, kitchen"], [12, 12, "Bedroom, dining room"], [12, 14, "Bedroom, living room"], [14, 16, "Primary bedroom"], [16, 20, "Large living room"]] as const).map(
+  ([w, l, use]): [string, string?][] => [
+    [`${w} x ${l} ft`, `${(w * 0.3048).toFixed(1)} x ${(l * 0.3048).toFixed(1)} m`],
+    [`${w + l} in`, `${Math.round((w + l) * 2.54)} cm`],
+    [use],
+  ],
+);
+
 const FAQ = [
+  {
+    q: "What size light fixture do I need for a bedroom?",
+    a: "Add the bedroom's length and width in feet and use the total in inches. A 10 x 12-foot (3 x 3.7 m) bedroom takes a fixture about 22 inches (56 cm) wide, a 12 x 12-foot (3.7 x 3.7 m) bedroom about 24 inches (61 cm). With an 8-foot (2.4 m) ceiling choose a flush or semi-flush mount.",
+  },
   {
     q: "How big should a chandelier be over a dining table?",
     a: "Half to two-thirds of the table's width. A 40-inch-wide table takes a fixture about 20 to 27 inches (51-69 cm) across.",
@@ -79,6 +94,13 @@ export default function LightingGuide() {
       </div>
 
       <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
+      <h2 id="ceiling-light-size" className="font-display text-3xl text-ink mt-10 scroll-mt-24">Ceiling light size by room</h2>
+      <p className="text-ink-2 mt-3 leading-relaxed">
+        Room length plus width in feet gives the fixture width in inches. It is a starting point: lamps let you go a size
+        smaller. Keep at least 7 feet (2.1 m) clear under a fixture people walk beneath.
+      </p>
+      <SizeTable head={["Room", "Fixture width", "Typical room"]} rows={ROOM_ROWS} />
+
       <GuideList
         title="Over a dining table"
         figure={<PendantDiningDiagram />}
@@ -139,7 +161,7 @@ export default function LightingGuide() {
         intro="Each room lists the exact lamp or fixture we used."
       />
       <GuideFaq items={FAQ} />
-      <GuideDisclosure updated="November 29, 2026" />
+      <GuideDisclosure updated="December 22, 2026" />
     </article>
   );
 }

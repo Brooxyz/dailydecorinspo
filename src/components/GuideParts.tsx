@@ -36,6 +36,31 @@ export function GuideRooms({ match, exclude, intro }: { match: RegExp; exclude?:
   );
 }
 
+/** Small measurement table (3 columns fit a 360 px phone). Each cell: main text, optional second line in cm. */
+export function SizeTable({ head, rows }: { head: string[]; rows: [string, string?][][] }) {
+  return (
+    <div className="mt-4 rounded-2xl border border-line overflow-hidden">
+      <table className="w-full text-sm">
+        <thead className="bg-surface-2 text-left text-ink">
+          <tr>{head.map((h) => <th key={h} className="p-3 font-semibold align-top">{h}</th>)}</tr>
+        </thead>
+        <tbody className="divide-y divide-line text-ink-2">
+          {rows.map((r) => (
+            <tr key={r[0][0]}>
+              {r.map(([main, sub], i) => (
+                <td key={i} className={`p-3 align-top ${i < 2 ? "whitespace-nowrap" : ""} ${i === 0 ? "font-semibold text-ink" : ""}`}>
+                  {main}
+                  {sub && <span className="block font-normal text-muted">{sub}</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function GuideFaq({ items }: { items: { q: string; a: string }[] }) {
   const jsonLd = {
     "@context": "https://schema.org",
