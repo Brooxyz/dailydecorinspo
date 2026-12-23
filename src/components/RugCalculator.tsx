@@ -88,8 +88,8 @@ function wantSize(space: Space, roomL: number, roomW: number, bed: string, shape
 export function RugCalculator({ rugs = [] }: { rugs?: Match[] }) {
   const u = useUnits();
   const [space, setSpace] = useState<Space>("living");
-  const [roomL, setRoomL] = useState(18);
-  const [roomW, setRoomW] = useState(12);
+  const [roomL, setRoomL] = useState(13);
+  const [roomW, setRoomW] = useState(11);
   const [bed, setBed] = useState("Queen");
   const [shape, setShape] = useState<"rect" | "round">("rect");
   const [tableL, setTableL] = useState(72);
@@ -122,7 +122,7 @@ export function RugCalculator({ rugs = [] }: { rugs?: Match[] }) {
       {space === "living" && (
         <Presets
           title="Common US living rooms"
-          items={([["Small apartment", 11, 13], ["Average", 12, 18], ["Large / open plan", 16, 20]] as const).map(([label, w, l]) => ({
+          items={([["Small apartment", 9, 11], ["Average", 11, 13], ["Large", 12, 18], ["Open plan", 16, 20]] as const).map(([label, w, l]) => ({
             label, detail: u.dims(w, l), active: roomW === w && roomL === l, apply: () => { setRoomW(w); setRoomL(l); },
           }))}
         />

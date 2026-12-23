@@ -112,7 +112,7 @@ const SOURCES: [string, string][] = [
   ["Color preferences in residence halls (2018)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120989"],
   ["Behr: the 60-30-10 rule", "https://www.behr.com/colorfullybehr/tried-and-true-color-combinations/"],
   ["Homes & Gardens: what light reflectance value (LRV) means", "https://www.homesandgardens.com/interior-design/what-is-light-reflective-value"],
-  ["Mental Health America: color psychology explained", "https://mhanational.org/surroundings/color-psychology-explained"],
+  ["Mental Health America: color psychology explained", "https://mhanational.org/resources/how-do-colors-in-my-home-change-my-mood-color-psychology-explained/"],
 ];
 
 function Compare({ c }: { c: (typeof COMPARE)[number] }) {

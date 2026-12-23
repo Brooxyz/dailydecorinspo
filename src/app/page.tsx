@@ -70,7 +70,7 @@ export default function HomePage() {
         name: "Daily Decor Inspo",
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/icon.png`,
-        description: "Daily Decor Inspo publishes AI-styled room ideas where every visible piece links to its exact listing, plus free size guides for rugs, curtains, art and lighting.",
+        description: "Daily Decor Inspo publishes AI-styled room ideas where each linked piece goes to its exact listing, plus free size guides for rugs, curtains, art and lighting.",
         knowsAbout: ["Home decor", "Small space decorating", "Rug sizes", "Curtain sizes", "How high to hang art", "Light fixture sizes", "Room color palettes"],
         sameAs: SOCIAL_LINKS.map((s) => s.href),
       },
