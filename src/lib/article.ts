@@ -14,6 +14,7 @@ type ArticleInput = {
   image: string; // site-relative image path
   published: string; // ISO date "2026-11-29"
   modified?: string;
+  sources?: { url: string }[]; // outside pages listed under "Sources"
 };
 
 export function articleMeta(a: ArticleInput): Pick<Metadata, "alternates" | "openGraph"> {
@@ -46,5 +47,6 @@ export function articleJsonLd(a: ArticleInput) {
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}${a.path}`,
+    ...(a.sources?.length ? { citation: a.sources.map((s) => s.url) } : {}),
   };
 }

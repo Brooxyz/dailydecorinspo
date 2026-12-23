@@ -4,8 +4,13 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
 import { curtainMatches } from "@/lib/matches";
-import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable } from "@/components/GuideParts";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable, GuideMore, GuideSources, type GuideSource } from "@/components/GuideParts";
 import { CurtainHeightDiagram, CurtainWidthDiagram, CurtainLengthDiagram, CurtainFullnessDiagram } from "@/components/GuideDiagrams";
+
+const SOURCES: GuideSource[] = [
+  { title: "This Old House, How to Hang a Curtain Rod", url: "https://www.thisoldhouse.com/house-one/how-to-hang-a-curtain-rod", says: "the rod about 4 inches above the window or higher, 8 to 15 inches past the frame on each side for full daylight, and panels about twice the window width." },
+  { title: "Homes & Gardens, How High Should I Hang My Curtains?", url: "https://www.homesandgardens.com/interior-design/how-high-should-i-hang-my-curtains", says: "4 to 6 inches above the window trim, or halfway to the ceiling." },
+];
 
 const ART = {
   path: "/guides/curtain-size/",
@@ -13,7 +18,8 @@ const ART = {
   description: "Rod height, rod width, panel length and panel count for your window.",
   image: "/images/guides/curtain-size-pin.jpg",
   published: "2026-11-29",
-  modified: "2026-12-22",
+  modified: "2026-12-23",
+  sources: SOURCES,
 };
 
 export const metadata: Metadata = {
@@ -73,8 +79,9 @@ export default function CurtainGuide() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
-        Curtains hung just above the frame, on a rod the width of the window, make a room look smaller and darker. Two
-        small changes fix it: hang the rod higher and wider, and buy panels long enough to reach the floor.
+        Hang the rod at least 4 inches above the window frame and 8 to 12 inches past it on each side, and buy panels
+        that reach the floor. Hung just above the frame on a rod the width of the window, the same curtains make a room
+        look smaller and darker.
       </p>
 
       <div className="mt-8">
@@ -131,7 +138,9 @@ export default function CurtainGuide() {
         intro="Each room lists the exact curtains we used, with their length."
       />
       <GuideFaq items={FAQ} />
-      <GuideDisclosure updated="December 22, 2026" />
+      <GuideSources items={SOURCES} />
+      <GuideMore current="/guides/curtain-size/" />
+      <GuideDisclosure updated="December 23, 2026" />
     </article>
   );
 }

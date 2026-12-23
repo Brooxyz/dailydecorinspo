@@ -35,7 +35,7 @@ def look_tier(items) -> str:
     nums = []
     for p in items or []:
         if p.get("store") == "etsy":
-            continue
+            return "investment look"
         found = re.findall(r"\d+(?:\.\d+)?", p.get("priceRange", ""))
         if found:
             nums.append(float(found[-1]))
@@ -125,7 +125,7 @@ def build_pin_records(rooms: list[dict], broken_rooms: set[str]) -> list[dict]:
                 title = room_headline(room, idx + 1, len(room["products"]), "curated" if has_etsy(room) else "Amazon")
                 desc = (
                     f"Tap to shop all {len(room['products'])} {finds} in this photo, with the exact links "
-                    f"(a {look_tier(room['products'])}). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
+                    f"({'an' if look_tier(room['products'])[0] == 'i' else 'a'} {look_tier(room['products'])}). Not look-alikes. {room['title']}: {room['subtitle']}.\n\n"
                     f"{meta['tags']}\n\n{room_disclosure(room)}"
                 )
                 pub_dt = base_dt

@@ -5,8 +5,12 @@ import { articleMeta, articleJsonLd } from "@/lib/article";
 import { ArtCalculator } from "@/components/ArtCalculator";
 import { MatchList } from "@/components/MatchList";
 import { artMatches } from "@/lib/matches";
-import { GuideDisclosure, GuideFaq, GuideList, GuideRooms } from "@/components/GuideParts";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, GuideMore, GuideSources, type GuideSource } from "@/components/GuideParts";
 import { ArtHeightDiagram, ArtSizeDiagram, GalleryDiagram, MirrorDiagram } from "@/components/GuideDiagrams";
+
+const SOURCES: GuideSource[] = [
+  { title: "Apartment Therapy, the 57-Inch Rule", url: "https://www.apartmenttherapy.com/how-to-hang-artwork-properly-57-inches-from-the-floor-6174", says: "the center of the picture at 57 inches, about average eye level." },
+];
 
 const ART = {
   path: "/guides/hang-art/",
@@ -14,6 +18,8 @@ const ART = {
   description: "Eye level, above a sofa or bed, art size and gallery wall spacing.",
   image: "/images/guides/hang-art-pin.jpg",
   published: "2026-11-29",
+  modified: "2026-12-23",
+  sources: SOURCES,
 };
 
 export const metadata: Metadata = {
@@ -57,8 +63,9 @@ export default function HangArtGuide() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
-        Most art is hung too high. Put its center at eye level, keep it close to the furniture below it and size it to
-        that furniture. The calculator turns that into one number: how high to put the nail.
+        Hang art with its center 57 to 60 inches from the floor, which is about eye level. Most art is hung too high.
+        Keep it close to the furniture below it and size it to that furniture. The calculator turns that into one
+        number: how high to put the nail.
       </p>
 
       <div className="mt-8">
@@ -111,7 +118,9 @@ export default function HangArtGuide() {
         intro="Each room lists the exact art or mirror we used, with its size."
       />
       <GuideFaq items={FAQ} />
-      <GuideDisclosure updated="November 29, 2026" />
+      <GuideSources items={SOURCES} />
+      <GuideMore current="/guides/hang-art/" />
+      <GuideDisclosure updated="December 23, 2026" />
     </article>
   );
 }

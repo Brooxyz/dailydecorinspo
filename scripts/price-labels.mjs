@@ -1,4 +1,5 @@
-// Same labels as src/lib/price.ts, for pin / video / carousel scripts.
+// Same labels as src/lib/price.ts, for pin / video / carousel scripts (Etsy pieces: short "Investment piece" here,
+// "Handmade investment piece" on the site, because the pin badge is narrow).
 // Amazon Associates policy: Amazon prices and star ratings may only come from Amazon's API, so no
 // pin, video or caption shows them. Every item gets a word label, our own Etsy pieces included.
 
@@ -17,9 +18,10 @@ export const priceTier = (range) => {
 export const priceLabel = (p) => (p.store === 'etsy' ? 'Investment piece' : priceTier(p.priceRange));
 
 /** Room label from the AVERAGE price of its Amazon items (same rule as src/lib/price.ts):
- *  "Budget-friendly look" (avg up to ~$40), "Mid-range look" (up to ~$70), "Investment look" */
+ *  "Budget-friendly look" (avg up to ~$40), "Mid-range look" (up to ~$70), "Investment look" (also every room with an Etsy piece) */
 export const lookTier = (items) => {
-  const prices = (items || []).filter((p) => p.store !== 'etsy').map((p) => maxPrice(p.priceRange)).filter(Number.isFinite);
+  if ((items || []).some((p) => p.store === 'etsy')) return 'Investment look';
+  const prices = (items || []).map((p) => maxPrice(p.priceRange)).filter(Number.isFinite);
   const avg = prices.length ? prices.reduce((x, y) => x + y, 0) / prices.length : Infinity;
   return avg <= 40 ? 'Budget-friendly look' : avg <= 70 ? 'Mid-range look' : 'Investment look';
 };

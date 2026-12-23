@@ -122,6 +122,53 @@ export function PrintableCard() {
   );
 }
 
+/** Outside pages that state the same measurement (checked by opening each page, 2026-12-23). No affiliate links here. */
+export type GuideSource = { title: string; url: string; says: string };
+export function GuideSources({ items }: { items: GuideSource[] }) {
+  return (
+    <>
+      <h2 className="font-display text-2xl text-ink mt-12">Sources</h2>
+      <ul className="mt-3 space-y-2 text-sm text-ink-2 list-disc pl-5 leading-relaxed">
+        {items.map((s) => (
+          <li key={s.url}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+              {s.title}
+            </a>
+            : {s.says}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+const GUIDES = [
+  { href: "/guides/rug-size/", label: "What size rug you need" },
+  { href: "/guides/curtain-size/", label: "How high and wide to hang curtains" },
+  { href: "/guides/hang-art/", label: "How high to hang art" },
+  { href: "/guides/lighting/", label: "What size light fixture you need" },
+  { href: "/guides/color-palette/", label: "How to pick a room color palette" },
+  { href: "/fixes/", label: "Small fixes for common room problems" },
+];
+
+/** Links between the guides, so a reader (and a crawler) can go from one to the next */
+export function GuideMore({ current }: { current: string }) {
+  return (
+    <nav aria-labelledby="more-guides" className="mt-12">
+      <h2 id="more-guides" className="font-display text-2xl text-ink">More guides</h2>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {GUIDES.filter((g) => g.href !== current).map((g) => (
+          <li key={g.href}>
+            <a href={g.href} className="block rounded-xl border border-line px-4 py-3 text-sm text-ink hover:border-muted transition-colors">
+              {g.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function GuideDisclosure({ updated }: { updated: string }) {
   return (
     <>

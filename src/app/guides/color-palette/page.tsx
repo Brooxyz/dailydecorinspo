@@ -4,7 +4,7 @@ import { articleMeta, articleJsonLd } from "@/lib/article";
 import roomsData from "@/data/rooms.json";
 import { PaletteChecker, type PaletteExample } from "@/components/PaletteChecker";
 import { PaletteStrip, paletteOf, paletteSummary, type PaletteData } from "@/components/RoomPalette";
-import { GuideDisclosure, GuideFaq, GuideList } from "@/components/GuideParts";
+import { GuideDisclosure, GuideFaq, GuideList, GuideMore } from "@/components/GuideParts";
 import { hexToLab } from "@/lib/color";
 import { colorMatches } from "@/lib/matches";
 import { SixtyThirtyTenBar } from "@/components/GuideDiagrams";
@@ -265,6 +265,7 @@ export default function ColorPaletteGuide() {
         they describe the photo, not paint codes.
       </p>
 
+      <GuideMore current="/guides/color-palette/" />
       <GuideDisclosure updated="November 29, 2026" />
     </article>
   );

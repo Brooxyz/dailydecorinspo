@@ -5,8 +5,13 @@ import { articleMeta, articleJsonLd } from "@/lib/article";
 import { LightCalculator } from "@/components/LightCalculator";
 import { MatchList } from "@/components/MatchList";
 import { lightMatches } from "@/lib/matches";
-import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable } from "@/components/GuideParts";
+import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable, GuideMore, GuideSources, type GuideSource } from "@/components/GuideParts";
 import { PendantDiningDiagram, IslandDiagram, LayersDiagram, BulbColorBar } from "@/components/GuideDiagrams";
+
+const SOURCES: GuideSource[] = [
+  { title: "Visual Comfort, How to Pick the Right Chandelier Size", url: "https://www.visualcomfort.com/inspiration/how-to-pick-the-right-chandelier-size-for-your-room/", says: "one-half to two-thirds of the table width, hung 30 to 36 inches above the table." },
+  { title: "U.S. Department of Energy, Purchasing Energy-Efficient Light Bulbs", url: "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-bulbs", says: "2,700 K is the warm light listed for homes; 3,000 K is a little less warm." },
+];
 
 const ART = {
   path: "/guides/lighting/",
@@ -14,7 +19,8 @@ const ART = {
   description: "Chandeliers, island pendants, ceiling lights and bulb colors.",
   image: "/images/guides/lighting-pin.jpg",
   published: "2026-11-29",
-  modified: "2026-12-22",
+  modified: "2026-12-23",
+  sources: SOURCES,
 };
 
 export const metadata: Metadata = {
@@ -83,8 +89,9 @@ export default function LightingGuide() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <p className="text-ink-2 mt-4 text-lg leading-relaxed">
-        A fixture that is too small looks like an afterthought; one hung too high leaves the table in shadow. These are
-        the measurements lighting showrooms use, plus the bulb color that makes a room feel warm instead of clinical.
+        Add the room&apos;s length and width in feet: the total is about how wide the light fixture should be in inches.
+        Over a dining table, pick one half to two-thirds of the table&apos;s width and hang it 30 to 36 inches above the
+        top. Bulb colors for each room are further down.
       </p>
 
       <div className="mt-8">
@@ -161,7 +168,9 @@ export default function LightingGuide() {
         intro="Each room lists the exact lamp or fixture we used."
       />
       <GuideFaq items={FAQ} />
-      <GuideDisclosure updated="December 22, 2026" />
+      <GuideSources items={SOURCES} />
+      <GuideMore current="/guides/lighting/" />
+      <GuideDisclosure updated="December 23, 2026" />
     </article>
   );
 }

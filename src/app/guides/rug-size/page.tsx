@@ -5,12 +5,17 @@ import { articleMeta, articleJsonLd } from "@/lib/article";
 import { BUILD_YEAR } from "@/lib/seoTitle";
 import roomsData from "@/data/rooms.json";
 import { RugCalculator } from "@/components/RugCalculator";
-import { GuideList } from "@/components/GuideParts";
+import { GuideList, GuideMore, GuideSources, type GuideSource } from "@/components/GuideParts";
 import { RugGripTip } from "@/components/RugGripTip";
 import { rugMatches } from "@/lib/matches";
 import { priceTier } from "@/lib/price";
 import { RugLivingDiagram, RugScaleDiagram, RugBedroomDiagram, RugDiningDiagram, RunnerDiagram } from "@/components/GuideDiagrams";
 import { RoomImg } from "@/components/RoomImg";
+
+const SOURCES: GuideSource[] = [
+  { title: "Houzz, 11 Area Rug Rules and How to Break Them", url: "https://www.houzz.com/magazine/11-area-rug-rules-and-how-to-break-them-stsetivw-vs~222609", says: "front legs of the seating on the rug, and about 18 inches of bare floor to the walls, or about 8 inches in a small room." },
+  { title: "Ruggable, Rug Under Dining Table Size Guide", url: "https://ruggable.com/blogs/rug-under-dining-table-size-guide", says: "at least 24 inches of rug past the table on every side." },
+];
 
 const ART = {
   path: "/guides/rug-size/",
@@ -18,7 +23,8 @@ const ART = {
   description: "Living room, bedroom, dining and hallway rug sizes in one place.",
   image: "/images/guides/rug-size-pin.jpg",
   published: "2026-11-29",
-  modified: "2026-12-22",
+  modified: "2026-12-23",
+  sources: SOURCES,
 };
 
 export const metadata: Metadata = {
@@ -284,10 +290,12 @@ export default function RugSizeGuide() {
         ))}
       </div>
 
+      <GuideSources items={SOURCES} />
+      <GuideMore current="/guides/rug-size/" />
       <p className="mt-12 rounded-2xl border border-line p-5 text-xs text-muted leading-relaxed">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases. Room photos
         are AI-styled; the products in them are real Amazon listings. Sizes here are common design rules of thumb, so
-        measure your own space before you buy. Updated December 22, 2026.
+        measure your own space before you buy. Updated December 23, 2026.
       </p>
     </article>
   );
