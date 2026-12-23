@@ -561,25 +561,25 @@
   "colors": [
    {
     "lab": [
-     44.1,
-     4.6,
-     16.3
+     43.6,
+     4.9,
+     16.9
     ],
-    "hex": "#79654d",
-    "share": 23,
+    "hex": "#79634b",
+    "share": 24,
     "L": 44,
-    "C": 17,
+    "C": 18,
     "h": 74,
     "name": "walnut"
    },
    {
     "lab": [
-     57.0,
-     2.8,
-     11.6
+     56.9,
+     2.9,
+     11.4
     ],
     "hex": "#968675",
-    "share": 21,
+    "share": 19,
     "L": 57,
     "C": 12,
     "h": 76,
@@ -587,39 +587,39 @@
    },
    {
     "lab": [
-     71.3,
-     0.9,
-     6.8
+     30.5,
+     6.8,
+     20.0
     ],
-    "hex": "#b6aea2",
+    "hex": "#5b4329",
     "share": 16,
-    "L": 71,
+    "L": 31,
+    "C": 21,
+    "h": 71,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     71.5,
+     1.0,
+     6.9
+    ],
+    "hex": "#b7aea3",
+    "share": 15,
+    "L": 72,
     "C": 7,
     "h": 82,
     "name": "greige"
    },
    {
     "lab": [
-     31.1,
-     6.5,
-     19.7
+     54.0,
+     9.7,
+     27.2
     ],
-    "hex": "#5c452b",
-    "share": 16,
-    "L": 31,
-    "C": 21,
-    "h": 72,
-    "name": "walnut"
-   },
-   {
-    "lab": [
-     52.0,
-     10.0,
-     27.4
-    ],
-    "hex": "#9b754d",
-    "share": 9,
-    "L": 52,
+    "hex": "#a07a52",
+    "share": 8,
+    "L": 54,
     "C": 29,
     "h": 70,
     "name": "tan"
@@ -627,14 +627,14 @@
   ],
   "accent": null,
   "top3": [
-   23,
-   21,
+   24,
+   19,
    16
   ],
-  "lightnessRange": 40,
-  "avgChroma": 16.1,
-  "neutralShare": 33,
-  "warmShare": 67,
+  "lightnessRange": 41,
+  "avgChroma": 16.5,
+  "neutralShare": 31,
+  "warmShare": 69,
   "coolShare": 0,
   "hueSpread": 6,
   "scheme": "related hues",

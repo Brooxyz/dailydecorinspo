@@ -1,6 +1,6 @@
 // Same labels as src/lib/price.ts, for pin / video / carousel scripts.
 // Amazon Associates policy: Amazon prices and star ratings may only come from Amazon's API, so no
-// pin, video or caption shows them. Items get a word label; our own Etsy pieces may keep their price.
+// pin, video or caption shows them. Every item gets a word label, our own Etsy pieces included.
 
 export const maxPrice = (range) => {
   const nums = String(range || '').match(/\d+(?:\.\d+)?/g);
@@ -13,8 +13,8 @@ export const priceTier = (range) => {
   return m <= 30 ? 'Budget find' : m <= 100 ? 'Mid-range' : 'Investment piece';
 };
 
-/** Shown where a price used to be: Etsy keeps its own price, Amazon items get a word label */
-export const priceLabel = (p) => (p.store === 'etsy' ? p.priceRange || '' : priceTier(p.priceRange));
+/** Shown where a price used to be: always a word label (Etsy prices go stale too, seen 2026-12-23) */
+export const priceLabel = (p) => (p.store === 'etsy' ? 'Investment piece' : priceTier(p.priceRange));
 
 /** Room label from the AVERAGE price of its Amazon items (same rule as src/lib/price.ts):
  *  "Budget-friendly look" (avg up to ~$40), "Mid-range look" (up to ~$70), "Investment look" */

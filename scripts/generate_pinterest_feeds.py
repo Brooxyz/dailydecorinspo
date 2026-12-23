@@ -44,9 +44,9 @@ def look_tier(items) -> str:
 
 
 def price_tier(p: dict) -> str:
-    """Word label for one item; our own Etsy pieces may keep their price."""
+    """Word label for one item, our own Etsy pieces included (their price goes stale too)."""
     if p.get("store") == "etsy":
-        return p.get("priceRange", "")
+        return "investment piece"
     m = _max_price(p.get("priceRange", ""))
     return "budget find" if m <= 30 else "mid-range" if m <= 100 else "investment piece"
 
