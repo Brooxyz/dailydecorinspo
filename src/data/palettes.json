@@ -281,93 +281,93 @@
   "colors": [
    {
     "lab": [
-     4.6,
-     -1.2,
-     2.9
+     4.0,
+     -0.8,
+     2.6
     ],
-    "hex": "#10100a",
+    "hex": "#0f0f08",
     "share": 27,
-    "L": 5,
+    "L": 4,
     "C": 3,
-    "h": 112,
+    "h": 107,
     "name": "black"
    },
    {
     "lab": [
-     27.4,
-     13.0,
-     23.9
+     29.4,
+     15.8,
+     27.0
     ],
-    "hex": "#5c381c",
-    "share": 17,
-    "L": 27,
-    "C": 27,
+    "hex": "#663b1b",
+    "share": 19,
+    "L": 29,
+    "C": 31,
+    "h": 60,
+    "name": "walnut"
+   },
+   {
+    "lab": [
+     17.7,
+     9.0,
+     16.1
+    ],
+    "hex": "#3e2614",
+    "share": 13,
+    "L": 18,
+    "C": 18,
     "h": 61,
     "name": "walnut"
    },
    {
     "lab": [
-     39.5,
-     13.0,
-     27.7
+     26.4,
+     -7.0,
+     10.1
     ],
-    "hex": "#7d5430",
-    "share": 16,
-    "L": 39,
+    "hex": "#3a412f",
+    "share": 12,
+    "L": 26,
+    "C": 12,
+    "h": 125,
+    "name": "sage"
+   },
+   {
+    "lab": [
+     41.6,
+     13.2,
+     28.5
+    ],
+    "hex": "#835934",
+    "share": 12,
+    "L": 42,
     "C": 31,
     "h": 65,
-    "name": "walnut"
-   },
-   {
-    "lab": [
-     27.7,
-     -6.3,
-     9.4
-    ],
-    "hex": "#3d4433",
-    "share": 13,
-    "L": 28,
-    "C": 11,
-    "h": 124,
-    "name": "dark brown"
-   },
-   {
-    "lab": [
-     16.2,
-     7.1,
-     14.6
-    ],
-    "hex": "#382414",
-    "share": 12,
-    "L": 16,
-    "C": 16,
-    "h": 64,
     "name": "walnut"
    }
   ],
   "accent": {
-   "hex": "#46503f",
+   "hex": "#4b5543",
    "share": 8,
-   "L": 33,
+   "L": 35,
    "C": 12,
    "h": 131,
    "name": "sage"
   },
   "top3": [
    27,
-   17,
-   16
+   19,
+   13
   ],
-  "lightnessRange": 34,
-  "avgChroma": 17.9,
-  "neutralShare": 42,
-  "warmShare": 52,
-  "coolShare": 6,
-  "hueSpread": 70,
+  "lightnessRange": 38,
+  "avgChroma": 19.0,
+  "neutralShare": 39,
+  "warmShare": 51,
+  "coolShare": 9,
+  "hueSpread": 71,
   "scheme": "mixed hues",
   "temperature": "warm",
   "saturation": "soft",
-  "contrast": "low",
+  "contrast": "medium",
   "moods": [
    "moody",
    "warm-wood",
@@ -561,66 +561,66 @@
   "colors": [
    {
     "lab": [
-     44.6,
-     4.2,
-     15.7
+     44.1,
+     4.6,
+     16.3
     ],
-    "hex": "#7a6650",
+    "hex": "#79654d",
     "share": 23,
-    "L": 45,
-    "C": 16,
-    "h": 75,
+    "L": 44,
+    "C": 17,
+    "h": 74,
     "name": "walnut"
    },
    {
     "lab": [
-     57.5,
-     2.7,
-     11.1
+     57.0,
+     2.8,
+     11.6
     ],
-    "hex": "#978877",
+    "hex": "#968675",
     "share": 21,
     "L": 57,
-    "C": 11,
+    "C": 12,
     "h": 76,
     "name": "greige"
    },
    {
     "lab": [
-     71.6,
-     0.8,
-     6.7
+     71.3,
+     0.9,
+     6.8
     ],
-    "hex": "#b6aea3",
+    "hex": "#b6aea2",
     "share": 16,
-    "L": 72,
+    "L": 71,
     "C": 7,
-    "h": 83,
+    "h": 82,
     "name": "greige"
    },
    {
     "lab": [
-     32.2,
-     6.1,
-     19.0
+     31.1,
+     6.5,
+     19.7
     ],
-    "hex": "#5e472e",
-    "share": 15,
-    "L": 32,
-    "C": 20,
+    "hex": "#5c452b",
+    "share": 16,
+    "L": 31,
+    "C": 21,
     "h": 72,
     "name": "walnut"
    },
    {
     "lab": [
-     51.8,
-     9.2,
-     26.0
+     52.0,
+     10.0,
+     27.4
     ],
-    "hex": "#99754f",
+    "hex": "#9b754d",
     "share": 9,
     "L": 52,
-    "C": 28,
+    "C": 29,
     "h": 70,
     "name": "tan"
    }
@@ -632,11 +632,11 @@
    16
   ],
   "lightnessRange": 40,
-  "avgChroma": 15.5,
-  "neutralShare": 34,
-  "warmShare": 66,
+  "avgChroma": 16.1,
+  "neutralShare": 33,
+  "warmShare": 67,
   "coolShare": 0,
-  "hueSpread": 5,
+  "hueSpread": 6,
   "scheme": "related hues",
   "temperature": "warm",
   "saturation": "soft",
