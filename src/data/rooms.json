@@ -20,7 +20,7 @@
           "description": "Light-filtering linen blend curtains, rod pocket, 2 panels",
           "facts": ["2 panels"],
           "image": "/images/products/room-01/curtain.jpg",
-          "amazonUrl": "https://amzn.to/3SinWCQ",
+          "amazonUrl": "https://www.amazon.com/dp/B0BWJDW3BX?tag=dailydecorins-20",
           "priceRange": "$25-35",
           "rating": 4.5,
           "asin": "B0BWJDW3BX"
@@ -30,11 +30,11 @@
           "hotspot": {"x": 10, "y": 42},
           "name": "Felt Bulletin Board",
           "shortName": "Felt Bulletin Board",
-          "description": "Modular design pin board for photos and notes",
+          "description": "Modular felt pin board for photos and notes, 12 pieces that cover 48 x 36 in",
           "image": "/images/products/room-01/board.jpg",
-          "amazonUrl": "https://amzn.to/4hHToF9",
+          "amazonUrl": "https://www.amazon.com/dp/B0F52WR1MC?tag=dailydecorins-20",
           "priceRange": "$20-30",
-          "rating": 4.4,
+          "rating": 4.1,
           "asin": "B0F52WR1MC"
         },
         {
@@ -44,7 +44,7 @@
           "shortName": "Beige Comforter Set",
           "description": "Washed microfiber comforter, ultra-soft, all-season",
           "image": "/images/products/room-01/bedset.jpg",
-          "amazonUrl": "https://amzn.to/45wB5vj",
+          "amazonUrl": "https://www.amazon.com/dp/B0CGLPC42G?tag=dailydecorins-20",
           "priceRange": "$35-50",
           "rating": 4.6,
           "asin": "B0CGLPC42G"
@@ -56,7 +56,7 @@
           "shortName": "White Throw Blanket",
           "description": "Ultra-soft ribbed plush fleece throw blanket in off-white, cozy bed & couch accent",
           "image": "/images/products/room-01/blanket.jpg",
-          "amazonUrl": "https://amzn.to/4hDFEes",
+          "amazonUrl": "https://www.amazon.com/dp/B0BPLB81LX?tag=dailydecorins-20",
           "priceRange": "$12-20",
           "rating": 4.6,
           "asin": "B0BPLB81LX"
@@ -68,7 +68,7 @@
           "shortName": "White Cube Bookshelf",
           "description": "5-cube open shelf bookcase organizer, stackable clean white modern design",
           "image": "/images/products/room-01/bookshelf.jpg",
-          "amazonUrl": "https://amzn.to/3U89GNJ",
+          "amazonUrl": "https://www.amazon.com/dp/B074NH61RT?tag=dailydecorins-20",
           "priceRange": "$25-35",
           "rating": 4.5,
           "asin": "B074NH61RT"
@@ -121,16 +121,16 @@
       "tags": ["moody bedroom", "earth tone", "navy duvet", "budget decor", "amazon finds"],
       "roomImage": "/images/rooms/room-02.jpg",
       "createdAt": "2026-11-04",
-      "totalPrice": "$610-720",
+      "totalPrice": "$590-700",
       "products": [
         {
           "number": 1,
           "hotspot": {"x": 50, "y": 52},
           "name": "Navy Blue Comforter Cover",
           "shortName": "Navy Blue Comforter Cover",
-          "description": "Washed cotton duvet cover set with pillow shams, breathable navy tone",
+          "description": "Linen-cotton blend duvet cover set with 2 pillowcases, in breathable navy",
           "image": "/images/products/room-02/comforter.jpg",
-          "amazonUrl": "https://amzn.to/4xTmPZE",
+          "amazonUrl": "https://www.amazon.com/dp/B0833W4SBD?tag=dailydecorins-20",
           "priceRange": "$75-85",
           "rating": 4.6,
           "asin": "B0833W4SBD"
@@ -142,7 +142,7 @@
           "shortName": "Black Ceramic Table Lamp",
           "description": "Matte black ceramic bottle-shaped lamp with natural linen drum shade",
           "image": "/images/products/room-02/lamp.jpg",
-          "amazonUrl": "https://amzn.to/4wZdrmw",
+          "amazonUrl": "https://www.amazon.com/dp/B0DTQCY7XW?tag=dailydecorins-20",
           "priceRange": "$70-85",
           "rating": 4.7,
           "asin": "B0DTQCY7XW"
@@ -154,7 +154,7 @@
           "shortName": "Matte Black Curtain Rod",
           "description": "Heavy-duty 1-inch curtain rod with minimalist cylindrical finials",
           "image": "/images/products/room-02/rod.jpg",
-          "amazonUrl": "https://amzn.to/4hOrozD",
+          "amazonUrl": "https://www.amazon.com/dp/B0F6LM95F2?tag=dailydecorins-20",
           "priceRange": "$20-30",
           "rating": 4.5,
           "asin": "B0F6LM95F2"
@@ -162,14 +162,15 @@
         {
           "number": 4,
           "hotspot": {"x": 60, "y": 84},
-          "name": "Textured Wool Area Rug",
-          "shortName": "Textured Wool Area Rug",
-          "description": "Hand-tufted low-pile wool area rug in warm neutral beige-cream weave",
+          "name": "nuLOOM Gray Solid Flatweave Area Rug, 8 x 10 ft",
+          "shortName": "Gray Flatweave Area Rug",
+          "description": "Low, flat woven area rug in heathered solid gray, big enough to run under a queen bed",
+          "facts": ["8 x 10 ft"],
           "image": "/images/products/room-02/rug.jpg",
-          "amazonUrl": "https://amzn.to/4qzBqXP",
-          "priceRange": "$350-380",
+          "amazonUrl": "https://www.amazon.com/dp/B0B5LWW59Z?tag=dailydecorins-20",
+          "priceRange": "$330-360",
           "rating": 4.4,
-          "asin": "B0H3VNCFKT"
+          "asin": "B0B5LWW59Z"
         },
         {
           "number": 5,
@@ -178,7 +179,7 @@
           "shortName": "Linen Blackout Curtains",
           "description": "Thick textured linen blackout curtain panels, noise reducing",
           "image": "/images/products/room-02/curtains.jpg",
-          "amazonUrl": "https://amzn.to/4zC9nuR",
+          "amazonUrl": "https://www.amazon.com/dp/B0BR3STN87?tag=dailydecorins-20",
           "priceRange": "$30-45",
           "rating": 4.6,
           "asin": "B0BR3STN87"
@@ -191,7 +192,7 @@
           "description": "Industrial modern black bedside tables with 2 fabric drawers & open shelf",
           "facts": ["Set of 2"],
           "image": "/images/products/room-02/nightstands.jpg",
-          "amazonUrl": "https://amzn.to/4iuUPqB",
+          "amazonUrl": "https://www.amazon.com/dp/B0FD9VTQWV?tag=dailydecorins-20",
           "priceRange": "$40-60",
           "rating": 4.3,
           "asin": "B0FD9VTQWV"
@@ -204,7 +205,7 @@
           "description": "4-tier radial corner floating shelves in rustic black wood",
           "facts": ["4 tiers"],
           "image": "/images/products/room-02/shelves.jpg",
-          "amazonUrl": "https://amzn.to/4xkufoK",
+          "amazonUrl": "https://www.amazon.com/dp/B0C9QHK4HS?tag=dailydecorins-20",
           "priceRange": "$25-35",
           "rating": 4.5,
           "asin": "B0C9QHK4HS"
@@ -359,8 +360,8 @@
           "hotspot": {"x": 57, "y": 24},
           "name": "ODOXIA Matte Black Wire Wall Grid Panel Set",
           "shortName": "Black Wire Wall Grid Panels",
-          "description": "2-pack matte black metal wire grid wall organizer panels with wooden clips, S-hooks & hanging display",
-          "facts": ["2-pack"],
+          "description": "Two matte black metal wire grid panels, 15.8 x 11.8 in each, for photos, notes and small plants",
+          "facts": ["2-pack", "15.8 x 11.8 in each"],
           "image": "/images/products/room-04/grid.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B081QFYRVF?tag=dailydecorins-20",
           "priceRange": "$15-20",

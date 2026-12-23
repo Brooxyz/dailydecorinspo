@@ -27,13 +27,13 @@
   "share": 0.53
  },
  "cozy-minimalist-bedroom-01#4": {
-  "hex": "#c1b8a6",
+  "hex": "#d5cec4",
   "lab": [
-   75.0,
-   0.5,
-   10.0
+   83.2,
+   0.6,
+   6.0
   ],
-  "share": 0.45
+  "share": 0.42
  },
  "cozy-minimalist-bedroom-01#5": {
   "hex": "#dddbdc",
@@ -99,13 +99,13 @@
   "share": 0.41
  },
  "moody-earth-tone-bedroom-02#4": {
-  "hex": "#968f89",
+  "hex": "#a8a6a2",
   "lab": [
-   59.9,
-   1.4,
-   4.3
+   68.2,
+   -0.1,
+   2.3
   ],
-  "share": 0.51
+  "share": 0.5
  },
  "moody-earth-tone-bedroom-02#5": {
   "hex": "#cbc1ad",
@@ -189,22 +189,22 @@
   "share": 0.41
  },
  "warm-aesthetic-wfh-desk-setup-04#1": {
-  "hex": "#986241",
+  "hex": "#b26b40",
   "lab": [
-   46.7,
-   18.7,
-   27.4
+   52.3,
+   24.5,
+   35.6
   ],
-  "share": 0.78
+  "share": 0.72
  },
  "warm-aesthetic-wfh-desk-setup-04#2": {
-  "hex": "#a57c5d",
+  "hex": "#a77e6a",
   "lab": [
-   55.2,
-   12.1,
-   23.2
+   56.4,
+   13.2,
+   17.0
   ],
-  "share": 0.53
+  "share": 0.52
  },
  "warm-aesthetic-wfh-desk-setup-04#3": {
   "hex": "#282725",
@@ -225,13 +225,13 @@
   "share": 0.63
  },
  "warm-aesthetic-wfh-desk-setup-04#5": {
-  "hex": "#7b7b7a",
+  "hex": "#aeaeae",
   "lab": [
-   51.5,
+   71.2,
    -0.0,
-   0.5
+   0.1
   ],
-  "share": 0.32
+  "share": 0.51
  },
  "warm-aesthetic-wfh-desk-setup-04#6": {
   "hex": "#262626",
@@ -378,13 +378,13 @@
   "share": 0.27
  },
  "calacatta-viola-marble-powder-room-07#2": {
-  "hex": "#d4c49c",
+  "hex": "#e0c888",
   "lab": [
-   79.4,
-   -0.4,
-   21.9
+   81.3,
+   -0.7,
+   35.1
   ],
-  "share": 0.45
+  "share": 0.57
  },
  "calacatta-viola-marble-powder-room-07#3": {
   "hex": "#bfab85",
@@ -1890,13 +1890,13 @@
   "share": 0.45
  },
  "renter-friendly-warm-kitchen-counter-27#7": {
-  "hex": "#c78342",
+  "hex": "#a57954",
   "lab": [
-   60.5,
-   20.5,
-   44.8
+   54.4,
+   12.7,
+   27.1
   ],
-  "share": 0.55
+  "share": 0.48
  },
  "clutter-free-small-entryway-28#1": {
   "hex": "#ebd4b4",
