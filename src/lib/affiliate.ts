@@ -30,10 +30,10 @@ export function withTag(url: string | undefined, tag: string = TOOL_TAG): string
 export const CART_TAG = "dailydecorcart-20";
 
 /** Amazon's documented add-to-cart form URL for several ASINs, one of each */
-export function cartUrl(asins: string[]): string {
+export function cartUrl(asins: string[], many: number[] = []): string {
   return (
     `https://www.amazon.com/gp/aws/cart/add.html?AssociateTag=${CART_TAG}&tag=${CART_TAG}&` +
-    asins.map((a, i) => `ASIN.${i + 1}=${a}&Quantity.${i + 1}=1`).join("&")
+    asins.map((a, i) => `ASIN.${i + 1}=${a}&Quantity.${i + 1}=${many[i] ?? 1}`).join("&")
   );
 }
 

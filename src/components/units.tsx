@@ -50,7 +50,7 @@ export function useUnits(): Units {
     window.dispatchEvent(new CustomEvent(EVT, { detail: m }));
   };
   const cm = (i: number) => Math.round(i * 2.54);
-  const fmtFt = (f: number) => (Number.isInteger(f) ? `${f}'` : `${f}'`.replace(".5'", "' 6\""));
+  const fmtFt = (f: number) => { const n = Math.round(f * 12), r = n % 12; return r ? `${(n - r) / 12}' ${r}"` : `${n / 12}'`; };
   return {
     metric,
     setMetric,
@@ -59,7 +59,7 @@ export function useUnits(): Units {
     ft: (f) => (metric ? `${(f * 0.3048).toFixed(1)} m` : fmtFt(f)),
     size: (a, b) =>
       metric ? `${Math.round(a * 30.48)} x ${Math.round(b * 30.48)} cm (${fmtFt(a)} x ${fmtFt(b)})` : `${fmtFt(a)} x ${fmtFt(b)}`,
-    dims: (a, b) => (metric ? `${(a * 0.3048).toFixed(1)} x ${(b * 0.3048).toFixed(1)} m` : `${a}' x ${b}'`),
+    dims: (a, b) => (metric ? `${(a * 0.3048).toFixed(1)} x ${(b * 0.3048).toFixed(1)} m` : `${fmtFt(a)} x ${fmtFt(b)}`),
     inLabel: metric ? "cm" : "in",
     ftLabel: metric ? "m" : "ft",
   };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { PrintableCard } from "@/components/GuideParts";
+import { PlannerCard } from "@/components/PlannerCard";
 import { EmailSignup } from "@/components/EmailSignup";
 import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
 
@@ -20,7 +21,8 @@ export default function GuidesPage() {
         <p className="text-ink-2 mt-3 text-lg leading-relaxed">
           The measurements and rules of thumb behind our rooms, so you can get the same look to fit your own space.
         </p>
-        <ul className="mt-8 space-y-4">
+        <PlannerCard className="mt-8" />
+        <ul className="mt-4 space-y-4">
           {GUIDES.map((g, i) => (
             <li key={g.slug}>
               <AnimatedGuideCard

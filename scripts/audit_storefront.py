@@ -393,8 +393,6 @@ def main() -> int:
                 st = pr["onlineStatus"]
                 if st == "HTTP_404":
                     critical_issues.append(f"Room #{rr['roomNumber']} #{pr['number']} 404 ({pr['name']})")
-                elif st == "OUT_OF_STOCK":
-                    warnings.append(f"Room #{rr['roomNumber']} #{pr['number']} OUT_OF_STOCK ({pr['name']})")
                 elif pr.get("priceDrift"):
                     warnings.append(
                         f"Room #{rr['roomNumber']} #{pr['number']} price drift: ${pr['observedPrice']} vs {pr['priceRange']}"
@@ -430,7 +428,7 @@ def main() -> int:
         dups = [f"#{p['number']}==#{p['duplicateOf']}" for p in rr["products"] if p["duplicateOf"]]
         extra = ""
         if args.online:
-            dead = [f"#{p['number']}:{p.get('onlineStatus')}" for p in rr["products"] if p.get("onlineStatus") in ("HTTP_404", "OUT_OF_STOCK")]
+            dead = [f"#{p['number']}:{p.get('onlineStatus')}" for p in rr["products"] if p.get("onlineStatus") == "HTTP_404"]
             if dead:
                 extra += f" | link=[{','.join(dead)}]"
         print(

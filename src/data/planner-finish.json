@@ -1,0 +1,542 @@
+{
+ "beige": {
+  "room": {
+   "slug": "cozy-fall-living-room-05",
+   "title": "Cozy Fall Apartment Living Room",
+   "image": "/images/rooms/room-05.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0BR728TB6",
+    "where": "On the couch",
+    "name": "Cream chunky knit throw",
+    "image": "/images/products/room-11/blanket.jpg"
+   },
+   {
+    "asin": "B0FR12VBNY",
+    "where": "On the couch",
+    "name": "Beige linen pillow covers, set of 2",
+    "image": "/images/products/room-05/pillows.jpg"
+   },
+   {
+    "asin": "B07H7FZ3FX",
+    "where": "On the coffee table",
+    "name": "Woven rattan tray",
+    "image": "/images/products/room-30/serving-tray.jpg"
+   },
+   {
+    "asin": "B0C7WH88W7",
+    "where": "On the coffee table",
+    "name": "Ceramic donut vases, set of 2",
+    "image": "/images/products/room-05/vases.jpg"
+   },
+   {
+    "asin": "B0CWTQW4DR",
+    "where": "On the wall",
+    "name": "Oak picture ledges, set of 2",
+    "image": "/images/products/room-03/oak-ledges.jpg"
+   },
+   {
+    "asin": "B0C4SZBN64",
+    "where": "For soft light",
+    "name": "Ribbed ceramic table lamp",
+    "image": "/images/products/room-13/lamp.jpg"
+   }
+  ]
+ },
+ "burgundy": {
+  "room": {
+   "slug": "valentines-movie-night-living-room-44",
+   "title": "Valentine's Movie Night Living Room Corner",
+   "image": "/images/rooms/room-44.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0B933YMLQ",
+    "where": "On the couch",
+    "name": "Cream faux fur throw",
+    "image": "/images/products/room-44/throw-blanket.jpg"
+   },
+   {
+    "asin": "B075K78Y5L",
+    "where": "On the couch",
+    "name": "Wine velvet pillow covers, set of 2",
+    "image": "/images/products/room-44/pillow-covers.jpg"
+   },
+   {
+    "asin": "B0DSJ13CGX",
+    "where": "On the coffee table",
+    "name": "Brass candle holders, set of 3",
+    "image": "/images/products/room-32/candle-holders.jpg"
+   },
+   {
+    "asin": "B0CPDPJYRW",
+    "where": "On the coffee table",
+    "name": "Round gold mirrored tray",
+    "image": "/images/products/room-19/tray.jpg"
+   },
+   {
+    "asin": "B0CKMKM4PL",
+    "where": "On the wall",
+    "name": "Round gold mirror, 24 in",
+    "image": "/images/products/room-19/mirror.jpg"
+   },
+   {
+    "asin": "B0BXNHKBPD",
+    "where": "For soft light",
+    "name": "Rechargeable brass wall sconces",
+    "image": "/images/products/room-25/sconces.jpg"
+   }
+  ]
+ },
+ "sage": {
+  "room": {
+   "slug": "clutter-free-small-entryway-28",
+   "title": "Clutter-Free Small Entryway & Hidden-Cable Zone",
+   "image": "/images/rooms/room-28.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0BR728TB6",
+    "where": "On the couch",
+    "name": "Cream chunky knit throw",
+    "image": "/images/products/room-11/blanket.jpg"
+   },
+   {
+    "asin": "B0C1YFF81V",
+    "where": "On the couch",
+    "name": "Sage chenille pillow covers, set of 2",
+    "image": "/images/products/room-21/pillows.jpg"
+   },
+   {
+    "asin": "B0DS7T4JJZ",
+    "where": "On the coffee table",
+    "name": "Faux eucalyptus in a glass vase",
+    "image": "/images/products/room-10/eucalyptus.jpg"
+   },
+   {
+    "asin": "B09CL9DM28",
+    "where": "On the coffee table",
+    "name": "Wood bead garland",
+    "image": "/images/products/room-18/garland.jpg"
+   },
+   {
+    "asin": "B0DC6S57HV",
+    "where": "On the wall",
+    "name": "Thick oak shelves, set of 2",
+    "image": "/images/products/room-15/shelves.jpg"
+   },
+   {
+    "asin": "B0C1NP6GG8",
+    "where": "For soft light",
+    "name": "Wood tripod table lamp",
+    "image": "/images/products/room-46/wood-tripod-table-lamp.jpg"
+   }
+  ]
+ },
+ "dark": {
+  "room": {
+   "slug": "warm-farmhouse-entryway-09",
+   "title": "Warm Farmhouse Entryway Nook",
+   "image": "/images/rooms/room-09.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0FYP298PZ",
+    "where": "On the couch",
+    "name": "Oatmeal waffle throw",
+    "image": "/images/products/room-46/oatmeal-cotton-waffle-throw.jpg"
+   },
+   {
+    "asin": "B0FR12VBNY",
+    "where": "On the couch",
+    "name": "Beige linen pillow covers, set of 2",
+    "image": "/images/products/room-05/pillows.jpg"
+   },
+   {
+    "asin": "B0C78JFG7D",
+    "where": "On the coffee table",
+    "name": "Black marble-look tray",
+    "image": "/images/products/room-37/serving-tray.jpg"
+   },
+   {
+    "asin": "B0DSVY8SNZ",
+    "where": "On the coffee table",
+    "name": "Marble-look coasters",
+    "image": "/images/products/room-37/coasters.jpg"
+   },
+   {
+    "asin": "B0HNN2XWW7",
+    "where": "On the wall",
+    "name": "Arched black mirror, 20 x 30 in",
+    "image": "/images/products/room-28/mirror.jpg"
+   },
+   {
+    "asin": "B08YP31Q9R",
+    "where": "For soft light",
+    "name": "Cordless black table lamp",
+    "image": "/images/products/room-37/bar-lamp.jpg"
+   }
+  ]
+ },
+ "blue": {
+  "room": {
+   "slug": "fresh-start-dusty-blue-dorm-room-46",
+   "title": "Fresh Start Dusty Blue Dorm Room",
+   "image": "/images/rooms/room-46.jpg"
+  },
+  "items": [
+   {
+    "asin": "B099B7RYV6",
+    "where": "On the couch",
+    "name": "Dusty blue waffle throw",
+    "image": "/images/products/room-38/throw-blanket.jpg"
+   },
+   {
+    "asin": "B0FLPB3P59",
+    "where": "On the couch",
+    "name": "Beige waffle pillow covers, set of 2",
+    "image": "/images/products/room-25/pillow-covers.jpg"
+   },
+   {
+    "asin": "B094C3V12Q",
+    "where": "On the coffee table",
+    "name": "White marble-look tray",
+    "image": "/images/products/room-41/serving-tray.jpg"
+   },
+   {
+    "asin": "B0D2MFQJ2S",
+    "where": "On the coffee table",
+    "name": "Faux white tulips in a glass vase",
+    "image": "/images/products/room-17/tulips.jpg"
+   },
+   {
+    "asin": "B0CWTQW4DR",
+    "where": "On the wall",
+    "name": "Oak picture ledges, set of 2",
+    "image": "/images/products/room-03/oak-ledges.jpg"
+   },
+   {
+    "asin": "B0C1NP6GG8",
+    "where": "For soft light",
+    "name": "Wood tripod table lamp",
+    "image": "/images/products/room-46/wood-tripod-table-lamp.jpg"
+   }
+  ]
+ },
+ "blush": {
+  "room": {
+   "slug": "soft-pink-makeup-vanity-17",
+   "title": "Soft Pink & Gold Makeup Vanity Corner",
+   "image": "/images/rooms/room-17.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0B933YMLQ",
+    "where": "On the couch",
+    "name": "Cream faux fur throw",
+    "image": "/images/products/room-44/throw-blanket.jpg"
+   },
+   {
+    "asin": "B0D7BN747M",
+    "where": "On the coffee table",
+    "name": "Faux blush flowers in a vase",
+    "image": "/images/products/room-41/faux-florals.jpg"
+   },
+   {
+    "asin": "B094C3V12Q",
+    "where": "On the coffee table",
+    "name": "White marble-look tray",
+    "image": "/images/products/room-41/serving-tray.jpg"
+   },
+   {
+    "asin": "B091PYL8BV",
+    "where": "On the coffee table",
+    "name": "White coasters with a gold holder",
+    "image": "/images/products/room-19/coasters.jpg"
+   },
+   {
+    "asin": "B0CKMKM4PL",
+    "where": "On the wall",
+    "name": "Round gold mirror, 24 in",
+    "image": "/images/products/room-19/mirror.jpg"
+   },
+   {
+    "asin": "B0BXNHKBPD",
+    "where": "For soft light",
+    "name": "Rechargeable brass wall sconces",
+    "image": "/images/products/room-25/sconces.jpg"
+   }
+  ]
+ },
+ "terracotta": {
+  "room": {
+   "slug": "cozy-boucle-reading-nook-03",
+   "title": "Cozy Bouclé Reading Nook",
+   "image": "/images/rooms/room-03.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0BNGDF3ZF",
+    "where": "On the couch",
+    "name": "Burnt orange knit throw",
+    "image": "/images/products/room-05/blanket.jpg"
+   },
+   {
+    "asin": "B0FR12VBNY",
+    "where": "On the couch",
+    "name": "Beige linen pillow covers, set of 2",
+    "image": "/images/products/room-05/pillows.jpg"
+   },
+   {
+    "asin": "B0C7WH88W7",
+    "where": "On the coffee table",
+    "name": "Ceramic donut vases, set of 2",
+    "image": "/images/products/room-05/vases.jpg"
+   },
+   {
+    "asin": "B0DS7T4JJZ",
+    "where": "On the coffee table",
+    "name": "Faux eucalyptus in a glass vase",
+    "image": "/images/products/room-10/eucalyptus.jpg"
+   },
+   {
+    "asin": "B0DZWXJ9VZ",
+    "where": "On the wall",
+    "name": "Rustic brown shelves, set of 2",
+    "image": "/images/products/room-10/shelves.jpg"
+   },
+   {
+    "asin": "B0C4SZBN64",
+    "where": "For soft light",
+    "name": "Ribbed ceramic table lamp",
+    "image": "/images/products/room-13/lamp.jpg"
+   }
+  ]
+ },
+ "chocolate": {
+  "room": {
+   "slug": "no-drill-boutique-hotel-bedroom-25",
+   "title": "No-Drill Boutique Hotel Bedroom Corner",
+   "image": "/images/rooms/room-25.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0CN8ZL7JS",
+    "where": "On the couch",
+    "name": "Cream chunky knit throw",
+    "image": "/images/products/room-26/throw.jpg"
+   },
+   {
+    "asin": "B0FLPB3P59",
+    "where": "On the couch",
+    "name": "Beige waffle pillow covers, set of 2",
+    "image": "/images/products/room-25/pillow-covers.jpg"
+   },
+   {
+    "asin": "B0DYNNJWG1",
+    "where": "On the coffee table",
+    "name": "Rustic ceramic vase",
+    "image": "/images/products/room-26/vase.jpg"
+   },
+   {
+    "asin": "B07H7FZ3FX",
+    "where": "On the coffee table",
+    "name": "Woven rattan tray",
+    "image": "/images/products/room-30/serving-tray.jpg"
+   },
+   {
+    "asin": "B0FP4FVS44",
+    "where": "On the wall",
+    "name": "Framed lemon still life",
+    "image": "/images/products/room-12/art.jpg"
+   },
+   {
+    "asin": "B0HHJ95764",
+    "where": "For soft light",
+    "name": "Cordless gold mushroom lamp",
+    "image": "/images/products/room-26/mushroom-lamp.jpg"
+   }
+  ]
+ },
+ "navy": {
+  "room": {
+   "slug": "moody-earth-tone-bedroom-02",
+   "title": "Moody Earth-Tone Bedroom",
+   "image": "/images/rooms/room-02.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0GFTJJD3N",
+    "where": "On the couch",
+    "name": "Rust cotton waffle throw",
+    "image": "/images/products/room-03/blanket.jpg"
+   },
+   {
+    "asin": "B0FR12VBNY",
+    "where": "On the couch",
+    "name": "Beige linen pillow covers, set of 2",
+    "image": "/images/products/room-05/pillows.jpg"
+   },
+   {
+    "asin": "B0CPDPJYRW",
+    "where": "On the coffee table",
+    "name": "Round gold mirrored tray",
+    "image": "/images/products/room-19/tray.jpg"
+   },
+   {
+    "asin": "B0DYNB5K2V",
+    "where": "On the coffee table",
+    "name": "Rustic cream vase",
+    "image": "/images/products/room-12/vase.jpg"
+   },
+   {
+    "asin": "B0FP4FVS44",
+    "where": "On the wall",
+    "name": "Framed lemon still life",
+    "image": "/images/products/room-12/art.jpg"
+   },
+   {
+    "asin": "B0BXNHKBPD",
+    "where": "For soft light",
+    "name": "Rechargeable brass wall sconces",
+    "image": "/images/products/room-25/sconces.jpg"
+   }
+  ]
+ },
+ "olive": {
+  "room": {
+   "slug": "moody-designer-living-room-corner-26",
+   "title": "Moody Designer Living Room Corner",
+   "image": "/images/rooms/room-26.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0CN8ZL7JS",
+    "where": "On the couch",
+    "name": "Cream chunky knit throw",
+    "image": "/images/products/room-26/throw.jpg"
+   },
+   {
+    "asin": "B0F6XRMGKS",
+    "where": "On the couch",
+    "name": "Olive velvet pillow covers, set of 2",
+    "image": "/images/products/room-26/pillows.jpg"
+   },
+   {
+    "asin": "B0DYNNJWG1",
+    "where": "On the coffee table",
+    "name": "Rustic ceramic vase",
+    "image": "/images/products/room-26/vase.jpg"
+   },
+   {
+    "asin": "B0DSJ13CGX",
+    "where": "On the coffee table",
+    "name": "Brass candle holders, set of 3",
+    "image": "/images/products/room-32/candle-holders.jpg"
+   },
+   {
+    "asin": "B0CKMKM4PL",
+    "where": "On the wall",
+    "name": "Round gold mirror, 24 in",
+    "image": "/images/products/room-19/mirror.jpg"
+   },
+   {
+    "asin": "B0HHJ95764",
+    "where": "For soft light",
+    "name": "Cordless gold mushroom lamp",
+    "image": "/images/products/room-26/mushroom-lamp.jpg"
+   }
+  ]
+ },
+ "gray": {
+  "room": {
+   "slug": "cozy-minimalist-bedroom-01",
+   "title": "Cozy Minimalist Bedroom",
+   "image": "/images/rooms/room-01.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0BPLB81LX",
+    "where": "On the couch",
+    "name": "Soft white throw",
+    "image": "/images/products/room-01/blanket.jpg"
+   },
+   {
+    "asin": "B0FLPB3P59",
+    "where": "On the couch",
+    "name": "Beige waffle pillow covers, set of 2",
+    "image": "/images/products/room-25/pillow-covers.jpg"
+   },
+   {
+    "asin": "B094C3V12Q",
+    "where": "On the coffee table",
+    "name": "White marble-look tray",
+    "image": "/images/products/room-41/serving-tray.jpg"
+   },
+   {
+    "asin": "B0BL3HHP2D",
+    "where": "On the coffee table",
+    "name": "Ribbed glass vase",
+    "image": "/images/products/room-32/centerpiece-vase.jpg"
+   },
+   {
+    "asin": "B09TR1PMJX",
+    "where": "On the wall",
+    "name": "Round black mirror, 30 in",
+    "image": "/images/products/room-45/black-round-wall-mirror.jpg"
+   },
+   {
+    "asin": "B0C1NP6GG8",
+    "where": "For soft light",
+    "name": "Wood tripod table lamp",
+    "image": "/images/products/room-46/wood-tripod-table-lamp.jpg"
+   }
+  ]
+ },
+ "plum": {
+  "room": {
+   "slug": "romantic-valentines-date-night-dining-32",
+   "title": "Romantic Valentine's Date-Night Dining Nook",
+   "image": "/images/rooms/room-32.jpg"
+  },
+  "items": [
+   {
+    "asin": "B0B933YMLQ",
+    "where": "On the couch",
+    "name": "Cream faux fur throw",
+    "image": "/images/products/room-44/throw-blanket.jpg"
+   },
+   {
+    "asin": "B0CPGPP6V8",
+    "where": "On the coffee table",
+    "name": "Rose pink taper candles",
+    "image": "/images/products/room-32/taper-candles.jpg"
+   },
+   {
+    "asin": "B0DSJ13CGX",
+    "where": "On the coffee table",
+    "name": "Brass candle holders, set of 3",
+    "image": "/images/products/room-32/candle-holders.jpg"
+   },
+   {
+    "asin": "B0BL3HHP2D",
+    "where": "On the coffee table",
+    "name": "Ribbed glass vase",
+    "image": "/images/products/room-32/centerpiece-vase.jpg"
+   },
+   {
+    "asin": "B0CKMKM4PL",
+    "where": "On the wall",
+    "name": "Round gold mirror, 24 in",
+    "image": "/images/products/room-19/mirror.jpg"
+   },
+   {
+    "asin": "B0HHJ95764",
+    "where": "For soft light",
+    "name": "Cordless gold mushroom lamp",
+    "image": "/images/products/room-26/mushroom-lamp.jpg"
+   }
+  ]
+ }
+}

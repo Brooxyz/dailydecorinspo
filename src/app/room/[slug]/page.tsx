@@ -240,7 +240,7 @@ export default async function RoomPage({
           <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
         </p>
         <p className="mt-1 text-xs text-muted max-lg:hidden">
-          {hasEtsy ? "The room photo is AI-styled; every piece in it is a real listing (the sink from an Etsy maker, the rest on Amazon) we matched by hand to the exact variant." : "The room photo is AI-styled; every piece in it is a real Amazon listing we matched by hand to the exact variant."}{" "}
+          {hasEtsy ? "The room photo is AI-styled; each linked piece is a real listing (the sink from an Etsy maker, the rest on Amazon) we matched by hand to the exact variant." : "The room photo is AI-styled; each linked piece is a real Amazon listing we matched by hand to the exact variant."}{" "}
           <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
         </p>
       </div>

@@ -11,6 +11,7 @@ import type { Product } from "@/components/ProductCard";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { PrintableCard } from "@/components/GuideParts";
+import { PlannerCard } from "@/components/PlannerCard";
 import { GIFT_GUIDES } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
 import { seasonOf, seasonalOrder } from "@/lib/season";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Daily Decor Inspo",
     url: "/",
-    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with every piece linked on Amazon" }],
+    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with linked Amazon products" }],
   },
 };
 
@@ -94,7 +95,7 @@ export default function HomePage() {
               what it is, then add one item or the whole room to your Amazon cart.
             </span>
           </p>
-          <p className="mt-2 text-xs text-muted">AI-styled rooms · every piece a real product, hand-matched to its exact listing</p>
+          <p className="mt-2 text-xs text-muted">AI-styled rooms · each linked piece a real product, hand-matched to its exact listing</p>
           <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
             <a
               href="#rooms"
@@ -277,6 +278,7 @@ export default function HomePage() {
       <section id="guides" className="max-w-6xl page-wrap mx-auto px-4 pt-12 pb-8 scroll-mt-20">
         <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Get the size right</h2>
         <p className="mt-2 text-ink-2">Pick your room size or tap a common one; the calculator tells you what to buy.</p>
+        <PlannerCard className="mt-6" />
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((g, i) => (
             <AnimatedGuideCard

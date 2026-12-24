@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Daily Decor Inspo",
     // Default share image for pages without their own (Facebook/Pinterest/X previews); pages with openGraph set their own
-    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with every piece linked on Amazon" }],
+    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with linked Amazon products" }],
   },
   twitter: { card: "summary_large_image", images: ["/images/og-default.jpg"] },
   // Large image previews in Google Search / Discover (ideas report 2026-12-15, item 6)
@@ -130,6 +130,9 @@ function Header() {
           </NavLink>
           <NavLink href="/guides/" current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Size guides
+          </NavLink>
+          <NavLink href="/room-planner/" current="underline underline-offset-8 decoration-2 decoration-accent" className="hidden xl:inline whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
+            Room planner
           </NavLink>
           <NavLink href="/budget-finds/" match={["/budget-finds/", "/picks/"]} current="underline underline-offset-8 decoration-2 decoration-accent" className="whitespace-nowrap text-sm font-medium text-ink hover:text-accent transition-colors">
             Budget finds
@@ -260,6 +263,9 @@ function Footer() {
             ))}
           </nav>
           <div className="flex items-center gap-5 text-xs text-muted">
+            <a href="/room-planner/" className="hover:text-ink underline underline-offset-2 transition-colors">
+              Room planner
+            </a>
             <a href="/guides/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Decorating guides
             </a>

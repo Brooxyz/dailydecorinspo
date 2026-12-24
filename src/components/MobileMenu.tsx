@@ -9,6 +9,7 @@ const LINKS: { href: string; label: string; match?: string[] }[] = [
   { href: "/#rooms", label: "Rooms", match: ["/room/"] },
   { href: "/finds/", label: "Shop by piece" },
   { href: "/fixes/", label: "Renter & small-space fixes" },
+  { href: "/room-planner/", label: "Room planner" },
   { href: "/quiz/", label: "Style quiz" },
   { href: "/gifts/", label: "Gift guides", match: ["/gifts/", "/gift-quiz/"] },
   { href: "/guides/", label: "Size guides" },

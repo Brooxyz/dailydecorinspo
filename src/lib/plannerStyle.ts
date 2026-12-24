@@ -1,0 +1,56 @@
+import products from "@/data/planner-products.json";
+import { TOOL_TAG } from "@/lib/affiliate";
+import type { Item, ItemKind } from "@/lib/planner";
+
+// Colors and real pieces for the room planner. Sizes in the list are the ones the Amazon page states.
+export type Palette = { id: string; name: string; floor: string; soft: string; rug: string; rug2: string; wood: string; metal: string; accent: string };
+export const PALETTES: Palette[] = [
+  { id: "beige", name: "Warm beige", floor: "#f4efe6", soft: "#d9ccb7", rug: "#e8dcc8", rug2: "#c9b598", wood: "#a97c50", metal: "#3a332c", accent: "#b5651d" },
+  { id: "burgundy", name: "Burgundy and gold", floor: "#f7f2ec", soft: "#d9cdbb", rug: "#6d1f2c", rug2: "#a9696f", wood: "#6d4a39", metal: "#b48f4a", accent: "#a9696f" },
+  { id: "sage", name: "Sage and oak", floor: "#f3f3ea", soft: "#e6e0d1", rug: "#c5cdb6", rug2: "#8d9c7a", wood: "#c49a6c", metal: "#5d5346", accent: "#7d8f69" },
+  { id: "dark", name: "Black and walnut", floor: "#ece7e0", soft: "#b9ac9b", rug: "#8d8780", rug2: "#5c5751", wood: "#56392a", metal: "#1f1d1b", accent: "#33302d" },
+  { id: "blue", name: "Dusty blue", floor: "#f1f3f4", soft: "#e2ddd3", rug: "#a9bccb", rug2: "#7089a0", wood: "#b98f64", metal: "#4d5964", accent: "#58758f" },
+  { id: "blush", name: "Blush and white", floor: "#faf4f1", soft: "#f0e4dc", rug: "#e9cbc4", rug2: "#cf9f97", wood: "#cfa67c", metal: "#b48f4a", accent: "#c98279" },
+  { id: "terracotta", name: "Terracotta and sage", floor: "#f7f1e8", soft: "#e9dfcd", rug: "#d9a184", rug2: "#a9573a", wood: "#a5713f", metal: "#4a3a2e", accent: "#8a9a72" },
+  { id: "chocolate", name: "Chocolate and cream", floor: "#f6f0e6", soft: "#7a5540", rug: "#ece0cc", rug2: "#b89a7a", wood: "#5b3d2a", metal: "#b48f4a", accent: "#c9a57e" },
+  { id: "navy", name: "Navy and cognac", floor: "#f3f1ec", soft: "#33475f", rug: "#dcd6ca", rug2: "#6f8197", wood: "#8b5a34", metal: "#2a2f36", accent: "#a9622f" },
+  { id: "olive", name: "Olive and brass", floor: "#f5f2e7", soft: "#7b7d52", rug: "#e6dfc6", rug2: "#a8a678", wood: "#7d5a38", metal: "#b08d3f", accent: "#c4a052" },
+  { id: "gray", name: "Soft gray and white", floor: "#f5f5f4", soft: "#c3c6c8", rug: "#e4e5e5", rug2: "#a3a8ab", wood: "#c8b39a", metal: "#55595c", accent: "#6e767b" },
+  { id: "plum", name: "Plum and butter", floor: "#faf6ea", soft: "#efe3bd", rug: "#d9c3cb", rug2: "#8d5a70", wood: "#8f6344", metal: "#b48f4a", accent: "#5f3047" },
+];
+
+export type PlannerProduct = {
+  kind: ItemKind; asin: string; name: string; facts: string;
+  /** stated size in inches; rugs and round pieces too */
+  w: number; d: number;
+  /** palettes it belongs to; empty = goes with all of them */
+  palettes: string[];
+  round?: boolean;
+  image?: string;
+};
+export const PRODUCTS = products as PlannerProduct[];
+export const productUrl = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${TOOL_TAG}`;
+
+const goes = (p: PlannerProduct, palette: string) => !p.palettes.length || p.palettes.includes(palette);
+/** 0 is best: made for these colors, close in size, same shape, with a photo */
+const rank = (i: Item, palette: string) => (p: PlannerProduct) =>
+  (p.palettes.includes(palette) ? 0 : 10) + Math.abs(Math.max(i.w, i.d) - Math.max(p.w, p.d)) / 4 + (!!p.round === !!i.round ? 0 : 8) + (p.image ? 0 : 2);
+
+/** the stated size is right for the spot, whatever the color */
+export function fitsSpot(i: Item, p: PlannerProduct): boolean {
+  const spare = i.kind === "rug" ? 4 : 2, L = Math.max(i.w, i.d), S = Math.min(i.w, i.d), l = Math.max(p.w, p.d), s = Math.min(p.w, p.d);
+  if (p.kind !== i.kind || (p.kind === "rug" && !!p.round !== !!i.round)) return false;
+  if (p.kind === "bed" && s < S - 5) return false; // a full bed is not an answer to a queen
+  // a rug much smaller than planned would look lost; other pieces may be a bit smaller
+  return l <= L + spare && s <= S + spare && l >= L * (i.kind === "rug" ? 0.86 : 0.72);
+}
+/** real pieces for a spot in the plan: they must fit the space, then suit the colors; best match first */
+export function piecesFor(i: Item, palette: string): PlannerProduct[] {
+  const rate = rank(i, palette);
+  return PRODUCTS.filter((p) => goes(p, palette) && fitsSpot(i, p)).sort((a, b) => rate(a) - rate(b));
+}
+/** the same kind in the same colors, but longer, shorter or another shape */
+export function othersFor(i: Item, palette: string): PlannerProduct[] {
+  const fit = new Set(piecesFor(i, palette)), rate = rank(i, palette);
+  return PRODUCTS.filter((p) => p.kind === i.kind && goes(p, palette) && !fit.has(p)).sort((a, b) => rate(a) - rate(b));
+}

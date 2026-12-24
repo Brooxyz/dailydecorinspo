@@ -40,9 +40,10 @@ export function NumberField({
           if (e.target.value !== "" && base >= min && base <= max) onChange(base);
         }}
         onBlur={() => {
-          if (draft !== null) {
+          if (draft !== null && draft !== "") {
             const base = metric ? Number(draft) / f : Number(draft);
-            onChange(Math.min(max, Math.max(min, base || min)));
+            const next = Math.min(max, Math.max(min, base || min));
+            if (Math.abs(next - value) > 0.001) onChange(next);
           }
           setDraft(null);
         }}

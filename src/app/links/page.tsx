@@ -76,7 +76,7 @@ export default function LinksPage() {
       <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-2">
         {[
           { href: "/#rooms", label: `Browse all ${roomsData.rooms.length} rooms` },
-          { href: "#planner", label: "Free room planner" },
+          { href: "/room-planner/", label: "Room planner" },
           { href: "/#shop-by-piece", label: "Shop by piece" },
           { href: "/guides/", label: "Size guides" },
           { href: "/budget-finds/", label: "Budget finds" },
