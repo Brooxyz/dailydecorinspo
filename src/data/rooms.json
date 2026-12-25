@@ -46,6 +46,9 @@
           "name": "Beige Comforter Set",
           "shortName": "Beige Comforter Set",
           "description": "Washed microfiber comforter, ultra-soft, all-season",
+          "facts": [
+            "King, 104 x 90 in"
+          ],
           "image": "/images/products/room-01/bedset.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CGLPC42G?tag=dailydecorins-20",
           "priceRange": "$35-50",
@@ -58,6 +61,9 @@
           "name": "Bedsure GentleSoft White Throw Blanket",
           "shortName": "White Throw Blanket",
           "description": "Ultra-soft ribbed plush fleece throw blanket in off-white, cozy bed & couch accent",
+          "facts": [
+            "50 x 60 in"
+          ],
           "image": "/images/products/room-01/blanket.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0BPLB81LX?tag=dailydecorins-20",
           "priceRange": "$12-20",
@@ -138,6 +144,9 @@
           "name": "Navy Blue Comforter Cover",
           "shortName": "Navy Blue Comforter Cover",
           "description": "Linen-cotton blend duvet cover set with 2 pillowcases, in breathable navy",
+          "facts": [
+            "Queen, 88 x 92 in"
+          ],
           "image": "/images/products/room-02/comforter.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0833W4SBD?tag=dailydecorins-20",
           "priceRange": "$75-85",
@@ -294,6 +303,9 @@
           "name": "Exclusivo Mezcla 100% Cotton Waffle Blanket",
           "shortName": "Cotton Waffle Blanket",
           "description": "Soft breathable 100% cotton waffle weave throw blanket in warm burnt orange terracotta",
+          "facts": [
+            "50 x 60 in"
+          ],
           "image": "/images/products/room-03/blanket.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0GFTJJD3N?tag=dailydecorins-20",
           "priceRange": "$24-28",
@@ -951,7 +963,10 @@
           "name": "BAYKA Rustic Brown Floating Shelves (Set of 2)",
           "shortName": "Rustic Brown Floating Shelves",
           "description": "22.5\" wall-mount wood shelves for mugs, jars & coffee syrups",
-          "facts": ["Set of 2", "22.5 in wide"],
+          "facts": [
+            "Set of 2",
+            "22.5 in wide, 6.7 in deep each"
+          ],
           "image": "/images/products/room-10/shelves.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DZWXJ9VZ?tag=dailydecorins-20",
           "priceRange": "$24-30",
@@ -1312,6 +1327,9 @@
           "name": "Bedsure Prewashed Duvet Cover Set (Light Greige)",
           "shortName": "Prewashed Duvet Cover Set",
           "description": "Soft washed microfiber duvet cover with 2 matching shams",
+          "facts": [
+            "Queen, 90 x 90 in"
+          ],
           "image": "/images/products/room-13/duvet.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B09YM372LR?tag=dailydecorins-20",
           "priceRange": "$24-30",
@@ -1323,6 +1341,9 @@
           "name": "PHF Cotton Waffle Knit Throw Blanket (Beige)",
           "shortName": "Waffle Knit Throw Blanket",
           "description": "Lightweight 100% cotton waffle throw with fringed ends",
+          "facts": [
+            "50 x 60 in"
+          ],
           "image": "/images/products/room-13/throw.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B09VYXT3ZC?tag=dailydecorins-20",
           "priceRange": "$21-26",
@@ -2113,7 +2134,10 @@
           "name": "BAYKA Rustic Brown Floating Shelves, Set of 2",
           "shortName": "Rustic Brown Floating Shelves",
           "description": "Sturdy rustic brown wood shelves with black brackets",
-          "facts": ["Set of 2"],
+          "facts": [
+            "Set of 2",
+            "22.5 in wide, 6.7 in deep each"
+          ],
           "image": "/images/products/room-20/shelves.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DZWXJ9VZ?tag=dailydecorins-20",
           "priceRange": "$38-42",
@@ -2549,6 +2573,9 @@
           "name": "Chunky Chenille Knit Throw Blanket (Cream)",
           "shortName": "Chunky Chenille Throw Blanket",
           "description": "Thick hand-knit-look throw to drape over the chair arm",
+          "facts": [
+            "50 x 60 in"
+          ],
           "image": "/images/products/room-23/throw.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0D264M84J?tag=dailydecorins-20",
           "priceRange": "$33-36",
@@ -2600,7 +2627,10 @@
           "name": "Red & Cream Plaid Throw Pillow Covers, Set of 2",
           "shortName": "Red Plaid Pillow Covers",
           "description": "Farmhouse winter plaid that adds one warm accent color",
-          "facts": ["Set of 2"],
+          "facts": [
+            "Set of 2",
+            "18 x 18 in"
+          ],
           "image": "/images/products/room-23/pillows.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0BB1JM547?tag=dailydecorins-20",
           "priceRange": "$9-11",
@@ -3285,7 +3315,10 @@
           "name": "Cotton Waffle-Weave Bath Towel Set, 6-Piece (Sage Green)",
           "shortName": "Waffle-Weave Bath Towel Set",
           "description": "Soft 600 GSM 100% cotton honeycomb waffle-weave bath towels, hand towels and washcloths in light sage green",
-          "facts": ["6 pieces"],
+          "facts": [
+            "6 pieces",
+            "Bath towels 54 x 28 in"
+          ],
           "image": "/images/products/room-29/waffle-towels.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0H35WJVMN?tag=dailydecorins-20",
           "priceRange": "$45-55",
