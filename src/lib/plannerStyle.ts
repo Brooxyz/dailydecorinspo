@@ -79,6 +79,12 @@ const bedSize = (w: number, d: number) => { const m = Math.min(w, d); return m <
 export const sameBed = (i: Item, p: PlannerProduct) => i.kind !== "bed" || p.kind !== "bed" || bedSize(p.w, p.d) === bedSize(i.w, i.d);
 /** the photo shows another size of the same bed or rug */
 export const otherSizePhoto = (p: PlannerProduct) => (p.kind === "bed" || p.kind === "rug") && !!p.image?.includes("/plan-") && !p.image.includes(p.asin.toLowerCase());
+/** one size of each rug pattern or bed, the one nearest to `size` in inches; the piece in the plan (`now`) always stays */
+export const oneSizeEach = (list: PlannerProduct[], size: number, now?: string): PlannerProduct[] => {
+  const best = new Map<string, PlannerProduct>(), off = (p: PlannerProduct) => (p.asin === now ? -1 : Math.abs(Math.max(p.w, p.d) - size));
+  for (const p of list) { const k = p.image ?? p.asin, b = best.get(k); if (!b || off(p) < off(b)) best.set(k, p); }
+  return list.filter((p) => best.get(p.image ?? p.asin) === p);
+};
 /** the stated size is right for the spot, whatever the color */
 export function fitsSpot(i: Item, p: PlannerProduct): boolean {
   const spare = i.kind === "rug" ? 4 : 2, L = Math.max(i.w, i.d), S = Math.min(i.w, i.d), l = Math.max(p.w, p.d), s = Math.min(p.w, p.d);

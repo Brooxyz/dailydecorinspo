@@ -6,7 +6,7 @@ import {
   ROOM_TYPES, SIZES, LIMITS, limitsOf, NAMES, FIXED_NAMES, FIXED_SIZE, FREE, SIDE_ROT, sizeOf,
   type Room, type Cut, type RoomType, type Fixed, type FixedKind, type Item, type ItemKind, type Side, type Rot, type Look, type Want,
 } from "@/lib/planner";
-import { PALETTES, PRODUCTS, LOOK_COUNT, dressed, fitsSpot, lookSize, piecesFor, othersFor, productUrl, sameBed, swapOrder, otherSizePhoto, type Palette, type PlannerProduct } from "@/lib/plannerStyle";
+import { PALETTES, PRODUCTS, LOOK_COUNT, dressed, fitsSpot, lookSize, piecesFor, othersFor, productUrl, sameBed, swapOrder, oneSizeEach, otherSizePhoto, type Palette, type PlannerProduct } from "@/lib/plannerStyle";
 import { cartUrl } from "@/lib/affiliate";
 import { track } from "@/lib/analytics";
 import { planPicture } from "@/lib/planPicture";
@@ -461,7 +461,7 @@ export function RoomPlanner() {
   };
   /** the next real piece for one row of the list that does not get in the way */
   const swap = (i: Item, now: PlannerProduct | null) => {
-    const L = Math.max(i.w, i.d), all = swapOrder([...piecesFor(i, s.palette, s.look), ...(fixedSize(i) ? [] : othersFor(i, s.palette, s.look))].filter((p) => (i.kind !== "rug" || !!p.round === !!i.round) && sameBed(i, p) && Math.max(p.w, p.d) >= L * 0.7), s.palette, s.look);
+    const L = Math.max(i.w, i.d), all = swapOrder(oneSizeEach([...piecesFor(i, s.palette, s.look), ...(fixedSize(i) ? [] : othersFor(i, s.palette, s.look))].filter((p) => (i.kind !== "rug" || !!p.round === !!i.round) && sameBed(i, p) && Math.max(p.w, p.d) >= L * 0.7), L, now?.asin), s.palette, s.look);
     const bad = (st: State) => check(st.room, st.items).filter((n) => n.level === "bad").length, was = bad(s), at = all.findIndex((p) => p.asin === now?.asin);
     for (let n = 1; n < all.length + (at < 0 ? 1 : 0); n++) {
       const p = all[(at + n + all.length) % all.length], st = placed(i, p);
@@ -1149,6 +1149,9 @@ const Tile = ({ label, n, onClick, children }: { label: string; n: number; onCli
 function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerProduct[]; rest: PlannerProduct[]; palette: Palette; chosen?: string; onChoose: (p: PlannerProduct) => void }) {
   const [all, setAll] = useState("");
   if (!fit.length && !rest.length) return null;
+  // the other sizes of the piece in the plan come first; every other pattern shows once
+  const mine = [...fit, ...rest].find((p) => p.asin === chosen), seen = new Set(fit.map((p) => p.image)), same = (p: PlannerProduct) => !!mine?.image && p.image === mine.image;
+  const more = [...rest.filter(same), ...oneSizeEach(rest.filter((p) => !same(p) && !(p.image && seen.has(p.image))), mine ? Math.max(mine.w, mine.d) : 0)];
   const top = [...fit].sort((a, b) => Number(b.asin === chosen) - Number(a.asin === chosen));
   const card = (p: PlannerProduct) => {
     const on = p.asin === chosen;
@@ -1177,7 +1180,7 @@ function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerPro
   return (
     <div className="mt-3">
       {fit.length > 0 && <><p className="text-sm text-ink-2">About this size, and they go with {palette.name.toLowerCase()}:</p>{strip("f", top)}</>}
-      {rest.length > 0 && <><p className="mt-2 text-sm text-ink-2">Other sizes and shapes. Choose one and the plan takes its size:</p>{strip("r", rest)}</>}
+      {more.length > 0 && <><p className="mt-2 text-sm text-ink-2">Other sizes and shapes. Choose one and the plan takes its size:</p>{strip("r", more)}</>}
       <p className="text-xs text-muted"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
     </div>
   );

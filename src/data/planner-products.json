@@ -3603,7 +3603,7 @@
  {
   "kind": "mirror",
   "asin": "B0D1G1SSCQ",
-  "name": "Wood floor mirror with cut corners",
+  "name": "Wood floor mirror with notched corners",
   "facts": "65 x 22 in",
   "w": 22.0,
   "d": 6,
@@ -5160,5 +5160,999 @@
   "d": 72,
   "palettes": [],
   "image": "/images/products/fixes/plan-b0f6y7mksr.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B0DRNW7FTS",
+  "name": "Faux bird of paradise, 6 ft",
+  "facts": "72 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0drnw7fts.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B0DP6QY7X6",
+  "name": "Faux palm tree in a tall white planter",
+  "facts": "72 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dp6qy7x6.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B00FUNF4NK",
+  "name": "Faux golden cane palm",
+  "facts": "48 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b00funf4nk.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B0943W2VZM",
+  "name": "Faux monstera in a white pot",
+  "facts": "35.4 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0943w2vzm.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B006ST8Z0E",
+  "name": "Faux bamboo plant",
+  "facts": "48 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b006st8z0e.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B00B3LO53S",
+  "name": "Faux dracaena plant",
+  "facts": "48 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b00b3lo53s.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B00FUNM8MU",
+  "name": "Faux snake plant in a black planter",
+  "facts": "35 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b00funm8mu.jpg"
+ },
+ {
+  "kind": "plant",
+  "asin": "B0FWBD14MY",
+  "name": "Tall faux fiddle leaf fig",
+  "facts": "72 in high",
+  "w": 16,
+  "d": 16,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fwbd14my.jpg"
+ },
+ {
+  "kind": "sectional",
+  "asin": "B0FMF8QXYG",
+  "name": "Navy L-shaped couch with a chaise",
+  "facts": "104 x 66.1 in",
+  "w": 104.0,
+  "d": 66.1,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0fmf8qxyg.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0CLGPFN9J",
+  "name": "Oak-look 5-shelf bookcase",
+  "facts": "23.6 x 9.5 in, 52.2 in high",
+  "w": 23.6,
+  "d": 9.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0clgpfn9j.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0DWFGYWLN",
+  "name": "Tall arched bookcase in natural wood",
+  "facts": "31 x 13.8 in, 71 in high",
+  "w": 31.0,
+  "d": 13.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0dwfgywln.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0CDGTQQN4",
+  "name": "Light wood bookshelf with rattan doors",
+  "facts": "30.7 x 14 in, 70.9 in high",
+  "w": 30.7,
+  "d": 14.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0cdgtqqn4.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0DF2FXMVB",
+  "name": "Arched gold and white bookshelf",
+  "facts": "23 x 11.8 in, 66 in high",
+  "w": 23.0,
+  "d": 11.8,
+  "palettes": [
+   "burgundy",
+   "blush",
+   "olive",
+   "plum",
+   "chocolate",
+   "navy"
+  ],
+  "image": "/images/products/fixes/plan-b0df2fxmvb.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B08WHDGJXY",
+  "name": "Walnut 5-shelf bookcase with X sides",
+  "facts": "29.5 x 11.8 in, 63 in high",
+  "w": 29.5,
+  "d": 11.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b08whdgjxy.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B07L5X98YK",
+  "name": "Ladder-style bookshelf in warm oak",
+  "facts": "23.5 x 16.6 in, 71.1 in high",
+  "w": 23.5,
+  "d": 16.6,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b07l5x98yk.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0C6WNWYHL",
+  "name": "Black arched metal bookshelf",
+  "facts": "23.6 x 11 in, 70.9 in high",
+  "w": 23.6,
+  "d": 11.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c6wnwyhl.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0F6CNTRHW",
+  "name": "Black arched bookcase with doors",
+  "facts": "31.5 x 15.7 in, 81.1 in high",
+  "w": 31.5,
+  "d": 15.7,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0f6cntrhw.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0885ZK56H",
+  "name": "White corner bookshelf",
+  "facts": "18 x 18 in, 70 in high",
+  "w": 18.0,
+  "d": 18.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0885zk56h.jpg"
+ },
+ {
+  "kind": "bookcase",
+  "asin": "B0BRSNR221",
+  "name": "Narrow white bookcase",
+  "facts": "15.6 x 11.7 in, 68.3 in high",
+  "w": 15.6,
+  "d": 11.7,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0brsnr221.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0BC95ZWYY",
+  "name": "Long natural wood sideboard with rattan doors",
+  "facts": "68.6 x 13.9 in",
+  "w": 68.6,
+  "d": 13.9,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0bc95zwyy.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0DRNLH351",
+  "name": "Warm brown sideboard with arched rattan doors",
+  "facts": "59 x 13.8 in",
+  "w": 59.0,
+  "d": 13.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0drnlh351.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0D28Z6Q9R",
+  "name": "Green classic sideboard",
+  "facts": "58 x 16 in",
+  "w": 58.0,
+  "d": 16.0,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0d28z6q9r.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0GPWX734N",
+  "name": "Small sage green cabinet",
+  "facts": "23.6 x 11.8 in",
+  "w": 23.6,
+  "d": 11.8,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0gpwx734n.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0DJZXQVRG",
+  "name": "Navy classic sideboard",
+  "facts": "58 x 16 in",
+  "w": 58.0,
+  "d": 16.0,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0djzxqvrg.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0DFQ3TZ3G",
+  "name": "Small navy cabinet with gold legs",
+  "facts": "32 x 14.2 in",
+  "w": 32.0,
+  "d": 14.2,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0dfq3tz3g.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0CMDCXM7C",
+  "name": "White farmhouse sideboard with barn doors",
+  "facts": "58 x 15.5 in",
+  "w": 58.0,
+  "d": 15.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cmdcxm7c.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0B65DP3YG",
+  "name": "Pale mint cabinet with a gold base",
+  "facts": "32 x 15 in",
+  "w": 32.0,
+  "d": 15.0,
+  "palettes": [
+   "sage",
+   "blue",
+   "olive",
+   "beige"
+  ],
+  "image": "/images/products/fixes/plan-b0b65dp3yg.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0CX175SCP",
+  "name": "Light gray three-seat couch",
+  "facts": "89.4 x 35.4 in",
+  "w": 89.4,
+  "d": 35.4,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cx175scp.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0C69DVSK8",
+  "name": "Blue velvet chesterfield couch",
+  "facts": "84 x 32 in",
+  "w": 84,
+  "d": 32,
+  "palettes": [
+   "blue",
+   "navy"
+  ],
+  "image": "/images/products/fixes/plan-b0c69dvsk8.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0C2P5JN5S",
+  "name": "Charcoal faux leather tufted couch",
+  "facts": "84 x 33 in",
+  "w": 84.0,
+  "d": 33.0,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b0c2p5jn5s.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0FHPS3141",
+  "name": "Sage green channel loveseat",
+  "facts": "64.5 x 31.8 in",
+  "w": 64.5,
+  "d": 31.8,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0fhps3141.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0C9TNVG4D",
+  "name": "Emerald velvet loveseat with gold legs",
+  "facts": "66.9 x 27.5 in",
+  "w": 66.9,
+  "d": 27.5,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0c9tnvg4d.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H2M9HRRJ",
+  "name": "Brown vintage-style rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0h2m9hrrj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0G19M4ZC5",
+  "name": "Rust and blue vintage rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g19m4zc5.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0C2HLG2R8",
+  "name": "Gray and charcoal abstract rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c2hlg2r8.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0CQYWL1HC",
+  "name": "Taupe and gray abstract rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cqywl1hc.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0C7C9DK9R",
+  "name": "Gray and charcoal abstract rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c2hlg2r8.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0CHJVDHYS",
+  "name": "Gray and charcoal abstract rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c2hlg2r8.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0C2PYDHYZ",
+  "name": "Gray and charcoal abstract rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c2hlg2r8.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0CQYWCJ8S",
+  "name": "Taupe and gray abstract rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cqywl1hc.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0CQYVPJKB",
+  "name": "Taupe and gray abstract rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cqywl1hc.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0CQYW98R3",
+  "name": "Taupe and gray abstract rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cqywl1hc.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H2LZF475",
+  "name": "Brown vintage-style rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0h2m9hrrj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H2M8MK3V",
+  "name": "Brown vintage-style rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0h2m9hrrj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0G19JM8G9",
+  "name": "Rust and blue vintage rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g19m4zc5.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H4FBND9Y",
+  "name": "Rust and blue vintage rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g19m4zc5.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0G19DWSYF",
+  "name": "Rust and blue vintage rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g19m4zc5.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0CT2S4GVM",
+  "name": "Small light gray couch with gold arms",
+  "facts": "56.5 x 28 in",
+  "w": 56.5,
+  "d": 28.0,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0ct2s4gvm.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0FD9PS1ZY",
+  "name": "Small teal velvet loveseat",
+  "facts": "47.6 x 25.6 in",
+  "w": 47.6,
+  "d": 25.6,
+  "palettes": [
+   "blue",
+   "sage"
+  ],
+  "image": "/images/products/fixes/plan-b0fd9ps1zy.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0B97MCZ3X",
+  "name": "Burnt orange velvet chesterfield couch",
+  "facts": "84 x 32 in",
+  "w": 84.0,
+  "d": 32.0,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0b97mcz3x.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B075MPHMK6",
+  "name": "Plum velvet tufted loveseat",
+  "facts": "51.5 x 30.5 in",
+  "w": 51.5,
+  "d": 30.5,
+  "palettes": [
+   "plum",
+   "burgundy",
+   "blush"
+  ],
+  "image": "/images/products/fixes/plan-b075mphmk6.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0F2LZQ7YL",
+  "name": "Burgundy velvet loveseat with gold legs",
+  "facts": "66.9 x 27.5 in",
+  "w": 66.9,
+  "d": 27.5,
+  "palettes": [
+   "burgundy"
+  ],
+  "image": "/images/products/fixes/plan-b0f2lzq7yl.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0HLZCQHBM",
+  "name": "Dark brown teddy couch",
+  "facts": "83 x 31 in",
+  "w": 83.0,
+  "d": 31.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0hlzcqhbm.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0B97HYQ1Z",
+  "name": "Mustard velvet chesterfield couch",
+  "facts": "84 x 32 in",
+  "w": 84,
+  "d": 32,
+  "palettes": [
+   "terracotta",
+   "olive",
+   "chocolate",
+   "burgundy"
+  ],
+  "image": "/images/products/fixes/plan-b0b97hyq1z.jpg"
+ },
+ {
+  "kind": "sectional",
+  "asin": "B0GQY37MTY",
+  "name": "Rust orange corduroy L-shaped couch",
+  "facts": "95.5 x 60 in",
+  "w": 95.5,
+  "d": 60.0,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0gqy37mty.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0G7Z8LHJL",
+  "name": "Burnt orange swivel chair with an open back",
+  "facts": "27.8 x 26.4 in",
+  "w": 27.8,
+  "d": 26.4,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g7z8lhjl.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0C65NR67H",
+  "name": "Rust velvet swivel barrel chair",
+  "facts": "33.5 x 30.3 in",
+  "w": 33.5,
+  "d": 30.3,
+  "palettes": [
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0c65nr67h.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0D7928FM3",
+  "name": "Mid-century armchair in beige with a wood frame",
+  "facts": "28.3 x 31.5 in",
+  "w": 28.3,
+  "d": 31.5,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0d7928fm3.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0CTGZPNJF",
+  "name": "Dark gray mid-century armchair",
+  "facts": "28.5 x 29 in",
+  "w": 28.5,
+  "d": 29.0,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b0ctgzpnjf.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B081J9M5KP",
+  "name": "Gray velvet barrel chair",
+  "facts": "27 x 26 in",
+  "w": 27.0,
+  "d": 26.0,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b081j9m5kp.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0D795YFZV",
+  "name": "Mid-century armchair in dusty blue with a wood frame",
+  "facts": "28.3 x 31.5 in",
+  "w": 28.3,
+  "d": 31.5,
+  "palettes": [
+   "blue",
+   "sage"
+  ],
+  "image": "/images/products/fixes/plan-b0d795yfzv.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B07BYCVK8P",
+  "name": "Light blue tufted club chair",
+  "facts": "33.5 x 35 in",
+  "w": 33.5,
+  "d": 35.0,
+  "palettes": [
+   "blue",
+   "sage"
+  ],
+  "image": "/images/products/fixes/plan-b07bycvk8p.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0CCDNDG3G",
+  "name": "Ivory barrel chair with gold legs",
+  "facts": "27 x 27 in",
+  "w": 27.0,
+  "d": 27.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0ccdndg3g.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0BW2CXDXL",
+  "name": "White boucle armchair with wood arms",
+  "facts": "25 x 27 in",
+  "w": 25.0,
+  "d": 27.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0bw2cxdxl.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B08R6RVM6T",
+  "name": "White spindle armchair",
+  "facts": "26.5 x 32.2 in",
+  "w": 26.5,
+  "d": 32.2,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08r6rvm6t.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0FCF8QPP3",
+  "name": "Black barrel chairs with thick round legs, set of 2",
+  "facts": "33.1 x 28.5 in each",
+  "w": 33.1,
+  "d": 28.5,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0fcf8qpp3.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0CBKFRH6S",
+  "name": "Mustard sherpa barrel chair",
+  "facts": "25.5 x 24.5 in",
+  "w": 25.5,
+  "d": 24.5,
+  "palettes": [
+   "terracotta",
+   "olive",
+   "navy",
+   "chocolate"
+  ],
+  "image": "/images/products/fixes/plan-b0cbkfrh6s.jpg"
+ },
+ {
+  "kind": "chair",
+  "asin": "B0B612QZM3",
+  "name": "Floral armchair in green and pink",
+  "facts": "30 x 31 in",
+  "w": 30.0,
+  "d": 31.0,
+  "palettes": [
+   "sage",
+   "olive",
+   "blush",
+   "burgundy"
+  ],
+  "image": "/images/products/fixes/plan-b0b612qzm3.jpg"
  }
 ]
