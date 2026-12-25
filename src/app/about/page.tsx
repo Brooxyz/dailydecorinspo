@@ -100,7 +100,7 @@ export default function AboutPage() {
             <p className="mt-1 text-ink-2 leading-relaxed">Browse by room, or by the piece you are looking for.</p>
           </li>
           <li>
-            <a href={`/room/${room.slug}/`} className="relative aspect-[4/3] overflow-hidden" aria-label="See this room with its numbers">
+            <a href={`/room/${room.slug}/`} className="relative block aspect-[4/3] overflow-hidden" aria-label="See this room with its numbers">
               {/* the middle half of the 2:3 photo, so a spot at y% sits at (y - 25) * 2 */}
               <RoomImg src={room.roomImage} sizes="(min-width: 768px) 400px, 100vw" alt="" width={1000} height={1500} loading="lazy" className="w-full h-full object-cover" />
               {pieces.filter((p) => p.hotspot && p.hotspot.y > 30 && p.hotspot.y < 70).map((p) => (
