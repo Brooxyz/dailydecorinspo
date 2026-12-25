@@ -52,8 +52,9 @@ export function RoomHotspots({ products }: { products: Product[] }) {
             {/* Small dot so it covers less of the product; the 44px link around it keeps the tap target. */}
             {open === null && <span className="absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/70 animate-ping opacity-50 motion-reduce:hidden" />}
             <span
-              className={`relative w-7 h-7 sm:w-8 sm:h-8 rounded-full ring-2 ring-white flex items-center justify-center text-xs sm:text-sm font-semibold shadow-md group-hover/hs:scale-110 transition-transform ${
-                open === p.number ? "bg-white text-[#1f5260] scale-110" : "bg-[#1f5260]/85 text-white"
+              data-dot={p.number}
+              className={`relative grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-full ring-2 text-sm font-semibold shadow-md group-hover/hs:scale-110 ${
+                open === p.number ? "bg-white text-piece ring-piece" : "bg-piece text-white ring-white"
               }`}
             >
               {p.number}
@@ -116,10 +117,10 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
       role="dialog"
       aria-label={p.name}
       style={{ ...pos, pointerEvents: "auto" }}
-      className="hotspot-pop absolute z-30 rounded-2xl bg-surface border border-line shadow-2xl p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+      className="hotspot-pop absolute z-30 bg-surface shadow-[0_10px_40px_-8px_rgb(0_0_0/0.45)] p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
     >
       <div className="flex items-start gap-3">
-        <span className="w-7 h-7 shrink-0 rounded-full bg-[#1f5260] text-white text-xs font-semibold flex items-center justify-center">
+        <span className="piece-no w-7 h-7 text-sm">
           {p.number}
         </span>
         <h3 className="flex-1 font-semibold text-ink text-sm leading-snug">{p.name}</h3>
@@ -138,9 +139,9 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
       <p className="text-xs text-muted mt-2 leading-relaxed line-clamp-2">{p.description}</p>
       <div className="mt-3 flex items-center gap-2 text-xs text-ink-2">
         {isEtsy ? (
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">Handmade, our Etsy shop</span>
+          <span className="rounded-btn bg-surface-2 px-2 py-0.5 font-semibold">Handmade, our Etsy shop</span>
         ) : (
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 font-semibold">{priceLabel(p)}</span>
+          <span>{priceLabel(p)}</span>
         )}
         {!isEtsy && wantsRugGrip(p.name) && (
           <a
@@ -149,7 +150,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
             rel="noopener noreferrer nofollow sponsored"
             data-cta="rug_grip_hotspot"
             title="Rug grippers keep the corners flat (Amazon)"
-            className="ml-auto flex items-center gap-1.5 rounded-full border border-line bg-white pl-0.5 pr-2.5 py-0.5 font-semibold text-[#14232b] hover:border-muted transition-colors"
+            className="ml-auto flex items-center gap-1.5 pl-0.5 pr-1 py-0.5 font-semibold text-ink underline underline-offset-2"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={RUG_GRIP.image} alt="" width={18} height={18} className="w-[18px] h-[18px] rounded-full object-contain" />
@@ -171,7 +172,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
           href={href}
           target="_blank"
           rel={isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
-          className={`py-2 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm text-center whitespace-nowrap shrink-0 hover:bg-accent-hover transition-colors ${isEtsy || (soldOut && p.backup) ? "" : "flex-1"}`}
+          className={`min-h-11 grid place-items-center px-4 rounded-btn bg-accent text-accent-ink font-semibold text-sm text-center whitespace-nowrap shrink-0 hover:bg-accent-hover transition-colors ${isEtsy || (soldOut && p.backup) ? "" : "flex-1"}`}
         >
           {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "Check price on Amazon"}
         </a>

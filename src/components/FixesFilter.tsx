@@ -22,8 +22,8 @@ export function FixesFilter({ pills, cards }: { pills: { id: string; label: stri
               type="button"
               aria-pressed={active === p.id}
               onClick={() => setActive(p.id)}
-              className={`min-h-11 px-4 rounded-full border text-sm font-semibold transition-colors ${
-                active === p.id ? "bg-accent text-accent-ink border-accent" : "bg-surface text-ink-2 border-line hover:border-muted hover:text-ink"
+              className={`min-h-11 px-4 rounded-btn border text-sm font-semibold transition-colors ${
+                active === p.id ? "bg-ink text-canvas border-ink" : "bg-surface text-ink-2 border-line hover:border-muted hover:text-ink"
               }`}
             >
               {p.label}

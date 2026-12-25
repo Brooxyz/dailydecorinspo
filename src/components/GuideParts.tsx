@@ -86,7 +86,7 @@ export function GuideFaq({ items }: { items: { q: string; a: string }[] }) {
 /** Free printable (public/printables/room-planner.pdf, made by scripts/make-printable.mjs) */
 export function PrintableCard() {
   return (
-    <section className="mt-10 rounded-2xl border border-line bg-surface-2 p-5 sm:p-6" aria-labelledby="printable-title">
+    <section className="mt-10 panel p-5 sm:p-6" aria-labelledby="printable-title">
       <div className="grid gap-5 sm:grid-cols-[minmax(0,15rem)_1fr] items-start">
         <a href="/printables/room-planner.pdf" download className="block" tabIndex={-1} aria-hidden="true">
           <img
@@ -112,7 +112,7 @@ export function PrintableCard() {
           <a
             href="/printables/room-planner.pdf"
             download
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-accent-hover transition-colors"
+            className="mt-4 inline-flex items-center gap-2 rounded-btn bg-ink px-5 py-2.5 text-sm font-semibold text-canvas hover:bg-ink-2 transition-colors"
           >
             Download the PDF (free)
           </a>

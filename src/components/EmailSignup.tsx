@@ -30,7 +30,7 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
 
   return (
     <section id={compact ? undefined : "newsletter"} className={compact ? "" : "max-w-6xl page-wrap mx-auto px-4 pb-12 scroll-mt-24"} aria-label="New rooms and renter fixes by email">
-      <div className={`rounded-2xl bg-surface-2 border border-line ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8"} grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center`}>
+      <div className={`panel ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8"} grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-center`}>
         <div>
           <p className={`font-display text-ink leading-tight ${compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}>New rooms and renter fixes by email</p>
           <p className="mt-2 text-sm text-ink-2 leading-relaxed">
@@ -52,12 +52,12 @@ export function EmailSignup({ compact = false }: { compact?: boolean }) {
               required
               autoComplete="email"
               placeholder="you@example.com"
-              className="flex-1 min-w-0 rounded-full border border-line bg-surface px-5 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-muted"
+              className="flex-1 min-w-0 rounded-btn border border-line bg-surface px-5 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-muted"
             />
             <button
               type="submit"
               disabled={state === "sending"}
-              className="px-6 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors disabled:opacity-60"
+              className="px-6 py-3 rounded-btn bg-ink text-canvas font-semibold text-sm hover:bg-ink-2 transition-colors disabled:opacity-60"
             >
               {state === "sending" ? "Signing up..." : "Sign me up"}
             </button>

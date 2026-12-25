@@ -108,10 +108,10 @@ const SHAPES: { name: string; cut: ((r: Room) => Cut) | null }[] = [
 const shapeOf = (n: Cut | null) => (!n ? "Rectangle" : n.both ? (n.slant ? "Bay" : "T-shape") : n.slant ? "Angled corner" : "L-shape");
 const PRESETS = ["Small", "Medium", "Large"];
 
-const chip = (on: boolean) => `min-h-11 px-3.5 rounded-full text-sm font-medium border transition-colors ${on ? "bg-accent text-accent-ink border-accent" : "border-line-strong text-ink-2 hover:text-ink"}`;
-const tool = "min-h-11 px-3.5 rounded-full text-sm font-medium border border-line-strong text-ink hover:border-accent disabled:opacity-40 disabled:hover:border-line-strong";
+const chip = (on: boolean) => `min-h-11 px-3.5 rounded-btn text-sm font-medium border transition-colors ${on ? "bg-ink text-canvas border-ink" : "border-line-strong text-ink-2 hover:text-ink"}`;
+const tool = "min-h-11 px-3.5 rounded-btn text-sm font-medium border border-line-strong text-ink hover:border-accent disabled:opacity-40 disabled:hover:border-line-strong";
 /** buttons on the plan card, which stays light in the dark theme */
-const onWell = "min-h-11 rounded-full border border-[#14232b]/40 bg-white text-sm font-medium text-[#14232b] hover:border-[#14232b] disabled:opacity-45";
+const onWell = "min-h-11 rounded-btn border border-[#14232b]/40 bg-white text-sm font-medium text-[#14232b] hover:border-[#14232b] disabled:opacity-45";
 const Icon = ({ d, className = "h-5 w-5" }: { d: string; className?: string }) => <svg viewBox="0 0 20 20" className={className} aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const ICON = {
   turn: "M15.5 6.5A6.5 6.5 0 1 0 16.5 10M16 2.5v4.2h-4.2",
@@ -757,14 +757,14 @@ export function RoomPlanner() {
     <div>
       <div className="mb-3 grid grid-cols-5 gap-1 rounded-2xl border border-line-strong p-1 lg:max-w-[40rem]" role="group" aria-label="Which room">
         {TYPES.map((t) => (
-          <button key={t} type="button" aria-pressed={s.type === t} aria-label={ROOM_TYPES[t].label} onClick={() => toType(t)} className={`min-h-11 rounded-xl px-0.5 text-[0.8rem] sm:text-sm font-semibold ${s.type === t ? "bg-accent text-accent-ink" : "text-ink-2 hover:text-ink"}`}>{ROOM_TYPES[t].tab}</button>
+          <button key={t} type="button" aria-pressed={s.type === t} aria-label={ROOM_TYPES[t].label} onClick={() => toType(t)} className={`min-h-11 rounded-xl px-0.5 text-[0.8rem] sm:text-sm font-semibold ${s.type === t ? "bg-ink text-canvas" : "text-ink-2 hover:text-ink"}`}>{ROOM_TYPES[t].tab}</button>
         ))}
       </div>
       <div className="grid gap-3 lg:gap-10 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start">
         <div className="lg:sticky lg:top-20">
           <div data-print-sheet className="rounded-2xl bg-well text-[#14232b]">
             <div className="print:hidden flex items-center gap-2 px-2 pt-2 sm:px-3 sm:pt-3">
-              <button type="button" onClick={surprise} className="min-h-11 px-4 sm:px-5 rounded-full bg-accent text-accent-ink font-semibold hover:bg-accent-hover">Surprise me</button>
+              <button type="button" onClick={surprise} className="min-h-11 px-4 sm:px-5 rounded-btn bg-ink text-canvas font-semibold hover:bg-ink-2">Surprise me</button>
               <button type="button" onClick={shuffle} className={`${onWell} px-3.5`}>New layout</button>
               <button type="button" onClick={undo} disabled={!past.length} aria-label="Undo" title="Undo" className={`${onWell} ml-auto grid w-11 place-items-center`}><Icon d={ICON.undo} /></button>
             </div>
@@ -868,7 +868,7 @@ export function RoomPlanner() {
             {TABS.map(([t, label, d]) => {
               const on = tab === t && !item && !fixed && !sharing;
               return (
-                <button key={t} type="button" aria-pressed={on} onClick={() => { setSel(null); setSharing(false); setTab(t); }} className={`grid min-h-13 place-items-center content-center gap-1 rounded-xl px-1 text-center text-xs font-semibold leading-tight ${on ? "bg-accent text-accent-ink" : "text-ink-2 hover:text-ink"}`}>
+                <button key={t} type="button" aria-pressed={on} onClick={() => { setSel(null); setSharing(false); setTab(t); }} className={`grid min-h-13 place-items-center content-center gap-1 rounded-xl px-1 text-center text-xs font-semibold leading-tight ${on ? "bg-ink text-canvas" : "text-ink-2 hover:text-ink"}`}>
                   <Icon d={d} />{label}
                 </button>
               );
@@ -998,7 +998,7 @@ export function RoomPlanner() {
                     if (cut) r.notch = { ...cut(r), ...(on && s.room.notch ? { corner: s.room.notch.corner } : {}) };
                     return (
                       <button key={name} type="button" aria-pressed={on} onClick={() => !on && setRoom({ ...s.room, notch: cut ? cut(s.room) : null }, cut ? "Drag the round handle to move that corner." : "", true)}
-                        className={`grid min-h-16 place-items-center content-center gap-1 rounded-xl border text-center text-xs font-medium leading-tight ${on ? "bg-accent text-accent-ink border-accent" : "border-line-strong text-ink-2 hover:text-ink"}`}>
+                        className={`grid min-h-16 place-items-center content-center gap-1 rounded-xl border text-center text-xs font-medium leading-tight ${on ? "bg-ink text-canvas border-ink" : "border-line-strong text-ink-2 hover:text-ink"}`}>
                         <svg viewBox="-8 -8 116 116" className="h-6 w-6" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth={9} strokeLinejoin="round" d={`M${outline(r).map((q) => q.join(" ")).join("L")}Z`} /></svg>
                         {name}
                       </button>
@@ -1072,7 +1072,7 @@ export function RoomPlanner() {
               </div>
               {p && !has(i.kind) && (
                 <a href={productUrl(p.asin)} target="_blank" rel="noopener noreferrer nofollow sponsored" data-cta="planner_piece"
-                  className="col-span-2 sm:col-span-1 inline-flex min-h-11 items-center justify-center rounded-full border border-accent px-5 text-sm font-semibold text-ink hover:bg-accent hover:text-accent-ink">See it on Amazon</a>
+                  className="col-span-2 sm:col-span-1 inline-flex min-h-11 items-center justify-center rounded-btn border border-accent px-5 text-sm font-semibold text-ink hover:bg-accent hover:text-accent-ink">See it on Amazon</a>
               )}
             </li>
           ))}
@@ -1080,7 +1080,7 @@ export function RoomPlanner() {
         {buy.length > 1 && (
           <div className="print:hidden mt-6">
             <a href={cartUrl(buy.map((r) => r.p!.asin), buy.map((r) => sets(r.n, r.p!)))} target="_blank" rel="noopener noreferrer nofollow sponsored" data-cta="planner_cart"
-              className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-accent-ink hover:bg-accent-hover">Add these {buy.length} to my Amazon cart</a>
+              className="inline-flex min-h-12 items-center rounded-btn bg-accent px-6 font-semibold text-accent-ink hover:bg-accent-hover">Add these {buy.length} to my Amazon cart</a>
             <p className="mt-2 text-sm text-ink-2">As many of each as in your plan, without the ones you already have.</p>
           </div>
         )}

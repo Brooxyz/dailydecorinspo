@@ -95,7 +95,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
 
   const option = (active: boolean) =>
     `w-full text-left rounded-2xl border px-5 py-4 font-medium transition-colors ${
-      active ? "border-accent bg-surface-2 text-ink" : "border-line bg-surface text-ink-2 hover:border-muted hover:text-ink"
+      active ? "border-ink bg-surface-2 text-ink" : "border-line-strong bg-surface text-ink hover:border-ink hover:text-ink"
     }`;
 
   return (
@@ -153,10 +153,10 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
           </p>
           <div className="mt-5 grid gap-6 sm:grid-cols-3">
             {results.map((r) => (
-              <div key={r.slug} className="rounded-2xl border border-line bg-surface overflow-hidden flex flex-col">
+              <div key={r.slug} className="panel overflow-hidden flex flex-col">
                 <a href={`/room/${r.slug}/`} className="relative block aspect-[4/5] overflow-hidden">
                   <RoomImg src={r.image} sizes="(min-width: 640px) 240px, calc(100vw - 32px)" width={1000} height={1500} alt={r.title} className="w-full h-full object-cover" />
-                  <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-[#14232b]">Room #{r.code}</span>
+                  <span className="absolute top-2 left-2 rounded-btn bg-white/90 px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]">Room #{r.code}</span>
                 </a>
                 <div className="p-4 flex flex-col flex-1">
                   <p className="font-display text-lg text-ink leading-snug">{r.title}</p>
@@ -184,7 +184,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
                       </li>
                     ))}
                   </ul>
-                  <a href={`/room/${r.slug}/`} className="mt-4 block text-center rounded-full bg-accent text-accent-ink py-2.5 text-sm font-semibold hover:bg-accent-hover transition-colors">
+                  <a href={`/room/${r.slug}/`} className="mt-4 block text-center rounded-btn bg-ink text-canvas py-2.5 text-sm font-semibold hover:bg-ink-2 transition-colors">
                     Shop the whole room
                   </a>
                 </div>
@@ -192,12 +192,12 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
             ))}
           </div>
           {(links[space!] ?? []).length > 0 && (
-            <div className="mt-8 rounded-2xl bg-surface-2 p-5">
+            <div className="mt-8 panel p-5">
               <h3 className="font-display text-xl text-ink">More for this space</h3>
               <p className="text-sm text-ink-2 mt-1">Problem-first fixes and budget picks, all real Amazon finds we checked.</p>
               <nav className="mt-4 flex flex-wrap gap-2" aria-label="Fixes and budget picks for this space">
                 {links[space!].map((l) => (
-                  <a key={l.href} href={l.href} data-cta="quiz_more" className="px-3 py-1.5 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:text-ink hover:border-muted">
+                  <a key={l.href} href={l.href} data-cta="quiz_more" className="px-3 py-1.5 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:text-ink hover:border-muted">
                     {l.label}
                   </a>
                 ))}
@@ -208,7 +208,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
             <button
               type="button"
               onClick={() => { setRound((n) => n + 1); track("quiz_shuffle", { quiz: "room", space: space!, vibe: vibe!, budget: budget! }); }}
-              className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-muted"
+              className="rounded-btn border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-muted"
             >
               Show me different picks
             </button>

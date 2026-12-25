@@ -60,7 +60,7 @@ export default function MoveOutPage() {
         <ul className="flex flex-wrap gap-2">
           {[...MOVE_OUT.map((g) => ({ id: g.id, label: g.title })), { id: "checklist", label: "Printable checklist" }].map((x) => (
             <li key={x.id}>
-              <a href={`#${x.id}`} className="inline-flex items-center min-h-11 px-4 rounded-full border border-line bg-surface text-sm font-semibold text-ink">{x.label}</a>
+              <a href={`#${x.id}`} className="inline-flex items-center min-h-11 px-4 rounded-btn border border-line bg-surface text-sm font-semibold text-ink">{x.label}</a>
             </li>
           ))}
         </ul>
@@ -86,7 +86,7 @@ export default function MoveOutPage() {
         </div>
       ))}
 
-      <div id="checklist" data-print-sheet className="scroll-mt-20 mt-14 rounded-2xl border border-line bg-surface p-5 sm:p-8">
+      <div id="checklist" data-print-sheet className="scroll-mt-20 mt-14 panel p-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-display text-2xl sm:text-3xl text-ink">Move-in and move-out checklist</h2>
           <PrintButton label="Print the checklist" />

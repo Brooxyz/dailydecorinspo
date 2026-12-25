@@ -67,7 +67,7 @@ export function useUnits(): Units {
 
 export function UnitToggle({ units }: { units: Units }) {
   return (
-    <div className="inline-flex rounded-full border border-line p-0.5 text-xs font-semibold" role="group" aria-label="Units">
+    <div className="inline-flex rounded-btn border border-line p-0.5 text-xs font-semibold" role="group" aria-label="Units">
       {[
         [false, "in / ft"],
         [true, "cm / m"],
@@ -77,8 +77,8 @@ export function UnitToggle({ units }: { units: Units }) {
           type="button"
           aria-pressed={units.metric === m}
           onClick={() => units.setMetric(m as boolean)}
-          className={`px-3 py-1 rounded-full transition-colors ${
-            units.metric === m ? "bg-accent text-accent-ink" : "text-ink-2 hover:text-ink"
+          className={`px-3 py-1 rounded-btn transition-colors ${
+            units.metric === m ? "bg-ink text-canvas" : "text-ink-2 hover:text-ink"
           }`}
         >
           {label as string}

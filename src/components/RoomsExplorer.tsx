@@ -23,7 +23,7 @@ const MOODS = [
 ];
 
 // User 12-17: up to 14 room cards, then a "See all" card in the last grid cell (3x3 collage of rooms not shown yet).
-// Rooms per width so the card closes a full row: 1/3/5 columns 14, 2 columns 13, 4 columns 11.
+// Rooms per width so the card closes a full row: 3/5 columns 14, 2 columns 13 (phones too), 4 columns 11.
 const FIRST_SHOWN = 14;
 const MID_AFTER = 14; // the email signup follows the "See all" card
 
@@ -67,11 +67,14 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
     acc[g] = (acc[g] || 0) + 1;
     return acc;
   }, {});
+  // Each type shows a real room of that type (Baymard: 39% of shops miss clear category thumbnails); the picture for
+  // "All rooms" is a room no type uses. Built from the plain newest-first list, so it does not change with the season.
+  const typeTabs = [...GROUPS, { id: "more", label: "More rooms", cats: [] as string[] }]
+    .filter((g) => counts[g.id])
+    .map((g) => ({ id: g.id, label: g.label, photo: initialRooms.find((r) => groupOf(r.category) === g.id)!.roomImage }));
   const tabs = [
-    { id: "all", label: "All rooms", count: initialRooms.length },
-    ...[...GROUPS, { id: "more", label: "More rooms", cats: [] as string[] }]
-      .filter((g) => counts[g.id])
-      .map((g) => ({ id: g.id, label: g.label, count: counts[g.id] })),
+    { id: "all", label: "All rooms", photo: initialRooms.find((r) => !typeTabs.some((t) => t.photo === r.roomImage))?.roomImage ?? initialRooms[0].roomImage },
+    ...typeTabs,
   ];
 
   // "New": the three newest rooms, if they were added within a week of the latest one
@@ -85,7 +88,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
   );
 
   const moodOf = (slug: string) => (palettes as Record<string, { moods?: string[] }>)[slug]?.moods ?? [];
-  const moodCounts = MOODS.map((m) => ({ ...m, count: initialRooms.filter((r) => moodOf(r.slug).includes(m.id)).length })).filter((m) => m.count);
+  const moods = MOODS.filter((m) => initialRooms.some((r) => moodOf(r.slug).includes(m.id)));
 
   // Quick find: a room code from a video ("04", "room 4", "ROOM04") or words from the title
   const q = query.trim().toLowerCase();
@@ -134,12 +137,12 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
           window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
         }));
       }}
-      aria-label={`Show all ${filteredRooms.length} rooms`}
-      className="group relative w-full h-full min-h-[420px] rounded-2xl overflow-hidden border border-line hover:border-muted bg-surface text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      aria-label="Show all rooms"
+      className="group w-full self-start text-left cursor-pointer"
     >
-      <div className="absolute inset-0 grid grid-cols-3 grid-rows-[repeat(3,minmax(0,1fr))] gap-0.5 bg-black">
+      <span className="grid grid-cols-3 grid-rows-[repeat(3,minmax(0,1fr))] gap-0.5 aspect-[3/4] bg-canvas">
         {pick.map((k) => hiddenPool[k] && (
-          <div key={hiddenPool[k].id} className="relative overflow-hidden">
+          <span key={hiddenPool[k].id} className="relative overflow-hidden">
             <RoomImg
               src={hiddenPool[k].roomImage}
               sizes="140px"
@@ -147,33 +150,25 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
               width={1000}
               height={1500}
               loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              className="absolute inset-0 w-full h-full object-cover"
             />
-          </div>
+          </span>
         ))}
-      </div>
-      <div className="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition-colors" />
-      <div className="relative h-full flex flex-col items-center justify-center text-center p-6">
-       <div className="rounded-2xl bg-black/60 backdrop-blur-sm px-6 py-6 flex flex-col items-center shadow-2xl">
-        <span className="font-display text-white text-4xl leading-none">{filteredRooms.length}</span>
-        <span className="font-display text-white text-2xl leading-tight mt-1">rooms to shop</span>
-        <span className="text-white/80 text-sm mt-2">{hiddenPool.length} more beyond this page</span>
-        <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent text-accent-ink px-5 min-h-11 font-semibold text-sm shadow-lg group-hover:gap-3 transition-all">
-          Show all rooms <span aria-hidden="true">&rarr;</span>
-        </span>
-       </div>
-      </div>
+      </span>
+      <span className="mt-3 flex min-h-11 items-center justify-center rounded-btn bg-ink px-4 text-canvas text-[0.95rem] font-semibold group-hover:bg-ink-2 transition-colors">
+        Show all rooms
+      </span>
     </button>
   );
 
   return (
     <>
-      <section className="max-w-6xl page-wrap mx-auto px-4 pt-4 pb-6">
+      <section className="max-w-6xl page-wrap mx-auto px-4 pt-10 sm:pt-16 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">The rooms</h2>
+            <h2 className="font-display text-3xl sm:text-4xl text-ink">The rooms</h2>
             {season !== "none" && (
-              <p className="mt-1 text-sm text-ink-2">
+              <p className="mt-2 text-ink-2">
                 {season === "christmas" ? "Christmas rooms first, then the newest." : "January reset rooms first, then the newest."}
               </p>
             )}
@@ -189,7 +184,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Room code or name"
-              className="w-full rounded-full border border-line bg-surface pl-10 pr-4 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-muted"
+              className="w-full h-11 rounded-btn border border-line bg-surface pl-10 pr-4 text-base sm:text-sm text-ink placeholder:text-muted"
             />
           </label>
         </div>
@@ -198,8 +193,9 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             We couldn&apos;t find room &quot;{notFound}&quot;. Here are all our rooms: search by name or code above.
           </p>
         )}
-        {/* Phones: one swipeable row (the wrapped chips took ~a full screen before the first room); wraps from sm up. `relative` keeps the sr-only spans inside the scroll box: without it they widened the page to ~1000px and the header menu opened off-screen (12-16) */}
-        <div className="relative flex gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by type">
+        {/* Room types as photo tiles. `relative` keeps sr-only spans inside the scroll box (without it they widened the
+            page to ~1000px and the header menu opened off-screen, 12-16) */}
+        <div className="scroll-row relative max-sm:-mx-4 max-sm:px-4 max-sm:scroll-px-4 gap-3 lg:grid lg:grid-cols-7 lg:gap-5" role="group" aria-label="Filter rooms by type">
           {tabs.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -208,22 +204,19 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => pickCategory(cat.id)}
-                className={`shrink-0 whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
-                  isActive
-                    ? "bg-accent text-accent-ink border-accent"
-                    : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
-                }`}
+                className="group w-[6.5rem] sm:w-32 lg:w-auto text-left cursor-pointer"
               >
-                {cat.label}
-                <span className="sr-only">,</span>
-                <span className={`ml-1.5 text-xs ${isActive ? "opacity-80" : "text-muted"}`}>{cat.count}</span>
+                <span className={`block aspect-square overflow-hidden bg-surface-2 ${isActive ? "outline-2 outline-offset-2 outline-ink" : ""} m-1`}>
+                  <RoomImg src={cat.photo} sizes="(min-width: 1024px) 200px, 120px" alt="" width={1000} height={1500} loading="lazy" className="w-full h-full object-cover object-[50%_60%] group-hover:scale-[1.04] transition-transform duration-500" />
+                </span>
+                <span className={`block mx-1 mt-2 text-sm leading-snug text-ink group-hover:underline underline-offset-4 ${isActive ? "font-semibold" : ""}`}>{cat.label}</span>
               </button>
             );
           })}
         </div>
-        <div className="relative mt-3 flex items-center gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap" role="group" aria-label="Filter rooms by color palette">
-          <span className="shrink-0 text-sm text-muted mr-1">Palette</span>
-          {[{ id: "all", label: "Any", swatch: [] as string[], count: 0 }, ...moodCounts].map((m) => {
+        <div className="scroll-row relative mt-6 items-center gap-2 max-sm:-mx-4 max-sm:px-4 max-sm:scroll-px-4 sm:flex-wrap" role="group" aria-label="Filter rooms by color palette">
+          <span className="text-sm text-ink-2 mr-1">Palette</span>
+          {[{ id: "all", label: "Any", swatch: [] as string[] }, ...moods].map((m) => {
             const isActive = selectedMood === m.id;
             return (
               <button
@@ -231,19 +224,18 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedMood(m.id)}
-                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors border ${
-                  isActive ? "bg-surface-2 text-ink border-accent" : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
+                className={`whitespace-nowrap inline-flex items-center gap-2 min-h-10 px-3 rounded-btn text-sm font-medium transition-colors border cursor-pointer ${
+                  isActive ? "bg-ink text-canvas border-ink" : "bg-surface text-ink border-line"
                 }`}
               >
                 {m.swatch.length > 0 && (
-                  <span className="flex h-3.5 w-6 overflow-hidden rounded-full border border-line" aria-hidden="true">
+                  <span className="flex h-4 w-8 overflow-hidden" aria-hidden="true">
                     {m.swatch.map((c) => (
                       <span key={c} className="flex-1" style={{ background: c }} />
                     ))}
                   </span>
                 )}
                 {m.label}
-                {m.count > 0 && <span className="text-xs text-muted">{m.count}</span>}
               </button>
             );
           })}
@@ -267,15 +259,15 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
       </section>
 
       <section className="max-w-6xl page-wrap mx-auto px-4 pb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12">
           {filteredRooms.map((room, i) => {
             // before "Show all": only the first FIRST_SHOWN cards (the rest stay in the HTML for SEO)
             // full rows with the "See all" card last: 2 columns 13 rooms, 4 columns 11 (sm 2 col, lg 3, xl 4, 3xl 5)
-            const edgeHide = !limited ? "" : i === 13 ? "sm:max-lg:hidden xl:max-3xl:hidden" : i >= 11 && i < 13 ? "xl:max-3xl:hidden" : "";
+            const edgeHide = !limited ? "" : i === 13 ? "max-lg:hidden xl:max-3xl:hidden" : i >= 11 && i < 13 ? "xl:max-3xl:hidden" : "";
             const mobileHidden = limited && i >= FIRST_SHOWN ? "hidden" : "";
             return (
               <Fragment key={room.id}>
-                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden || edgeHide} phoneBlank={!!mobileHidden} dataCard />
+                <RoomCard room={room} isNew={newSlugs.has(room.slug)} className={mobileHidden || edgeHide} phoneBlank={!!mobileHidden || (limited && i === 13)} dataCard />
                 {midSlot && limited && i === Math.min(MID_AFTER, filteredRooms.length) - 1 && (
                   <>
                     {/* user 12-17: "Show all" sits right under the first cards, the email box below it */}
@@ -289,7 +281,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
 
           {limited && !(midSlot && filteredRooms.length >= MID_AFTER) && showAllButton}
 
-          <div className={`${limited ? "hidden" : ""} rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8`}>
+          <div className={`${limited ? "hidden" : ""} bg-surface-2 max-sm:col-span-2 flex items-center justify-center min-h-[320px] p-8`}>
             <div className="text-center max-w-xs flex flex-col items-center">
               <p className="font-display text-2xl text-ink">New rooms are on the way</p>
               <p className="text-sm text-ink-2 mt-3 leading-relaxed">

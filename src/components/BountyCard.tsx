@@ -23,7 +23,7 @@ export function BountyCard({ category }: { category: string }) {
   const b = BOUNTIES[category];
   if (!b) return null;
   return (
-    <aside className="mt-10 rounded-2xl border border-line bg-surface p-5 sm:p-6" data-cta={b.cta_type}>
+    <aside className="mt-10 panel p-5 sm:p-6" data-cta={b.cta_type}>
       <p className="text-xs text-muted">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases and sign-ups.
       </p>
@@ -33,7 +33,7 @@ export function BountyCard({ category }: { category: string }) {
         href={b.href}
         target="_blank"
         rel="noopener noreferrer nofollow sponsored"
-        className="mt-4 inline-block py-2.5 px-5 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+        className="mt-4 inline-block py-2.5 px-5 rounded-btn bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
       >
         {b.cta}
       </a>

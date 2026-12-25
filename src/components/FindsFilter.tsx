@@ -16,23 +16,17 @@ const TIERS = [
   { id: "splurge", label: "Splurge" },
 ] as const;
 
-function Pill({ active, onClick, label, count }: { active: boolean; onClick: () => void; label: string; count?: number }) {
+function Pill({ active, onClick, label }: { active: boolean; onClick: () => void; label: string }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 whitespace-nowrap min-h-11 px-4 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer border ${
-        active ? "bg-accent text-accent-ink border-accent" : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
+      className={`shrink-0 whitespace-nowrap min-h-11 px-4 py-2.5 rounded-btn text-sm font-medium transition-colors cursor-pointer border ${
+        active ? "bg-ink text-canvas border-ink" : "bg-surface text-ink-2 border-line hover:text-ink hover:border-muted"
       }`}
     >
       {label}
-      {count !== undefined && (
-        <>
-          <span className="sr-only">,</span>
-          <span className={`ml-1.5 text-xs ${active ? "opacity-80" : "text-muted"}`}>{count}</span>
-        </>
-      )}
     </button>
   );
 }
@@ -72,9 +66,9 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
     <>
       <div className="mt-8 flex flex-col gap-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter picks by price level">
-          <Pill active={tier === "all"} onClick={() => pick("all", room)} label="All" count={tierCount("all")} />
+          <Pill active={tier === "all"} onClick={() => pick("all", room)} label="All" />
           {TIERS.filter((t) => tier === t.id || tierCount(t.id) > 0).map((t) => (
-            <Pill key={t.id} active={tier === t.id} onClick={() => pick(t.id, room)} label={t.label} count={tierCount(t.id)} />
+            <Pill key={t.id} active={tier === t.id} onClick={() => pick(t.id, room)} label={t.label} />
           ))}
         </div>
         {rooms.length > 1 && (
@@ -83,7 +77,7 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
             {rooms
               .filter((r) => room === r.id || roomCount(r.id) > 0)
               .map((r) => (
-                <Pill key={r.id} active={room === r.id} onClick={() => pick(tier, r.id)} label={r.label} count={roomCount(r.id)} />
+                <Pill key={r.id} active={room === r.id} onClick={() => pick(tier, r.id)} label={r.label} />
               ))}
           </div>
         )}
@@ -99,7 +93,7 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
           </button>
         </p>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-3 sm:gap-6 mt-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 mt-8">
         {cards.map((c, i) => (
           <div key={i} hidden={!shown[i]} className="flex flex-col gap-2">
             {c}

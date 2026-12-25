@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </a>
       </div>
 
-      <div className="bg-surface rounded-2xl p-8 sm:p-12 border border-line space-y-8">
+      <div className="space-y-8">
         <div className="border-b border-line pb-6">
           <span className="text-xs font-semibold text-ink-2">
             Legal &amp; Compliance
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-ink">
             3. Affiliate Disclosure &amp; Third-Party Links
           </h2>
-          <div className="bg-surface-2 border-l-4 border-accent p-4 rounded-r-lg">
+          <div className="panel p-5">
             <p className="text-ink font-medium text-sm leading-relaxed">
               This website contains curated product links to Amazon.com. As an
               Amazon Associate, we earn from qualifying purchases.

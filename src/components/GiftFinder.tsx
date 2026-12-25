@@ -14,11 +14,11 @@ export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" 
     <a
       href={`/gifts/${g.slug}/`}
       data-cta={size === "sm" ? "gift_tile_home" : "gift_tile"}
-      className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-2.5 hover:border-muted transition-colors focus-visible:outline-2 focus-visible:outline-accent"
+      className="group flex h-full flex-col"
     >
       {/* each picture sits in its own relative cell with an absolutely placed image, so a lazy image that has not
           loaded yet (no intrinsic size) can never collapse its row or column */}
-      <div className={`rounded-xl bg-well overflow-hidden aspect-square ${gridCls}`}>
+      <div className={`bg-well overflow-hidden aspect-square p-[6%] ${gridCls}`}>
         {pics.map((p) => (
           <span key={p.image} className={`relative block ${count === 1 || size !== "lg" ? "w-full h-full" : "min-h-0 min-w-0"}`}>
             <ProductImg
@@ -33,14 +33,10 @@ export function GiftTile({ g, size = "lg" }: { g: GiftGuide; size?: "sm" | "lg" 
           </span>
         ))}
       </div>
-      <span className={`block px-1 pt-3 font-semibold text-ink leading-snug ${size === "lg" ? "text-base" : "text-sm"}`}>{g.label}</span>
+      <span className={`block pt-2.5 font-semibold text-ink leading-snug group-hover:underline underline-offset-4 ${size === "lg" ? "text-base" : "text-sm"}`}>{g.label}</span>
       {size === "lg" ? (
-        <span className="block px-1 pt-1 pb-1 text-sm text-ink-2 leading-snug">
-          {g.title}, {g.items.length} gifts
-        </span>
-      ) : (
-        <span className="block px-1 pt-0.5 pb-1 text-xs text-muted">{g.items.length} gifts</span>
-      )}
+        <span className="block pt-0.5 text-sm text-ink-2 leading-snug">{g.title}</span>
+      ) : null}
     </a>
   );
 }
@@ -52,9 +48,9 @@ export function GiftQuizCard({ className = "" }: { className?: string }) {
     <a
       href="/gift-quiz/"
       data-cta="gift_quiz_card"
-      className={`flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors ${className}`}
+      className={`flex items-center gap-3 panel px-4 py-3 text-sm ${className}`}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-accent">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-ink">
         <rect x="3" y="8" width="18" height="4" rx="1" />
         <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
         <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
@@ -72,13 +68,13 @@ export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buil
   // people first, then occasions (stocking stuffers, housewarming, holiday decor)
   const ordered = [...guides.filter((g) => g.group === "person"), ...guides.filter((g) => g.group === "type")];
   return (
-    <section aria-labelledby="find-a-gift" className="max-w-6xl page-wrap mx-auto px-4 pb-10">
+    <section aria-labelledby="find-a-gift" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 id="find-a-gift" className="font-display text-2xl sm:text-3xl text-ink">Find a gift</h2>
+          <h2 id="find-a-gift" className="font-display text-3xl sm:text-4xl text-ink">Find a gift</h2>
           <p className="text-sm text-ink-2 mt-1">Pick who it&apos;s for. Every gift links to the exact version shown on Amazon.</p>
         </div>
-        <a href="/gifts/" className="shrink-0 text-sm font-semibold text-accent hover:text-accent-hover underline underline-offset-4">
+        <a href="/gifts/" className="shrink-0 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">
           All gift guides
         </a>
       </div>
@@ -89,9 +85,9 @@ export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buil
       <PrimeTrial where="home" className="mt-1" />
       <ChristmasShipCue buildMs={buildMs} className="mt-1" />
       <GiftQuizCard className="mt-5 sm:max-w-md" />
-      <div className="mt-4 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] pb-2 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-9 lg:overflow-visible">
+      <div className="scroll-row mt-6 -mx-4 px-4 gap-3 sm:gap-5 scroll-px-4 pb-2 xl:mx-0 xl:px-0 xl:grid xl:grid-cols-9 xl:overflow-visible">
         {ordered.map((g) => (
-          <div key={g.slug} className="snap-start shrink-0 w-[38%] sm:w-[23%] lg:w-auto">
+          <div key={g.slug} className="snap-start shrink-0 w-[38%] sm:w-[21%] lg:w-[15%] xl:w-auto">
             <GiftTile g={g} size="sm" />
           </div>
         ))}

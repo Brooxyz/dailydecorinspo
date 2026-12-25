@@ -42,7 +42,7 @@ export function PlannerFinish({ palette, name, type, seat }: { palette: string; 
           <span className="block p-5 sm:p-8">
             <span className="block font-display text-2xl text-ink">See these colors in a finished room</span>
             <span className="mt-2 block max-w-[34rem] text-ink-2">{f.room.title}. The picture is made with AI, the pieces in it are real and linked.</span>
-            <span className="mt-4 inline-flex min-h-11 items-center rounded-full border border-accent px-5 text-sm font-semibold text-ink group-hover:bg-accent group-hover:text-accent-ink">Look around this room</span>
+            <span className="mt-4 inline-flex min-h-11 items-center rounded-btn border border-accent px-5 text-sm font-semibold text-ink group-hover:bg-accent group-hover:text-accent-ink">Look around this room</span>
           </span>
         </a>
       </section>

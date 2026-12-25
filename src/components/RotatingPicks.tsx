@@ -41,10 +41,10 @@ export function RotatingPicks({
 
   return (
     <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-6">
         {items.map((p, i) => (
           <div key={id(p)} className="flex flex-col gap-2 min-w-0">
-            <ProductCard product={{ ...p, number: i + 1 }} gripTag={gripTag} hideNumber />
+            <ProductCard product={{ ...p, number: i + 1 }} gripTag={gripTag} hideNumber stack />
             {p.roomSlug && (
               <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1 line-clamp-1">
                 See it styled in: {p.roomTitle}
@@ -56,7 +56,7 @@ export function RotatingPicks({
       <button
         type="button"
         onClick={() => { setRound((n) => n + 1); track("picks_shuffle", { where }); }}
-        className="mt-5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-muted"
+        className="mt-5 rounded-btn border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-muted"
       >
         Show me different picks
       </button>

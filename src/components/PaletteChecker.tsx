@@ -69,7 +69,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
   if (m.warm && m.cool) notes.push({ ok: true, text: "Warm and cool together: keep one temperature in charge (the 60%) so the mix looks intentional." });
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+    <div className="panel p-5 sm:p-6">
       <p className="font-display text-2xl text-ink">Check your palette</p>
       <p className="text-sm text-muted mt-1">Start from one of our rooms, then change any color to try your own.</p>
 
@@ -86,7 +86,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
               setColors(e.colors);
             }}
             className={`snap-start shrink-0 w-28 text-left rounded-xl border p-1.5 transition-colors ${
-              picked === e.slug ? "border-accent bg-surface-2" : "border-line hover:border-muted"
+              picked === e.slug ? "border-ink bg-surface-2" : "border-line hover:border-muted"
             }`}
           >
             <RoomImg src={e.image} sizes="112px" alt="" loading="lazy" className="w-full aspect-[2/3] object-cover rounded-lg" />
@@ -156,7 +156,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
       <ul className="mt-5 space-y-2" aria-live="polite">
         {notes.map((n) => (
           <li key={n.text} className="flex gap-2 text-sm text-ink-2 leading-relaxed">
-            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.ok ? "bg-sage" : "bg-accent"}`} aria-hidden="true" />
+            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.ok ? "bg-sage" : "bg-[#c2410c]"}`} aria-hidden="true" />
             <span>
               <span className="sr-only">{n.ok ? "Looks good: " : "Consider: "}</span>
               {n.text}

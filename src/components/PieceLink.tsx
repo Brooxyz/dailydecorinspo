@@ -11,7 +11,7 @@ export function PieceLink({ asin, label }: { asin: string; label?: string }) {
       rel="noopener noreferrer nofollow sponsored"
       data-asin={asin}
       data-cta="piece_link"
-      className="group flex items-center gap-3 min-h-14 rounded-xl border border-line-strong bg-surface p-2 pr-3 hover:border-accent transition-colors"
+      className="group flex items-center gap-3 min-h-14 border border-line-strong bg-surface p-2 pr-3 hover:border-ink transition-colors"
     >
       <span className="w-12 h-12 shrink-0 rounded-lg bg-well flex items-center justify-center overflow-hidden">
         <ProductImg src={p.image} sizes="48px" alt="" width={48} height={48} loading="lazy" className="w-full h-full object-contain p-1 mix-blend-multiply" />

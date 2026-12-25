@@ -27,7 +27,7 @@ export default function GiftsIndex() {
     .filter((p) => priceTier(p.priceRange) === "Budget find" && !seen.has(p.image) && (seen.add(p.image), true));
   const person = GIFT_GUIDES.filter((g) => g.group === "person");
   const occasion = GIFT_GUIDES.filter((g) => g.group === "type");
-  const grid = "mt-5 grid gap-4 grid-cols-2 lg:grid-cols-3";
+  const grid = "mt-5 grid gap-x-3 gap-y-8 sm:gap-x-6 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
@@ -49,7 +49,7 @@ export default function GiftsIndex() {
           <a
             key={href}
             href={href}
-            className="px-4 py-2 rounded-full border border-line bg-surface text-ink-2 font-medium hover:text-ink hover:border-muted transition-colors"
+            className="px-4 py-2 rounded-btn border border-line bg-surface text-ink-2 font-medium hover:text-ink hover:border-muted transition-colors"
           >
             {label}
           </a>

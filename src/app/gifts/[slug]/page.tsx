@@ -69,7 +69,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(giftArticle(g))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
-      <p className="mt-3 sm:mt-4 text-sm font-semibold text-sage">{g.kicker}</p>
+      <p className="mt-3 sm:mt-4 text-ink-2">{g.kicker}</p>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-1">{pageTitle(g)}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{g.intro}</p>
       {/* Disclosure above the first affiliate link */}
@@ -86,10 +86,10 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
         </div>
       )}
       <h2 className="sr-only">All {items.length} gifts</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-3 sm:gap-6 mt-5 sm:mt-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 mt-5 sm:mt-8">
         {items.map((p) => (
           <div key={p.asin ?? p.name} className="flex flex-col gap-2">
-            <ProductCard product={p} gripTag={TOOL_TAG} />
+            <ProductCard product={p} gripTag={TOOL_TAG} hideNumber stack />
             {p.room && (
               <a href={`/room/${p.room}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
                 See it styled in: {p.roomTitle}
@@ -105,7 +105,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
         <p className="text-sm text-ink-2 mt-1 mb-5">From our other gift guides; tap for a new set.</p>
         <RotatingPicks pool={morePool(g.slug, items)} count={4} where="gift_guide" gripTag={TOOL_TAG} />
       </section>
-      <div className="mt-10 bg-surface-2 rounded-2xl p-5">
+      <div className="mt-10 panel p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was live on Amazon and well
           reviewed when we checked; tap any item for today&apos;s price and delivery date.
@@ -113,11 +113,11 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       </div>
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More gift guides">
         {GIFT_GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
-          <a key={x.slug} href={`/gifts/${x.slug}/`} className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+          <a key={x.slug} href={`/gifts/${x.slug}/`} className="px-3 py-2 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
             {x.title}
           </a>
         ))}
-        <a href="/room/classic-red-velvet-christmas-mantel-24/" className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+        <a href="/room/classic-red-velvet-christmas-mantel-24/" className="px-3 py-2 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
           Shop our Christmas mantel room
         </a>
       </nav>

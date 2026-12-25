@@ -20,7 +20,7 @@ export function NewSinceVisit({ rooms }: { rooms: R[] }) {
   if (!fresh.length || closed) return null;
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 pb-8" aria-label="New since your last visit">
-      <div className="hero-tag rounded-2xl border border-line bg-surface p-4 sm:p-5 flex items-center gap-4">
+      <div className="hero-tag panel p-4 sm:p-5 flex items-center gap-4">
         <div className="flex -space-x-3 shrink-0">
           {fresh.slice(0, 3).map((r) => (
             <img key={r.slug} src={r.roomImage} srcSet={roomWebpSrcSet(r.roomImage) || undefined} sizes="48px" loading="lazy" alt="" className="w-12 h-16 rounded-lg object-cover ring-2 ring-surface" />

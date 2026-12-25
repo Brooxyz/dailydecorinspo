@@ -1,78 +1,48 @@
 @import "tailwindcss";
 
-/* Dark mode follows a `.dark` class on <html> (set before paint by the inline script in layout.tsx:
-   saved choice first, otherwise the visitor's system setting). */
+/* Dark is only ever a choice (the small switch in the menu and footer): every visitor starts on white, also when the
+   device is in dark mode. 61 home and decor sites were checked on 2026-12-25 and none followed the device
+   (reports-private/tasarim-arastirma-2026-12-25.md). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Semantic tokens. Light = a sunlit linen room; dark = the same room in the evening, lamp on. */
+/* Redesign 2026-12-25, "the photo and its shelf": white page, big square-cornered room photos, and under or beside
+   each photo a flat grey shelf holding the pieces from it. The blue number on the photo is the number on the shelf.
+   Blue means "a real piece, buy it on Amazon" and nothing else; buttons that stay on the site are charcoal.
+   The blue was measured: furthest from the photo at all 338 hotspots (median Delta E 93; the old petrol 44). */
 :root {
-  /* 2026-12-06 redesign: away from the cream + serif + terracotta look that reads as AI-made.
-     Light = a gallery wall: cool stone page so the warm room photos stand out, deep petrol-blue ink and buttons.
-     Three layers, light to front: stone page < white cards and header < petrol buttons.
-     Anything clickable gets a visible edge (--line-strong) and a hover lift; plain panels stay flat. */
-  --canvas: #eef0ec;      /* cool stone page */
-  --surface: #ffffff;     /* cards, header */
-  --surface-2: #e3e8e4;   /* pale sage-grey panels, chips */
-  --ink: #14232b;         /* deep blue ink: headings, menu */
-  --ink-2: #33434c;       /* body text */
-  --muted: #55646c;       /* secondary text (AA on panels) */
-  --line: #d2d9d4;        /* quiet borders: panels, dividers */
-  --line-strong: #93a29e; /* borders of things you can click */
-  --accent: #1f5260;      /* petrol buttons and links */
-  --accent-hover: #153c47;
-  --accent-ink: #f3f8f7;  /* text on accent */
-  --sage: #3d6a4e;        /* small positives */
-  --well: #ffffff;        /* product photo well: packshots are pure white, so they sit seamless on white cards */
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f3f1;   /* the shelf */
+  --shelf-hover: #eaeae7;
+  --ink: #1c1c1a;
+  --ink-2: #41413d;
+  --muted: #666661;       /* 5.2:1 on the shelf */
+  --line: #e1e1dd;
+  --line-strong: #8b8b85; /* 3:1 on white: edges of things you can press */
+  --accent: #1f45c4;
+  --accent-hover: #16349a;
+  --accent-ink: #ffffff;
+  --piece: #1f45c4;       /* number markers: same blue in both themes, they sit on photos */
+  --sage: #2f6b47;
+  --well: #f3f3f1;        /* product tile: packshots are pure white and blend into it (mix-blend-multiply) */
   color-scheme: light;
 }
 
-/* Light only: white cards get a soft warm shadow so they lift off the linen page (dark mode keeps flat cards) */
-:root:not(.dark) .rounded-2xl.border.bg-surface {
-  box-shadow: 0 1px 2px rgb(16 34 42 / 0.05), 0 6px 16px -8px rgb(16 34 42 / 0.14);
-}
-/* Light only, clickability: card links lift on hover, outlined pill buttons get a visible edge and turn walnut
-   on hover, walnut buttons carry a small shadow so they read as buttons, not labels. */
-:root:not(.dark) a.rounded-2xl.border.bg-surface {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-@media (hover: hover) {
-  :root:not(.dark) a.rounded-2xl.border.bg-surface:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
-    box-shadow: 0 2px 4px rgb(16 34 42 / 0.06), 0 14px 28px -12px rgb(16 34 42 / 0.24);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root:not(.dark) a.rounded-2xl.border.bg-surface:hover { transform: none; }
-}
-:root:not(.dark) :is(a, button).rounded-full.border-line {
-  border-color: var(--line-strong);
-  background-color: var(--surface);
-}
-:root:not(.dark) :is(a, button).rounded-full.border-line:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-:root:not(.dark) :is(a, button).bg-accent {
-  box-shadow: 0 1px 2px rgb(16 34 42 / 0.18), 0 6px 14px -6px rgb(31 82 96 / 0.45);
-}
-
 .dark {
-  /* Dark = the same gallery at night: blue-slate, never pure black; lighter surfaces sit closer;
-     accent is a light, low-saturation sea-glass so it reads by lightness, not by glare. */
-  --canvas: #11181c;
-  --surface: #182227;
-  --surface-2: #1f2b31;
-  --ink: #e6edef;
-  --ink-2: #bfcbd0;
-  --muted: #8d9ca3;
-  --line: #29373e;
-  --line-strong: #44565f;
-  --accent: #8fcfc5;      /* sea glass */
-  --accent-hover: #ace0d8;
-  --accent-ink: #0c1a1c;
-  --sage: #a2c7a9;
-  --well: #dde3e0;        /* night: pale stone tile; packshots use mix-blend-multiply, so their white becomes this tone */
+  --canvas: #161615;
+  --surface: #1e1e1c;
+  --surface-2: #272725;
+  --shelf-hover: #32322f;
+  --ink: #f1f1ed;
+  --ink-2: #cdcdc7;
+  --muted: #a0a099;
+  --line: #373733;
+  --line-strong: #77776f;
+  --accent: #9db2ff;
+  --accent-hover: #bccaff;
+  --accent-ink: #0f1738;
+  --sage: #9cc9ab;
+  --well: #dcdcd8;
   color-scheme: dark;
 }
 
@@ -88,29 +58,94 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
+  --color-piece: var(--piece);
   --color-sage: var(--sage);
   --color-well: var(--well);
 }
 
 @theme {
-  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-body: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-besley), "Besley", Georgia, serif;
+  --font-body: var(--font-figtree), "Figtree", system-ui, sans-serif;
+  /* Corners: photos, tiles and panels are square (75% of the sites checked), things you press get 4px */
+  --radius-2xl: 0px;
+  --radius-xl: 4px;
+  --radius-lg: 4px;
+  --radius-md: 3px;
+  --radius-btn: 4px;
   /* 1600px: grids gain a 5th column here (DESIGN_RESEARCH.md section 6); rem so it sorts after 2xl */
   --breakpoint-3xl: 100rem;
 }
 
-/* One family, two widths (DESIGN_RESEARCH.md): wide Archivo only for big headings (>= ~24px); smaller headings stay
-   near normal width with no negative tracking, since width and tight spacing help display type but not small text. */
+/* Besley is a Clarendon, the letter of old store catalogs. It carries headings at normal weight (47% of the sites
+   checked do); small headings get a little more weight to hold their size next to the photos. */
 .font-display {
-  font-stretch: 104%;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-weight: 500;
+  letter-spacing: -0.005em;
 }
 h1.font-display,
-.font-display:is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-7xl"]) {
-  font-stretch: 116%;
-  font-weight: 620;
+.font-display:is([class*="text-2xl"], [class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-6xl"], [class*="text-7xl"]) {
+  font-weight: 400;
   letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+@layer components {
+  /* Flat shelf-grey block. As a link it darkens under the pointer; boxes inside it turn white. */
+  .panel { background-color: var(--surface-2); }
+  a.panel { transition: background-color 0.15s ease; }
+  @media (hover: hover) { a.panel:hover { background-color: var(--shelf-hover); } }
+  button.panel { background-color: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-btn); }
+  @media (hover: hover) { button.panel:hover { border-color: var(--ink); } }
+  :root:not(.dark) .panel :is(.bg-surface-2, .panel) { background-color: #fff; }
+  /* The number that ties a spot in the photo to a piece on the shelf */
+  .piece-no {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--piece);
+    color: #fff;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+/* Outlined buttons, chips and inputs keep an edge you can see (NN/g 2017: weak signifiers cost 22% more time) */
+:is(a, button).rounded-btn.border-line, input.border-line, select.border-line { border-color: var(--line-strong); }
+@media (hover: hover) {
+  :is(a, button).rounded-btn.border-line:hover { border-color: var(--ink); color: var(--ink); }
+}
+
+/* Room page: point at a piece on the shelf and its number on the photo answers */
+@media (hover: hover) {
+  .room-shop:has(#product-1:hover) [data-dot="1"],
+  .room-shop:has(#product-2:hover) [data-dot="2"],
+  .room-shop:has(#product-3:hover) [data-dot="3"],
+  .room-shop:has(#product-4:hover) [data-dot="4"],
+  .room-shop:has(#product-5:hover) [data-dot="5"],
+  .room-shop:has(#product-6:hover) [data-dot="6"],
+  .room-shop:has(#product-7:hover) [data-dot="7"],
+  .room-shop:has(#product-8:hover) [data-dot="8"],
+  .room-shop:has(#product-9:hover) [data-dot="9"],
+  .room-shop:has(#product-10:hover) [data-dot="10"],
+  .room-shop:has(#product-11:hover) [data-dot="11"],
+  .room-shop:has(#product-12:hover) [data-dot="12"] {
+    scale: 1.45;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.95), 0 4px 14px rgb(0 0 0 / 0.35);
+  }
+}
+[data-dot] { transition: scale 0.18s ease, box-shadow 0.18s ease; }
+
+/* One-line rows that scroll sideways (nav, shelves, filters): the cut-off item shows there is more */
+/* in a layer, so lg:hidden / sm:grid on the same element still win */
+@layer components {
+  .scroll-row {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+  .scroll-row > * { flex-shrink: 0; scroll-snap-align: start; }
 }
 
 /* Long reading text: cap the measure near 70 characters (8.1px average Archivo glyph at 18px); full-width blocks
@@ -137,13 +172,13 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
 /* standard scrollbar styling (Firefox, Chrome 121+); the ::-webkit rules stay for older Safari */
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--line) var(--canvas);
+  scrollbar-color: var(--line-strong) var(--canvas);
 }
 ::-webkit-scrollbar {
   width: 6px;
@@ -170,40 +205,8 @@ html {
 /* hotspot product card: same pop, no delay, so a tap feels instant (round 2) */
 .hotspot-pop { animation: hero-tag 0.16s 0s ease-out both; }
 
-/* Hero photos breathe: the main photo slowly zooms in and back out around its tagged product (origin is set
-   inline, so the tag never drifts off its item); the side photos float at different speeds.
-   Uses the individual `scale` / `translate` properties so they stack with hero-in, which owns `transform`. */
-@keyframes hero-breathe {
-  from { scale: 1; }
-  to { scale: 1.06; }
-}
-@keyframes hero-float {
-  from { translate: 0 0; }
-  to { translate: 0 -8px; }
-}
-/* Endless drift removed 2026-12-06 (DESIGN_RESEARCH.md: moving, attractive distractors slow visual search;
-   lower visual complexity helps first impressions). Classes kept so markup needs no change. */
-.hero-breathe, .hero-float-a, .hero-float-b { animation: none; }
 /* Hotspot pulse: a hint, not a loop (3 pulses, then still) */
 .animate-ping { animation-iteration-count: 3; }
-/* Hover (mouse only): the side cards fan out a little so more of the next/previous room shows, the main card
-   lifts. `transform` is free here: the float uses `translate`, the tilt uses `rotate`, centering uses `translate`. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-side,
-  .hero-main { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease; }
-  .hero-stage:hover .hero-main { transform: translateY(-6px); }
-  .hero-stage:hover .hero-side-l { transform: translate(-14px, -6px); }
-  .hero-stage:hover .hero-side-r { transform: translate(14px, -6px); }
-  /* the card under the pointer comes out a bit more: it is the one a click moves to */
-  .hero-stage .hero-side-l:hover { transform: translate(-30px, -12px); }
-  .hero-stage .hero-side-r:hover { transform: translate(30px, -12px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-breathe,
-  .hero-float-a,
-  .hero-float-b { animation: none; }
-}
-
 
 /* Guide cards: playful icons. Resting state = finished state; .ga-play (added on hover / first view) replays */
 .ga * { transform-box: fill-box; }
@@ -305,16 +308,18 @@ html {
 
 /* Room page, phones and tablets (2026-12-20, reports-private/mobil-arastirma-2026-12-20.md): the room photo is as wide
    as the screen allows while the whole photo plus the bottom shop bar still fit the visible screen
-   (11rem = header 3.5rem + #ad line + bottom bar + gap). Full width on a normal phone; smaller inside a short in-app
-   browser, but never under 240px. The whole photo scales, so the hotspot dots stay aligned. Corners go square when
-   the photo touches both screen edges. */
+   (13rem = header 3.5rem + #ad line + bottom bar + a first look at the shelf under the photo). Full width on a normal phone; smaller inside a short in-app
+   browser, but never under 240px. The whole photo scales, so the hotspot dots stay aligned. */
 @media (max-width: 1023.98px) {
   .room-hero-m {
-    --hero-w: min(100vw, max(240px, calc((100svh - 11rem) * 2 / 3)), 640px);
-    --hero-r: clamp(0px, calc(100vw - var(--hero-w)), 1rem);
+    --hero-w: min(100vw, max(240px, calc((100svh - 13rem) * 2 / 3)), 640px);
     width: var(--hero-w);
     margin-inline: calc(50% - var(--hero-w) / 2);
   }
+}
+/* On a room page the photo needs the first phone screen: the link row steps aside (menu and search stay in the header) */
+@media (max-width: 1023.98px) {
+  body:has(#room-hero) [data-site-nav] { display: none; }
 }
 /* "Tap a number to shop it" hint on the room photo: shows, then fades out (no loop) */
 @keyframes tap-hint-out { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }

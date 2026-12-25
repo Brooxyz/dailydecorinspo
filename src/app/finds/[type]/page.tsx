@@ -81,7 +81,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         Each card shows the room it was styled in, so you can see it next to other pieces before you buy.
       </p>
       {/* FTC: disclosure sits above the first affiliate link (moved up 2026-12-08) */}
-      <div className="mt-5 bg-surface-2 rounded-2xl p-4 max-w-2xl">
+      <div className="mt-5 panel p-4 max-w-2xl">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Prices may vary;
           check each listing for current details.
@@ -93,7 +93,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           data-cta="finds_starter_cart"
-          className="mt-4 inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors max-w-2xl text-center"
+          className="mt-4 inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-btn bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors max-w-2xl text-center"
         >
           Start with our top {starter.length} {starterIsBudget ? "budget " : ""}picks (Amazon cart)
         </a>
@@ -102,7 +102,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
       <FindsFilter meta={meta} rooms={roomOptions}>
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="contents">
-            <ProductCard product={{ ...p, number: i + 1 }} />
+            <ProductCard product={{ ...p, number: i + 1 }} hideNumber stack />
             <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
               See it styled in: {p.roomTitle}
             </a>
@@ -112,7 +112,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
       <h2 className="font-display text-lg font-medium text-ink mt-10">More ways to shop by piece</h2>
       <nav className="mt-3 flex flex-wrap gap-2" aria-label="Other piece types">
         {liveFindTypes().filter((x) => x.slug !== t.slug).map((x) => (
-          <a key={x.slug} href={`/finds/${x.slug}/`} className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+          <a key={x.slug} href={`/finds/${x.slug}/`} className="px-3 py-2 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
             {x.label}
           </a>
         ))}

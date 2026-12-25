@@ -13,7 +13,7 @@ export default function AboutPage() {
       <a href="/" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors">
         ← Back to rooms
       </a>
-      <div className="mt-8 bg-surface rounded-2xl p-8 sm:p-12 border border-line space-y-8">
+      <div className="mt-8 space-y-8">
         <div className="border-b border-line pb-6">
           <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">About Daily Decor Inspo</h1>
           <p className="mt-3 text-ink-2 leading-relaxed">

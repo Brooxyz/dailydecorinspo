@@ -25,9 +25,9 @@ export function RoomCodeSearch() {
         onChange={(e) => setValue(e.target.value)}
         inputMode="text"
         placeholder="Room code (e.g. 24) or keyword"
-        className="flex-1 min-w-0 rounded-full border border-line bg-surface px-5 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-muted"
+        className="flex-1 min-w-0 rounded-btn border border-line bg-surface px-5 py-3 text-ink placeholder:text-muted focus:outline-none focus:border-muted"
       />
-      <button type="submit" className="px-5 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors">
+      <button type="submit" className="px-5 py-3 rounded-btn bg-ink text-canvas font-semibold text-sm hover:bg-ink-2 transition-colors">
         Go
       </button>
     </form>

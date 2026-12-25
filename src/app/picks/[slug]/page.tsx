@@ -53,17 +53,17 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <h2 className="sr-only">All {items.length} picks</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-3 sm:gap-6 mt-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 mt-8">
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="flex flex-col gap-2">
-            <ProductCard product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} />
+            <ProductCard product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} hideNumber stack />
             <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
               See it styled in: {p.roomTitle}
             </a>
           </div>
         ))}
       </div>
-      <div className="mt-10 bg-surface-2 rounded-2xl p-5">
+      <div className="mt-10 panel p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every item was a budget find when we
           checked; tap any item for today&apos;s price on Amazon.
@@ -71,7 +71,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
       </div>
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More budget picks">
         {ROUNDUPS.filter((x) => x.slug !== r.slug).map((x) => (
-          <a key={x.slug} href={`/picks/${x.slug}/`} className="px-3 py-1 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+          <a key={x.slug} href={`/picks/${x.slug}/`} className="px-3 py-1 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
             {x.title}
           </a>
         ))}

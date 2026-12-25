@@ -8,72 +8,51 @@ import { productWebpSrcSet } from "@/lib/roomImage";
 
 type Room = (typeof roomsData.rooms)[number];
 
+/** A room photo standing on its shelf: the photo stays clean, three pieces from it sit in the grey strip below, and the
+ *  title is plain text on the page (never over the photo). Two columns on phones. */
 export function RoomCard({ room, isNew = false, className = "", phoneBlank = false, dataCard = false }: { room: Room; isNew?: boolean; className?: string; phoneBlank?: boolean; dataCard?: boolean }) {
   return (
     // The heart sits beside the link, not inside it (a button inside a link is invalid HTML)
     <div className={`relative ${className}`} data-room-card={dataCard ? "" : undefined}>
-      <a
-        href={`/room/${room.slug}/`}
-        className="group block rounded-2xl overflow-hidden bg-surface border border-line hover:border-muted transition-colors"
-      >
-        <div className="relative overflow-hidden aspect-[3/4]">
+      <a href={`/room/${room.slug}/`} className="group block">
+        <div className="relative overflow-hidden aspect-[3/4] bg-surface-2">
           <RoomImg
             src={room.roomImage}
-            sizes="(min-width: 1536px) 340px, (min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1536px) 340px, (min-width: 1024px) 360px, 50vw"
             phoneBlank={phoneBlank}
             alt={room.title}
             width={1000}
             height={1500}
-            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-transparent" />
-
-          <div className="absolute top-3 left-3 flex gap-1.5">
-            <span className="px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-[#14232b]">
-              {categoryLabel(room.category)}
-            </span>
-            {isNew && (
-              <span className="px-3 py-1 rounded-full bg-accent text-accent-ink text-xs font-semibold">New</span>
-            )}
-          </div>
-
-          <div className="absolute bottom-0 left-0 right-0 p-4">
-            <h3 className="font-display text-2xl font-medium text-white leading-tight">
-              {room.title}
-            </h3>
-            <p className="text-white/85 text-sm mt-1 line-clamp-2">{room.subtitle}</p>
-          </div>
+          {isNew && (
+            <span className="absolute top-3 left-3 rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]">New</span>
+          )}
         </div>
-
-        <div className="px-4 py-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex -space-x-2 shrink-0">
-              {room.products.slice(0, 3).map((product) => (
-                <div
-                  key={product.number}
-                  className="w-8 h-8 rounded-full border-2 border-surface overflow-hidden bg-well"
-                >
-                  <picture className="contents">
-                    {phoneBlank && <source media={PHONE} srcSet={BLANK_IMG} />}
-                    {phoneBlank && <source srcSet={product.image} />}
-                    {!phoneBlank && productWebpSrcSet(product.image) && <source type="image/webp" srcSet={productWebpSrcSet(product.image)} sizes="64px" />}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={phoneBlank ? BLANK_IMG : product.image} alt="" loading="lazy" width={64} height={64} className="w-full h-full object-contain mix-blend-multiply" />
-                  </picture>
-                </div>
-              ))}
-            </div>
-            <span className="text-sm text-ink-2 truncate">
-              <span className="font-semibold text-ink">{lookShort(room.products)}</span>
+        <div className="grid grid-cols-3 bg-well">
+          {room.products.slice(0, 3).map((product) => (
+            <span key={product.number} className="block aspect-square p-2 sm:p-3.5">
+              <picture className="contents">
+                {phoneBlank && <source media={PHONE} srcSet={BLANK_IMG} />}
+                {phoneBlank && <source srcSet={product.image} />}
+                {!phoneBlank && productWebpSrcSet(product.image) && <source type="image/webp" srcSet={productWebpSrcSet(product.image)} sizes="110px" />}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={phoneBlank ? BLANK_IMG : product.image} alt="" loading="lazy" width={64} height={64} className="w-full h-full object-contain mix-blend-multiply" />
+              </picture>
             </span>
-          </div>
-          <span className="text-sm font-medium text-ink-2 group-hover:text-ink transition-colors shrink-0">
-            Shop the room
-          </span>
+          ))}
         </div>
+        <h3 className="mt-3 font-display text-[1.05rem] sm:text-xl leading-snug text-ink group-hover:underline underline-offset-4 decoration-1">
+          {room.title}
+        </h3>
+        <p className="mt-1 text-sm text-ink-2 leading-snug line-clamp-2 max-sm:hidden">{room.subtitle}</p>
+        <p className="mt-1 sm:mt-2 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
+          <span>{categoryLabel(room.category)}, {lookShort(room.products)}</span>
+          <span className="max-sm:hidden font-semibold text-ink underline underline-offset-4 decoration-line-strong group-hover:decoration-ink">Shop the room</span>
+        </p>
       </a>
-      <SaveButton kind="rooms" id={room.slug} label={room.title} className="absolute top-3 right-3" />
+      <SaveButton kind="rooms" id={room.slug} label={room.title} className="absolute top-2 right-2 sm:top-3 sm:right-3" />
     </div>
   );
 }

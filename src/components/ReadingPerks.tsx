@@ -31,7 +31,7 @@ export function ReadingPerks({ category }: { category: string }) {
     },
   ];
   return (
-    <section className="mt-10 rounded-2xl bg-surface-2 p-5 sm:p-6" aria-labelledby="reading-perks">
+    <section className="mt-10 panel p-5 sm:p-6" aria-labelledby="reading-perks">
       <h2 id="reading-perks" className="font-display text-2xl text-ink">Something to read here</h2>
       <p className="text-sm text-ink-2 mt-1">{INTRO[category] ?? INTRO["reading-nook"]}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">

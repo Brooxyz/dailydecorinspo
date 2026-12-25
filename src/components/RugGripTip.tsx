@@ -16,7 +16,7 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
   const href = `https://www.amazon.com/dp/${ASIN}?tag=${where === "guide" ? TOOL_TAG : SITE_TAG}`;
   return (
     <aside
-      className="mt-8 rounded-2xl border-2 border-accent/60 bg-surface p-4 sm:p-5"
+      className="mt-10 panel p-5 sm:p-6"
       data-cta="rug_grip_tip"
       data-asin={ASIN}
       data-tier="Budget find"
@@ -30,7 +30,7 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
-          className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white border border-line overflow-hidden flex items-center justify-center"
+          className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 bg-white overflow-hidden flex items-center justify-center"
           tabIndex={-1}
           aria-hidden="true"
         >
@@ -41,12 +41,12 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
             <svg width="56" height="56" viewBox="0 0 48 48" fill="none" aria-hidden="true" >
               {/* rug corner held flat by a gripper pad */}
               <path d="M8 40V14c0-3 3-6 6-6h26" stroke="#c39a74" strokeWidth="5" strokeLinecap="round" />
-              <rect x="6" y="6" width="14" height="14" rx="3" fill="#14232b" />
+              <rect x="6" y="6" width="14" height="14" rx="3" fill="#1c1c1a" />
             </svg>
           )}
         </a>
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-sage">Pairs well with this {where === "guide" ? "guide" : "room"}</p>
+          <p className="text-sm text-ink-2">Pairs well with this {where === "guide" ? "guide" : "room"}</p>
           <h2 id="rug-grip-title" className="mt-0.5 font-display text-xl text-ink leading-snug">Keep rug corners flat</h2>
           <p className="mt-1 text-sm text-ink-2 leading-relaxed">
             Reusable rug grippers stick to the rug and the floor, lie flat underfoot and peel off clean when you move out.
@@ -59,7 +59,7 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
-          className="flex-1 min-w-[12rem] text-center py-2.5 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+          className="flex-1 min-w-[12rem] text-center py-2.5 px-4 rounded-btn bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
           See the rug grippers on Amazon
         </a>
@@ -68,7 +68,7 @@ export function RugGripTip({ where = "room" }: { where?: "room" | "guide" }) {
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           data-cta="rug_grip_cart"
-          className="py-2.5 px-4 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface-2 transition-colors"
+          className="py-2.5 px-4 rounded-btn border border-accent text-accent font-semibold text-sm hover:bg-accent hover:text-accent-ink transition-colors"
         >
           + Cart
         </a>

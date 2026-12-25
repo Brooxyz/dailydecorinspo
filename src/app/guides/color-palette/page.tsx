@@ -117,7 +117,7 @@ const SOURCES: [string, string][] = [
 
 function Compare({ c }: { c: (typeof COMPARE)[number] }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
+    <div className="panel p-5">
       <h3 className="font-display text-xl text-ink">{c.title}</h3>
       <div className="mt-4 grid grid-cols-2 gap-4">
         {[c.a, c.b].map((n) => {

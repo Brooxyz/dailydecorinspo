@@ -45,7 +45,7 @@ export default function FixesHub() {
             node: (
             <a
               href={`/fixes/${l.slug}/`}
-              className="group flex flex-col rounded-2xl border border-line bg-surface p-4 hover:border-muted transition-colors"
+              className="group flex flex-col panel p-4"
             >
               <div className="grid grid-cols-3 gap-2">
                 {items.slice(0, 3).map((p) => (
@@ -54,17 +54,17 @@ export default function FixesHub() {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-xs font-semibold text-sage">{l.kicker}</p>
+              <p className="mt-4 text-sm text-ink-2">{l.kicker}</p>
               <h2 className="font-display text-xl text-ink leading-snug mt-1">{l.title}</h2>
               <ul className="mt-3 space-y-1.5 text-sm text-ink-2">
                 {items.map((p) => (
                   <li key={p.image} className="flex gap-2">
-                    <span aria-hidden="true" className="text-accent">•</span>
+                    <span aria-hidden="true" className="text-muted">•</span>
                     <span>{p.problem}</span>
                   </li>
                 ))}
               </ul>
-              <span className="mt-auto pt-4 text-sm font-semibold text-accent group-hover:text-accent-hover">See the {items.length} fixes →</span>
+              <span className="mt-auto pt-4 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong group-hover:decoration-ink">See the {items.length} fixes</span>
             </a>
             ),
           };
@@ -74,7 +74,7 @@ export default function FixesHub() {
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
-      <p className="text-sm font-semibold text-sage">Small problems, simple fixes</p>
+      <p className="text-ink-2">Small problems, simple fixes</p>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{TITLE}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
         No drill, no remodel, no deposit at risk. Pick the problem you have; each list has five fixes, what each one
@@ -89,7 +89,7 @@ export default function FixesHub() {
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {FIX_PAGES.map((p) => (
           <li key={p.slug}>
-            <a href={`/fixes/${p.slug}/`} className="block h-full rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors">
+            <a href={`/fixes/${p.slug}/`} className="block h-full panel p-5">
               <span className="block font-display text-xl text-ink leading-snug">{p.title}</span>
               <span className="block text-sm text-ink-2 mt-1.5 leading-relaxed">{p.summary}</span>
             </a>
@@ -100,7 +100,7 @@ export default function FixesHub() {
       <FixesFilter pills={pills} cards={cards} />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2 items-start">
-        <div className="rounded-2xl bg-surface-2 p-5">
+        <div className="panel p-5">
           <h2 className="font-display text-xl text-ink">Measure first</h2>
           <p className="text-sm text-ink-2 mt-2 leading-relaxed">
             Most returns on fixes like these come from size, not quality. Each card has a fit check; our size guides cover{" "}

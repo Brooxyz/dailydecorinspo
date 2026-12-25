@@ -17,7 +17,7 @@ const PLAN: P[] = [
 export function PlannerCard({ className = "" }: { className?: string }) {
   const p = PALETTES.find((q) => q.id === "sage") ?? PALETTES[0];
   return (
-    <a href="/room-planner/" data-cta="planner_card" className={`group grid items-center gap-5 rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-8 ${className}`}>
+    <a href="/room-planner/" data-cta="planner_card" className={`group grid items-center gap-5 panel p-5 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-8 ${className}`}>
       <svg viewBox="-6 -6 204 158" className="block w-full rounded-xl" style={{ background: "#dde3e0" }} aria-hidden="true">
         <rect x={-1} y={-1} width={194} height={148} fill={p.floor} stroke="#2b2622" strokeWidth={5} />
         <path d="M56 149.500h72" stroke="#cfe0e8" strokeWidth={3} />
@@ -26,7 +26,7 @@ export function PlannerCard({ className = "" }: { className?: string }) {
       <span>
         <span className="block font-display text-2xl leading-snug text-ink">Plan your room</span>
         <span className="mt-2 block max-w-[34rem] leading-relaxed text-ink-2">Living room, bedroom, dining room, home office or studio: set its size, doors and windows. You get a layout with real pieces that fit. Tap Surprise me for another one, or move things yourself.</span>
-        <span className="mt-4 inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink group-hover:bg-accent-hover">Open the room planner</span>
+        <span className="mt-4 inline-flex min-h-11 items-center rounded-btn bg-ink px-5 text-sm font-semibold text-canvas group-hover:bg-ink-2">Open the room planner</span>
       </span>
     </a>
   );

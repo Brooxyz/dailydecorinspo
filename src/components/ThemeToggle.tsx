@@ -27,8 +27,7 @@ export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "labe
     mo.observe(root, { attributes: true, attributeFilter: ["class"] });
     const onStorage = (e: StorageEvent) => {
       if (e.key !== "theme") return;
-      const d = e.newValue ? e.newValue === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      applyTheme(d);
+      applyTheme(e.newValue === "dark");
     };
     window.addEventListener("storage", onStorage);
     return () => {
@@ -40,24 +39,22 @@ export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "labe
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");
     applyTheme(next);
-    // Modern Web Guidance (2026-12-06): picking the scheme the system already uses means "undo my override",
-    // so the saved choice is cleared and the site follows the system again (e.g. auto dark mode at night).
+    // White is the default for everyone (2026-12-25), so only "dark" needs remembering, whatever the device is set to
     try {
-      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (next === systemDark) localStorage.removeItem("theme");
-      else localStorage.setItem("theme", next ? "dark" : "light");
+      if (next) localStorage.setItem("theme", "dark");
+      else localStorage.removeItem("theme");
     } catch {}
     setDark(next);
   };
 
   if (variant === "label") {
-    // Phone header: icon with a short word under it, like the Gifts / Sizes / Saved links next to it
+    // Quiet switch with a word next to it: foot of the phone menu and the page footer
     return (
       <button
         type="button"
         onClick={toggle}
         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-        className="flex flex-col items-center justify-center min-h-11 -my-1 text-ink-2 hover:text-ink transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 min-h-11 text-sm text-ink-2 hover:text-ink transition-colors cursor-pointer"
       >
         {dark ? (
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -69,7 +66,7 @@ export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "labe
             <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
           </svg>
         )}
-        <span className="max-[374px]:hidden text-xs leading-none mt-1">{dark ? "Light" : "Dark"}</span>
+        <span>{dark ? "Light" : "Dark"}</span>
       </button>
     );
   }
@@ -80,7 +77,7 @@ export function ThemeToggle({ variant = "circle" }: { variant?: "circle" | "labe
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="w-9 h-9 rounded-full border border-line bg-surface text-ink-2 hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+      className="w-11 h-11 -mr-2 text-ink-2 hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
     >
       {dark ? (
         // sun

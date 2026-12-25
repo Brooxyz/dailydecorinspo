@@ -43,7 +43,7 @@ export function RoomCart({
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           data-cta="add_all_cart"
-          className="block w-full text-center py-3 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+          className="grid place-items-center min-h-12 w-full text-center px-4 rounded-btn bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
           {allLabel}
         </a>
@@ -54,19 +54,19 @@ export function RoomCart({
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           data-cta="starter_cart"
-          className="block w-full text-center py-2.5 px-4 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface-2 transition-colors"
+          className="block w-full text-center py-2.5 px-4 rounded-btn border border-accent text-accent font-semibold text-sm hover:bg-accent hover:text-accent-ink transition-colors"
         >
           Start with the top {starterSet.length} budget picks
         </a>
       )}
-      <details className="group rounded-xl border border-line bg-surface">
-        <summary className="cursor-pointer list-none px-4 py-2.5 text-sm font-medium text-ink-2 hover:text-ink flex items-center justify-between">
+      <details className="group border-y border-line">
+        <summary className="cursor-pointer list-none min-h-12 text-sm font-semibold text-ink hover:underline underline-offset-4 flex items-center justify-between">
           {gift ? "Pick gifts to add to your Amazon cart" : fix ? "Pick the fixes you need for your Amazon cart" : "Only want some pieces? Choose them"}
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform group-open:rotate-180">
             <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </summary>
-        <div className="px-4 pb-4">
+        <div className="pb-4">
           <div className="flex gap-4 text-xs mb-2">
             <button type="button" className="min-h-6 py-1 underline underline-offset-2 text-ink-2 hover:text-ink" onClick={() => setPicked(new Set(items.map((i) => i.asin)))}>
               Select all
@@ -79,13 +79,13 @@ export function RoomCart({
             {items.map((i) => (
               <li key={i.asin}>
                 <label className="flex items-center gap-2.5 min-h-7 text-sm text-ink cursor-pointer">
-                  <input type="checkbox" className="accent-[var(--accent)] shrink-0" checked={picked.has(i.asin)} onChange={() => toggle(i.asin)} />
+                  <input type="checkbox" className="accent-[var(--accent)] shrink-0 w-4 h-4" checked={picked.has(i.asin)} onChange={() => toggle(i.asin)} />
                   {i.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <ProductImg src={i.image} sizes="32px" alt="" width={32} height={32} loading="lazy" className="w-8 h-8 rounded-md object-contain bg-white border border-line shrink-0" />
+                    <ProductImg src={i.image} sizes="40px" alt="" width={40} height={40} loading="lazy" className="w-10 h-10 object-contain bg-white shrink-0" />
                   )}
                   <span>
-                    <span className="text-muted mr-1">{i.number}.</span>
+                    <span className="font-semibold text-accent mr-1">{i.number}</span>
                     {i.name}
                   </span>
                 </label>
@@ -98,7 +98,7 @@ export function RoomCart({
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
               data-cta={gift ? "gift_picker_cart" : fix ? "fix_picker_cart" : "selected_cart"}
-              className="mt-3 block w-full text-center py-2.5 px-4 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface-2 transition-colors"
+              className="mt-3 block w-full text-center py-2.5 px-4 rounded-btn border border-accent text-accent font-semibold text-sm hover:bg-accent hover:text-accent-ink transition-colors"
             >
               Add {chosen.length} selected {chosen.length === 1 ? (gift ? "gift" : fix ? "fix" : "item") : gift ? "gifts" : fix ? "fixes" : "items"} to your Amazon cart
             </a>

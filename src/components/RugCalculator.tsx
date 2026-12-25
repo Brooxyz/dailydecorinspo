@@ -164,7 +164,7 @@ export function RugCalculator({ rugs = [] }: { rugs?: Match[] }) {
                   aria-pressed={bed === b}
                   onClick={() => setBed(b)}
                   className={`text-left rounded-xl border px-3 py-2 text-sm transition-colors ${
-                    bed === b ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:border-muted hover:text-ink"
+                    bed === b ? "border-ink bg-surface-2 text-ink" : "border-line text-ink-2 hover:border-muted hover:text-ink"
                   }`}
                 >
                   <span className="block font-semibold">{b}</span>

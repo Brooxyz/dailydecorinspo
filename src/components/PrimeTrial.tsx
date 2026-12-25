@@ -46,7 +46,7 @@ export function PrimeTrial({ where, className = "" }: { where: Where; className?
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className="inline-block -mt-0.5 mr-1.5 text-accent"
+        className="inline-block -mt-0.5 mr-1.5 text-ink-2"
       >
         <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
         <circle cx="7" cy="17.5" r="1.6" />
@@ -57,7 +57,7 @@ export function PrimeTrial({ where, className = "" }: { where: Where; className?
         href={`https://www.amazon.com/prime?tag=${tag}`}
         target="_blank"
         rel="sponsored nofollow noopener"
-        className="font-medium text-ink underline underline-offset-2 decoration-accent/60 hover:text-accent hover:decoration-accent rounded-sm"
+        className="font-medium text-ink underline underline-offset-2 decoration-line-strong hover:decoration-ink rounded-sm"
       >
         Start a free Amazon Prime trial
       </a>{" "}

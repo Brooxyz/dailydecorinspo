@@ -12,7 +12,7 @@ const LINE = "var(--line)";
 
 function Fig({ label, caption, children, h = 180 }: { label: string; caption?: string; children: ReactNode; h?: number }) {
   return (
-    <figure className="rounded-2xl border border-line bg-surface p-3">
+    <figure className="panel p-3">
       <DrawIn>
         <svg viewBox={`0 0 240 ${h}`} role="img" aria-label={label} className="w-full h-auto" fontFamily="inherit">
           {children}
@@ -329,7 +329,7 @@ export function LayersDiagram() {
 
 export function BulbColorBar() {
   return (
-    <figure className="mt-4 rounded-2xl border border-line bg-surface p-4" aria-label="Bulb color from warm 2700K to cool 4000K">
+    <figure className="mt-4 panel p-4" aria-label="Bulb color from warm 2700K to cool 4000K">
       <div className="h-6 rounded-full" style={{ background: "linear-gradient(90deg,#ffc98a,#ffe2b8 35%,#fff3e3 60%,#eef3ff)" }} />
       <div className="mt-2 flex justify-between text-xs text-muted font-semibold">
         <span>2700K warm</span>
@@ -344,7 +344,7 @@ export function BulbColorBar() {
 
 export function SixtyThirtyTenBar() {
   return (
-    <figure className="mt-5 rounded-2xl border border-line bg-surface p-4" aria-label="60-30-10 color split">
+    <figure className="mt-5 panel p-4" aria-label="60-30-10 color split">
       <div className="flex h-10 overflow-hidden rounded-xl">
         <div style={{ width: "60%", background: "#ece2d2" }} />
         <div style={{ width: "30%", background: "#c39a74" }} />

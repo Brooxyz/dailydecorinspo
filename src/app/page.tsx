@@ -38,12 +38,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const rooms = roomsData.rooms;
-  // Hero collage pages through every room, newest first; each room offers the products whose tag
-  // sits in the readable middle of its photo, and the tagged one changes on every step
+  // The hero pages through every room; each room offers the products whose number sits in the readable middle of its photo
   const heroRooms: HeroRoom[] = [...rooms].reverse().map((r) => {
     const tags = (r.products as Product[])
       .filter((p) => p.hotspot && p.hotspot.y > 30 && p.hotspot.y < 80)
-      .map((p) => ({ number: p.number, name: p.name, priceRange: p.priceRange, x: p.hotspot!.x, y: p.hotspot!.y, store: p.store }));
+      .map((p) => ({ number: p.number, name: p.shortName ?? p.name, image: p.image, x: p.hotspot!.x, y: p.hotspot!.y }));
     return { slug: r.slug, title: r.title, roomImage: r.roomImage, tags };
   });
   const finds = findsBySlug();
@@ -81,112 +80,43 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
-      {/* Hero: a real room with a real, shoppable tag */}
-      <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 pb-14 sm:pt-16 sm:pb-20 grid gap-8 lg:gap-10 lg:grid-cols-[1fr_1.05fr] items-center">
-        <div className="max-w-xl">
-          <h1 className="font-display text-[2.2rem] leading-[1.05] sm:text-6xl font-medium text-ink tracking-tight">
-            Rooms you can buy, piece by piece.
-          </h1>
-          {/* Phones get the short line so the buttons sit closer to the photo */}
-          <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[34rem]">
+      {/* Hero: what the site does in one line, then a real room with its shelf. Phones: headline, photo, shelf all fit the
+          first screen; the longer text and the buttons follow. */}
+      <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 sm:pt-10 lg:pt-12 grid gap-x-12 xl:gap-x-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr]">
+        <h1 className="lg:row-start-2 font-display text-[1.9rem] leading-[1.12] sm:text-5xl xl:text-[3.75rem] xl:leading-[1.06] text-ink max-lg:mb-4 max-lg:sm:mb-6 max-lg:max-w-xl">
+          Rooms you can buy, piece by piece.
+        </h1>
+        <div className="lg:row-span-4 lg:col-start-2 lg:row-start-1">
+          {/* first slide is in the static HTML (seasonal at build time) so the hero photo is the LCP, no JS wait */}
+          <HeroCarousel rooms={seasonalOrder(heroRooms, seasonOf(BUILD_MS))} />
+        </div>
+        <div className="lg:row-start-3 max-lg:mt-6">
+          <p className="lg:mt-6 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[32rem]">
             <span className="sm:hidden">Cozy corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see what it is.</span>
             <span className="hidden sm:inline">
               Cozy, livable corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see exactly
               what it is, then add one item or the whole room to your Amazon cart.
             </span>
           </p>
-          <p className="mt-2 text-xs text-muted">AI-styled rooms · each linked piece a real product, hand-matched to its exact listing</p>
-          <div className="mt-6 sm:mt-8 flex flex-wrap gap-3">
-            <a
-              href="#rooms"
-              className="px-6 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
-            >
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#rooms" className="grid place-items-center min-h-12 px-6 rounded-btn bg-ink text-canvas font-semibold hover:bg-ink-2 transition-colors">
               Browse the rooms
             </a>
-            <a
-              href="#shop-by-piece"
-              className="px-6 py-3 rounded-full border border-line text-ink font-semibold text-sm hover:border-muted transition-colors"
-            >
+            <a href="#shop-by-piece" className="grid place-items-center min-h-12 px-6 rounded-btn border border-line text-ink font-semibold transition-colors">
               Shop by piece
             </a>
           </div>
-          <div className="mt-6 flex flex-col gap-3 max-w-sm">
-            <AnimatedGuideCard
-              href="/guides/"
-              delay={300}
-              className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
-            >
-              {/* ruler: swings into place, then its marks tick in (ga-* classes in globals.css) */}
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-accent overflow-visible">
-                <g className="ga-ruler">
-                  <path d="M3 17L17 3l4 4L7 21z" />
-                  <path className="ga-tick ga-tick1" d="M7 13l2 2" />
-                  <path className="ga-tick ga-tick2" d="M10 10l2 2" />
-                  <path className="ga-tick ga-tick3" d="M13 7l2 2" />
-                </g>
-              </svg>
-              <span>
-                <span className="block font-semibold text-ink">Not sure what size to buy?</span>
-                <span className="block text-ink-2">Rug, curtain, art and lighting calculators</span>
-              </span>
-            </AnimatedGuideCard>
-            <AnimatedGuideCard
-              href="/guides/color-palette/"
-              delay={550}
-              className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
-            >
-              {/* mini palette: four colors from our rooms; the squares pop in one by one */}
-              <span className="ga grid grid-cols-2 gap-0.5 shrink-0 w-[22px] h-[22px] rounded-md overflow-hidden" aria-hidden="true">
-                <span className="ga-pop ga-sw1" style={{ background: "#ece2d2" }} />
-                <span className="ga-pop ga-sw2" style={{ background: "#c39a74" }} />
-                <span className="ga-pop ga-sw4" style={{ background: "#6b7d5f" }} />
-                <span className="ga-pop ga-sw3" style={{ background: "#4a3a30" }} />
-              </span>
-              <span>
-                <span className="block font-semibold text-ink">Pick a color palette</span>
-                <span className="block text-ink-2">See our palettes, check your own</span>
-              </span>
-            </AnimatedGuideCard>
-            <AnimatedGuideCard
-              href="/quiz/"
-              delay={800}
-              className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm hover:border-muted transition-colors"
-            >
-              {/* compass: the needle swings, settles on a direction, then a small sparkle pops (ga-* classes in globals.css) */}
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-accent overflow-visible">
-                <circle cx="12" cy="12" r="9" />
-                <g className="ga-needle">
-                  <path d="M15.5 8.5 13.3 13.3 8.5 15.5 10.7 10.7Z" fill="currentColor" fillOpacity="0.25" />
-                  <circle cx="12" cy="12" r="0.6" fill="currentColor" />
-                </g>
-                <path className="ga-pop ga-spark" d="M20 2.5v3M18.5 4h3" strokeWidth="1.6" />
-              </svg>
-              <span>
-                <span className="block font-semibold text-ink">Not sure where to start?</span>
-                <span className="block text-ink-2">Take the 30-second style quiz</span>
-              </span>
-            </AnimatedGuideCard>
-          </div>
-        </div>
-
-        {/* Phones: the room photo comes first; visitors from Pinterest/TikTok expect a picture, not a paragraph */}
-        <div className="order-first lg:order-none">
-          {/* first slide is in the static HTML (seasonal at build time) so the hero photo is the LCP, no JS wait */}
-          <HeroCarousel rooms={seasonalOrder(heroRooms, seasonOf(BUILD_MS))} />
+          <p className="mt-5 text-sm text-muted">AI-styled rooms · each linked piece a real product, hand-matched to its exact listing</p>
         </div>
       </section>
 
-      {/* Phones: "The rooms" (6 cards + See all) comes right after the hero, then the gift strip (2026-12-08);
-          sm and up keep gifts first. Flex order only, so the HTML order (and SEO) is unchanged. */}
-      <div className="flex flex-col [&>*]:w-full">
-      {/* Gift finder: one tile per gift guide (who it is for) */}
-      <GiftFinderStrip guides={GIFT_GUIDES} buildMs={BUILD_MS} />
-
       {/* Returning visitors: what was added since they last came */}
-      <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
+      <div className="pt-10 empty:hidden">
+        <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
+      </div>
 
-      {/* Rooms; the email box sits after the first twelve cards, so people see rooms before we ask for an email */}
-      <div id="rooms" className="scroll-mt-20 max-sm:order-first">
+      {/* Rooms; the email box sits after the first cards, so people see rooms before we ask for an email */}
+      <div id="rooms" className="scroll-mt-14">
         <RoomsExplorer
           initialRooms={[...rooms].reverse()}
           buildMs={BUILD_MS}
@@ -197,27 +127,16 @@ export default function HomePage() {
           }
         />
       </div>
-      </div>
-
-      {/* Fresh picks today (2026-12-16): one draw per day from every room, so a return visit shows new pieces */}
-      <section id="fresh-picks" className="max-w-6xl page-wrap mx-auto px-4 pt-4 pb-10 scroll-mt-20">
-        <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Fresh picks today</h2>
-        <p className="mt-2 text-ink-2">Four pieces from our rooms, a new set every day. Each one is the exact item shown in its room.</p>
-        <p className="mt-2 mb-6 text-xs text-muted">
-          <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
-        </p>
-        <RotatingPicks pool={freshPool} count={4} mode="daily" where="home_fresh" />
-      </section>
 
       {/* Shop by piece: roundup pages built from every room */}
-      <section id="shop-by-piece" className="max-w-6xl page-wrap mx-auto px-4 pb-8 scroll-mt-20">
+      <section id="shop-by-piece" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24 scroll-mt-20">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Shop by piece</h2>
+            <h2 className="font-display text-3xl sm:text-4xl text-ink">Shop by piece</h2>
             <p className="mt-2 text-ink-2">Every rug, lamp and shelf from our rooms, grouped and sorted by rating.</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-3 lg:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
           {liveFindTypes().map((t) => {
             const items = finds[t.slug] || [];
             const cover = items[0];
@@ -225,48 +144,121 @@ export default function HomePage() {
               <a
                 key={t.slug}
                 href={`/finds/${t.slug}/`}
-                className="group rounded-2xl border border-line bg-surface p-3 hover:border-muted transition-colors"
+                className="group"
               >
-                <div className="aspect-square rounded-xl bg-well overflow-hidden flex items-center justify-center">
+                <div className="aspect-square bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
                     <ProductImg
                       src={cover.image}
-                      sizes="(min-width: 1024px) 260px, 40vw"
+                      sizes="(min-width: 1024px) 230px, 30vw"
                       alt=""
                       loading="lazy"
                       className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300"
                     />
                   )}
                 </div>
-                <p className="mt-3 font-semibold text-ink text-sm">{t.label}</p>
-                <p className="text-xs text-muted">{items.length} picks</p>
+                <p className="mt-2.5 font-semibold text-ink text-sm sm:text-base leading-snug group-hover:underline underline-offset-4">{t.label}</p>
               </a>
             );
           })}
         </div>
       </section>
 
+      {/* Three ways to get help: size, color, style */}
+      <section className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24">
+        <div className="grid gap-3 sm:gap-6 md:grid-cols-3">
+            <AnimatedGuideCard
+              href="/guides/"
+              delay={300}
+              className="flex items-center gap-4 panel p-5 sm:p-6"
+            >
+              {/* ruler: swings into place, then its marks tick in (ga-* classes in globals.css) */}
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
+                <g className="ga-ruler">
+                  <path d="M3 17L17 3l4 4L7 21z" />
+                  <path className="ga-tick ga-tick1" d="M7 13l2 2" />
+                  <path className="ga-tick ga-tick2" d="M10 10l2 2" />
+                  <path className="ga-tick ga-tick3" d="M13 7l2 2" />
+                </g>
+              </svg>
+              <span>
+                <span className="block font-display text-lg sm:text-xl text-ink leading-snug">Not sure what size to buy?</span>
+                <span className="mt-1 block text-sm text-ink-2">Rug, curtain, art and lighting calculators</span>
+              </span>
+            </AnimatedGuideCard>
+            <AnimatedGuideCard
+              href="/guides/color-palette/"
+              delay={550}
+              className="flex items-center gap-4 panel p-5 sm:p-6"
+            >
+              {/* mini palette: four colors from our rooms; the squares pop in one by one */}
+              <span className="ga grid grid-cols-2 gap-0.5 shrink-0 w-[30px] h-[30px] overflow-hidden" aria-hidden="true">
+                <span className="ga-pop ga-sw1" style={{ background: "#ece2d2" }} />
+                <span className="ga-pop ga-sw2" style={{ background: "#c39a74" }} />
+                <span className="ga-pop ga-sw4" style={{ background: "#6b7d5f" }} />
+                <span className="ga-pop ga-sw3" style={{ background: "#4a3a30" }} />
+              </span>
+              <span>
+                <span className="block font-display text-lg sm:text-xl text-ink leading-snug">Pick a color palette</span>
+                <span className="mt-1 block text-sm text-ink-2">See our palettes, check your own</span>
+              </span>
+            </AnimatedGuideCard>
+            <AnimatedGuideCard
+              href="/quiz/"
+              delay={800}
+              className="flex items-center gap-4 panel p-5 sm:p-6"
+            >
+              {/* compass: the needle swings, settles on a direction, then a small sparkle pops (ga-* classes in globals.css) */}
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
+                <circle cx="12" cy="12" r="9" />
+                <g className="ga-needle">
+                  <path d="M15.5 8.5 13.3 13.3 8.5 15.5 10.7 10.7Z" fill="currentColor" fillOpacity="0.25" />
+                  <circle cx="12" cy="12" r="0.6" fill="currentColor" />
+                </g>
+                <path className="ga-pop ga-spark" d="M20 2.5v3M18.5 4h3" strokeWidth="1.6" />
+              </svg>
+              <span>
+                <span className="block font-display text-lg sm:text-xl text-ink leading-snug">Not sure where to start?</span>
+                <span className="mt-1 block text-sm text-ink-2">Take the 30-second style quiz</span>
+              </span>
+            </AnimatedGuideCard>
+        </div>
+      </section>
+
+      {/* Gift finder: one tile per gift guide (who it is for) */}
+      <GiftFinderStrip guides={GIFT_GUIDES} buildMs={BUILD_MS} />
+
+      {/* Fresh picks today (2026-12-16): one draw per day from every room, so a return visit shows new pieces */}
+      <section id="fresh-picks" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24 scroll-mt-20">
+        <h2 className="font-display text-3xl sm:text-4xl text-ink">Fresh picks today</h2>
+        <p className="mt-2 text-ink-2">Four pieces from our rooms, a new set every day. Each one is the exact item shown in its room.</p>
+        <p className="mt-2 mb-6 text-xs text-muted">
+          <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+        </p>
+        <RotatingPicks pool={freshPool} count={4} mode="daily" where="home_fresh" />
+      </section>
+
       {/* Renter & small-space fixes: problem-first lists (/fixes/) */}
       {FIX_LISTS.length > 0 && (
-        <section id="fixes" className="max-w-6xl page-wrap mx-auto px-4 pt-12 pb-8 scroll-mt-20">
+        <section id="fixes" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24 scroll-mt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Renter &amp; small-space fixes</h2>
+              <h2 className="font-display text-3xl sm:text-4xl text-ink">Renter &amp; small-space fixes</h2>
               <p className="mt-2 text-ink-2">Small problems, simple fixes: no drill, no remodel, measured to fit.</p>
             </div>
-            <a href="/fixes/" className="text-sm font-semibold text-accent hover:text-accent-hover">All fixes →</a>
+            <a href="/fixes/" className="text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">All fixes</a>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {FIX_LISTS.map((l) => (
-              <a key={l.slug} href={`/fixes/${l.slug}/`} className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-3 hover:border-muted transition-colors">
-                <div className="w-20 h-20 shrink-0 rounded-xl bg-well flex items-center justify-center overflow-hidden">
+              <a key={l.slug} href={`/fixes/${l.slug}/`} className="group flex items-center gap-4 panel p-3">
+                <div className="w-24 h-24 shrink-0 bg-well flex items-center justify-center overflow-hidden">
                   {l.items[0] && (
                     <ProductImg src={fixItems(l)[0].image} sizes="80px" alt="" loading="lazy" className="w-[84%] h-[84%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
                   )}
                 </div>
                 <span>
                   <span className="block font-semibold text-ink leading-snug">{l.short}</span>
-                  <span className="block text-xs text-muted mt-1">{l.items.length} fixes · {l.kicker}</span>
+                  <span className="block text-xs text-muted mt-1">{l.kicker}</span>
                 </span>
               </a>
             ))}
@@ -275,8 +267,8 @@ export default function HomePage() {
       )}
 
       {/* Size guides and budget picks: useful pages that are not rooms */}
-      <section id="guides" className="max-w-6xl page-wrap mx-auto px-4 pt-12 pb-8 scroll-mt-20">
-        <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-tight">Get the size right</h2>
+      <section id="guides" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24 scroll-mt-20">
+        <h2 className="font-display text-3xl sm:text-4xl text-ink">Get the size right</h2>
         <p className="mt-2 text-ink-2">Pick your room size or tap a common one; the calculator tells you what to buy.</p>
         <PlannerCard className="mt-6" />
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -285,7 +277,7 @@ export default function HomePage() {
               key={g.slug}
               href={`/guides/${g.slug}/`}
               delay={i * 120}
-              className="rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors"
+              className="panel p-5"
             >
               <GuideIcon slug={g.slug} />
               <span className="block font-display text-xl text-ink leading-snug mt-3">{GUIDE_SHORT[g.slug] ?? g.title}</span>
@@ -293,13 +285,13 @@ export default function HomePage() {
             </AnimatedGuideCard>
           ))}
         </div>
-        <h3 className="font-display text-2xl text-ink mt-10">Budget picks</h3>
+        <h3 className="font-display text-2xl text-ink mt-12">Budget picks</h3>
         <div className="mt-4 flex flex-wrap gap-2">
           {ROUNDUPS.map((r) => (
             <a
               key={r.slug}
               href={`/picks/${r.slug}/`}
-              className="px-4 py-2 rounded-full border border-line bg-surface text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
+              className="px-4 py-2 rounded-btn border border-line bg-surface text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
             >
               {r.title}
             </a>

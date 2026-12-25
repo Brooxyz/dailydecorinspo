@@ -48,7 +48,7 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
           href="#shop-items"
           data-ev="see_pieces"
           tabIndex={show ? 0 : -1}
-          className="shrink-0 py-3 px-4 rounded-full border border-line text-ink text-sm font-semibold hover:bg-surface-2 transition-colors"
+          className="shrink-0 grid place-items-center min-h-12 px-4 rounded-btn border border-line text-ink text-sm font-semibold hover:bg-surface-2 transition-colors"
         >
           See pieces
         </a>
@@ -57,7 +57,7 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"
           tabIndex={show ? 0 : -1}
-          className="flex-1 text-center py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+          className="flex-1 grid place-items-center min-h-12 text-center rounded-btn bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
         >
           {label} ({pieces})
         </a>

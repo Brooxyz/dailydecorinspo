@@ -21,12 +21,15 @@ export function SaveButton({
   label,
   variant = "overlay",
   className = "",
+  plain = false,
 }: {
   kind: keyof Saved;
   id: string;
   label: string;
   variant?: "overlay" | "pill";
   className?: string;
+  /** no white circle: for hearts on a grey product tile (photos keep the circle) */
+  plain?: boolean;
 }) {
   const saved = useSaved();
   const on = !!saved?.[kind].includes(id);
@@ -48,8 +51,8 @@ export function SaveButton({
         onClick={onClick}
         aria-pressed={on}
         aria-label={aria}
-        className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-full border text-sm font-semibold transition-colors ${
-          on ? "bg-accent text-accent-ink border-accent" : "bg-surface text-ink border-line hover:border-muted"
+        className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-btn border text-sm font-semibold transition-colors ${
+          on ? "bg-ink text-canvas border-ink" : "bg-surface text-ink border-line hover:border-muted"
         } ${className}`}
       >
         <Heart filled={on} />
@@ -64,8 +67,8 @@ export function SaveButton({
       aria-pressed={on}
       aria-label={aria}
       title={on ? "Saved" : "Save"}
-      className={`w-11 h-11 rounded-full flex items-center justify-center shadow-md transition-colors ${
-        on ? "bg-accent text-accent-ink" : "bg-white/90 text-[#14232b] hover:bg-white"
+      className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
+        plain ? (on ? "text-[#1f45c4]" : "text-[#1c1c1a] hover:text-[#1f45c4]") : on ? "bg-[#1c1c1a] text-white" : "bg-white/90 text-[#1c1c1a] hover:bg-white"
       } ${className}`}
     >
       <Heart filled={on} />
@@ -93,7 +96,7 @@ function FirstSaveToast() {
   }, []);
   if (!open) return null;
   return createPortal(
-    <div role="status" className="fixed z-50 bottom-24 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:left-6 sm:max-w-sm rounded-2xl border border-line bg-surface text-ink shadow-lg p-4 text-sm leading-relaxed flex items-start gap-3">
+    <div role="status" className="fixed z-50 bottom-24 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:left-6 sm:max-w-sm panel text-ink shadow-lg p-4 text-sm leading-relaxed flex items-start gap-3">
       <p className="flex-1">
         Saved. Your list is under <a href="/saved/" className="font-semibold underline underline-offset-2">Saved</a> — copy its link so you don&apos;t lose it.
       </p>
@@ -112,12 +115,11 @@ export function SavedLink() {
   return (
     <>
     <FirstSaveToast />
-    <a href="/saved/" className="relative text-sm font-medium text-ink-2 hover:text-ink transition-colors flex flex-col sm:flex-row items-center justify-center sm:gap-1.5 min-h-11 -my-1" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
+    <a href="/saved/" className="relative text-sm font-medium text-ink flex items-center justify-center gap-1.5 min-w-11 min-h-11 hover:underline underline-offset-4" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
       <Heart filled={n > 0} />
-      <span className="sm:hidden max-[374px]:hidden text-xs leading-none mt-1">Saved</span>
       <span className="hidden lg:inline">Saved</span>
       {n > 0 && (
-        <span className="absolute -top-1.5 -right-2 lg:static lg:ml-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-accent text-accent-ink text-xs font-bold flex items-center justify-center tabular-nums">
+        <span className="absolute top-0.5 right-0 lg:static lg:ml-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-ink text-canvas text-xs font-bold flex items-center justify-center tabular-nums">
           {n}
         </span>
       )}

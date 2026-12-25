@@ -63,7 +63,7 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(fixArticle(l))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="/fixes/" className="text-sm text-muted hover:text-ink">All renter &amp; small-space fixes</a>
-      <p className="mt-4 text-sm font-semibold text-sage">{l.kicker}</p>
+      <p className="mt-4 text-ink-2">{l.kicker}</p>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-1">{pageTitle(l)}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">{l.intro}</p>
       <p className="mt-4 text-xs text-muted">
@@ -101,7 +101,7 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
           <GuideFaq items={l.faq} />
         </div>
       )}
-      <div className="mt-10 bg-surface-2 rounded-2xl p-5">
+      <div className="mt-10 panel p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was live on Amazon and well
           reviewed when we checked; tap any item for today&apos;s price and delivery date.
@@ -110,11 +110,11 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
       <div className="mt-8 grid gap-6 lg:grid-cols-2 items-start">
         <nav className="flex flex-wrap gap-2" aria-label="More fixes">
           {FIX_LISTS.filter((x) => x.slug !== l.slug).map((x) => (
-            <a key={x.slug} href={`/fixes/${x.slug}/`} className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+            <a key={x.slug} href={`/fixes/${x.slug}/`} className="px-3 py-2 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
               {x.title}
             </a>
           ))}
-          <a href="/guides/" className="px-3 py-2 rounded-full bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
+          <a href="/guides/" className="px-3 py-2 rounded-btn bg-surface border border-line text-ink-2 text-xs font-semibold hover:border-muted">
             Size guides
           </a>
         </nav>

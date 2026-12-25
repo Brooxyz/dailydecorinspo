@@ -46,9 +46,9 @@ function ShareListBar({ list }: { list: Saved }) {
       /* dismissed */
     }
   };
-  const btn = "inline-flex items-center justify-center min-h-11 px-5 rounded-full border border-line bg-surface text-sm font-semibold text-ink hover:border-muted transition-colors";
+  const btn = "inline-flex items-center justify-center min-h-11 px-5 rounded-btn border border-line bg-surface text-sm font-semibold text-ink hover:border-muted transition-colors";
   return (
-    <div className="rounded-2xl border border-line bg-surface-2 p-5 max-w-xl">
+    <div className="panel p-5 max-w-xl">
       <p className="text-sm text-ink-2 leading-relaxed">
         Saved items live only in this browser. Copy a link to your list to open it anywhere, or send it to yourself.
       </p>
@@ -113,7 +113,7 @@ export function SavedList() {
         <p className="mt-3 text-ink-2 leading-relaxed">
           Tap the heart on any room or product to keep it here, then come back when you are ready to shop.
         </p>
-        <a href="/#rooms" className="mt-6 inline-block px-6 py-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors">
+        <a href="/#rooms" className="mt-6 inline-block px-6 py-3 rounded-btn bg-ink text-canvas font-semibold text-sm hover:bg-ink-2 transition-colors">
           Browse the rooms
         </a>
       </div>
@@ -123,13 +123,13 @@ export function SavedList() {
   return (
     <div className="space-y-14">
       {shared ? (
-        <div className="rounded-2xl border border-line bg-surface-2 p-5 max-w-xl">
+        <div className="panel p-5 max-w-xl">
           <p className="text-sm text-ink-2 leading-relaxed">You are viewing a list someone shared. It is read-only until you save it.</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" onClick={saveShared} className="inline-flex items-center min-h-11 px-5 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:bg-accent-hover transition-colors">
+            <button type="button" onClick={saveShared} className="inline-flex items-center min-h-11 px-5 rounded-btn bg-ink text-canvas text-sm font-semibold hover:bg-ink-2 transition-colors">
               Save these to this browser
             </button>
-            <button type="button" onClick={leaveShared} className="inline-flex items-center min-h-11 px-5 rounded-full border border-line bg-surface text-sm font-semibold text-ink hover:border-muted transition-colors">
+            <button type="button" onClick={leaveShared} className="inline-flex items-center min-h-11 px-5 rounded-btn border border-line bg-surface text-sm font-semibold text-ink hover:border-muted transition-colors">
               View my own list
             </button>
           </div>
@@ -147,7 +147,7 @@ export function SavedList() {
       {savedRooms.length > 0 && (
         <section>
           <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Rooms <span className="text-muted text-lg">{savedRooms.length}</span></h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-6">
             {savedRooms.map((r) => <RoomCard key={r.slug} room={r} />)}
           </div>
         </section>
@@ -167,12 +167,12 @@ export function SavedList() {
             ];
             if (!asins.length) return null;
             return (
-              <div data-cta="saved_multi_cart" className="mb-8 rounded-2xl border border-line bg-surface-2 p-5 max-w-xl">
+              <div data-cta="saved_multi_cart" className="mb-8 panel p-5 max-w-xl">
                 <a
                   href={cartUrl(asins)}
                   target="_blank"
                   rel="noopener noreferrer nofollow sponsored"
-                  className="block w-full text-center py-3 px-4 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
+                  className="block w-full text-center py-3 px-4 rounded-btn bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors"
                 >
                   Add all saved items to Amazon cart ({asins.length} {asins.length === 1 ? "item" : "items"})
                 </a>
@@ -186,7 +186,7 @@ export function SavedList() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {savedProducts.map(({ p, room }) => (
               <div key={p.image} className="flex flex-col gap-2">
-                <ProductCard product={p} stack />
+                <ProductCard product={p} hideNumber stack />
                 <a href={`/room/${room.slug}/#product-${p.number}`} className="text-xs text-muted hover:text-ink underline-offset-4 hover:underline px-1">
                   From {room.title}
                 </a>
@@ -195,7 +195,7 @@ export function SavedList() {
           </div>
         </section>
       )}
-      <div className="rounded-2xl bg-surface-2 border border-line p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-ink-2 text-sm leading-relaxed max-w-lg">
           Saved items live in this browser. Keep the site one tap away to check back for new rooms.
         </p>

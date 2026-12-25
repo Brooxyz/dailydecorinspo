@@ -62,8 +62,8 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
           type="button"
           aria-pressed={value === k}
           onClick={() => onChange(k)}
-          className={`min-h-11 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-            value === k ? "bg-accent text-accent-ink border-accent" : "border-line text-ink-2 hover:text-ink"
+          className={`min-h-11 px-3 py-1.5 rounded-btn text-sm font-medium border transition-colors ${
+            value === k ? "bg-ink text-canvas border-ink" : "border-line text-ink-2 hover:text-ink"
           }`}
         >
           {text}
@@ -88,7 +88,7 @@ export function Presets({ items, title = "Common sizes" }: { items: Preset[]; ti
             aria-pressed={p.active}
             onClick={p.apply}
             className={`text-left rounded-xl border px-3 py-2 text-sm transition-colors ${
-              p.active ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:border-muted hover:text-ink"
+              p.active ? "border-ink bg-surface-2 text-ink" : "border-line text-ink-2 hover:border-muted hover:text-ink"
             }`}
           >
             <span className="block font-semibold">{p.label}</span>
@@ -102,7 +102,7 @@ export function Presets({ items, title = "Common sizes" }: { items: Preset[]; ti
 
 export function CalcCard({ title, children, units }: { title: string; children: ReactNode; units?: Units }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+    <div className="panel p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-display text-2xl text-ink">{title}</p>
         {units && <UnitToggle units={units} />}

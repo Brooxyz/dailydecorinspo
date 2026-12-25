@@ -18,26 +18,25 @@ export default function FindsIndex() {
         Every rug, lamp and shelf from our styled rooms, grouped into {types.length} types and sorted by rating.
         Pick a type to see the pieces and the rooms they were styled in.
       </p>
-      <div className="mt-5 bg-surface-2 rounded-2xl p-4 max-w-2xl">
+      <div className="mt-5 panel p-4 max-w-2xl">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases.
         </p>
       </div>
       <h2 className="sr-only">Piece types</h2>
-      <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-5 gap-4">
+      <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-6">
         {types.map((t) => {
           const items = finds[t.slug] || [];
           const cover = items[0];
           return (
             <li key={t.slug}>
-              <a href={`/finds/${t.slug}/`} className="group block rounded-2xl border border-line bg-surface p-3 hover:border-muted transition-colors">
-                <div className="aspect-square rounded-xl bg-well overflow-hidden flex items-center justify-center">
+              <a href={`/finds/${t.slug}/`} className="group block">
+                <div className="aspect-square bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
                     <ProductImg src={cover.image} sizes="(min-width: 1024px) 260px, 40vw" alt="" loading="lazy" className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
                   )}
                 </div>
-                <p className="mt-3 font-semibold text-ink text-sm">{t.label}</p>
-                <p className="text-xs text-muted">{items.length} picks</p>
+                <p className="mt-2.5 font-semibold text-ink group-hover:underline underline-offset-4">{t.label}</p>
               </a>
             </li>
           );

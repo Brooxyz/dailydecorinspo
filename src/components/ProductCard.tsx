@@ -38,9 +38,9 @@ const backupUrl = (b: ProductBackup) => backupLink(b.asin);
 /** `starter`: marks the room's first piece with a small "Start here" pill (set from room-notes.json `starter`) */
 /** `gripTag`: tracking ID for the rug-gripper badge (gift pages pass the guide tag; default is the site tag) */
 /** `hideNumber`: lists with no numbered room photo (rotating picks, quiz results) leave the 1/2/3/4 badge out */
-/** `stack`: keep the tall card on phones too (for 2-column phone grids such as /saved). Default: on phones (< 640px)
- *  the card is a compact row, photo left and text + buttons right, so 3-4 pieces fit one screen instead of 1.5
- *  (2026-12-20, reports-private/iyilestirme-listesi-2026-12-20.md item 1). From 640px up it is unchanged. */
+/** `stack`: tile on top also on phones, for the 2-column phone grids (finds, gifts, fresh picks, saved). Default: on
+ *  phones (< 640px) the piece is a row, tile left and text + buttons right, so 3-4 pieces with their written size fit one
+ *  screen of a room page (2026-12-20, reports-private/iyilestirme-listesi-2026-12-20.md item 1). */
 export function ProductCard({ product, starter = false, gripTag, hideNumber = false, stack = false }: { product: Product; starter?: boolean; gripTag?: string; hideNumber?: boolean; stack?: boolean }) {
   const isEtsy = product.store === "etsy";
   const soldOut = !isEtsy && product.inStock === false;
@@ -52,17 +52,17 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
   const rel = isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored";
   // Rugs, runners and floor mats: a small corner suggestion for rug grippers (keeps corners flat)
   const gripTip = !isEtsy && asin !== RUG_GRIP.asin && wantsRugGrip(product.name);
-  // phone-only classes for the compact row layout (empty when `stack`)
+  // phone-only classes for the row layout (empty when `stack`)
   const row = (c: string) => (stack ? "" : c);
   return (
     <div
       id={`product-${product.number}`}
       data-asin={asin}
       data-tier={isEtsy ? "etsy" : priceTier(product.priceRange)}
-      className={`group bg-surface rounded-2xl overflow-hidden border border-line hover:border-muted transition-colors flex flex-col h-full scroll-mt-24 ${row("max-sm:flex-row")}`}
+      className={`group flex flex-col h-full scroll-mt-24 ${row("max-sm:flex-row max-sm:gap-4")}`}
     >
       {/* Product photo well: packshots are pure white, the well stays light in dark mode too */}
-      <div className={`relative overflow-hidden aspect-square bg-well ${row("max-sm:w-32 max-sm:shrink-0 max-sm:self-stretch max-sm:aspect-auto max-sm:min-h-32")}`}>
+      <div className={`relative overflow-hidden aspect-square bg-well ${row("max-sm:w-[40%] max-sm:shrink-0 max-sm:self-start")}`}>
         {/* The whole photo opens the listing (the Save heart sits on top, outside the link) */}
         <a href={href} target="_blank" rel={rel} className="block w-full h-full" tabIndex={-1} aria-hidden="true">
           <ProductImg
@@ -70,19 +70,17 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
             sizes="(min-width: 1024px) 280px, 45vw"
             alt=""
             decoding="async"
-            className={`w-full h-full object-contain p-5 ${row("max-sm:p-2.5")} mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300`}
+            className={`w-full h-full object-contain p-[9%] mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300`}
             loading="lazy"
           />
         </a>
-        <div className={`absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none ${row("max-sm:top-1.5 max-sm:left-1.5 max-sm:flex-col max-sm:items-start max-sm:gap-1")}`}>
+        <div className={`absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1.5 pointer-events-none ${row("max-sm:flex-col max-sm:items-start")}`}>
           {!hideNumber && (
-            <span className={`w-8 h-8 rounded-full bg-[#14232b] flex items-center justify-center text-white text-sm font-semibold ${row("max-sm:w-6 max-sm:h-6 max-sm:text-xs")}`}>
+            <span className="piece-no w-7 h-7 text-sm">
               {product.number}
             </span>
           )}
-          {starter && (
-            <span className={`rounded-full bg-accent text-accent-ink px-2.5 py-1 text-xs font-semibold ${row("max-sm:px-2 max-sm:py-0.5")}`}>Start here</span>
-          )}
+          {starter && <span className="rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]">Start here</span>}
         </div>
         {gripTip && (
           <a
@@ -91,64 +89,48 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
             rel="noopener noreferrer nofollow sponsored"
             data-cta="rug_grip_badge"
             title="Rug grippers keep the corners flat (Amazon)"
-            className={`absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-white border border-black/10 pl-1 pr-2.5 py-1 text-xs font-semibold text-[#14232b] shadow-sm hover:bg-white transition-colors ${row("max-sm:top-auto max-sm:right-auto max-sm:bottom-1.5 max-sm:left-1.5 max-sm:pr-2")}`}
+            className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-btn bg-white pl-1 pr-2 py-1 text-xs font-semibold text-[#1c1c1a] hover:underline underline-offset-2"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={RUG_GRIP.image} alt="" width={20} height={20} className="w-5 h-5 rounded-full bg-white object-contain" />
-            {stack ? "Add rug grippers?" : <><span className="max-sm:hidden">Add rug grippers?</span><span className="sm:hidden">+ Grippers</span></>}
+            <img src={RUG_GRIP.image} alt="" width={20} height={20} className="w-5 h-5 bg-white object-contain" />
+            <span className="max-sm:hidden">Add rug grippers?</span><span className="sm:hidden">+ Grippers</span>
           </a>
         )}
         {isEtsy ? (
-          <span className={`absolute top-3 right-3 rounded-full px-2.5 py-1 bg-white/90 text-xs font-semibold text-[#14232b] ${row("max-sm:top-auto max-sm:right-auto max-sm:bottom-1.5 max-sm:left-1.5 max-sm:px-2")}`}>
+          <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 rounded-btn px-2 py-0.5 bg-white text-xs font-semibold text-[#1c1c1a]">
             Handmade
           </span>
         ) : null}
         {/* Saved by packshot path: unique per product, the same on room and roundup pages */}
-        <SaveButton kind="products" id={product.image} label={product.name} className={`absolute bottom-3 right-3 ${row("max-sm:bottom-auto max-sm:top-1 max-sm:right-1")}`} />
+        <SaveButton kind="products" id={product.image} label={product.name} className="absolute top-1 right-1 sm:top-2 sm:right-2" plain />
       </div>
 
-      <div className={`p-4 flex flex-col flex-1 justify-between gap-4 ${row("max-sm:p-3 max-sm:gap-2 max-sm:min-w-0")}`}>
+      <div className={`pt-3 flex flex-col flex-1 justify-between gap-3 ${row("max-sm:pt-0 max-sm:min-w-0")}`}>
         <div>
-          <h3 className={`font-semibold text-ink text-base leading-snug ${row("max-sm:text-[15px]")}`} title={product.name}>
+          <h3 className={"font-semibold text-ink text-[0.95rem] sm:text-base leading-snug"} title={product.name}>
             <a href={href} target="_blank" rel={rel} className="hover:underline underline-offset-2">
               {product.shortName ?? product.name}
             </a>
           </h3>
           {product.shortName && product.shortName !== product.name && (
-            <p className={`text-xs text-muted mt-1 line-clamp-1 ${row("max-sm:hidden")}`} title={product.name}>{product.name}</p>
+            <p className={"text-xs text-muted mt-1 line-clamp-1 max-sm:hidden"} title={product.name}>{product.name}</p>
           )}
           {/* Size and pack count ahead of the prose: what shoppers check first for home decor (2026-12-22) */}
           {product.facts && (
-            <p className={`text-sm font-medium text-ink-2 mt-1.5 leading-snug ${row("max-sm:text-xs max-sm:mt-1")}`}>{product.facts.join(", ")}</p>
+            <p className={"text-sm text-ink mt-1 leading-snug"}>{product.facts.join(", ")}</p>
           )}
-          <p className={`text-sm text-muted mt-1.5 line-clamp-2 leading-relaxed ${row("max-sm:text-xs max-sm:mt-1")}`}>{product.description}</p>
+          <p className={`text-sm text-muted mt-1 line-clamp-2 leading-snug ${stack ? "max-sm:hidden" : ""}`}>{product.description}</p>
           {isEtsy && <p className="text-xs text-ink-2 mt-2 italic">From our own handmade Etsy shop</p>}
         </div>
 
-        <div className={`space-y-2 ${row("max-sm:space-y-1.5")}`}>
-          {/* compact phone card: "+ Cart" sits small on the label row so the Amazon button keeps one full line */}
-          <div className="flex items-center justify-between gap-2">
-            <span className={isEtsy ? "font-display text-xl font-medium text-ink" : "text-sm font-semibold text-ink-2"}>{priceLabel(product)}</span>
-            {oneTapCart && !stack && (
-              <a
-                href={oneTapCart}
-                target="_blank"
-                rel={rel}
-                data-cta="single_item_cart"
-                aria-label={`Add ${product.name} to your Amazon cart`}
-                title="Add to your Amazon cart"
-                className="sm:hidden shrink-0 min-h-8 inline-flex items-center px-3 rounded-full border border-accent text-ink font-semibold text-xs hover:bg-surface-2 transition-colors"
-              >
-                + Cart
-              </a>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
+        <div className="space-y-2">
+          <p className="text-sm text-ink-2">{priceLabel(product)}</p>
+          <div className={`flex gap-2 ${stack ? "max-sm:flex-col" : ""}`}>
             <a
               href={href}
               target="_blank"
               rel={rel}
-              className={`flex-1 text-center py-2.5 px-3 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors ${row("max-sm:py-2 max-sm:px-2 max-sm:text-[13px]")}`}
+              className="flex-1 grid place-items-center min-h-11 text-center px-2 rounded-btn bg-accent text-accent-ink font-semibold text-[0.8125rem] sm:text-sm leading-tight hover:bg-accent-hover transition-colors"
             >
               {isEtsy ? "Shop on Etsy" : soldOut && backup ? "See a similar pick" : "Check price on Amazon"}
             </a>
@@ -160,7 +142,7 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
                 data-cta="single_item_cart"
                 aria-label={`Add ${product.name} to your Amazon cart`}
                 title="Add to your Amazon cart"
-                className={`shrink-0 py-2.5 px-3 rounded-full border border-accent text-ink font-semibold text-sm hover:bg-surface-2 transition-colors ${row("max-sm:hidden")}`}
+                className="shrink-0 grid place-items-center min-h-11 px-3 rounded-btn border border-accent text-accent font-semibold text-[0.8125rem] sm:text-sm hover:bg-accent hover:text-accent-ink transition-colors"
               >
                 + Cart
               </a>
@@ -168,7 +150,7 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
           </div>
         </div>
         {soldOut && backup && (
-          <p className="-mt-2 text-xs text-ink-2">
+          <p className="text-xs text-ink-2">
             This one is out of stock right now. Similar pick: {backup.name}
             {backup.note ? ` (${backup.note})` : ""}.
           </p>
@@ -178,7 +160,7 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
             href={backupUrl(backup)}
             target="_blank"
             rel="noopener noreferrer nofollow sponsored"
-            className="-mt-2 text-xs text-ink-2 underline underline-offset-2 hover:text-ink"
+            className="text-xs text-ink-2 underline underline-offset-2 hover:text-ink"
           >
             Looking for a budget swap? Try {backup.name}
           </a>

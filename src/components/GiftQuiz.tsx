@@ -131,7 +131,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
     if (next.length) track("gift_quiz_color", { color: next.join(",") });
   };
 
-  const option = "w-full text-left rounded-2xl border border-line bg-surface px-5 py-4 font-medium text-ink-2 hover:border-muted hover:text-ink transition-colors";
+  const option = "w-full text-left panel px-5 py-4 font-medium text-ink-2 hover:border-muted hover:text-ink transition-colors";
   const restart = () => { setWho(null); setLove(null); setSize(null); setColors([]); setColorOpen(false); };
   const back = () => (step === 3 ? setLove(null) : setWho(null));
 
@@ -180,7 +180,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
           <h2 className="mt-3 font-display text-2xl text-ink">Gifts they&apos;ll actually use</h2>
 
           {/* Optional color filter: closed by default, so it never reads as a required question */}
-          <div className="mt-4 rounded-2xl border border-line bg-surface">
+          <div className="mt-4 panel">
             <button
               type="button"
               aria-expanded={colorOpen}
@@ -212,8 +212,8 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggleColor(c.id)}
-                        className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-                          on ? "border-accent bg-surface-2 text-ink ring-1 ring-accent" : "border-line bg-surface text-ink-2 hover:border-muted hover:text-ink"
+                        className={`flex items-center gap-2 rounded-btn border px-3 py-1.5 text-sm font-medium transition-colors ${
+                          on ? "border-ink bg-surface-2 text-ink ring-1 ring-ink" : "border-line bg-surface text-ink-2 hover:border-muted hover:text-ink"
                         }`}
                       >
                         <span className="w-4 h-4 shrink-0 rounded-full ring-1 ring-line-strong" style={{ background: c.swatch }} aria-hidden="true" />
@@ -234,9 +234,9 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
             )}
           </div>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <div className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-6" aria-live="polite">
             {results.map((p, i) => (
-              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} hideNumber />
+              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} hideNumber stack />
             ))}
           </div>
           <PrimeTrial where="quiz" className="mt-5" />
@@ -244,14 +244,14 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
             <button
               type="button"
               onClick={() => { setRound((n) => n + 1); track("quiz_shuffle", { quiz: "gift", who: who!, love: love!, size: size! }); }}
-              className="rounded-full border border-line bg-surface px-4 py-2 font-semibold text-ink hover:border-muted"
+              className="rounded-btn border border-line bg-surface px-4 py-2 font-semibold text-ink hover:border-muted"
             >
               Show me different gifts
             </button>
             <button type="button" onClick={restart} className="text-ink-2 underline underline-offset-2 hover:text-ink">
               Start over
             </button>
-            <a href="/gifts/" className="font-semibold text-accent hover:text-accent-hover underline underline-offset-4">
+            <a href="/gifts/" className="font-semibold text-ink underline underline-offset-4">
               Browse all gift guides
             </a>
           </div>

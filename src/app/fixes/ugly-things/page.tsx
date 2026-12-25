@@ -44,7 +44,7 @@ export default function UglyThingsPage() {
         <ul className="flex flex-wrap gap-2">
           {UGLY_THINGS.map((u) => (
             <li key={u.id}>
-              <a href={`#${u.id}`} className="inline-flex items-center min-h-11 px-4 rounded-full border border-line bg-surface text-sm font-semibold text-ink">
+              <a href={`#${u.id}`} className="inline-flex items-center min-h-11 px-4 rounded-btn border border-line bg-surface text-sm font-semibold text-ink">
                 {u.chip}
               </a>
             </li>

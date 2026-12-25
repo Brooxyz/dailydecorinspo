@@ -46,11 +46,11 @@ export default function LinksPage() {
         <ul className="grid grid-cols-2 gap-3">
           {newest.map((r, i) => (
             <li key={r.slug}>
-              <a href={`/room/${r.slug}/`} className="group block rounded-2xl border border-line bg-surface overflow-hidden hover:border-muted transition-colors">
+              <a href={`/room/${r.slug}/`} className="group block panel overflow-hidden">
                 <span className="relative block">
                   <RoomImg src={r.roomImage} sizes="(min-width: 448px) 200px, calc(50vw - 22px)" alt="" width={400} height={600}
                     loading={i < 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} className="w-full aspect-[2/3] object-cover" />
-                  <span className="absolute top-2 left-2 rounded-full bg-[#14232b]/80 px-2 py-0.5 text-xs font-semibold text-white">Room #{roomCode(r.slug)}</span>
+                  <span className="absolute top-2 left-2 rounded-btn bg-[#1c1c1a]/85 px-2 py-0.5 text-xs font-semibold text-white">Room #{roomCode(r.slug)}</span>
                 </span>
                 <span className="block px-2.5 py-2">
                   <span className="block text-sm font-medium text-ink leading-snug line-clamp-2">{r.title}</span>
@@ -64,18 +64,18 @@ export default function LinksPage() {
 
       <a
         href="/fixes/"
-        className="flex items-center justify-between gap-3 rounded-2xl border border-accent bg-surface px-4 py-3.5 hover:bg-surface-2 transition-colors"
+        className="flex items-center justify-between gap-3 panel px-4 py-3.5"
       >
         <span>
           <span className="block font-semibold text-ink">Renter &amp; small-space fixes</span>
           <span className="block text-xs text-ink-2 mt-0.5">No-drill, small kitchen and winter draft fixes</span>
         </span>
-        <span aria-hidden="true" className="text-accent font-semibold">→</span>
+        <span aria-hidden="true" className="text-ink font-semibold">→</span>
       </a>
 
       <nav aria-label="Shortcuts" className="grid grid-cols-2 gap-2">
         {[
-          { href: "/#rooms", label: `Browse all ${roomsData.rooms.length} rooms` },
+          { href: "/#rooms", label: "Browse all rooms" },
           { href: "/room-planner/", label: "Room planner" },
           { href: "/#shop-by-piece", label: "Shop by piece" },
           { href: "/guides/", label: "Size guides" },
@@ -86,7 +86,7 @@ export default function LinksPage() {
           <a
             key={l.href}
             href={l.href}
-            className="flex items-center justify-center text-center rounded-2xl border border-line bg-surface px-3 py-3 text-sm font-medium text-ink hover:border-muted transition-colors"
+            className="flex items-center justify-center text-center panel px-3 py-3 text-sm font-medium text-ink"
           >
             {l.label}
           </a>
@@ -96,7 +96,7 @@ export default function LinksPage() {
       {GIFT_GUIDES.length > 0 && (
         <a
           href="/gifts/"
-          className="block text-center rounded-full bg-accent text-accent-ink py-3 font-semibold text-sm hover:bg-accent-hover transition-colors"
+          className="block text-center rounded-btn bg-ink text-canvas py-3 font-semibold text-sm hover:bg-ink-2 transition-colors"
         >
           Gift guides
         </a>
@@ -111,7 +111,7 @@ export default function LinksPage() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="last:odd:col-span-2 text-center rounded-full border border-line bg-surface py-2.5 text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
+              className="last:odd:col-span-2 text-center rounded-btn border border-line bg-surface py-2.5 text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
             >
               {s.name}
             </a>

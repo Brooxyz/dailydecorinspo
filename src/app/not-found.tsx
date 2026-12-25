@@ -22,8 +22,8 @@ export default function NotFound() {
             href={l.href}
             className={
               i === 0
-                ? "inline-block px-6 py-3 bg-accent text-accent-ink rounded-full font-semibold hover:bg-accent-hover transition-colors"
-                : "inline-block px-6 py-3 border border-line text-ink rounded-full font-semibold hover:border-muted transition-colors"
+                ? "inline-block px-6 py-3 bg-ink text-canvas rounded-btn font-semibold hover:bg-ink-2 transition-colors"
+                : "inline-block px-6 py-3 border border-line text-ink rounded-btn font-semibold hover:border-muted transition-colors"
             }
           >
             {l.label}

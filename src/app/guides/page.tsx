@@ -28,7 +28,7 @@ export default function GuidesPage() {
               <AnimatedGuideCard
                 href={`/guides/${g.slug}/`}
                 delay={i * 120}
-                className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-muted transition-colors"
+                className="flex items-start gap-4 panel p-5"
               >
                 <GuideIcon slug={g.slug} />
                 <span>
@@ -45,7 +45,7 @@ export default function GuidesPage() {
             <a
               key={r.slug}
               href={`/picks/${r.slug}/`}
-              className="px-4 py-2 rounded-full border border-line bg-surface text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
+              className="px-4 py-2 rounded-btn border border-line bg-surface text-sm font-medium text-ink-2 hover:text-ink hover:border-muted transition-colors"
             >
               {r.title}
             </a>

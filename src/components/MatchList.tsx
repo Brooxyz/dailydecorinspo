@@ -17,7 +17,7 @@ export function MatchList({
             <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block relative rounded-lg bg-well overflow-hidden aspect-square">
               <ProductImg src={m.image} sizes="96px" alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 mix-blend-multiply" />
               {badges[m.key] && (
-                <span className="absolute top-1.5 left-1.5 rounded-full bg-accent text-accent-ink text-xs font-semibold px-2 py-0.5">
+                <span className="absolute top-1.5 left-1.5 rounded-btn bg-ink text-canvas text-xs font-semibold px-2 py-0.5">
                   {badges[m.key]}
                 </span>
               )}
