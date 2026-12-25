@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 const SITE_NAME = "Daily Decor Inspo";
 // Free room planner, all in the visitor's browser: nothing about their home is sent to us (rule 2026-12-24).
 const title = "Free Living Room Planner: Furniture Layout for Your Exact Room";
-const description = "Set your living room's size, doors and windows. Get a layout that fits, then drag, turn and resize the furniture, try other layouts and see real pieces in the right size.";
+const description = "Set your living room's size, doors and windows. Get a layout that fits, then shuffle the furniture, colors and real pieces until you like the room. No sign-up.";
 const path = "/room-planner/";
 
 export const metadata: Metadata = {
@@ -20,6 +20,7 @@ const RULES: [string, string][] = [
   ["Coffee table within reach", "16 in from the seat: close enough for a cup, wide enough for legs."],
   ["The rug holds the seats together", "It runs under the front of the couch. Under a dining table it reaches about 2 ft past the edge, so chairs stay on it."],
   ["Doors and windows keep their own wall", "They never cover each other. A door can open into the room or outward, and then the floor behind it is free."],
+  ["Pieces that go together", "Each color has hand-picked sets, so the couch, rug, wood and metal suit each other. They are picked to fit the sizes in your plan."],
   ["You have the last word", "Turn a chair to any angle, stretch a couch, lock what you like. It only tells you when something is in the way."],
 ];
 
@@ -33,7 +34,7 @@ export default function RoomPlannerPage() {
     <section className="max-w-6xl page-wrap mx-auto px-4 py-5 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <h1 className="font-display text-[1.7rem] sm:text-5xl font-medium text-ink tracking-tight leading-tight">Living room planner</h1>
-      <p className="mt-1.5 mb-3 text-[0.95rem] sm:mt-3 sm:mb-6 max-w-[40rem] sm:text-lg leading-relaxed text-ink-2">Set your room&apos;s size and doors. It arranges the furniture, you change the rest.</p>
+      <p className="mt-1.5 mb-3 text-[0.95rem] sm:mt-3 sm:mb-6 max-w-[46rem] sm:text-lg leading-relaxed text-ink-2">Set your room&apos;s size and doors. It fills the room with real pieces. You change the rest.</p>
       <RoomPlanner />
       <h2 className="mt-16 font-display text-2xl sm:text-3xl text-ink">How it decides</h2>
       <dl className="mt-5 grid gap-x-12 gap-y-6 sm:grid-cols-2">

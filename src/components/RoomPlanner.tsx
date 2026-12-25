@@ -4,11 +4,12 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import {
   plans, another, addPiece, repair, seated, seatCount, seatsFor, newId, turn, wantsOf, check, measures, clampFixed, settle, tidy, segs, segAt, wallAt, cuts, turnCut, lower, box, fixedRect, solids, hit, signature,
   ROOM_TYPES, SIZES, LIMITS, limitsOf, NAMES, FIXED_NAMES, FIXED_SIZE, FREE, SIDE_ROT, sizeOf,
-  type Room, type Cut, type RoomType, type Fixed, type FixedKind, type Item, type ItemKind, type Side, type Rot, type Look,
+  type Room, type Cut, type RoomType, type Fixed, type FixedKind, type Item, type ItemKind, type Side, type Rot, type Look, type Want,
 } from "@/lib/planner";
-import { PALETTES, PRODUCTS, fitsSpot, piecesFor, othersFor, productUrl, type Palette, type PlannerProduct } from "@/lib/plannerStyle";
+import { PALETTES, PRODUCTS, LOOK_COUNT, dressed, fitsSpot, lookSize, piecesFor, othersFor, productUrl, type Palette, type PlannerProduct } from "@/lib/plannerStyle";
 import { cartUrl } from "@/lib/affiliate";
 import { track } from "@/lib/analytics";
+import { planPicture } from "@/lib/planPicture";
 import { NumberField } from "./CalcBits";
 import { UnitToggle, useUnits, type Units } from "./units";
 import { FixedShape, PieceShape, Shell, outline } from "./PlannerArt";
@@ -16,7 +17,7 @@ import { PlannerFinish } from "@/components/PlannerFinish";
 import { ProductImg } from "./RoomImg";
 
 // Everything is done on the plan itself: drag a piece, turn it with the round arrow, stretch it with the corner arrow.
-// Adding or moving one thing never rearranges the rest; only "Shuffle" does, and locked pieces stay.
+// Adding or moving one thing never rearranges the rest; only "New layout" (places) and "Surprise me" (places, colors and pieces) do, and locked pieces stay.
 // Living room first (user, 2026-12-24). The other types stay in lib/planner.ts until their turn.
 
 type Tab = "add" | "fixed" | "room" | "colors";
@@ -26,8 +27,8 @@ const TABS: [Tab, string, string][] = [
   ["room", "Room size", "M3 3h14v14H3zM7 3v3M11 3v3M3 7h3M3 11h3"],
   ["colors", "Colors", "M10 3a7 7 0 1 0 0 14c1.5 0 1.6-1.2.9-2-.8-1 0-2 1-2H14a3 3 0 0 0 3-3c0-4-3-7-7-7zM6.5 10h.01M8.5 6.5h.01M12.5 6.8h.01"],
 ];
-/** own: the visitor moved something, so a change of the room fixes only what is in the way */
-type State = { type: RoomType; room: Room; palette: string; items: Item[]; left: ItemKind[]; own: boolean; picks?: Partial<Record<ItemKind, string>> };
+/** own: the visitor moved something, so a change of the room fixes only what is in the way; mine: they changed the furniture at some point, so "Surprise me" keeps their list of pieces; look: which set of real pieces; have: what they own already */
+type State = { type: RoomType; room: Room; palette: string; look: number; items: Item[]; left: ItemKind[]; own: boolean; mine?: boolean; picks?: Partial<Record<ItemKind, string>>; have?: ItemKind[] };
 
 const fx = (id: string, kind: FixedKind, side: Side, pos: number, len = FIXED_SIZE[kind].len): Fixed => ({ id, kind, side, pos, len, depth: FIXED_SIZE[kind].depth, x: 0, y: 0 });
 const START: Room = { w: 144, h: 168, notch: null, fixed: [fx("door1", "door", "s", 104), fx("window1", "window", "n", 42, 60)] };
@@ -53,15 +54,45 @@ function dec(raw: string): State | null {
     if (!Array.isArray(s.items) || s.items.length > MAX_ITEMS || !s.items.every((i) => typeof i.id === "string" && Object.hasOwn(NAMES, i.kind) && (i.seats === undefined || num(i.seats, 0, 12)) && num(i.x, -200, 700) && num(i.y, -200, 700) && num(i.w, 4, 300) && num(i.d, 4, 300) && num(i.rot, 0, 360))) return null;
     if (new Set([...s.items, ...s.room.fixed].map((i) => i.id)).size !== s.items.length + s.room.fixed.length) return null;
     const picks = Object.fromEntries(PRODUCTS.filter((p) => s.picks && Object.hasOwn(s.picks, p.kind) && s.picks[p.kind] === p.asin).map((p) => [p.kind, p.asin]));
-    return { picks, type: s.type, room: tidy({ ...s.room, notch: n && { corner: n.corner, w: n.w, h: n.h, ...(n.slant ? { slant: true } : {}), ...(n.both ? { both: true } : {}) } }), palette: s.palette, items: s.items.map(worn), left: Array.isArray(s.left) ? s.left.filter((k) => Object.hasOwn(NAMES, k)) : [], own: !!s.own };
+    return { picks, look: num(s.look, 0, LOOK_COUNT - 1) ? Math.floor(s.look) : 0, have: Array.isArray(s.have) ? s.have.filter((k) => Object.hasOwn(NAMES, k)) : [], type: s.type, room: tidy({ ...s.room, notch: n && { corner: n.corner, w: n.w, h: n.h, ...(n.slant ? { slant: true } : {}), ...(n.both ? { both: true } : {}) } }), palette: s.palette, items: s.items.map(worn), left: Array.isArray(s.left) ? s.left.filter((k) => Object.hasOwn(NAMES, k)) : [], own: !!s.own, mine: !!s.mine || !!s.own };
   } catch {
     return null;
   }
 }
-const START_WANTS = ROOM_TYPES.living.wants.map((kind) => ({ kind }));
+const BASE = ROOM_TYPES.living.wants;
+/** what "Surprise me" may put into a room the visitor has not changed yet */
+const MIXES: ItemKind[][] = [
+  BASE, [...BASE, "plant"], ["sofa", "tv", "coffee", "rug", "chair", "chair", "side", "lamp"],
+  ["sectional", "tv", "coffee", "rug", "side", "lamp", "plant"], ["sofa", "tv", "coffee", "rug", "chair", "lamp", "bookcase"],
+  ["sofa", "tv", "coffee", "rug", "ottoman", "side", "lamp", "plant"], ["sofa", "tv", "coffee", "rug", "chair", "side", "plant", "cabinet"],
+];
+/** the size of the real piece, unless the visitor chose one */
+const real = (w: Want, palette: string, look: number): Want => { const z = w.w || w.as ? null : lookSize(w.kind, palette, look); return z ? { ...w, ...z } : w; };
+/** marks the sizes that came from a set; the ones the visitor chose in the plan before (was) stay theirs */
+const auto = (items: Item[], was: Item[] = []) => items.map((i) => (i.sized && !i.pinned && !was.some((q) => q.sized && !q.auto && q.kind === i.kind && q.w === i.w && q.d === i.d) ? { ...i, auto: true } : i));
+/** a rug bigger than any we can show becomes 8 x 10 ft; the side at the couch stays where it is */
+function realRug(room: Room, items: Item[], palette: string, look: number): Item[] {
+  const r = items.find((i) => i.kind === "rug"), c = items.find((i) => i.kind === "sofa" || i.kind === "sectional");
+  if (!r || r.pinned || r.round || (r.sized && !r.auto) || r.w <= 120 || piecesFor(r, palette, look).length) return items;
+  const b = box(r), to: Item = { ...r, w: 120, d: 96, sized: true, auto: true }, n = box(to);
+  const near = (at: number, half: number, size: number, goal: number) => (goal < at - half * 0.5 ? at - half + size / 2 : goal > at + half * 0.5 ? at + half - size / 2 : at);
+  if (c) { to.x = near(r.x, b.w / 2, n.w, c.x); to.y = near(r.y, b.h / 2, n.h, c.y); }
+  const next = items.map((i) => (i === r ? to : i));
+  return check(room, next).length <= check(room, items).length ? next : items;
+}
+/** how many pieces have no real product in their size */
+const missing = (items: Item[], palette: string, look: number) => items.filter((i) => !i.of && !piecesFor(i, palette, look).length).length;
+/** arranges a room around the real pieces of a set; when they are too big for it, around the usual sizes */
+function furnish(room: Room, kinds: ItemKind[], palette: string, look: number, seed = 1) {
+  const plain = kinds.map((kind): Want => ({ kind })), a = plans(room, "living", plain.map((w) => real(w, palette, look)), [], seed);
+  const done = (p: { items: Item[]; left: ItemKind[] }) => { const items = realRug(room, auto(p.items), palette, look); return { items, left: p.left, short: p.left.length + missing(items, palette, look) }; };
+  if (a[0] && !a[0].left.length) return done(a[0]);
+  const b = plans(room, "living", plain, [], seed)[0], c = a[0] && a[0].left.length <= b.left.length ? a[0] : b;
+  return done(c);
+}
 const first: State = (() => {
-  const p = plans(START, "living", START_WANTS)[0];
-  return { type: "living", room: START, palette: "beige", items: p.items, left: p.left, own: false };
+  const { items, left } = furnish(START, BASE, "beige", 0);
+  return { type: "living", room: START, palette: "beige", look: 0, items, left, own: false };
 })();
 
 /** "Something else" can be a plain shape or wear the drawing of any other piece */
@@ -112,12 +143,17 @@ export function RoomPlanner() {
   const [sel, setSel] = useState<string | null>(null);
   const [say, setSay] = useState("");
   const [copied, setCopied] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [calm, setCalm] = useState(true); // the saved plan appears at once, without pieces flying in
+  const [picture, setPicture] = useState<{ url: string; file: File } | null>(null);
   const [tab, setTab] = useState<Tab>("add");
   const [busy, setBusy] = useState<Mode | null>(null);
   const [view, setView] = useState({ w: 340, h: 380 }); // the plan on screen, in pixels
   const seen = useRef(new Set<string>());
   const seed = useRef(2);
+  const bag = useRef<[string, number][]>([]); // color and set combinations not shown yet
   const svg = useRef<SVGSVGElement>(null);
+  const panel = useRef<HTMLDivElement>(null), strip = useRef<HTMLUListElement>(null);
   const grip = useRef<Grip | null>(null);
   const loaded = useRef(false), dirty = useRef(false);
 
@@ -135,6 +171,7 @@ export function RoomPlanner() {
       if (m) setSay("That link is not complete, so the plan in it could not be opened.");
     }
     loaded.current = true;
+    setTimeout(() => setCalm(false), 300);
     // later edits are saved in this browser, so the link must not win again after a reload
     if (m) history.replaceState(null, "", location.pathname + location.search);
   }, []);
@@ -143,6 +180,15 @@ export function RoomPlanner() {
     dirty.current = true;
     try { localStorage.setItem(KEY, enc(s)); } catch {}
   }, [s, busy]);
+  /** phones: the panel opens below the screen, so go there; beside the plan nothing moves */
+  const toPanel = () => setTimeout(() => { if (panel.current && panel.current.getBoundingClientRect().top > innerHeight * 0.6) panel.current.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 30);
+  // the piece tapped in the plan comes into view in the row of photos
+  useEffect(() => {
+    const ul = strip.current, li = ul?.querySelector<HTMLElement>("[aria-current]")?.parentElement;
+    if (ul && li) ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft - 80, behavior: "smooth" });
+  }, [sel]);
+  // a change makes the picture in the share panel old
+  useEffect(() => setSharing(false), [s]);
   useLayoutEffect(() => {
     const el = svg.current!;
     const o = new ResizeObserver(() => { if (el.clientWidth) setView({ w: el.clientWidth, h: el.clientHeight }); });
@@ -160,6 +206,14 @@ export function RoomPlanner() {
   const keep = useCallback((before: State) => setPast((p) => [...p.slice(-39), before]), []);
   const go = (next: Partial<State>, msg = "") => { keep(s); set({ ...s, ...next }); if (msg) setSay(msg); };
 
+  /** everything arranged again; sizes that came from our set give way when the room is too small for them */
+  const best = (room: Room, st: State) => {
+    const base = st.items.map((i) => (i.auto ? { ...i, sized: false } : i));
+    const wants = wantsOf(base, st.left), a = plans(room, st.type, wants.map((w) => real(w, st.palette, st.look)))[0];
+    const b = a && !a.left.length ? a : plans(room, st.type, wants)[0];
+    const p = a && b && a.left.length <= b.left.length ? a : b;
+    return p && { ...p, items: realRug(room, auto(p.items, st.items), st.palette, st.look) };
+  };
   /** the room changed: furnish an untouched plan again, otherwise move only what is in the way */
   const settled = (st: State, room0: Room, resized = false): [State, string] => {
     const room = tidy(room0), dw = room.w - st.room.w, dh = room.h - st.room.h;
@@ -182,14 +236,14 @@ export function RoomPlanner() {
       return `${told || "Furniture arranged again for the new room."}${lost.length ? ` No good spot for: ${lost.map(lower).join(", ")}. Undo brings it back.` : ""}`;
     };
     if (!st.own && !st.items.some((i) => i.pinned) && (resized || bad)) {
-      const p = plans(room, st.type, wantsOf(st.items, st.left))[0];
+      const p = best(room, st);
       if (p) return [{ ...st, room, items: p.items, left: p.left }, again(p.left)];
     }
     if (!bad) return [{ ...st, room, items }, told];
     const r = repair(room, items);
     // moving one or two pieces is not enough for the new walls: arrange everything again
     if (resized && !st.items.some((i) => i.pinned) && check(room, r.items).some((n) => n.level === "bad")) {
-      const p = plans(room, st.type, wantsOf(st.items, st.left))[0];
+      const p = best(room, st);
       if (p) return [{ ...st, room, items: p.items, left: p.left, own: false }, again(p.left)];
     }
     // a rug that still runs into a wall comes out; the list says so
@@ -200,11 +254,8 @@ export function RoomPlanner() {
   };
   const setRoom = (room: Room, msg = "", resized = false) => { const [n, m] = settled(s, room, resized); keep(s); set(n); setSay(m || msg); };
 
-  const shuffle = () => {
-    setSel(null);
-    const loose = s.items.filter((i) => !i.of && !i.pinned);
-    if (!loose.length) return setSay(s.items.length ? "Every piece is locked. Unlock one, then shuffle again." : "Add furniture first.");
-    if (!seen.current.size) seen.current.add(signature(s.items));
+  /** what may move and what stays, for a new layout */
+  const loosen = () => {
     // a locked chair stays even when its table goes elsewhere
     const alone = (i: Item) => !!i.of && !!i.pinned && !s.items.some((q) => q.id === i.of && q.pinned);
     const now = s.items.map((i) => {
@@ -212,12 +263,72 @@ export function RoomPlanner() {
       const own = s.items.filter((q) => q.of === i.id);
       return own.some(alone) ? { ...i, seats: own.filter((q) => !alone(q)).length } : i;
     });
-    const pins = now.filter((i) => i.pinned || (i.of && s.items.some((q) => q.id === i.of && q.pinned)));
+    return { now, pins: now.filter((i) => i.pinned || (i.of && s.items.some((q) => q.id === i.of && q.pinned))) };
+  };
+  const shuffle = () => {
+    setSel(null);
+    const loose = s.items.filter((i) => !i.of && !i.pinned);
+    if (!loose.length) return setSay(s.items.length ? "Every piece is locked. Unlock one, then try again." : "Add furniture first.");
+    if (!seen.current.size) seen.current.add(signature(s.items));
+    const { now, pins } = loosen();
     seed.current += 4;
     const p = another(s.room, s.type, wantsOf(now, s.left), pins, now, seen.current, seed.current);
     if (!p) return setSay("There is no other spot for these pieces. Make one smaller or take one out.");
-    go({ items: p.items, left: p.left, own: false }, p.left.length ? `New layout. No good spot for: ${p.left.map(lower).join(", ")}.` : pins.length ? "New layout. Locked pieces stayed." : "New layout. Lock a piece to keep it where it is.");
+    go({ items: auto(p.items, s.items), left: p.left, own: false }, p.left.length ? `New layout. No good spot for: ${p.left.map(lower).join(", ")}.` : pins.length ? "New layout. Locked pieces stayed." : "New layout. Lock a piece to keep it where it is.");
     track("planner_shuffle", { room_type: s.type });
+  };
+  /** another layout, other colors and other real pieces, all at once; the room, locked pieces and sizes the visitor chose stay */
+  const surprise = () => {
+    setSel(null);
+    if (s.items.length && !s.items.some((i) => !i.of && !i.pinned)) return setSay("Every piece is locked. Unlock one, then try again.");
+    if (!bag.current.length) {
+      const all = PALETTES.flatMap((p) => Array.from({ length: LOOK_COUNT }, (_, n): [string, number] => [p.id, n]));
+      for (let n = all.length - 1; n > 0; n--) { const q = Math.floor(Math.random() * (n + 1)); [all[n], all[q]] = [all[q], all[n]]; }
+      bag.current = all;
+    }
+    const at = Math.max(0, bag.current.findIndex(([p]) => p !== s.palette)), [[palette, look]] = bag.current.splice(at, 1);
+    const { now, pins } = loosen(), n = (seed.current += 4 + Math.floor(Math.random() * 40)), sig = signature(s.items);
+    let got: { items: Item[]; left: ItemKind[]; short: number } | null = null;
+    if (!s.items.length || (!s.mine && !pins.length)) {
+      for (const mix of [MIXES[Math.floor(Math.random() * MIXES.length)], MIXES[Math.floor(Math.random() * MIXES.length)], BASE]) {
+        const p = furnish(s.room, mix, palette, look, n);
+        if (!got || p.short < got.short) got = p;
+        if (!got.short && signature(got.items) !== sig) break;
+      }
+    } else {
+      const base = now.map((i) => (i.auto && !i.pinned ? { ...i, sized: false } : i)), wants = wantsOf(base, s.left);
+      for (const w of [wants.map((q) => real(q, palette, look)), wants]) {
+        const p = another(s.room, s.type, w, pins, base, seen.current, n);
+        if (p && (!got || p.left.length < got.left.length)) got = { items: realRug(s.room, auto(p.items, now), palette, look), left: p.left, short: p.left.length };
+        if (got && !got.left.length) break;
+      }
+    }
+    if (!got) return setSay("There is no other spot for these pieces. Make one smaller or take one out.");
+    go({ palette, look, items: got.items, left: got.left, picks: held() }, `${PALETTES.find((p) => p.id === palette)!.name}.${got.left.length ? ` No good spot for: ${got.left.map(lower).join(", ")}.` : pins.length ? " Locked pieces stayed." : " Like one piece? Tap it and lock it, then go on."}`);
+    track("planner_surprise", { palette, look: look + 1 });
+  };
+  /** the choices for locked pieces stay when everything else changes */
+  const held = () => Object.fromEntries(rows.filter((r) => r.p && r.held).map((r) => [r.i.kind, r.p!.asin]));
+  /** same places and colors, other real pieces: each takes its own size where it fits */
+  const refit = (st: State): State => {
+    let items = st.items;
+    for (const i of st.items) {
+      if (i.pinned || i.of || i.as || (i.sized && !i.auto) || st.items.some((q) => q.of === i.id)) continue;
+      const z = lookSize(i.kind, st.palette, st.look), fits = piecesFor(i, st.palette, st.look).length > 0;
+      if (z && z.w === i.w && z.d === i.d) continue;
+      // nothing real in this size and these colors: the other real sizes are worth a try too
+      for (const t of [...(z ? [z] : []), ...(fits || i.kind === "rug" ? [] : othersFor(i, st.palette, st.look).slice(0, 5))]) {
+        const next = items.map((q) => (q.id === i.id ? { ...inRoom(st.room, resized(i, { w: t.w, d: t.d, round: !!t.round })), auto: true } : q));
+        if (check(st.room, next).length <= check(st.room, items).length) { items = next; break; }
+      }
+    }
+    return { ...st, items };
+  };
+  const otherSet = () => {
+    keep(s);
+    set(refit({ ...s, look: (s.look + 1) % LOOK_COUNT, picks: held() }));
+    setSay(`Other pieces in ${pal.name.toLowerCase()}.${s.items.some((i) => i.pinned) ? " Locked pieces stayed." : ""}`);
+    track("planner_set", { palette: s.palette });
   };
   const undo = () => { const b = past[past.length - 1]; if (!b) return; setPast(past.slice(0, -1)); set(b); setSel(null); setSay("Undone."); };
 
@@ -226,6 +337,7 @@ export function RoomPlanner() {
   const change = (st: State, id: string, to: Item): State => {
     const i = st.items.find((q) => q.id === id)!, own = st.items.filter((q) => q.of === id);
     let next = inRoom(st.room, to);
+    if (next.auto && (next.w !== i.w || next.d !== i.d)) next = { ...next, auto: undefined };
     if (own.length && next.w === i.w && next.d === i.d) {
       const b = around(own.map((q) => ride(q, i, next))), R = st.room;
       if (b.x1 - b.x0 < R.w && b.y1 - b.y0 < R.h) next = { ...next, x: next.x + Math.max(0, -b.x0) - Math.max(0, b.x1 - R.w), y: next.y + Math.max(0, -b.y0) - Math.max(0, b.y1 - R.h) };
@@ -239,7 +351,7 @@ export function RoomPlanner() {
         items = items.map((q) => (q.of === id ? ride(q, i, next) : q));
       }
     }
-    return { ...st, items, own: true };
+    return { ...st, items, own: true, mine: true };
   };
   const edit = (id: string, p: Partial<Item>, msg = "") => { const i = s.items.find((q) => q.id === id)!; keep(s); set(change(s, id, { ...i, ...p })); if (msg) setSay(msg); };
   const quarter = (i: Item) => edit(i.id, { rot: (Math.floor(i.rot / 90 + 0.01) * 90 + 90) % 360, turned: true }, `${NAMES[i.kind]} turned.`);
@@ -247,7 +359,7 @@ export function RoomPlanner() {
     const i = s.items.find((q) => q.id === id), f = s.room.fixed.find((q) => q.id === id);
     setSel(null);
     svg.current?.focus({ preventScroll: true });
-    if (i) go({ own: true, items: s.items.filter((q) => q.id !== id && q.of !== id).map((q) => (q.id === i.of ? { ...q, seats: s.items.filter((c) => c.of === q.id).length - 1 } : q)), left: s.left.filter((k) => k !== i.kind) }, `${NAMES[i.kind]} removed.`);
+    if (i) go({ own: true, mine: true, items: s.items.filter((q) => q.id !== id && q.of !== id).map((q) => (q.id === i.of ? { ...q, seats: s.items.filter((c) => c.of === q.id).length - 1 } : q)), left: s.left.filter((k) => k !== i.kind) }, `${NAMES[i.kind]} removed.`);
     else if (f) go({ room: { ...s.room, fixed: s.room.fixed.filter((q) => q.id !== id) } }, `${FIXED_NAMES[f.kind]} removed.`);
   };
   const FULL = "That is as much as this plan can hold. Take something out first.";
@@ -255,25 +367,40 @@ export function RoomPlanner() {
     if (s.items.length > MAX_ITEMS - 9) return setSay(FULL);
     const table = kind === "seat" && (s.items.find((i) => i.kind === "dining" && i.id === sel) ?? s.items.find((i) => i.kind === "dining"));
     if (table && chairs(table, 1)) return;
-    const it = addPiece(s.room, s.items, { kind }, s.items.length + 1);
-    // no room for a second couch: the new one takes the place of the old one
-    const old = !it && (kind === "sofa" || kind === "sectional") && s.items.find((i) => (i.kind === "sofa" || i.kind === "sectional") && !i.pinned);
+    // sizes of real products, best match for the set on screen first; the usual sizes come after them
+    const spot: Item = { id: "", kind, x: 0, y: 0, rot: 0, ...(({ w, d, round }) => ({ w, d, round: !!round }))(sizeOf(kind)) };
+    const goods = kind === "rug" || kind === "dining" || kind === "desk" ? [] : [...piecesFor(spot, s.palette, s.look), ...othersFor(spot, s.palette, s.look)].slice(0, 5);
+    const usual = addPiece(s.room, s.items, { kind }, s.items.length + 1);
+    let it = usual;
+    if (!usual || !piecesFor(usual, s.palette, s.look).length) for (const p of goods) {
+      const q = addPiece(s.room, s.items, { kind, w: p.w, d: p.d, round: !!p.round }, s.items.length + 1);
+      if (q) { it = q; break; }
+    }
+    // no room for a second couch, or only for one we have no product for: the new one takes the place of the old one
+    const bare = !it || (goods.length > 0 && !piecesFor(it, s.palette, s.look).length);
+    const old = bare && (kind === "sofa" || kind === "sectional") && s.items.find((i) => (i.kind === "sofa" || i.kind === "sectional") && !i.pinned);
     if (old) {
       // first the same spot, so the rest of the room stays as it is; the coffee table may step aside
       const rest = s.items.filter((i) => i.id !== old.id), table = rest.find((i) => i.kind === "coffee" && !i.pinned);
-      for (const z of SIZES[kind]!.filter((q) => !q.only)) for (const aside of table ? [false, true] : [false]) for (const flip of kind === "sectional" ? [false, true] : [false]) {
+      for (const z of [...goods.map((p) => ({ id: p.asin, label: "", w: p.w, d: p.d })), ...(it ? [] : SIZES[kind]!.filter((q) => !q.only))]) for (const aside of table ? [false, true] : [false]) for (const flip of kind === "sectional" ? [false, true] : [false]) {
         const it = inRoom(s.room, { ...resized({ ...old, kind }, z), id: newId(rest, kind), flip }), others = aside ? rest.filter((i) => i !== table) : rest;
         if (check(s.room, [...others, it]).some((n) => n.level === "bad")) continue;
         const t = aside && addPiece(s.room, [...others, it], { kind: "coffee", ...(table!.sized ? { w: table!.w, d: table!.d, round: !!table!.round } : {}) });
         if (aside && !t) continue;
-        go({ items: [...others, it, ...(t ? [t] : [])], left: s.left.filter((q) => q !== kind), own: true }, `The ${lower(kind)} took the place of the ${lower(old.kind)}. Undo brings it back.`);
+        go({ items: [...others, it, ...(t ? [{ ...t, sized: table!.sized, auto: table!.auto }] : [])], left: s.left.filter((q) => q !== kind), own: true, mine: true }, `The ${lower(kind)} took the place of the ${lower(old.kind)}. Undo brings it back.`);
         setSel(it.id);
         return;
       }
-      const want = wantsOf(s.items.filter((i) => i.id !== old.id && i.kind !== kind), s.left.filter((q) => q !== kind && q !== old.kind));
-      const p = plans(s.room, s.type, [{ kind }, ...want], s.items.filter((i) => i.pinned && !i.of))[0], got = p?.items.find((i) => i.kind === kind);
-      if (got) {
-        go({ items: p.items, left: p.left }, `The ${lower(kind)} took the place of the ${lower(old.kind)}. ${p.left.length ? `No spot left for: ${p.left.map(lower).join(", ")}. ` : ""}Undo brings it back.`);
+      // then the whole room again around the new one: a real size first, as long as nothing drops out for it
+      const want = wantsOf(s.items.filter((i) => i.id !== old.id && i.kind !== kind), s.left.filter((q) => q !== kind && q !== old.kind)), pins = s.items.filter((i) => i.pinned && !i.of);
+      let p: ReturnType<typeof plans>[number] | undefined;
+      for (const w of [...goods.slice(0, 3).map((g): Want => ({ kind, w: g.w, d: g.d, round: !!g.round })), ...(it ? [] : [{ kind } as Want])]) {
+        const q = plans(s.room, s.type, [w, ...want], pins)[0];
+        if (q?.items.some((i) => i.kind === kind) && (!w.w || q.left.length <= s.left.length)) { p = q; break; }
+      }
+      const got = p?.items.find((i) => i.kind === kind);
+      if (p && got) {
+        go({ items: auto(p.items, s.items), left: p.left, mine: true }, `The ${lower(kind)} took the place of the ${lower(old.kind)}. ${p.left.length ? `No spot left for: ${p.left.map(lower).join(", ")}. ` : ""}Undo brings it back.`);
         setSel(got.id);
         return;
       }
@@ -282,18 +409,39 @@ export function RoomPlanner() {
     // what was added keeps its size when the layout changes
     const got: Item = it ? { ...it, sized: true } : { id: newId(s.items, kind), kind, x: Math.round(s.room.w / 2), y: Math.round(s.room.h / 2), w: z.w, d: z.d, rot: 0, ...(z.round ? { round: true } : {}) };
     const set4 = kind === "dining" || kind === "desk" ? seated(s.room, got, seatCount(got), s.items) : [];
-    go({ own: true, items: [...s.items, got, ...set4], left: s.left.filter((k) => k !== kind) }, it ? `${NAMES[kind]} added. Drag it, or try another layout.` : `No free spot for a ${lower(kind)}, so it is in the middle. Drag it, or make it smaller.`);
+    go({ own: true, mine: true, items: [...s.items, got, ...set4], left: s.left.filter((k) => k !== kind) }, it ? `${NAMES[kind]} added. Drag it, or tap New layout.` : `No free spot for a ${lower(kind)}, so it is in the middle. Drag it, or make it smaller.`);
     setSel(got.id);
     track("planner_add_piece", { piece: kind });
   };
-  /** a real piece was chosen: it goes on the list below and the plan takes its size; choosing it again lets it go */
-  const choose = (i: Item, p: PlannerProduct) => {
-    if (s.picks?.[i.kind] === p.asin) return go({ picks: { ...s.picks, [i.kind]: undefined } }, "Taken off your list.");
+  /** locked, or a size the visitor chose: another product must fit it, not change it */
+  const fixedSize = (i: Item) => !!i.pinned || (!!i.sized && !i.auto);
+  /** a real piece for one in the plan, which takes its size */
+  const placed = (i: Item, p: PlannerProduct): State => {
+    if (fixedSize(i) && fitsSpot(i, p)) return { ...s, picks: { ...s.picks, [i.kind]: p.asin } };
     const wide = i.kind === "rug" ? { w: Math.max(p.w, p.d), d: Math.min(p.w, p.d) } : { w: p.w, d: p.d };
+    const st = change(s, i.id, resized(i, { ...wide, round: !!p.round }));
+    return { ...st, own: s.own, mine: s.mine, items: st.items.map((q) => (q.id === i.id ? { ...q, auto: true } : q)), picks: { ...s.picks, [i.kind]: p.asin } };
+  };
+  const choose = (i: Item, p: PlannerProduct) => {
     keep(s);
-    set({ ...change(s, i.id, resized(i, { ...wide, round: !!p.round })), picks: { ...s.picks, [i.kind]: p.asin } });
-    setSay(`Chosen: ${p.name}. It is on your list below the plan.`);
+    set(placed(i, p));
+    setSay(`In your plan now: ${p.name}.`);
     track("planner_choose", { piece: i.kind });
+  };
+  /** the next real piece for one row of the list that does not get in the way */
+  const swap = (i: Item, now: PlannerProduct | null) => {
+    const L = Math.max(i.w, i.d), all = [...piecesFor(i, s.palette, s.look), ...(fixedSize(i) ? [] : othersFor(i, s.palette, s.look))].filter((p) => (i.kind !== "rug" || !!p.round === !!i.round) && Math.max(p.w, p.d) >= L * 0.7).sort((a, b) => PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b));
+    const bad = (st: State) => check(st.room, st.items).filter((n) => n.level === "bad").length, was = bad(s), at = all.findIndex((p) => p.asin === now?.asin);
+    for (let n = 1; n < all.length + (at < 0 ? 1 : 0); n++) {
+      const p = all[(at + n + all.length) % all.length], st = placed(i, p);
+      if (bad(st) > was) continue;
+      keep(s);
+      set(st);
+      setSay(`In your plan now: ${p.name}.`);
+      track("planner_swap", { piece: i.kind });
+      return;
+    }
+    setSay(`This is the only ${lower(i.kind)} we have that fits here.`);
   };
   /** another shape for "Something else": plain shapes keep the size, a furniture drawing brings its usual one */
   const wear = (i: Item, q: (typeof LOOKS)[number]) => {
@@ -306,14 +454,14 @@ export function RoomPlanner() {
   const chairs = (t: Item, by: number): boolean => {
     const own = s.items.filter((q) => q.of === t.id), rest = s.items.filter((q) => q.of !== t.id), n = own.length + by;
     if (n < 0) return false;
-    if (by < 0) { go({ own: true, items: s.items.filter((q) => q !== own[own.length - 1]).map((q) => (q.id === t.id ? { ...q, seats: n } : q)) }, "Chair removed."); return true; }
+    if (by < 0) { go({ own: true, mine: true, items: s.items.filter((q) => q !== own[own.length - 1]).map((q) => (q.id === t.id ? { ...q, seats: n } : q)) }, "Chair removed."); return true; }
     if (s.items.length >= MAX_ITEMS) { setSay(FULL); return true; }
     // chairs someone moved, turned or locked stay; the new one takes a free side
     const neat = seatsFor(t, own.length, rest).every((c) => own.some((q) => !q.pinned && !q.turned && Math.hypot(q.x - c.x, q.y - c.y) < 3));
     const free = neat ? undefined : [n, 8, 4].flatMap((m) => seated(s.room, t, m, rest)).find((c) => own.every((q) => Math.hypot(q.x - c.x, q.y - c.y) > 17));
     const got = neat ? seated(s.room, t, n, rest) : free ? [...own, { ...free, id: newId(s.items, "seat") }] : [];
     if (got.length !== n) { setSay("No room for another chair at this table. Make the table bigger."); return false; }
-    go({ own: true, items: [...rest.map((q) => (q.id === t.id ? { ...q, seats: n } : q)), ...got] }, "Chair added.");
+    go({ own: true, mine: true, items: [...rest.map((q) => (q.id === t.id ? { ...q, seats: n } : q)), ...got] }, "Chair added.");
     return true;
   };
 
@@ -477,14 +625,36 @@ export function RoomPlanner() {
     track("planner_share", { room_type: s.type });
   };
 
+  const openShare = async () => {
+    setSel(null);
+    setSharing(true);
+    toPanel();
+    setPicture(null);
+    const live = rows.filter((r) => r.p?.image);
+    try {
+      // the plan is drawn again without a tapped piece before it is copied
+      await new Promise((ok) => setTimeout(ok, 60));
+      const blob = await planPicture(svg.current!, "My living room plan", `${u.dims(s.room.w / 12, s.room.h / 12)}, ${pal.name.toLowerCase()}`, live.map((r) => ({ src: r.p!.image!, label: NAMES[r.i.kind] })));
+      if (blob) setPicture({ url: URL.createObjectURL(blob), file: new File([blob], "my-room-plan.png", { type: "image/png" }) });
+      else setSay("The picture could not be made in this browser. Copy the link instead.");
+    } catch { setSay("The picture could not be made in this browser. Copy the link instead."); }
+    track("planner_picture", { room_type: s.type });
+  };
+  const send = async () => { try { await navigator.share({ files: [picture!.file] }); } catch {} };
+
   // ---- shopping list: one row per kind, in the order people buy ----
   const ORDER: ItemKind[] = ["sofa", "sectional", "bed", "dining", "desk", "rug", "coffee", "tv", "nightstand", "dresser", "chair", "recliner", "chaise", "ottoman", "side", "lamp", "bookcase", "cabinet", "console", "bench", "seat", "stools", "cart", "mirror", "plant", "petbed"];
   const rows = ORDER.flatMap((kind) => {
-    const l = s.items.filter((i) => i.kind === kind);
-    const fit = l.length ? piecesFor(l[0], s.palette) : [];
-    return l.length ? [{ i: l[0], n: l.length, p: PRODUCTS.find((p) => p.kind === kind && p.asin === s.picks?.[kind] && fitsSpot(l[0], p)) ?? fit[0] ?? null, more: fit.length - 1, other: !fit.length && othersFor(l[0], s.palette).length > 0 }] : [];
+    const l = s.items.filter((i) => i.kind === kind), mine = PRODUCTS.find((p) => p.kind === kind && p.asin === s.picks?.[kind] && l.some((i) => fitsSpot(i, p)));
+    if (!l.length) return [];
+    const i = (mine && l.find((q) => fitsSpot(q, mine))) ?? l[0], fit = piecesFor(i, s.palette, s.look), rest = othersFor(i, s.palette, s.look).length;
+    return [{ i, n: l.length, held: l.some((q) => q.pinned), p: mine ?? fit[0] ?? null, more: fit.length + (fixedSize(i) ? 0 : rest) > 1, other: !fit.length && rest > 0 }];
   });
-  const buy = rows.filter((r) => r.p);
+  const has = (k: ItemKind) => !!s.have?.includes(k);
+  const buy = rows.filter((r) => r.p && !has(r.i.kind));
+  const shown = new Map(rows.map((r) => [r.i.kind, r.p]));
+  /** the plan is drawn in the colors of the real pieces */
+  const inColor = (i: Item) => { const p = shown.get(i.kind); return p && fitsSpot(i, p) ? dressed(pal, p) : pal; };
   const catalog = [...ROOM_TYPES[s.type].wants, ...ROOM_TYPES[s.type].extra].filter((q) => q !== "stools" || s.room.fixed.some((f) => f.kind === "island"));
   const status = notes.find((n) => n.level === "bad")?.text;
   const inch6 = (n: number) => Math.max(72, Math.min(480, n));
@@ -501,7 +671,7 @@ export function RoomPlanner() {
         <>
           <Tag x={cx} y={hx > 62 * px ? cy - hy : up1} px={px} text={text} />
           {!busy && <Handle p={seenAt(cx - hx, cy - hy)} px={px} d={ICON.del} label={`Remove the ${name}`} onClick={() => remove(item.id)} />}
-          {!busy && <Handle p={seenAt(cx - hx, cy + hy)} px={px} d={item.pinned ? ICON.lock : ICON.open} on={item.pinned} label={item.pinned ? `Unlock the ${name}` : `Lock the ${name} here`} onClick={() => go({ items: s.items.map((q) => (q.id === item.id ? { ...q, pinned: !q.pinned } : q)) }, item.pinned ? "Unlocked. Shuffle can move it again." : "Locked. Shuffle leaves it here.")} />}
+          {!busy && <Handle p={seenAt(cx - hx, cy + hy)} px={px} d={item.pinned ? ICON.lock : ICON.open} on={item.pinned} label={item.pinned ? `Unlock the ${name}` : `Lock the ${name} here`} onClick={() => go({ items: s.items.map((q) => (q.id === item.id ? { ...q, pinned: !q.pinned } : q)) }, item.pinned ? "Unlocked. The next layout can move it." : "Locked. It stays here, whatever you tap.")} />}
           {busy !== "move" && busy !== "size" && <Handle p={seenAt(cx + hx, cy - hy)} px={px} d={ICON.turn} main label={`Turn the ${name}. Tap for a quarter turn, drag for any angle.`} {...hold(item.id, "turn")} onClick={alone(() => quarter(item))} onKeyDown={(e) => keys(e, item.id, "turn")} />}
           {busy !== "move" && busy !== "turn" && <Handle p={seenAt(cx + hx, cy + hy)} px={px} d={ICON.size} main label={`Resize the ${name}. Drag, or use the arrow keys.`} {...hold(item.id, "size")} onKeyDown={(e) => keys(e, item.id, "size")} />}
         </>
@@ -558,14 +728,14 @@ export function RoomPlanner() {
         <div className="lg:sticky lg:top-20">
           <div data-print-sheet className="rounded-2xl bg-well text-[#14232b]">
             <div className="print:hidden flex items-center gap-2 px-2 pt-2 sm:px-3 sm:pt-3">
-              <button type="button" onClick={shuffle} className="min-h-11 px-5 rounded-full bg-accent text-accent-ink font-semibold hover:bg-accent-hover">Try another layout</button>
-              <button type="button" onClick={undo} disabled={!past.length} aria-label="Undo" title="Undo" className={`${onWell} grid w-11 place-items-center`}><Icon d={ICON.undo} /></button>
-              <button type="button" onClick={share} className={`${onWell} ml-auto px-3.5`}>{copied ? "Copied" : "Copy link"}</button>
+              <button type="button" onClick={surprise} className="min-h-11 px-4 sm:px-5 rounded-full bg-accent text-accent-ink font-semibold hover:bg-accent-hover">Surprise me</button>
+              <button type="button" onClick={shuffle} className={`${onWell} px-3.5`}>New layout</button>
+              <button type="button" onClick={undo} disabled={!past.length} aria-label="Undo" title="Undo" className={`${onWell} ml-auto grid w-11 place-items-center`}><Icon d={ICON.undo} /></button>
             </div>
             <svg
               ref={svg}
               viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
-              className="block w-full h-[43svh] min-h-[18rem] lg:h-[56vh] select-none"
+              className="block w-full h-[43svh] min-h-[18rem] lg:h-[46vh] select-none"
               role="group"
               tabIndex={-1}
               style={{ outline: "none" }}
@@ -582,14 +752,14 @@ export function RoomPlanner() {
                     tabIndex={0}
                     aria-label={`${NAMES[i.kind]}, ${sizeText(i, u)}. Arrow keys move it, R turns it, Delete removes it.`}
                     aria-pressed={on}
-                    className={`cursor-grab active:cursor-grabbing !outline-none [&:focus-visible>.ring]:opacity-100 ${busy ? "" : "transition-transform duration-300 motion-reduce:transition-none"}`}
+                    className={`cursor-grab active:cursor-grabbing !outline-none [&:focus-visible>.ring]:opacity-100 ${busy || calm ? "" : "transition-transform duration-300 motion-reduce:transition-none"}`}
                     {...hold(i.id)}
                     onClick={() => setSel(i.id)}
                     style={{ touchAction: i.kind === "rug" && !on ? "auto" : "none", transform: `translate(${i.x}px, ${i.y}px) rotate(${i.rot}deg)` }}
                     onKeyDown={(e) => keys(e, i.id)}
                   >
                     <rect x={-Math.max(i.w / 2 + g, (i.of ? 9 : 18) * px)} y={-Math.max(i.d / 2 + g, (i.of ? 9 : 18) * px)} width={2 * Math.max(i.w / 2 + g, (i.of ? 9 : 18) * px)} height={2 * Math.max(i.d / 2 + g, (i.of ? 9 : 18) * px)} fill="transparent" />
-                    <PieceShape item={i} p={pal} />
+                    <PieceShape item={i} p={inColor(i)} />
                     <rect className={`ring ${on || warn ? "opacity-100" : "opacity-0"}`} x={-i.w / 2 - g} y={-i.d / 2 - g} width={i.w + 2 * g} height={i.d + 2 * g} rx={3 * px} fill="none" stroke={warn ? "#c2410c" : "var(--accent)"} strokeWidth={2 * px} strokeDasharray={warn ? `${5 * px} ${4 * px}` : undefined} />
                     {i.pinned && !on && <circle cx={i.w / 2 - 3 * px} cy={-i.d / 2 + 3 * px} r={4.5 * px} fill="var(--accent)" stroke="#fff" strokeWidth={1.5 * px} />}
                   </g>
@@ -625,27 +795,69 @@ export function RoomPlanner() {
                 <text x={s.room.w / 2} y={-14 * px}>{feet(s.room.w, u)}</text>
                 <text transform={`translate(${-15 * px} ${s.room.h / 2}) rotate(-90)`}>{feet(s.room.h, u)}</text>
               </g>
-              {handles()}
+              <g data-ui="">{handles()}</g>
             </svg>
-            <p aria-live="polite" className="min-h-13 px-4 pb-2.5 max-w-none text-center text-sm leading-snug">
-              {status && !say.startsWith("No free spot") ? <><span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-[#c2410c]" />{status}</> : say ? <>{say}{tight && !busy && <span className="block text-[#14232b]/75">{tight}</span>}</> : "Tap a piece to turn it, resize it or see real ones that fit. Drag to move."}
+            <div className="flex items-start gap-3 px-3 pb-2.5">
+            <p aria-live="polite" className="min-h-11 flex-1 max-w-none text-sm leading-snug">
+              {status && !say.startsWith("No free spot") ? <><span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-[#c2410c]" />{status}</> : say ? <>{say}{tight && !busy && <span className="block text-[#14232b]/75">{tight}</span>}</> : "Drag a piece to move it. Tap it to turn it, resize it or swap it."}
             </p>
+            <button type="button" onClick={openShare} className={`${onWell} print:hidden shrink-0 px-4`}>Share</button>
+            </div>
+            {rows.some((r) => r.p) && (
+              <div className="print:hidden border-t border-[#14232b]/10 px-3 pb-3 pt-1">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="text-sm font-semibold">Real pieces in this plan</h2>
+                  <button type="button" onClick={otherSet} className="min-h-11 text-sm font-semibold underline underline-offset-2">Other pieces</button>
+                </div>
+                <ul ref={strip} className="flex gap-2 overflow-x-auto pb-1">
+                  {rows.filter((r) => r.p).map(({ i, p }) => (
+                    <li key={i.kind} className="w-[4.5rem] shrink-0">
+                      <button type="button" aria-current={item?.kind === i.kind || undefined} onClick={() => { setSharing(false); setSel(i.id); toPanel(); }} aria-label={`${NAMES[i.kind]}: ${p!.name}. Show the link and others that fit.`} className="block w-full text-center">
+                        <span className={`grid h-[4.5rem] place-items-center overflow-hidden rounded-xl border bg-white p-1.5 ${item?.kind === i.kind ? "border-accent ring-2 ring-accent" : "border-[#14232b]/20"}`}>
+                          {p!.image && <ProductImg src={p!.image} sizes="72px" alt="" className="h-full w-full object-contain" />}
+                        </span>
+                        <span className="mt-1 block truncate text-xs">{NAMES[i.kind]}</span>
+                      </button>
+                    </li>
+                  ))}
+                  <li className="w-[4.5rem] shrink-0"><a href="#pieces" className="grid h-[4.5rem] place-items-center rounded-xl border border-[#14232b]/40 p-1 text-center text-xs font-semibold leading-tight">See the full list</a></li>
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
         <div>
           <div className="grid grid-cols-4 gap-1 rounded-2xl border border-line-strong p-1" role="group" aria-label="Change the room">
             {TABS.map(([t, label, d]) => {
-              const on = tab === t && !item && !fixed;
+              const on = tab === t && !item && !fixed && !sharing;
               return (
-                <button key={t} type="button" aria-pressed={on} onClick={() => { setSel(null); setTab(t); }} className={`grid min-h-13 place-items-center content-center gap-1 rounded-xl px-1 text-center text-xs font-semibold leading-tight ${on ? "bg-accent text-accent-ink" : "text-ink-2 hover:text-ink"}`}>
+                <button key={t} type="button" aria-pressed={on} onClick={() => { setSel(null); setSharing(false); setTab(t); }} className={`grid min-h-13 place-items-center content-center gap-1 rounded-xl px-1 text-center text-xs font-semibold leading-tight ${on ? "bg-accent text-accent-ink" : "text-ink-2 hover:text-ink"}`}>
                   <Icon d={d} />{label}
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-3">
+          <div ref={panel} className="mt-3 scroll-mt-20">
+            {!item && !fixed && sharing && (
+              <div>
+                <Head title="Share your plan" detail="" onClose={() => setSharing(false)} />
+                <p className="mt-1 text-sm text-ink-2">Ask a friend which layout they would pick. The picture is made on your device.</p>
+                <div className="mt-3 grid min-h-52 place-items-center overflow-hidden rounded-xl border border-line bg-surface-2">
+                  {/* a picture made in the browser, so no next/image */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {picture ? <img src={picture.url} alt="Your plan with the real pieces under it" className="block w-full max-w-72" /> : <span className="p-6 text-sm text-ink-2">Making the picture</span>}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {picture && typeof navigator !== "undefined" && !!navigator.canShare?.({ files: [picture.file] }) && <button type="button" onClick={send} className={chip(true)}>Send picture</button>}
+                  {picture && <a href={picture.url} download="my-room-plan.png" className={`${tool} inline-flex items-center`}>Save picture</a>}
+                  <button type="button" onClick={share} className={tool}>{copied ? "Copied" : "Copy link"}</button>
+                  <button type="button" onClick={() => window.print()} className={`${tool} hidden sm:inline-block`}>Print</button>
+                </div>
+                {picture && <p className="mt-2 text-sm text-ink-2">If saving does not start, press and hold the picture. The link opens this same plan, ready to change.</p>}
+              </div>
+            )}
             {item && (
               <div key={item.id}>
                 <Head title={NAMES[item.kind]} detail={sizeText(item, u)} onClose={() => setSel(null)} />
@@ -679,7 +891,7 @@ export function RoomPlanner() {
                     {item.kind === "sectional" && <button type="button" onClick={() => edit(item.id, { flip: !item.flip }, "The long seat is on the other side.")} className={`${tool} shrink-0`}>Flip long seat</button>}
                   </div>
                 )}
-                <Suggestions fit={piecesFor(item, s.palette)} rest={othersFor(item, s.palette)} palette={pal} chosen={s.picks?.[item.kind]} onChoose={(p) => choose(item, p)} />
+                <Suggestions fit={piecesFor(item, s.palette, s.look)} rest={othersFor(item, s.palette, s.look)} palette={pal} chosen={shown.get(item.kind)?.asin} onChoose={(p) => choose(item, p)} />
                 <details className="mt-2">
                   <summary className="cursor-pointer py-2 text-sm font-medium text-ink">Type an exact size</summary>
                   <div className="mt-1 grid grid-cols-2 gap-3">
@@ -708,7 +920,7 @@ export function RoomPlanner() {
                 </details>
               </div>
             )}
-            {!item && !fixed && tab === "add" && (
+            {!item && !fixed && !sharing && tab === "add" && (
               <Tiles>
                 {catalog.map((q) => {
                   const z = sizeOf(q, q === "dining" ? "r42" : undefined), n = s.items.filter((i) => i.kind === q).length, m = Math.max(z.w, z.d) + 8;
@@ -720,7 +932,7 @@ export function RoomPlanner() {
                 })}
               </Tiles>
             )}
-            {!item && !fixed && tab === "fixed" && (
+            {!item && !fixed && !sharing && tab === "fixed" && (
               <Tiles>
                 {(["door", "window", "opening", "closet", "fireplace", "counter", "island", "radiator", "stairs", "column"] as FixedKind[]).map((q) => {
                   const z = FIXED_SIZE[q], m = Math.max(z.len, z.depth) + 12, bare: Room = { w: z.len + 12, h: m, notch: null, fixed: [] };
@@ -735,7 +947,7 @@ export function RoomPlanner() {
                 })}
               </Tiles>
             )}
-            {!item && !fixed && tab === "room" && (
+            {!item && !fixed && !sharing && tab === "room" && (
               <div>
                 <div className="grid grid-cols-2 gap-x-3">
                   <div className="grid justify-items-start gap-1"><span className="text-sm text-ink-2">Width</span><Step value={feet(s.room.w, u)} what="6 inches of width" onStep={(by) => setRoom({ ...s.room, w: inch6(s.room.w + by * 6) }, "", true)} /></div>
@@ -770,10 +982,10 @@ export function RoomPlanner() {
                 </details>
               </div>
             )}
-            {!item && !fixed && tab === "colors" && (
+            {!item && !fixed && !sharing && tab === "colors" && (
               <div className="grid grid-flow-col auto-cols-[6.750rem] gap-2 overflow-x-auto p-1 pb-2 sm:grid-flow-row sm:grid-cols-3 sm:auto-cols-auto" role="group" aria-label="Color palette">
                 {PALETTES.map((p) => (
-                  <button key={p.id} type="button" aria-pressed={p.id === s.palette} onClick={() => { go({ palette: p.id }); track("planner_palette", { palette: p.id }); }}
+                  <button key={p.id} type="button" aria-pressed={p.id === s.palette} onClick={() => { if (p.id === s.palette) return; keep(s); set(refit({ ...s, palette: p.id, look: 0, picks: held() })); setSay(`${p.name}.`); track("planner_palette", { palette: p.id }); }}
                     className={`rounded-xl border p-2 text-left ${p.id === s.palette ? "border-accent ring-2 ring-accent" : "border-line-strong"}`}>
                     <svg viewBox="-62 -46 124 84" className="block w-full rounded-md" style={{ background: p.floor }} aria-hidden="true">
                       <PieceShape item={{ kind: "rug", w: 104, d: 60 }} p={p} />
@@ -801,7 +1013,7 @@ export function RoomPlanner() {
 
       <section data-print-sheet className="mt-14">
         <h2 id="pieces" className="scroll-mt-24 font-display text-2xl sm:text-3xl text-ink">Pieces that fit this plan</h2>
-        <p className="mt-2 max-w-[40rem] text-ink-2">The sizes follow your plan. Change the plan and this list changes with it.</p>
+        <p className="mt-2 max-w-[40rem] text-ink-2">The same pieces as in the plan above. Swap one here and the plan changes with it.</p>
         <p className="mt-3 text-xs text-muted"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases. <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a></p>
         <ul className="mt-5 border-t border-line divide-y divide-line">
           {rows.map(({ i, n, p, more, other }) => (
@@ -817,9 +1029,12 @@ export function RoomPlanner() {
                 {p && <p className="mt-1 text-sm text-ink">{p.name} <span className="text-ink-2">({p.facts})</span>{sets(n, p) > 1 ? <span className="font-medium"> · get {sets(n, p)}</span> : null}</p>}
                 {!p && <p className="mt-1 text-sm text-ink-2">We have no pick in this size and color yet.</p>}
                 {!p && other && <button type="button" onClick={() => { setSel(i.id); svg.current?.scrollIntoView({ block: "center" }); }} className="min-h-11 text-sm font-medium text-ink underline underline-offset-2">See other sizes</button>}
-                {more > 0 && <button type="button" onClick={() => { setSel(i.id); svg.current?.scrollIntoView({ block: "center" }); }} className="min-h-11 text-sm font-medium text-ink underline underline-offset-2">{more} more that fit</button>}
+                {p && <div className="print:hidden flex flex-wrap gap-x-5">
+                  {more && !has(i.kind) && <button type="button" onClick={() => swap(i, p)} aria-label={`Swap the ${lower(i.kind)} for another one`} className="min-h-11 text-sm font-medium text-ink underline underline-offset-2">Swap</button>}
+                  <button type="button" aria-label={has(i.kind) ? `Put the ${lower(i.kind)} back on the list` : `I have one already: ${lower(i.kind)}`} onClick={() => go({ have: has(i.kind) ? s.have!.filter((q) => q !== i.kind) : [...(s.have ?? []), i.kind] })} className="min-h-11 text-sm font-medium text-ink underline underline-offset-2">{has(i.kind) ? "Put it back on the list" : "I have one"}</button>
+                </div>}
               </div>
-              {p && (
+              {p && !has(i.kind) && (
                 <a href={productUrl(p.asin)} target="_blank" rel="noopener noreferrer nofollow sponsored" data-cta="planner_piece"
                   className="col-span-2 sm:col-span-1 inline-flex min-h-11 items-center justify-center rounded-full border border-accent px-5 text-sm font-semibold text-ink hover:bg-accent hover:text-accent-ink">See it on Amazon</a>
               )}
@@ -830,8 +1045,7 @@ export function RoomPlanner() {
           <div className="print:hidden mt-6">
             <a href={cartUrl(buy.map((r) => r.p!.asin), buy.map((r) => sets(r.n, r.p!)))} target="_blank" rel="noopener noreferrer nofollow sponsored" data-cta="planner_cart"
               className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-accent-ink hover:bg-accent-hover">Add these {buy.length} to my Amazon cart</a>
-            <button type="button" onClick={() => window.print()} className="ml-3 hidden min-h-12 rounded-full border border-line-strong px-5 font-medium text-ink hover:border-accent sm:inline-block">Print the plan</button>
-            <p className="mt-2 text-sm text-ink-2">As many of each as in your plan. Take out what you already have.</p>
+            <p className="mt-2 text-sm text-ink-2">As many of each as in your plan, without the ones you already have.</p>
           </div>
         )}
       </section>
@@ -898,6 +1112,7 @@ const Tile = ({ label, n, onClick, children }: { label: string; n: number; onCli
 /** real pieces for the tapped piece, in the chosen colors: first the ones that fit its spot, then other sizes */
 function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerProduct[]; rest: PlannerProduct[]; palette: Palette; chosen?: string; onChoose: (p: PlannerProduct) => void }) {
   if (!fit.length && !rest.length) return null;
+  const top = [...fit].sort((a, b) => Number(b.asin === chosen) - Number(a.asin === chosen));
   const card = (p: PlannerProduct) => {
     const on = p.asin === chosen;
     return (
@@ -910,14 +1125,14 @@ function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerPro
           <span className="block text-xs text-ink-2">{p.facts}</span>
           <span className="mt-1 block text-sm font-semibold text-ink underline underline-offset-2 group-hover:text-accent">See it on Amazon</span>
         </a>
-        <button type="button" aria-pressed={on} aria-label={`${on ? "Chosen" : "Choose"}: ${p.name}`} onClick={() => onChoose(p)} className={`${chip(on)} mt-2 w-full`}>{on ? "Chosen" : "Choose"}</button>
+        <button type="button" aria-pressed={on} aria-label={`${on ? "In your plan" : "Use this one"}: ${p.name}`} onClick={() => !on && onChoose(p)} className={`${chip(on)} mt-2 w-full !px-1`}>{on ? "In your plan" : "Use this one"}</button>
       </li>
     );
   };
   const row = "mt-2 flex snap-x gap-3 overflow-x-auto pb-2";
   return (
     <div className="mt-3">
-      {fit.length > 0 && <><p className="text-sm text-ink-2">About this size, and they go with {palette.name.toLowerCase()}:</p><ul className={row}>{fit.slice(0, 10).map(card)}</ul></>}
+      {fit.length > 0 && <><p className="text-sm text-ink-2">About this size, and they go with {palette.name.toLowerCase()}:</p><ul className={row}>{top.slice(0, 10).map(card)}</ul></>}
       {rest.length > 0 && <><p className="mt-2 text-sm text-ink-2">Other sizes and shapes. Choose one and the plan takes its size:</p><ul className={row}>{rest.slice(0, 10).map(card)}</ul></>}
       <p className="text-xs text-muted"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
     </div>

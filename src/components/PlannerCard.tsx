@@ -25,7 +25,7 @@ export function PlannerCard({ className = "" }: { className?: string }) {
       </svg>
       <span>
         <span className="block font-display text-2xl leading-snug text-ink">Plan your living room</span>
-        <span className="mt-2 block max-w-[34rem] leading-relaxed text-ink-2">Set your room&apos;s size, doors and windows. You get a layout that fits, then you drag the furniture around and see real pieces in the right size.</span>
+        <span className="mt-2 block max-w-[34rem] leading-relaxed text-ink-2">Set your room&apos;s size, doors and windows. You get a layout with real pieces that fit. Tap Surprise me for another one, or move things yourself.</span>
         <span className="mt-4 inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink group-hover:bg-accent-hover">Open the room planner</span>
       </span>
     </a>

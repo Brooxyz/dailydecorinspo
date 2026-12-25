@@ -1,3 +1,4 @@
+import data from "@/data/planner-looks.json";
 import products from "@/data/planner-products.json";
 import { TOOL_TAG } from "@/lib/affiliate";
 import type { Item, ItemKind } from "@/lib/planner";
@@ -31,9 +32,33 @@ export type PlannerProduct = {
 export const PRODUCTS = products as PlannerProduct[];
 export const productUrl = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${TOOL_TAG}`;
 
-const goes = (p: PlannerProduct, palette: string) => !p.palettes.length || p.palettes.includes(palette);
-/** 0 is best: made for these colors, close in size, same shape, with a photo */
-const rank = (i: Item, palette: string) => (p: PlannerProduct) =>
+// Hand-picked sets (tools/planner_looks.py): three per palette, chosen by eye so couch, rug, wood and metal go together.
+const LOOKS = data.looks as Record<string, string[][]>, TINT = data.tint as Record<string, string[]>;
+export const LOOK_COUNT = 3;
+const setOf = (palette: string, look: number) => LOOKS[palette]?.[look % LOOK_COUNT] ?? [];
+/** the size of the first piece of this kind in a set, so the plan can be arranged around the real thing; rugs follow the room instead */
+export function lookSize(kind: ItemKind, palette: string, look: number): { w: number; d: number; round?: boolean } | null {
+  const p = kind === "rug" ? null : setOf(palette, look).map((a) => PRODUCTS.find((q) => q.asin === a)).find((q) => q?.kind === kind);
+  return p ? { w: p.w, d: p.d, round: !!p.round } : null;
+}
+/** the palette with the color of the real piece on it, so the plan looks like the photos */
+export function dressed(p: Palette, product: PlannerProduct | null | undefined): Palette {
+  const t = product && TINT[product.asin];
+  if (!t) return p;
+  switch (product.kind) {
+    case "rug": return { ...p, rug: t[0], rug2: t[1] };
+    case "sofa": case "sectional": case "recliner": case "seat": case "stools": return { ...p, soft: t[0] };
+    case "chair": case "ottoman": return { ...p, accent: t[0] };
+    case "petbed": return { ...p, rug2: t[0] };
+    case "lamp": case "plant": case "mirror": case "cart": return p;
+    default: return { ...p, wood: t[0] };
+  }
+}
+
+const goes = (p: PlannerProduct, palette: string) => !p.palettes.length || p.palettes.includes(palette) || !!LOOKS[palette]?.some((l) => l.includes(p.asin));
+/** 0 is best: in the set on screen, then in another set of these colors, then made for the colors; close in size and the same shape */
+const rank = (i: Item, palette: string, look: number) => (p: PlannerProduct) =>
+  (setOf(palette, look).includes(p.asin) ? 0 : LOOKS[palette]?.some((l) => l.includes(p.asin)) ? 40 : 80) +
   (p.palettes.includes(palette) ? 0 : 10) + Math.abs(Math.max(i.w, i.d) - Math.max(p.w, p.d)) / 4 + (!!p.round === !!i.round ? 0 : 8) + (p.image ? 0 : 2);
 
 /** the stated size is right for the spot, whatever the color */
@@ -45,12 +70,12 @@ export function fitsSpot(i: Item, p: PlannerProduct): boolean {
   return l <= L + spare && s <= S + spare && l >= L * (i.kind === "rug" ? 0.86 : 0.72);
 }
 /** real pieces for a spot in the plan: they must fit the space, then suit the colors; best match first */
-export function piecesFor(i: Item, palette: string): PlannerProduct[] {
-  const rate = rank(i, palette);
+export function piecesFor(i: Item, palette: string, look = 0): PlannerProduct[] {
+  const rate = rank(i, palette, look);
   return PRODUCTS.filter((p) => goes(p, palette) && fitsSpot(i, p)).sort((a, b) => rate(a) - rate(b));
 }
 /** the same kind in the same colors, but longer, shorter or another shape */
-export function othersFor(i: Item, palette: string): PlannerProduct[] {
-  const fit = new Set(piecesFor(i, palette)), rate = rank(i, palette);
+export function othersFor(i: Item, palette: string, look = 0): PlannerProduct[] {
+  const fit = new Set(piecesFor(i, palette)), rate = rank(i, palette, look);
   return PRODUCTS.filter((p) => p.kind === i.kind && goes(p, palette) && !fit.has(p)).sort((a, b) => rate(a) - rate(b));
 }

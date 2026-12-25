@@ -27,6 +27,8 @@ export type Item = {
   as?: Look;
   /** pinned: stays put when the layout changes; sized: the visitor chose the size; of: the table or desk a chair belongs to */
   pinned?: boolean; sized?: boolean; turned?: boolean; of?: string;
+  /** the size came from a real piece in the set on screen, not from the visitor */
+  auto?: boolean;
   /** chairs the visitor asked for at this table; empty = as many as its size takes */
   seats?: number;
 };
@@ -996,9 +998,11 @@ export function repair(room: Room, items: Item[]): { items: Item[]; moved: numbe
   for (const i of go) {
     const rest = now.filter((q) => q.id !== i.id && q.of !== i.id);
     if (!check(room, now).some((n) => n.level === "bad" && n.ids.includes(i.id))) continue;
-    const it = addPiece(room, rest, { kind: i.kind, w: i.w, d: i.d, round: !!i.round }, 3) ?? (i.sized ? null : addPiece(room, rest, { kind: i.kind }, 3));
+    const same = addPiece(room, rest, { kind: i.kind, w: i.w, d: i.d, round: !!i.round }, 3);
+    // a size the visitor chose stays; one that came from a set may become a usual, smaller size
+    const it = same ?? (i.sized && !i.auto ? null : addPiece(room, rest, { kind: i.kind }, 3));
     if (!it) continue;
-    const t = { ...i, x: it.x, y: it.y, w: it.w, d: it.d, rot: it.rot }, own = now.filter((q) => q.of === i.id);
+    const t: Item = { ...i, x: it.x, y: it.y, w: it.w, d: it.d, rot: it.rot, ...(same ? {} : { round: it.round, sized: undefined, auto: undefined }) }, own = now.filter((q) => q.of === i.id);
     now = [...rest, t, ...(own.length ? seated(room, t, own.length, rest) : [])];
     moved++;
   }
