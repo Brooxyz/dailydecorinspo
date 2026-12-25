@@ -242,14 +242,14 @@ export default async function RoomPage({
 
         <div className="lg:sticky lg:top-[5.25rem] lg:z-20 max-lg:mt-2">
           {/* No overflow-hidden here: the product card may reach past the photo's edge */}
-          <div id="room-hero" className="room-hero-m relative z-20 lg:mx-auto lg:max-w-[min(100%,calc((100dvh-6.75rem)*2/3))]">
+          <div className="max-lg:-mx-4 max-lg:bg-well max-lg:px-4"><div id="room-hero" className="room-hero-m relative z-20 lg:mx-auto lg:max-w-[min(100%,calc((100dvh-6.75rem)*2/3))]">
             <RoomImg src={room.roomImage} sizes="(min-width: 1280px) 620px, (min-width: 1024px) 480px, 100vw" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover" />
             {/* Phones: one-time hint that the numbers are tappable; fades out on its own (no layout shift: it sits on the photo) */}
             <span aria-hidden="true" className="tap-hint lg:hidden pointer-events-none absolute z-[5] left-3 top-3 rounded-btn bg-[#1c1c1a]/85 px-3 py-1.5 text-xs font-semibold text-white">
               Tap a number to shop it
             </span>
             <RoomHotspots products={room.products as Product[]} />
-          </div>
+          </div></div>
 
           {/* Phones: the shelf, every piece under the same number as on the photo; the bottom bar (StickyRoomBar)
               carries the shop buttons from the first screen on */}
@@ -263,16 +263,16 @@ export default async function RoomPage({
           </nav>
         </div>
 
-        <div className="max-lg:mt-4 min-w-0">
-          <p className="flex items-center justify-between gap-3 text-sm text-ink-2">
+        <div className="max-lg:mt-4 min-w-0 flex flex-col">
+          <p className="max-lg:order-1 max-lg:mt-1 flex items-center justify-between gap-3 text-sm text-ink-2">
             <a href="/#rooms" className="lg:hidden inline-flex items-center gap-1.5 min-h-11 hover:text-ink underline underline-offset-4 decoration-line-strong">All rooms</a>
             <span>{categoryLabel(room.category)}</span>
           </p>
-          <h1 className="mt-1 font-display text-[1.75rem] leading-[1.15] sm:text-4xl xl:text-5xl xl:leading-[1.08] text-ink">
+          <h1 className="lg:mt-1 font-display text-[1.75rem] leading-[1.15] sm:text-4xl xl:text-5xl xl:leading-[1.08] text-ink">
             {room.title}
           </h1>
-          <p className="text-ink-2 mt-3 text-base sm:text-lg leading-relaxed">{room.subtitle}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <p className="max-lg:order-2 text-ink-2 mt-2 lg:mt-3 text-base sm:text-lg leading-relaxed">{room.subtitle}</p>
+          <div className="max-lg:order-2 mt-4 flex flex-wrap items-center gap-2">
             <SaveButton kind="rooms" id={room.slug} label={room.title} variant="pill" />
             <ShareRoom
               className="contents"
@@ -282,12 +282,12 @@ export default async function RoomPage({
               shortUrl={`${SITE_URL}/r/${roomCode(room.slug)}/`}
             />
           </div>
-          <p className="mt-4 text-sm text-muted leading-relaxed">
+          <p className="max-lg:order-2 mt-4 text-sm text-muted leading-relaxed">
             {hasEtsy ? "The room photo is AI-styled; each linked piece is a real listing (the sink from an Etsy maker, the rest on Amazon) we matched by hand to the exact variant." : "The room photo is AI-styled; each linked piece is a real Amazon listing we matched by hand to the exact variant."}{" "}
             <a href="/disclosure/" className="underline underline-offset-2 hover:text-ink">How this works</a>
           </p>
 
-          <div className="mt-6 panel p-5 sm:p-6">
+          <div className="max-lg:order-2 mt-6 panel p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6">
               <p className="font-display text-xl text-ink">Love this room?</p>
               {/* The links-checked date (room.checkedAt) is internal only: not shown to shoppers (user, 2026-12-12) */}
@@ -312,7 +312,7 @@ export default async function RoomPage({
           </div>
 
           {/* The pieces */}
-          <div id="shop-items" className="mt-10 lg:mt-12 scroll-mt-20">
+          <div id="shop-items" className="max-lg:order-2 mt-10 lg:mt-12 scroll-mt-20">
             <h2 className="font-display text-2xl sm:text-3xl text-ink">Shop every item</h2>
             {/* Disclosure right above the product links (FTC: clear and close to the links) */}
             <p className="mt-2 mb-6 text-xs text-muted">

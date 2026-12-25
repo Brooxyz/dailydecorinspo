@@ -11,25 +11,25 @@ export function MatchList({
     <div className="mt-6" data-cta={cta}>
       <p className="font-display text-xl text-ink">{title}</p>
       {note && <p className="text-sm text-ink-2 mt-1 leading-relaxed">{note}</p>}
-      <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-6">
         {items.slice(0, limit).map((m) => (
-          <div key={m.key} className="rounded-xl border border-line bg-surface p-2.5 flex flex-col">
-            <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block relative rounded-lg bg-well overflow-hidden aspect-square">
-              <ProductImg src={m.image} sizes="96px" alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 mix-blend-multiply" />
+          <div key={m.key} className="flex flex-col">
+            <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block relative bg-white overflow-hidden aspect-square">
+              <ProductImg src={m.image} sizes="(min-width: 640px) 220px, 42vw" alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 mix-blend-multiply" />
               {badges[m.key] && (
                 <span className="absolute top-1.5 left-1.5 rounded-btn bg-ink text-canvas text-xs font-semibold px-2 py-0.5">
                   {badges[m.key]}
                 </span>
               )}
             </a>
-            <span className="mt-2 text-xs font-semibold text-ink leading-snug line-clamp-2">{m.name}</span>
-            <span className="mt-1 text-xs text-ink-2">
+            <span className="mt-2 text-sm font-semibold text-ink leading-snug line-clamp-3">{m.name}</span>
+            <span className="mt-1 mb-auto text-xs text-ink-2">
               {priceTier(m.priceRange)}
             </span>
-            <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="mt-2 text-xs font-semibold text-accent underline underline-offset-2">
+            <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="mt-2 grid place-items-center min-h-11 px-2 text-center rounded-btn bg-accent text-accent-ink text-[0.8125rem] sm:text-sm font-semibold leading-tight hover:bg-accent-hover transition-colors">
               See it on Amazon
             </a>
-            <a href={`/room/${m.roomSlug}/`} className="mt-1 text-xs text-muted underline underline-offset-2 line-clamp-1">
+            <a href={`/room/${m.roomSlug}/`} className="mt-2 text-xs leading-4 min-h-8 text-muted underline underline-offset-2 line-clamp-2">
               Styled in: {m.roomTitle}
             </a>
           </div>

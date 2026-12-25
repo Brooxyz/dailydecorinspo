@@ -103,7 +103,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         {items.map((p, i) => (
           <div key={p.roomSlug + p.number} className="contents">
             <ProductCard product={{ ...p, number: i + 1 }} hideNumber stack />
-            <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
+            <a href={`/room/${p.roomSlug}/`} className="text-xs leading-4 min-h-8 line-clamp-2 text-ink-2 hover:text-ink underline underline-offset-2">
               See it styled in: {p.roomTitle}
             </a>
           </div>

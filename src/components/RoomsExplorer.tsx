@@ -27,7 +27,7 @@ const MOODS = [
 const FIRST_SHOWN = 14;
 const MID_AFTER = 14; // the email signup follows the "See all" card
 
-export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number }) {
+export function RoomsExplorer({ initialRooms, midSlot, buildMs, pieceTypes = [] }: { initialRooms: Room[]; midSlot?: ReactNode; buildMs: number; pieceTypes?: { slug: string; label: string }[] }) {
   // Seasonal order (lib/season.ts): first paint uses the build date, then the visitor's own date decides
   const [season, setSeason] = useState<Season>(() => seasonOf(buildMs));
   useEffect(() => setSeason(seasonOf(Date.now())), []);
@@ -93,12 +93,17 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
   // Quick find: a room code from a video ("04", "room 4", "ROOM04") or words from the title
   const q = query.trim().toLowerCase();
   const codeQ = q.match(/^(?:room\s*)?#?0*(\d{1,3})$/)?.[1];
+  const words = q.split(/\s+/).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
   const matchesQuery = (room: Room) => {
     if (!q) return true;
     if (codeQ) return Number(room.slug.match(/-(\d+)$/)?.[1]) === Number(codeQ);
     const hay = `${room.title} ${room.subtitle} ${room.category} ${room.tags.join(" ")}`.toLowerCase();
-    return q.split(/\s+/).every((w) => hay.includes(w));
+    // pieces match from the start of a word, so "rug" finds rugs and not "shrug"; a plural finds its singular too
+    const pieces = " " + room.products.map((p) => p.name).join(" ").toLowerCase().replace(/[^a-z0-9]+/g, " ");
+    return words.every((w) => hay.includes(w) || pieces.includes(" " + w));
   };
+  // The header search is on every page, so a piece ("rug") also leads to its list
+  const typeHits = q && !codeQ ? pieceTypes.filter((t) => words.some((w) => w.length > 2 && ` ${t.label.toLowerCase()}`.includes(" " + w))) : [];
   // A search looks through every room, ignoring the type and palette filters
   const filteredRooms = q
     ? ordered.filter(matchesQuery)
@@ -240,12 +245,21 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
             );
           })}
         </div>
+        {typeHits.length > 0 && (
+          <p className="mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+            <span className="mr-1">Shop by piece</span>
+            {typeHits.map((t) => (
+              <a key={t.slug} href={`/finds/${t.slug}/`} className="inline-flex items-center min-h-11 px-4 rounded-btn bg-ink text-canvas font-semibold hover:bg-ink-2 transition-colors">{t.label}</a>
+            ))}
+          </p>
+        )}
         {q && filteredRooms.length === 0 && (
           <p className="mt-4 text-sm text-ink-2">
             No room matches &quot;{query}&quot;.{" "}
             <button type="button" className="underline underline-offset-2" onClick={() => setQuery("")}>
               Show all rooms
-            </button>
+            </button>{" "}
+            or <a href="/finds/" className="underline underline-offset-2">shop by piece</a>
           </p>
         )}
         {!q && filteredRooms.length === 0 && (

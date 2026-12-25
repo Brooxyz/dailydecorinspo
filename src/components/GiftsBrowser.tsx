@@ -23,10 +23,10 @@ export function BudgetGifts({ items }: { items: (GiftItem & { guide: string })[]
             <div className="aspect-square bg-well overflow-hidden">
               <ProductImg src={p.image} sizes="(min-width: 1024px) 260px, 45vw" alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
             </div>
-            <span className="mt-2.5 text-sm font-semibold text-ink leading-snug line-clamp-2">{p.name}</span>
+            <span className="mt-2.5 text-sm font-semibold text-ink leading-snug line-clamp-3">{p.name}</span>
             <span className="text-xs text-ink-2 mt-1">{priceTier(p.priceRange)}</span>
-            <span className="mt-auto pt-2 text-sm font-semibold text-accent underline underline-offset-4">
-              Check price on Amazon
+            <span className="mt-auto pt-2">
+              <span className="grid place-items-center min-h-11 px-2 text-center rounded-btn bg-accent text-accent-ink text-[0.8125rem] sm:text-sm font-semibold leading-tight group-hover:bg-accent-hover transition-colors">Check price on Amazon</span>
             </span>
           </a>
         ))}

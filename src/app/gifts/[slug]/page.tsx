@@ -90,8 +90,8 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
         {items.map((p) => (
           <div key={p.asin ?? p.name} className="flex flex-col gap-2">
             <ProductCard product={p} gripTag={TOOL_TAG} hideNumber stack />
-            {p.room && (
-              <a href={`/room/${p.room}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1">
+            {!p.room ? <span className="min-h-8" /> : (
+              <a href={`/room/${p.room}/`} className="text-xs leading-4 min-h-8 line-clamp-2 text-ink-2 hover:text-ink underline underline-offset-2">
                 See it styled in: {p.roomTitle}
               </a>
             )}

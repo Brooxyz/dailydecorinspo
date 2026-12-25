@@ -312,7 +312,7 @@ html {
    browser, but never under 240px. The whole photo scales, so the hotspot dots stay aligned. */
 @media (max-width: 1023.98px) {
   .room-hero-m {
-    --hero-w: min(100vw, max(240px, calc((100svh - 13rem) * 2 / 3)), 640px);
+    --hero-w: min(100vw, max(240px, calc((100svh - 11.5rem) * 2 / 3)), 640px);
     width: var(--hero-w);
     margin-inline: calc(50% - var(--hero-w) / 2);
   }

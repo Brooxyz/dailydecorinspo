@@ -15,7 +15,6 @@ export type HeroRoom = {
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
 const SEASON_SHARE = 0.7; // chance that the next slot (and so the first photo) is a seasonal room
-const SHELF = 5;          // pieces on the shelf beside the photo
 
 function shuffle<T>(a: T[]): T[] {
   for (let i = a.length - 1; i > 0; i--) {
@@ -73,7 +72,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
 
   const current = rooms[index];
   const href = `/room/${current.slug}/`;
-  const tags = current.tags.slice(0, SHELF);
+  const tags = current.tags;
   const arrow = "grid place-items-center w-11 h-11 rounded-full bg-white text-[#1c1c1a] shadow-[0_1px_6px_rgb(0_0_0/0.25)] hover:bg-[#1c1c1a] hover:text-white transition-colors cursor-pointer";
 
   return (
@@ -118,7 +117,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             <span className="piece-no w-7 h-7 text-sm ring-2 ring-white shadow-md">{t.number}</span>
           </a>
         ))}
-        <div className="absolute z-20 bottom-3 right-3 flex gap-2">
+        <div className="absolute z-20 top-3 right-3 flex gap-2">
           <button type="button" onClick={() => go(-1)} aria-label="Previous room" className={arrow}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
@@ -130,13 +129,13 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
 
       {/* The shelf: under the photo on phones, beside it from sm up */}
       <div className="bg-well sm:relative">
-        <div className="flex sm:absolute sm:inset-0 sm:flex-col">
+        <div key={current.slug} className="scroll-row sm:absolute sm:inset-0 sm:flex-col">
           {tags.map((t) => (
             <a
               key={`${current.slug}-${t.number}`}
               href={`${href}#product-${t.number}`}
               title={t.name}
-              className="group relative flex-1 min-w-0 min-h-0 max-sm:aspect-square"
+              className="group relative flex-1 max-sm:min-w-[4.6rem] sm:min-h-0 sm:shrink max-sm:aspect-square"
             >
               <ProductImg
                 src={t.image}

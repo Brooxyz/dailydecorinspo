@@ -51,7 +51,7 @@ const S = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLineca
 
 /** Small animated icon per guide; finished state is the resting state */
 export function GuideIcon({ slug }: { slug: string }) {
-  const box = { viewBox: "0 0 64 40", className: "ga h-10 w-16 text-accent shrink-0", "aria-hidden": true } as const;
+  const box = { viewBox: "0 0 64 40", className: "ga h-10 w-16 text-ink shrink-0", "aria-hidden": true } as const;
   switch (slug) {
     case "rug-size": // tape measure unrolls
       return (

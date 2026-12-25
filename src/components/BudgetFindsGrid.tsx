@@ -34,9 +34,9 @@ export function BudgetFindsGrid({ items }: { items: BudgetFind[] }) {
             <a href={p.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="block aspect-square bg-well overflow-hidden">
               <ProductImg src={p.image} sizes="(min-width: 1024px) 260px, 45vw" alt={p.name} loading="lazy" className="w-full h-full object-contain p-3 mix-blend-multiply" />
             </a>
-            <p className="mt-3 text-sm font-semibold text-ink leading-snug line-clamp-2">{p.name}</p>
-            <a href={`/room/${p.roomSlug}/#product-${p.roomNumber}`} className="mt-0.5 py-1 text-xs text-muted hover:text-ink line-clamp-1">
-              From {p.roomTitle}
+            <p className="mt-3 text-sm font-semibold text-ink leading-snug line-clamp-3">{p.name}</p>
+            <a href={`/room/${p.roomSlug}/#product-${p.roomNumber}`} className="mt-0.5 py-1 block text-xs text-muted hover:text-ink">
+              <span className="line-clamp-1">From {p.roomTitle}</span>
             </a>
             <div className="mt-auto pt-1">
               <p className="text-xs text-ink-2">Budget find</p>

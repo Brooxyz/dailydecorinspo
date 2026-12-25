@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <section className="max-w-3xl mx-auto px-4 py-24 text-center">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mb-4">Page not found</h1>
-      <p className="text-ink-2 mb-8">
+      <p className="text-ink-2 mb-8 mx-auto max-w-[32em]">
         This page moved or never existed. Try one of these instead, or type a room number like thedailydecorinspo.com/35.
       </p>
       <nav aria-label="Popular pages" className="flex flex-wrap justify-center gap-3">

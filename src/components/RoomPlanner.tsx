@@ -1072,7 +1072,7 @@ export function RoomPlanner() {
               </div>
               {p && !has(i.kind) && (
                 <a href={productUrl(p.asin)} target="_blank" rel="noopener noreferrer nofollow sponsored" data-cta="planner_piece"
-                  className="col-span-2 sm:col-span-1 inline-flex min-h-11 items-center justify-center rounded-btn border border-accent px-5 text-sm font-semibold text-ink hover:bg-accent hover:text-accent-ink">See it on Amazon</a>
+                  className="col-span-2 sm:col-span-1 inline-flex min-h-11 items-center justify-center rounded-btn border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-ink">See it on Amazon</a>
               )}
             </li>
           ))}

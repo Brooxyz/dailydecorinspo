@@ -45,8 +45,8 @@ export function RotatingPicks({
         {items.map((p, i) => (
           <div key={id(p)} className="flex flex-col gap-2 min-w-0">
             <ProductCard product={{ ...p, number: i + 1 }} gripTag={gripTag} hideNumber stack />
-            {p.roomSlug && (
-              <a href={`/room/${p.roomSlug}/`} className="text-xs text-ink-2 hover:text-ink underline underline-offset-2 px-1 line-clamp-1">
+            {!p.roomSlug ? <span className="min-h-8" /> : (
+              <a href={`/room/${p.roomSlug}/`} className="text-xs leading-4 min-h-8 line-clamp-2 text-ink-2 hover:text-ink underline underline-offset-2">
                 See it styled in: {p.roomTitle}
               </a>
             )}

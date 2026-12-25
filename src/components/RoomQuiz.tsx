@@ -101,7 +101,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
   return (
     <div onClickCapture={() => { acted.current = true; }}>
       <p className="text-sm text-muted" aria-live="polite">{step < 4 ? `Question ${step} of 3` : "Your rooms are ready"}</p>
-      <div ref={stepRef} tabIndex={-1} className="focus:outline-none">
+      <div ref={stepRef} tabIndex={-1} className="scroll-mt-20 focus:outline-none">
 
       {step === 1 && (
         <fieldset className="mt-3">
@@ -176,7 +176,7 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
                             href={p.href}
                             target="_blank"
                             rel="noopener noreferrer nofollow sponsored"
-                            className="mt-1 inline-flex items-center min-h-9 text-xs font-semibold text-accent hover:text-accent-hover underline underline-offset-2"
+                            className="mt-1 inline-flex items-center min-h-10 px-3 rounded-btn bg-accent text-accent-ink text-[0.8125rem] font-semibold hover:bg-accent-hover transition-colors"
                           >
                             See it on Amazon<span className="sr-only">: {p.name}</span>
                           </a>

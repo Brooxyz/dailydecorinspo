@@ -6,7 +6,7 @@ import { DrawIn } from "@/components/GuideAnim";
 
 const INK = "var(--ink-2)";
 const FILL = "var(--surface-2)";
-const ACC = "var(--accent)";
+const ACC = "var(--sage)";
 const MUTED = "var(--muted)";
 const LINE = "var(--line)";
 

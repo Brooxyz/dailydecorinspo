@@ -38,10 +38,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const rooms = roomsData.rooms;
-  // The hero pages through every room; each room offers the products whose number sits in the readable middle of its photo
-  const heroRooms: HeroRoom[] = [...rooms].reverse().map((r) => {
+  // The hero pages through the rooms whose every piece can carry its number inside the photo, so photo and shelf are
+  // always complete (a skipped number looks like a mistake). The other rooms are in the list right below.
+  const inFrame = (p: Product) => p.hotspot && p.hotspot.y >= 10 && p.hotspot.y <= 90 && p.hotspot.x >= 5 && p.hotspot.x <= 95;
+  const heroRooms: HeroRoom[] = [...rooms].reverse().filter((r) => r.products.length <= 8 && (r.products as Product[]).every(inFrame)).map((r) => {
     const tags = (r.products as Product[])
-      .filter((p) => p.hotspot && p.hotspot.y > 30 && p.hotspot.y < 80)
       .map((p) => ({ number: p.number, name: p.shortName ?? p.name, image: p.image, x: p.hotspot!.x, y: p.hotspot!.y }));
     return { slug: r.slug, title: r.title, roomImage: r.roomImage, tags };
   });
@@ -82,7 +83,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
       {/* Hero: what the site does in one line, then a real room with its shelf. Phones: headline, photo, shelf all fit the
           first screen; the longer text and the buttons follow. */}
-      <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 sm:pt-10 lg:pt-12 grid gap-x-12 xl:gap-x-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr]">
+      <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 sm:pt-10 lg:pt-12 grid grid-cols-1 gap-x-12 xl:gap-x-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr]">
         <h1 className="lg:row-start-2 font-display text-[1.9rem] leading-[1.12] sm:text-5xl xl:text-[3.75rem] xl:leading-[1.06] text-ink max-lg:mb-4 max-lg:sm:mb-6 max-lg:max-w-xl">
           Rooms you can buy, piece by piece.
         </h1>
@@ -112,7 +113,7 @@ export default function HomePage() {
 
       {/* Returning visitors: what was added since they last came */}
       <div className="pt-10 empty:hidden">
-        <NewSinceVisit rooms={heroRooms.map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
+        <NewSinceVisit rooms={[...rooms].reverse().map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
       </div>
 
       {/* Rooms; the email box sits after the first cards, so people see rooms before we ask for an email */}
@@ -120,6 +121,7 @@ export default function HomePage() {
         <RoomsExplorer
           initialRooms={[...rooms].reverse()}
           buildMs={BUILD_MS}
+          pieceTypes={liveFindTypes().map((t) => ({ slug: t.slug, label: t.label }))}
           midSlot={
             <div id="newsletter" className="scroll-mt-24">
               <EmailSignup compact />

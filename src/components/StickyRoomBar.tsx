@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-/** Phones and tablets: a bar at the bottom with "See pieces" and the whole-room cart button. Since 2026-12-20 it shows
- *  from the first screen (thumb zone; visitors from a story leave within seconds) and steps aside only while the
- *  footer is on screen. Research: reports-private/mobil-arastirma-2026-12-20.md. */
+/** Phones and tablets: a bar at the bottom with "See pieces" and the whole-room cart button. It slides in
+ *  with the first small scroll, so the first screen belongs to the photo, its shelf and the title (on short phones the
+ *  bar covered the shelf), and steps aside while the footer is on screen. Research: reports-private/mobil-arastirma-2026-12-20.md. */
 export function StickyRoomBar({ code, pieces, href, label }: { code: string; pieces: number; href: string; label: string }) {
   const [footerOn, setFooterOn] = useState(false);
+  const [moved, setMoved] = useState(false);
   // Instagram / Facebook in-app browser: Amazon opens there signed out with its own cookie jar, so a cart filled
   // there stays in the app's browser. One line tells how to open the page in the phone's browser (2026-12-20,
   // reports-private/iyilestirme-listesi-2026-12-20.md item 3). Set after mount: the server never knows the app.
@@ -15,6 +16,13 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
   useEffect(() => {
     const ua = navigator.userAgent;
     setInApp(/Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB/i.test(ua) ? "Facebook" : "");
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setMoved(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -28,7 +36,7 @@ export function StickyRoomBar({ code, pieces, href, label }: { code: string; pie
     return () => obs.forEach((o) => o.disconnect());
   }, []);
 
-  const show = !footerOn;
+  const show = moved && !footerOn;
   return (
     <div
       data-cta="sticky_mobile_bar"

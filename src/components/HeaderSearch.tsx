@@ -24,7 +24,7 @@ export function HeaderSearch() {
           name="q"
           required
           enterKeyHint="search"
-          placeholder="Room code or name"
+          placeholder="Search rooms or pieces"
           className={`w-full rounded-btn border border-line bg-surface pl-10 pr-3 text-ink placeholder:text-muted ${phone ? "h-12 text-base" : "h-10 text-sm"}`}
         />
       </label>

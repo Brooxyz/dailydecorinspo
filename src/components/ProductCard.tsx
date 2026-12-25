@@ -74,13 +74,13 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
             loading="lazy"
           />
         </a>
-        <div className={`absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1.5 pointer-events-none ${row("max-sm:flex-col max-sm:items-start")}`}>
+        <div className={`absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1.5 pointer-events-none`}>
           {!hideNumber && (
             <span className="piece-no w-7 h-7 text-sm">
               {product.number}
             </span>
           )}
-          {starter && <span className="rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]">Start here</span>}
+          {starter && <span className={`${row("max-sm:hidden")} rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]`}>Start here</span>}
         </div>
         {gripTip && (
           <a
@@ -107,6 +107,7 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
 
       <div className={`pt-3 flex flex-col flex-1 justify-between gap-3 ${row("max-sm:pt-0 max-sm:min-w-0")}`}>
         <div>
+          {starter && !stack && <p className="sm:hidden text-xs font-semibold text-ink-2 mb-0.5">Start here</p>}
           <h3 className={"font-semibold text-ink text-[0.95rem] sm:text-base leading-snug"} title={product.name}>
             <a href={href} target="_blank" rel={rel} className="hover:underline underline-offset-2">
               {product.shortName ?? product.name}
@@ -119,18 +120,18 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
           {product.facts && (
             <p className={"text-sm text-ink mt-1 leading-snug"}>{product.facts.join(", ")}</p>
           )}
-          <p className={`text-sm text-muted mt-1 line-clamp-2 leading-snug ${stack ? "max-sm:hidden" : ""}`}>{product.description}</p>
+          <p className={`text-sm text-muted mt-1 line-clamp-2 leading-snug`}>{product.description}</p>
           {isEtsy && <p className="text-xs text-ink-2 mt-2 italic">From our own handmade Etsy shop</p>}
         </div>
 
-        <div className="space-y-2">
-          <p className="text-sm text-ink-2">{priceLabel(product)}</p>
-          <div className={`flex gap-2 ${stack ? "max-sm:flex-col" : ""}`}>
+        <div className="grid grid-cols-[1fr_auto] items-center gap-2">
+          {/* phones: price level and "+ Cart" share a line, so the main button keeps its full width */}
+          <p className={`text-[0.8125rem] sm:text-sm text-ink-2 leading-tight ${oneTapCart ? "sm:col-span-2" : "col-span-2"}`}>{priceLabel(product)}</p>
             <a
               href={href}
               target="_blank"
               rel={rel}
-              className="flex-1 grid place-items-center min-h-11 text-center px-2 rounded-btn bg-accent text-accent-ink font-semibold text-[0.8125rem] sm:text-sm leading-tight hover:bg-accent-hover transition-colors"
+              className={`row-start-2 ${oneTapCart ? "max-sm:col-span-2" : "col-span-2"} grid place-items-center min-h-11 text-center px-2 rounded-btn bg-accent text-accent-ink font-semibold text-[0.8125rem] sm:text-sm leading-tight hover:bg-accent-hover transition-colors`}
             >
               {isEtsy ? "Shop on Etsy" : soldOut && backup ? "See a similar pick" : "Check price on Amazon"}
             </a>
@@ -142,12 +143,11 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
                 data-cta="single_item_cart"
                 aria-label={`Add ${product.name} to your Amazon cart`}
                 title="Add to your Amazon cart"
-                className="shrink-0 grid place-items-center min-h-11 px-3 rounded-btn border border-accent text-accent font-semibold text-[0.8125rem] sm:text-sm hover:bg-accent hover:text-accent-ink transition-colors"
+                className="col-start-2 max-sm:row-start-1 sm:row-start-2 grid place-items-center min-h-10 sm:min-h-11 px-3 rounded-btn border border-accent text-accent font-semibold text-[0.8125rem] sm:text-sm hover:bg-accent hover:text-accent-ink transition-colors"
               >
                 + Cart
               </a>
             )}
-          </div>
         </div>
         {soldOut && backup && (
           <p className="text-xs text-ink-2">
