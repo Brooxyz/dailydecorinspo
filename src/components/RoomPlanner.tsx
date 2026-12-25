@@ -6,7 +6,7 @@ import {
   ROOM_TYPES, SIZES, LIMITS, limitsOf, NAMES, FIXED_NAMES, FIXED_SIZE, FREE, SIDE_ROT, sizeOf,
   type Room, type Cut, type RoomType, type Fixed, type FixedKind, type Item, type ItemKind, type Side, type Rot, type Look, type Want,
 } from "@/lib/planner";
-import { PALETTES, PRODUCTS, LOOK_COUNT, dressed, fitsSpot, lookSize, piecesFor, othersFor, productUrl, sameBed, otherSizePhoto, type Palette, type PlannerProduct } from "@/lib/plannerStyle";
+import { PALETTES, PRODUCTS, LOOK_COUNT, dressed, fitsSpot, lookSize, piecesFor, othersFor, productUrl, sameBed, swapOrder, otherSizePhoto, type Palette, type PlannerProduct } from "@/lib/plannerStyle";
 import { cartUrl } from "@/lib/affiliate";
 import { track } from "@/lib/analytics";
 import { planPicture } from "@/lib/planPicture";
@@ -461,7 +461,7 @@ export function RoomPlanner() {
   };
   /** the next real piece for one row of the list that does not get in the way */
   const swap = (i: Item, now: PlannerProduct | null) => {
-    const L = Math.max(i.w, i.d), all = [...piecesFor(i, s.palette, s.look), ...(fixedSize(i) ? [] : othersFor(i, s.palette, s.look))].filter((p) => (i.kind !== "rug" || !!p.round === !!i.round) && sameBed(i, p) && Math.max(p.w, p.d) >= L * 0.7).sort((a, b) => PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b));
+    const L = Math.max(i.w, i.d), all = swapOrder([...piecesFor(i, s.palette, s.look), ...(fixedSize(i) ? [] : othersFor(i, s.palette, s.look))].filter((p) => (i.kind !== "rug" || !!p.round === !!i.round) && sameBed(i, p) && Math.max(p.w, p.d) >= L * 0.7), s.palette, s.look);
     const bad = (st: State) => check(st.room, st.items).filter((n) => n.level === "bad").length, was = bad(s), at = all.findIndex((p) => p.asin === now?.asin);
     for (let n = 1; n < all.length + (at < 0 ? 1 : 0); n++) {
       const p = all[(at + n + all.length) % all.length], st = placed(i, p);
@@ -927,7 +927,7 @@ export function RoomPlanner() {
                     {item.kind === "sectional" && <button type="button" onClick={() => edit(item.id, { flip: !item.flip }, "The long seat is on the other side.")} className={`${tool} shrink-0`}>Flip long seat</button>}
                   </div>
                 )}
-                <Suggestions fit={piecesFor(item, s.palette, s.look)} rest={othersFor(item, s.palette, s.look)} palette={pal} chosen={shown.get(item.kind)?.asin} onChoose={(p) => choose(item, p)} />
+                <Suggestions key={item.id} fit={piecesFor(item, s.palette, s.look)} rest={othersFor(item, s.palette, s.look)} palette={pal} chosen={shown.get(item.kind)?.asin} onChoose={(p) => choose(item, p)} />
                 <details className="mt-2">
                   <summary className="cursor-pointer py-2 text-sm font-medium text-ink">Type an exact size</summary>
                   <div className="mt-1 grid grid-cols-2 gap-3">
@@ -1062,7 +1062,7 @@ export function RoomPlanner() {
               <div>
                 <h3 className="font-medium text-ink">{NAMES[i.kind]}{n > 1 ? `, ${n} of them` : ""}</h3>
                 <p className="text-sm text-ink-2">Space in the plan: {sizeText(i, u)}</p>
-                {p && <p className="mt-1 text-sm text-ink">{p.name} <span className="text-ink-2">({p.facts}){otherSizePhoto(p) ? " Photo: the queen size." : ""}</span>{sets(n, p) > 1 ? <span className="font-medium"> · get {sets(n, p)}</span> : null}</p>}
+                {p && <p className="mt-1 text-sm text-ink">{p.name} <span className="text-ink-2">({p.facts}){otherSizePhoto(p) ? p.kind === "rug" ? " Photo: another size." : " Photo: the queen size." : ""}</span>{sets(n, p) > 1 ? <span className="font-medium"> · get {sets(n, p)}</span> : null}</p>}
                 {!p && <p className="mt-1 text-sm text-ink-2">We have no pick in this size and color yet.</p>}
                 {!p && other && <button type="button" onClick={() => { setSel(i.id); svg.current?.scrollIntoView({ block: "center" }); }} className="min-h-11 text-sm font-medium text-ink underline underline-offset-2">See other sizes</button>}
                 {p && <div className="print:hidden flex flex-wrap gap-x-5">
@@ -1147,6 +1147,7 @@ const Tile = ({ label, n, onClick, children }: { label: string; n: number; onCli
 
 /** real pieces for the tapped piece, in the chosen colors: first the ones that fit its spot, then other sizes */
 function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerProduct[]; rest: PlannerProduct[]; palette: Palette; chosen?: string; onChoose: (p: PlannerProduct) => void }) {
+  const [all, setAll] = useState("");
   if (!fit.length && !rest.length) return null;
   const top = [...fit].sort((a, b) => Number(b.asin === chosen) - Number(a.asin === chosen));
   const card = (p: PlannerProduct) => {
@@ -1158,7 +1159,7 @@ function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerPro
             {p.image ? <ProductImg src={p.image} sizes="128px" alt="" className="h-full w-full object-contain" /> : <span className="grid justify-items-center gap-1.5 text-center text-xs text-[#5b6468]"><svg viewBox={`${-Math.max(p.w, p.d) / 2 - 6} ${-Math.max(p.w, p.d) / 2 - 6} ${Math.max(p.w, p.d) + 12} ${Math.max(p.w, p.d) + 12}`} className="h-20 w-20" aria-hidden="true"><PieceShape item={p} p={palette} /></svg>Photo on Amazon</span>}
           </span>
           <span className="mt-2 block text-sm font-medium leading-snug text-ink">{p.name}</span>
-          <span className="block text-xs text-ink-2">{p.facts}{otherSizePhoto(p) ? ". Photo: the queen size." : ""}</span>
+          <span className="block text-xs text-ink-2">{p.facts}{otherSizePhoto(p) ? (p.kind === "bed" ? ". Photo: the queen size." : ". Photo: another size.") : ""}</span>
           <span className="mt-1 block text-sm font-semibold text-ink underline underline-offset-2 group-hover:text-accent">See it on Amazon</span>
         </a>
         <button type="button" aria-pressed={on} aria-label={`${on ? "In your plan" : "Use this one"}: ${p.name}`} onClick={() => !on && onChoose(p)} className={`${chip(on)} mt-2 w-full !px-1`}>{on ? "In your plan" : "Use this one"}</button>
@@ -1166,10 +1167,17 @@ function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerPro
     );
   };
   const row = "mt-2 flex snap-x gap-3 overflow-x-auto pb-2";
+  // ten photos at first, the rest on request, so the page stays light on a phone
+  const strip = (id: string, list: PlannerProduct[]) => (
+    <ul className={row}>
+      {(all.includes(id) ? list : list.slice(0, 10)).map(card)}
+      {list.length > 10 && !all.includes(id) && <li className="flex w-32 shrink-0 snap-start"><button type="button" onClick={() => setAll(all + id)} className="grid h-32 w-full place-items-center rounded-xl border border-line-strong bg-surface p-2 text-center text-sm font-semibold text-ink hover:border-accent">Show more like these</button></li>}
+    </ul>
+  );
   return (
     <div className="mt-3">
-      {fit.length > 0 && <><p className="text-sm text-ink-2">About this size, and they go with {palette.name.toLowerCase()}:</p><ul className={row}>{top.slice(0, 10).map(card)}</ul></>}
-      {rest.length > 0 && <><p className="mt-2 text-sm text-ink-2">Other sizes and shapes. Choose one and the plan takes its size:</p><ul className={row}>{rest.slice(0, 10).map(card)}</ul></>}
+      {fit.length > 0 && <><p className="text-sm text-ink-2">About this size, and they go with {palette.name.toLowerCase()}:</p>{strip("f", top)}</>}
+      {rest.length > 0 && <><p className="mt-2 text-sm text-ink-2">Other sizes and shapes. Choose one and the plan takes its size:</p>{strip("r", rest)}</>}
       <p className="text-xs text-muted"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
     </div>
   );

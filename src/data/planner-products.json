@@ -3302,5 +3302,1863 @@
    "burgundy"
   ],
   "image": "/images/products/fixes/plan-b0d2qqbct4.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0CCPRKGD3",
+  "name": "Small pink velvet loveseat with black legs",
+  "facts": "42.7 x 23.6 in",
+  "w": 42.7,
+  "d": 23.6,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0ccprkgd3.jpg"
+ },
+ {
+  "kind": "ottoman",
+  "asin": "B0FWQLVJGR",
+  "name": "Round cream corduroy pouf",
+  "facts": "20 in across",
+  "w": 20.0,
+  "d": 20.0,
+  "palettes": [],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0fwqlvjgr.jpg"
+ },
+ {
+  "kind": "coffee",
+  "asin": "B0DQ7Z29PD",
+  "name": "Round fluted storage coffee table in oak",
+  "facts": "31.5 in across",
+  "w": 31.5,
+  "d": 31.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0dq7z29pd.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0C8J7YK7Q",
+  "name": "Simple white desk with a side storage bag",
+  "facts": "47 x 20 in",
+  "w": 47.0,
+  "d": 20.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c8j7yk7q.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0BJDXKGPP",
+  "name": "Brown faux leather desk chair with armrests",
+  "facts": "23.2 x 23.2 in",
+  "w": 23.2,
+  "d": 23.2,
+  "palettes": [
+   "terracotta",
+   "chocolate",
+   "olive",
+   "navy",
+   "beige",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0bjdxkgpp.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B07Z44KBR7",
+  "name": "Black mesh desk chair with a headrest",
+  "facts": "28.2 x 28.6 in",
+  "w": 28.2,
+  "d": 28.6,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b07z44kbr7.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0H1CPLV7J",
+  "name": "Wide black classic dresser, 6 drawers",
+  "facts": "59.1 x 19.7 in",
+  "w": 59.1,
+  "d": 19.7,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h1cplv7j.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0H1CNMVGD",
+  "name": "Tall white classic dresser, 5 drawers",
+  "facts": "31.5 x 19.7 in",
+  "w": 31.5,
+  "d": 19.7,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h1cnmvgd.jpg"
+ },
+ {
+  "kind": "bench",
+  "asin": "B096WS7MQ5",
+  "name": "Tufted linen bench with a wood shelf",
+  "facts": "44 x 16 in",
+  "w": 44.0,
+  "d": 16.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b096ws7mq5.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0H7QW11Y6",
+  "name": "Cream desk chair with a gold base",
+  "facts": "20.8 x 24.4 in",
+  "w": 20.8,
+  "d": 24.4,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0h7qw11y6.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0HP8WR15V",
+  "name": "Oak-look dresser, 6 drawers",
+  "facts": "47.2 x 15.7 in",
+  "w": 47.2,
+  "d": 15.7,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0hp8wr15v.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0C9ZQW58N",
+  "name": "Black velvet desk chair with a gold base",
+  "facts": "23 x 23 in",
+  "w": 23.0,
+  "d": 23.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c9zqw58n.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0BM8LBQNQ",
+  "name": "Cream and blue vintage medallion rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0bm8lbqnq.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H3PF6GM4",
+  "name": "Blush pink vintage rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h3pf6gm4.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DXDXQXGJ",
+  "name": "Light beige medallion rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dxdxqxgj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0FBWDDBBV",
+  "name": "Ivory rug with faded beige flowers",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fbwddbbv.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0G2B69TCD",
+  "name": "Silver gray traditional rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0g2b69tcd.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0BV1VZCCN",
+  "name": "Slim gold arched floor mirror",
+  "facts": "64 x 21 in",
+  "w": 21.0,
+  "d": 6,
+  "palettes": [
+   "burgundy",
+   "blush",
+   "olive",
+   "plum",
+   "chocolate",
+   "navy"
+  ],
+  "image": "/images/products/fixes/plan-b0bv1vzccn.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0CPLW4G8V",
+  "name": "Rustic brown wood arched floor mirror",
+  "facts": "65 x 22 in",
+  "w": 22.0,
+  "d": 6,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0cplw4g8v.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0CTKCC9LH",
+  "name": "Natural wood floor mirror",
+  "facts": "65 x 22 in",
+  "w": 22.0,
+  "d": 6,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0ctkcc9lh.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0D1G1SSCQ",
+  "name": "Wood floor mirror with cut corners",
+  "facts": "65 x 22 in",
+  "w": 22.0,
+  "d": 6,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0d1g1sscq.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0GSFQRHZ5",
+  "name": "Curved wood floor mirror",
+  "facts": "65 x 22 in",
+  "w": 22.0,
+  "d": 6,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0gsfqrhz5.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0CQLY7LRY",
+  "name": "Large black rectangular floor mirror",
+  "facts": "71 x 28 in",
+  "w": 28.0,
+  "d": 6,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cqly7lry.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0CJQTQ325",
+  "name": "White wavy floor mirror",
+  "facts": "63 x 24 in",
+  "w": 24.0,
+  "d": 6,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cjqtq325.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0G3VQJDPW",
+  "name": "Slim silver arched floor mirror",
+  "facts": "56 x 15 in",
+  "w": 15.0,
+  "d": 6,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0g3vqjdpw.jpg"
+ },
+ {
+  "kind": "mirror",
+  "asin": "B0DP9X1LQY",
+  "name": "Black wood frame floor mirror",
+  "facts": "71 x 32 in",
+  "w": 32.0,
+  "d": 6,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0dp9x1lqy.jpg"
+ },
+ {
+  "kind": "cart",
+  "asin": "B07XXVB1G2",
+  "name": "Rustic wood bar cart, 3 tiers",
+  "facts": "25.6 x 15.7 in",
+  "w": 25.6,
+  "d": 15.7,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b07xxvb1g2.jpg"
+ },
+ {
+  "kind": "cart",
+  "asin": "B0CWRVN2MC",
+  "name": "Round-frame bar cart in wood and black",
+  "facts": "30 x 15.7 in",
+  "w": 30.0,
+  "d": 15.7,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0cwrvn2mc.jpg"
+ },
+ {
+  "kind": "cart",
+  "asin": "B0HCB1VL1D",
+  "name": "Walnut and gold bar cart",
+  "facts": "35.8 x 13.4 in",
+  "w": 35.8,
+  "d": 13.4,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0hcb1vl1d.jpg"
+ },
+ {
+  "kind": "cart",
+  "asin": "B0CJJ66LD8",
+  "name": "Small white and gold cart, 3 tiers",
+  "facts": "16.9 x 9.4 in",
+  "w": 16.9,
+  "d": 9.4,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cjj66ld8.jpg"
+ },
+ {
+  "kind": "cart",
+  "asin": "B07B6HGYKB",
+  "name": "Gold mid-century bar cart",
+  "facts": "30 x 17.4 in",
+  "w": 30.0,
+  "d": 17.4,
+  "palettes": [
+   "burgundy",
+   "blush",
+   "olive",
+   "plum",
+   "chocolate",
+   "navy"
+  ],
+  "image": "/images/products/fixes/plan-b07b6hgykb.jpg"
+ },
+ {
+  "kind": "cart",
+  "asin": "B0CN8MC3HX",
+  "name": "Black bar cart, 3 tiers",
+  "facts": "31.3 x 13.8 in",
+  "w": 31.3,
+  "d": 13.8,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cn8mc3hx.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B0DNSNQ4P1",
+  "name": "Cream dog sofa bed",
+  "facts": "28 x 23 in",
+  "w": 28.0,
+  "d": 23.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dnsnq4p1.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B0GX6D5Q58",
+  "name": "Tan corduroy pet sofa",
+  "facts": "30 x 20 in",
+  "w": 30.0,
+  "d": 20.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0gx6d5q58.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B0BZVST513",
+  "name": "Large brown dog bed with raised sides",
+  "facts": "44 x 32 in",
+  "w": 44.0,
+  "d": 32.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0bzvst513.jpg"
+ },
+ {
+  "kind": "stools",
+  "asin": "B0GVYGRJJS",
+  "name": "Cream counter stools with walnut-look legs, set of 2",
+  "facts": "19.7 x 20.3 in each",
+  "w": 45.4,
+  "d": 20.3,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0gvygrjjs.jpg"
+ },
+ {
+  "kind": "stools",
+  "asin": "B07L6KM74G",
+  "name": "Black wood saddle stools, set of 2",
+  "facts": "16.9 x 12.6 in each",
+  "w": 39.9,
+  "d": 12.6,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b07l6km74g.jpg"
+ },
+ {
+  "kind": "stools",
+  "asin": "B0D5CMJRG7",
+  "name": "Beige barrel counter stools with black legs, set of 2",
+  "facts": "22.2 x 18.9 in each",
+  "w": 50.4,
+  "d": 18.9,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0d5cmjrg7.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0G6KJTSBC",
+  "name": "Round wood dining table with a slatted base",
+  "facts": "43.3 in across",
+  "w": 43.3,
+  "d": 43.3,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0g6kjtsbc.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B07YT5MDKM",
+  "name": "Round walnut pedestal dining table",
+  "facts": "42 in across",
+  "w": 42.0,
+  "d": 42.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b07yt5mdkm.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0DM5Z3FBY",
+  "name": "Long farmhouse dining table in dark wood",
+  "facts": "71 x 35.4 in",
+  "w": 71.0,
+  "d": 35.4,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0dm5z3fby.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0F9L3VZ66",
+  "name": "Small round white pedestal table",
+  "facts": "31.5 in across",
+  "w": 31.5,
+  "d": 31.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0f9l3vz66.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B07R1KSJLB",
+  "name": "Whitewashed wood nightstand, 2 drawers",
+  "facts": "21.7 x 15.3 in",
+  "w": 21.7,
+  "d": 15.3,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b07r1ksjlb.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0D8VGD74J",
+  "name": "White vintage-style nightstand, 3 drawers",
+  "facts": "28 x 15.6 in",
+  "w": 28.0,
+  "d": 15.6,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0d8vgd74j.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B01JAY02HM",
+  "name": "Light gray dog sofa bed",
+  "facts": "30 x 20 in",
+  "w": 30.0,
+  "d": 20.0,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b01jay02hm.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B08CXGYW1Q",
+  "name": "Round taupe fluffy pet bed",
+  "facts": "30 in across",
+  "w": 30.0,
+  "d": 30.0,
+  "palettes": [
+   "terracotta",
+   "chocolate",
+   "olive",
+   "navy",
+   "beige",
+   "dark"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b08cxgyw1q.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B0F6CJYJQG",
+  "name": "Round cream channel pet bed",
+  "facts": "20 in across",
+  "w": 20.0,
+  "d": 20.0,
+  "palettes": [],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0f6cjyjqg.jpg"
+ },
+ {
+  "kind": "petbed",
+  "asin": "B0H34LS959",
+  "name": "Round lavender gray pet bed",
+  "facts": "16 in across",
+  "w": 16.0,
+  "d": 16.0,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0h34ls959.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0GTM15SV3",
+  "name": "Fluted walnut nightstands, set of 2",
+  "facts": "17.7 x 13.8 in each",
+  "w": 17.7,
+  "d": 13.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0gtm15sv3.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0BXPM94F6",
+  "name": "Dark carved nightstand with a shelf",
+  "facts": "22.1 x 15.8 in",
+  "w": 22.1,
+  "d": 15.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0bxpm94f6.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B01EYJY1KW",
+  "name": "Classic cherry brown nightstand, 2 drawers",
+  "facts": "22 x 16 in",
+  "w": 22.0,
+  "d": 16.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b01eyjy1kw.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0BY288ZL5",
+  "name": "Slim white and gold nightstand with a shelf",
+  "facts": "16.5 x 11.8 in",
+  "w": 16.5,
+  "d": 11.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0by288zl5.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0C9ZGCLMY",
+  "name": "Rattan nightstand, 2 drawers",
+  "facts": "15.7 x 11.8 in",
+  "w": 15.7,
+  "d": 11.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0c9zgclmy.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CXDJ8QK1",
+  "name": "Beige wingback queen bed frame with a curved headboard",
+  "facts": "64 x 84.2 in",
+  "w": 64.0,
+  "d": 84.2,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0cxdj8qk1.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CDBSG34Y",
+  "name": "Cream velvet channel queen bed frame",
+  "facts": "62.4 x 83.3 in",
+  "w": 62.4,
+  "d": 83.3,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0cdbsg34y.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0C5DH6MGG",
+  "name": "Rattan and wood queen storage bed frame",
+  "facts": "61.9 x 85.5 in",
+  "w": 61.9,
+  "d": 85.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0c5dh6mgg.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B095W72PK1",
+  "name": "Mid-century honey wood queen bed frame",
+  "facts": "60.7 x 82 in",
+  "w": 60.7,
+  "d": 82.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b095w72pk1.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0D8TB34QT",
+  "name": "Acacia wood queen bed frame",
+  "facts": "63 x 84.5 in",
+  "w": 63,
+  "d": 84.5,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0d8tb34qt.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0F6CTGXP3",
+  "name": "Vintage wood queen bed frame with a curved headboard",
+  "facts": "62.5 x 82.7 in",
+  "w": 62.5,
+  "d": 82.7,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0f6ctgxp3.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0BZ4Z2H52",
+  "name": "Tan upholstered queen bed frame",
+  "facts": "60.6 x 82.2 in",
+  "w": 60.6,
+  "d": 82.2,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0bz4z2h52.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0DFTL8JV8",
+  "name": "Dark green queen bed frame with gold trim",
+  "facts": "61.4 x 82.3 in",
+  "w": 61.4,
+  "d": 82.3,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0dftl8jv8.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B086RDQNKQ",
+  "name": "Dark blue upholstered queen bed frame",
+  "facts": "60.6 x 82.2 in",
+  "w": 60.6,
+  "d": 82.2,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b086rdqnkq.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0BRBCVN68",
+  "name": "Dark brown tufted queen storage bed frame",
+  "facts": "62.2 x 83 in",
+  "w": 62.2,
+  "d": 83.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0brbcvn68.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0H9Y4D757",
+  "name": "Black wingback queen bed frame",
+  "facts": "61.8 x 83.2 in",
+  "w": 61.8,
+  "d": 83.2,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h9y4d757.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0DSJSR571",
+  "name": "Light blue scalloped queen bed frame",
+  "facts": "62.6 x 82.5 in",
+  "w": 62.6,
+  "d": 82.5,
+  "palettes": [
+   "blue",
+   "sage"
+  ],
+  "image": "/images/products/fixes/plan-b0dsjsr571.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0HJ89WZYJ",
+  "name": "Walnut-look dresser, 6 drawers",
+  "facts": "47.2 x 15.7 in",
+  "w": 47.2,
+  "d": 15.7,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0hj89wzyj.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0HDYTZBSW",
+  "name": "Whitewashed farmhouse dresser, 6 drawers",
+  "facts": "54 x 15.8 in",
+  "w": 54.0,
+  "d": 15.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0hdytzbsw.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0G6ZCC4DB",
+  "name": "Tall walnut-look dresser, 5 drawers",
+  "facts": "31.5 x 15.7 in",
+  "w": 31.5,
+  "d": 15.7,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g6zcc4db.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0G1MRSRJG",
+  "name": "Tall dark farmhouse dresser, 5 drawers",
+  "facts": "31.5 x 15.8 in",
+  "w": 31.5,
+  "d": 15.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0g1mrsrjg.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0GSLYDS3M",
+  "name": "Cream armless desk chair",
+  "facts": "21.4 x 18.1 in",
+  "w": 21.4,
+  "d": 18.1,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0gslyds3m.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B09HJRGVHT",
+  "name": "Small walnut-look desk with black legs, 32 in",
+  "facts": "32 x 16 in",
+  "w": 32.0,
+  "d": 16.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b09hjrgvht.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0HMCR3Z56",
+  "name": "Light wood desk with rattan drawers",
+  "facts": "47.3 x 19 in",
+  "w": 47.3,
+  "d": 19.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0hmcr3z56.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0GZMRSXCN",
+  "name": "Farmhouse desk with X sides in light wood",
+  "facts": "39.4 x 18.9 in",
+  "w": 39.4,
+  "d": 18.9,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0gzmrsxcn.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0CZ6CMX3R",
+  "name": "Wide walnut-look desk with white legs",
+  "facts": "55.1 x 23.6 in",
+  "w": 55.1,
+  "d": 23.6,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0cz6cmx3r.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0BR3DM8HJ",
+  "name": "Small white and gold desk with a stool",
+  "facts": "35.4 x 15.7 in",
+  "w": 35.4,
+  "d": 15.7,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0br3dm8hj.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0C39SHJ6Y",
+  "name": "Large white desk with curved gold legs",
+  "facts": "63 x 31.5 in",
+  "w": 63.0,
+  "d": 31.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c39shj6y.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B075ZYLZK6",
+  "name": "Dark brown armless desk chair",
+  "facts": "20 in across",
+  "w": 20.0,
+  "d": 20.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b075zylzk6.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0BFWWKL3Y",
+  "name": "Pink velvet desk chair with a silver base",
+  "facts": "24 x 24 in",
+  "w": 24.0,
+  "d": 24.0,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0bfwwkl3y.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0F8VKWRNQ",
+  "name": "White and gray mesh desk chair",
+  "facts": "19.7 x 22 in",
+  "w": 19.7,
+  "d": 22.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0f8vkwrnq.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B01MS01ZWN",
+  "name": "White desk chair with silver arms",
+  "facts": "23 x 24 in",
+  "w": 23.0,
+  "d": 24.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b01ms01zwn.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0HNNDP7TM",
+  "name": "Dark gray desk chair with a white base",
+  "facts": "19.9 x 21.3 in",
+  "w": 19.9,
+  "d": 21.3,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b0hnndp7tm.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B09QJ2KR3K",
+  "name": "Tufted green velvet desk chair with a silver base",
+  "facts": "23 x 23 in",
+  "w": 23.0,
+  "d": 23.0,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b09qj2kr3k.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0DQKDJVBK",
+  "name": "Fluted wood cabinet with an arch pattern",
+  "facts": "31.5 x 14.9 in",
+  "w": 31.5,
+  "d": 14.9,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0dqkdjvbk.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0C6Y5KF4Y",
+  "name": "Walnut sideboard with a carved pattern",
+  "facts": "61 x 15.8 in",
+  "w": 61.0,
+  "d": 15.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0c6y5kf4y.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0C5WS8CXV",
+  "name": "White sideboard with gold line pattern",
+  "facts": "48.7 x 15.5 in",
+  "w": 48.7,
+  "d": 15.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c5ws8cxv.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0DTKDC297",
+  "name": "White farmhouse sideboard, 4 doors and 4 drawers",
+  "facts": "60 x 15.8 in",
+  "w": 60.0,
+  "d": 15.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0dtkdc297.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0H5WB7154",
+  "name": "Long dark walnut sideboard with rounded ends",
+  "facts": "70.8 x 15.8 in",
+  "w": 70.8,
+  "d": 15.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0h5wb7154.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B09VL9MQ35",
+  "name": "Small cream mid-century couch",
+  "facts": "65 x 32.7 in",
+  "w": 65.0,
+  "d": 32.7,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b09vl9mq35.jpg"
+ },
+ {
+  "kind": "sofa",
+  "asin": "B0FQB2S223",
+  "name": "Small cream couch with gold arms",
+  "facts": "56.5 x 28 in",
+  "w": 56.5,
+  "d": 28.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fqb2s223.jpg"
+ },
+ {
+  "kind": "bench",
+  "asin": "B08HM33MH5",
+  "name": "French country tufted linen bench",
+  "facts": "45.3 x 16 in",
+  "w": 45.3,
+  "d": 16.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b08hm33mh5.jpg"
+ },
+ {
+  "kind": "bench",
+  "asin": "B0D4D61TQ8",
+  "name": "Long tufted linen bench with dark wood legs",
+  "facts": "59.9 x 15.8 in",
+  "w": 59.9,
+  "d": 15.8,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0d4d61tq8.jpg"
+ },
+ {
+  "kind": "ottoman",
+  "asin": "B0D8VQZ47X",
+  "name": "Beige tufted storage ottoman bench",
+  "facts": "48 x 19.7 in",
+  "w": 48.0,
+  "d": 19.7,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0d8vqz47x.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0GQ3TG2P7",
+  "name": "Farmhouse dining table in washed wood",
+  "facts": "63 x 35.4 in",
+  "w": 63.0,
+  "d": 35.4,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0gq3tg2p7.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0DHXLBX5L",
+  "name": "Rustic wood dining table with two block legs",
+  "facts": "63 x 31.1 in",
+  "w": 63.0,
+  "d": 31.1,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0dhxlbx5l.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0C4NYC6VG",
+  "name": "White arched-pattern cabinet with a gold base",
+  "facts": "31.7 x 14.9 in",
+  "w": 31.7,
+  "d": 14.9,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c4nyc6vg.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0GWXKCN2C",
+  "name": "Vintage black metal queen bed frame with a footboard",
+  "facts": "60 x 82.1 in",
+  "w": 60.0,
+  "d": 82.1,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0gwxkcn2c.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0H39BSTTZ",
+  "name": "Pink corduroy chaise lounge",
+  "facts": "43.5 x 65 in",
+  "w": 43.5,
+  "d": 65.0,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h39bsttz.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0GFM3WBPT",
+  "name": "Navy blue corduroy chaise lounge",
+  "facts": "43.3 x 65 in",
+  "w": 43.3,
+  "d": 65.0,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0gfm3wbpt.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0F13BFF47",
+  "name": "Light gray corduroy chaise lounge",
+  "facts": "55.9 x 59.4 in",
+  "w": 55.9,
+  "d": 59.4,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0f13bff47.jpg"
+ },
+ {
+  "kind": "sectional",
+  "asin": "B0DT8VX7V6",
+  "name": "White U-shaped couch with two chaises",
+  "facts": "111.4 x 56.3 in",
+  "w": 111.4,
+  "d": 56.3,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0dt8vx7v6.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0F5GXPCXG",
+  "name": "Blush woven velvet desk chair with a gold base",
+  "facts": "21.8 x 20.4 in",
+  "w": 21.8,
+  "d": 20.4,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0f5gxpcxg.jpg"
+ },
+ {
+  "kind": "stools",
+  "asin": "B0DLWBM4S4",
+  "name": "Beige saddle stools with nailhead trim, set of 2",
+  "facts": "18.3 x 12.2 in each",
+  "w": 42.6,
+  "d": 12.2,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dlwbm4s4.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0C7GSQDZN",
+  "name": "Tall black nightstands, set of 2",
+  "facts": "19 x 16 in each",
+  "w": 19.0,
+  "d": 16.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c7gsqdzn.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B09QM473D4",
+  "name": "Light wood nightstand with a rattan drawer",
+  "facts": "15.7 x 11.8 in",
+  "w": 15.7,
+  "d": 11.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b09qm473d4.jpg"
+ },
+ {
+  "kind": "console",
+  "asin": "B08HMH3MGK",
+  "name": "Gold and glass console table with 2 shelves",
+  "facts": "39.4 x 13.8 in",
+  "w": 39.4,
+  "d": 13.8,
+  "palettes": [
+   "burgundy",
+   "blush",
+   "olive",
+   "plum",
+   "chocolate",
+   "navy"
+  ],
+  "image": "/images/products/fixes/plan-b08hmh3mgk.jpg"
+ },
+ {
+  "kind": "console",
+  "asin": "B0BYSFN269",
+  "name": "Black marble-look console table with a gold base",
+  "facts": "39.4 x 11.8 in",
+  "w": 39.4,
+  "d": 11.8,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0bysfn269.jpg"
+ },
+ {
+  "kind": "console",
+  "asin": "B0D8SF4Y47",
+  "name": "White and gold console table with a round frame",
+  "facts": "41.3 x 11.8 in",
+  "w": 41.3,
+  "d": 11.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0d8sf4y47.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0BM8KM3H6",
+  "name": "Cream and blue vintage medallion rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0bm8lbqnq.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0BM8N2CWY",
+  "name": "Cream and blue vintage medallion rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0bm8lbqnq.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0CK1B2992",
+  "name": "Cream and blue vintage medallion rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0bm8lbqnq.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H3PHTWHP",
+  "name": "Blush pink vintage rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h3pf6gm4.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H3PNNXS6",
+  "name": "Blush pink vintage rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h3pf6gm4.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H3PQMS2H",
+  "name": "Blush pink vintage rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0h3pf6gm4.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DXDV6PHL",
+  "name": "Light beige medallion rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dxdxqxgj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DXDXTBNS",
+  "name": "Light beige medallion rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dxdxqxgj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DXDXWSYC",
+  "name": "Light beige medallion rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dxdxqxgj.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DSW6TW6M",
+  "name": "Ivory rug with faded beige flowers",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fbwddbbv.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DSWC1HQM",
+  "name": "Ivory rug with faded beige flowers",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fbwddbbv.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0DSW7T9J2",
+  "name": "Ivory rug with faded beige flowers",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fbwddbbv.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0H9YCKT3N",
+  "name": "Silver gray traditional rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0g2b69tcd.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0G29ZF9TB",
+  "name": "Silver gray traditional rug",
+  "facts": "8 x 10 ft",
+  "w": 120,
+  "d": 96,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0g2b69tcd.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0F6XX8MKY",
+  "name": "Plain cream rug",
+  "facts": "5 x 7 ft",
+  "w": 84,
+  "d": 60,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0f6y7mksr.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0F6Y86BYP",
+  "name": "Plain cream rug",
+  "facts": "9 x 12 ft",
+  "w": 144,
+  "d": 108,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0f6y7mksr.jpg"
+ },
+ {
+  "kind": "rug",
+  "asin": "B0F6YCNPBM",
+  "name": "Plain cream rug",
+  "facts": "6 x 9 ft",
+  "w": 108,
+  "d": 72,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0f6y7mksr.jpg"
  }
 ]

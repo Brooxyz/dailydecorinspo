@@ -32,13 +32,18 @@ export type PlannerProduct = {
 export const PRODUCTS = products as PlannerProduct[];
 export const productUrl = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${TOOL_TAG}`;
 
-// Hand-picked sets (tools/planner_looks.py): three per palette, chosen by eye so couch, rug, wood and metal go together.
-const LOOKS = data.looks as Record<string, string[][]>, TINT = data.tint as Record<string, string[]>;
-export const LOOK_COUNT = 3;
+// Hand-picked sets (tools/planner_looks.py), chosen by eye so couch, rug, wood and metal go together. The file holds
+// positions in `asins`. New sets are added at the end: saved plans and shared links remember a set by its number.
+const LOOKS: Record<string, string[][]> = Object.fromEntries(Object.entries(data.looks).map(([p, l]) => [p, (l as number[][]).map((s) => s.map((n) => data.asins[n]))]));
+const TINT = Object.fromEntries(data.asins.map((a, n) => [a, data.tint[n]])) as Record<string, string[]>;
+const BY_ASIN = new Map(PRODUCTS.map((p) => [p.asin, p]));
+export const LOOK_COUNT = Math.min(...Object.values(LOOKS).map((l) => l.length));
 const setOf = (palette: string, look: number) => LOOKS[palette]?.[look % LOOK_COUNT] ?? [];
+/** the pieces of all sets of a palette together */
+const inSets: Record<string, Set<string>> = Object.fromEntries(Object.entries(LOOKS).map(([p, l]) => [p, new Set(l.flat())]));
 /** the size of the first piece of this kind in a set, so the plan can be arranged around the real thing; rugs follow the room instead */
 export function lookSize(kind: ItemKind, palette: string, look: number, like?: Item): { w: number; d: number; round?: boolean } | null {
-  const p = kind === "rug" ? null : setOf(palette, look).map((a) => PRODUCTS.find((q) => q.asin === a)).find((q) => q?.kind === kind && (!like || sameBed(like, q)));
+  const p = kind === "rug" ? null : setOf(palette, look).map((a) => BY_ASIN.get(a)).find((q) => q?.kind === kind && (!like || sameBed(like, q)));
   return p ? { w: p.w, d: p.d, round: !!p.round } : null;
 }
 const mixed = (a: string, b: string, k: number) => `#${[1, 3, 5].map((n) => Math.round(parseInt(a.slice(n, n + 2), 16) * (1 - k) + parseInt(b.slice(n, n + 2), 16) * k).toString(16).padStart(2, "0")).join("")}`;
@@ -58,18 +63,22 @@ export function dressed(p: Palette, product: PlannerProduct | null | undefined):
   }
 }
 
-const goes = (p: PlannerProduct, palette: string) => !p.palettes.length || p.palettes.includes(palette) || !!LOOKS[palette]?.some((l) => l.includes(p.asin));
-/** 0 is best: in the set on screen, then in another set of these colors, then made for the colors; close in size and the same shape */
+const goes = (p: PlannerProduct, palette: string) => !p.palettes.length || p.palettes.includes(palette) || !!inSets[palette]?.has(p.asin);
+/** 0 is best: in the set on screen, then in another set of these colors, then made for the colors */
+const suits = (p: PlannerProduct, palette: string, look: number) => (setOf(palette, look).includes(p.asin) ? 0 : inSets[palette]?.has(p.asin) ? 40 : 80) + (p.palettes.includes(palette) ? 0 : 10);
+/** then close in size and the same shape */
 const rank = (i: Item, palette: string, look: number) => (p: PlannerProduct) =>
-  (setOf(palette, look).includes(p.asin) ? 0 : LOOKS[palette]?.some((l) => l.includes(p.asin)) ? 40 : 80) +
-  (p.palettes.includes(palette) ? 0 : 10) + Math.abs(Math.max(i.w, i.d) - Math.max(p.w, p.d)) / 4 + (!!p.round === !!i.round ? 0 : 8) + (p.image ? 0 : 2);
+  suits(p, palette, look) + Math.abs(Math.max(i.w, i.d) - Math.max(p.w, p.d)) / 4 + (!!p.round === !!i.round ? 0 : 8) + (p.image ? 0 : 2);
+/** best match first, whatever the size of the piece now: "Swap" walks through this list and comes back to the start */
+export const swapOrder = (list: PlannerProduct[], palette: string, look: number): PlannerProduct[] =>
+  list.map((p) => ({ p, r: suits(p, palette, look), n: PRODUCTS.indexOf(p) })).sort((a, b) => a.r - b.r || a.n - b.n).map((q) => q.p);
 
 /** beds are sold by mattress size (twin 38, full 54, queen 60, king 76 in wide); the frame is a little wider */
 const bedSize = (w: number, d: number) => { const m = Math.min(w, d); return m < 50 ? "twin" : m < 59.5 ? "full" : m < 73 ? "queen" : "king"; };
 /** a queen bed stays a queen when another one takes its place; true for every other kind */
 export const sameBed = (i: Item, p: PlannerProduct) => i.kind !== "bed" || p.kind !== "bed" || bedSize(p.w, p.d) === bedSize(i.w, i.d);
-/** the photo shows another size of the same bed */
-export const otherSizePhoto = (p: PlannerProduct) => p.kind === "bed" && !!p.image && !p.image.includes(p.asin.toLowerCase());
+/** the photo shows another size of the same bed or rug */
+export const otherSizePhoto = (p: PlannerProduct) => (p.kind === "bed" || p.kind === "rug") && !!p.image?.includes("/plan-") && !p.image.includes(p.asin.toLowerCase());
 /** the stated size is right for the spot, whatever the color */
 export function fitsSpot(i: Item, p: PlannerProduct): boolean {
   const spare = i.kind === "rug" ? 4 : 2, L = Math.max(i.w, i.d), S = Math.min(i.w, i.d), l = Math.max(p.w, p.d), s = Math.min(p.w, p.d);
