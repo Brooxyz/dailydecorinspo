@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             </a>
             ) is an interior design inspiration and curated home decor catalog.
             We do not require user registration or collect personal identity
-            data from visitors. We use Google Analytics 4 and Vercel Web Analytics to
+            data from visitors. We use Google Analytics 4 to
             count visits and taps on product links (which page, which product and which channel
             the visit came from). Google Analytics uses cookies and does not tell us who you are;
             you can opt out with Google&apos;s browser add-on at

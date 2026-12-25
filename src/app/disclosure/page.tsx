@@ -58,7 +58,7 @@ export default function DisclosurePage() {
           <h2 className="font-display text-xl font-semibold text-ink">Cookies and analytics</h2>
           <p className="text-ink-2 leading-relaxed">
             Amazon may set its own cookies when you follow one of our links, as described in Amazon&apos;s privacy
-            notice. On this site we use Google Analytics, which sets cookies, and Vercel Web Analytics to count visits
+            notice. On this site we use Google Analytics, which sets cookies, to count visits
             and taps on links, and your browser&apos;s local storage for things like saved rooms and the theme you picked. Details are in our{" "}
             <a href="/privacy/" className="underline underline-offset-2 hover:text-ink">privacy policy</a>.
           </p>

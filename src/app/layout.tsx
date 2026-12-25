@@ -4,7 +4,6 @@ import "./globals.css";
 import { liveFindTypes } from "@/lib/finds";
 import { FIX_LISTS } from "@/lib/fixes";
 import { ROUNDUPS } from "@/lib/roundups";
-import { Analytics } from "@vercel/analytics/next";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NavLink } from "@/components/NavLink";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -93,8 +92,6 @@ export default function RootLayout({
         <Header />
         <main id="main" tabIndex={-1} className="min-h-screen focus:outline-none">{children}</main>
         <Footer />
-        {/* Vercel Web Analytics (free Hobby tier: collection pauses at the limit, never billed) */}
-        <Analytics />
         <ChannelTag />
         <GoogleAnalytics />
       </body>
