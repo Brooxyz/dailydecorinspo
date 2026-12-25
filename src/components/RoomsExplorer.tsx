@@ -1,15 +1,16 @@
 "use client";
 
-import { Fragment, useEffect, useState, type ReactNode } from "react";
-import roomsData from "@/data/rooms.json";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { CardRoom as Room } from "@/lib/catalog";
 import { RoomCard } from "@/components/RoomCard";
 import { RoomImg } from "@/components/RoomImg";
 import palettes from "@/data/palettes.json";
 import { KeepHandy } from "@/components/KeepHandy";
 import { ROOM_GROUPS } from "@/lib/groups";
+import { SearchLinks, SearchPieces } from "@/components/SearchResults";
+import { roomCodeIn, search } from "@/lib/search";
+import { useSearch } from "@/lib/useSearch";
 import { seasonOf, seasonalOrder, type Season } from "@/lib/season";
-
-type Room = (typeof roomsData.rooms)[number];
 
 const GROUPS = ROOM_GROUPS;
 
@@ -90,23 +91,23 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs, pieceTypes = [] 
   const moodOf = (slug: string) => (palettes as Record<string, { moods?: string[] }>)[slug]?.moods ?? [];
   const moods = MOODS.filter((m) => initialRooms.some((r) => moodOf(r.slug).includes(m.id)));
 
-  // Quick find: a room code from a video ("04", "room 4", "ROOM04") or words from the title
-  const q = query.trim().toLowerCase();
-  const codeQ = q.match(/^(?:room\s*)?#?0*(\d{1,3})$/)?.[1];
-  const words = q.split(/\s+/).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
-  const matchesQuery = (room: Room) => {
-    if (!q) return true;
-    if (codeQ) return Number(room.slug.match(/-(\d+)$/)?.[1]) === Number(codeQ);
-    const hay = `${room.title} ${room.subtitle} ${room.category} ${room.tags.join(" ")}`.toLowerCase();
-    // pieces match from the start of a word, so "rug" finds rugs and not "shrug"; a plural finds its singular too
-    const pieces = " " + room.products.map((p) => p.name).join(" ").toLowerCase().replace(/[^a-z0-9]+/g, " ");
-    return words.every((w) => hay.includes(w) || pieces.includes(" " + w));
+  // Quick find: a room code from a video ("04", "room 4", "ROOM04"), or any words (lib/search.ts). The index loads with the
+  // first search; until then, and offline, the words of the room itself decide.
+  const q = query.trim();
+  const code = roomCodeIn(q);
+  const { data, failed } = useSearch(!!q);
+  const titles = useMemo(() => new Map(initialRooms.map((r) => [r.slug, r.title])), [initialRooms]);
+  const found = useMemo(() => (q && data && code === undefined ? search(q, data.engine) : null), [q, data, code]);
+  const byWords = () => {
+    if (found) return found.rooms.map((slug) => initialRooms.find((r) => r.slug === slug)!).filter(Boolean);
+    const words = q.toLowerCase().split(/\s+/);
+    return ordered.filter((r) => words.every((w) => `${r.title} ${r.subtitle} ${r.category} ${r.tags.join(" ")}`.toLowerCase().includes(w)));
   };
-  // The header search is on every page, so a piece ("rug") also leads to its list
-  const typeHits = q && !codeQ ? pieceTypes.filter((t) => words.some((w) => w.length > 2 && ` ${t.label.toLowerCase()}`.includes(" " + w))) : [];
   // A search looks through every room, ignoring the type and palette filters
-  const filteredRooms = q
-    ? ordered.filter(matchesQuery)
+  const filteredRooms = code !== undefined
+    ? ordered.filter((r) => Number(r.slug.match(/-(\d+)$/)?.[1]) === code)
+    : q
+    ? byWords()
     : ordered.filter(
         (room) =>
           (selectedCategory === "all" || groupOf(room.category) === selectedCategory) &&
@@ -171,15 +172,15 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs, pieceTypes = [] 
       <section className="max-w-6xl page-wrap mx-auto px-4 pt-10 sm:pt-16 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl text-ink">The rooms</h2>
-            {season !== "none" && (
+            <h2 className="font-display text-3xl sm:text-4xl text-ink">{q ? "Search results" : "The rooms"}</h2>
+            {!q && season !== "none" && (
               <p className="mt-2 text-ink-2">
                 {season === "christmas" ? "Christmas rooms first, then the newest." : "January reset rooms first, then the newest."}
               </p>
             )}
           </div>
           <label className="relative w-full sm:max-w-[16rem]">
-            <span className="sr-only">Find a room by code or name</span>
+            <span className="sr-only">Search rooms or pieces</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
@@ -188,19 +189,19 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs, pieceTypes = [] 
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Room code or name"
+              placeholder="Search rooms or pieces"
               className="w-full h-11 rounded-btn border border-line bg-surface pl-10 pr-4 text-base sm:text-sm text-ink placeholder:text-muted"
             />
           </label>
         </div>
         {notFound && (
           <p role="status" className="mb-4 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm text-ink-2">
-            We couldn&apos;t find room &quot;{notFound}&quot;. Here are all our rooms: search by name or code above.
+            We couldn&apos;t find room &quot;{notFound}&quot;. Here are all our rooms: search by name, piece or code above.
           </p>
         )}
         {/* Room types as photo tiles. `relative` keeps sr-only spans inside the scroll box (without it they widened the
             page to ~1000px and the header menu opened off-screen, 12-16) */}
-        <div className="scroll-row relative max-sm:-mx-4 max-sm:px-4 max-sm:scroll-px-4 gap-3 lg:grid lg:grid-cols-7 lg:gap-5" role="group" aria-label="Filter rooms by type">
+        {!q && <><div className="scroll-row relative max-sm:-mx-4 max-sm:px-4 max-sm:scroll-px-4 items-start gap-3 lg:grid lg:grid-cols-7 lg:gap-5" role="group" aria-label="Filter rooms by type">
           {tabs.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -245,22 +246,21 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs, pieceTypes = [] 
             );
           })}
         </div>
-        {typeHits.length > 0 && (
-          <p className="mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-2">
-            <span className="mr-1">Shop by piece</span>
-            {typeHits.map((t) => (
-              <a key={t.slug} href={`/finds/${t.slug}/`} className="inline-flex items-center min-h-11 px-4 rounded-btn bg-ink text-canvas font-semibold hover:bg-ink-2 transition-colors">{t.label}</a>
-            ))}
+        </>}
+        {q && found && <SearchLinks found={found} query={query} pieceTypes={pieceTypes} />}
+        {q && found && !found.roomsFirst && <SearchPieces found={found} query={query} titles={titles} />}
+        {q && !found && code === undefined && !failed && <p role="status" className="mt-6 text-ink-2">Searching...</p>}
+        {q && (code !== undefined || failed) && filteredRooms.length === 0 && (
+          <p role="status" className="mt-6 text-ink-2">
+            {code !== undefined ? <>There is no room {code} yet.</> : <>No room matches &quot;{q}&quot;.</>}{" "}
+            <a href="/finds/" className="text-ink underline underline-offset-4">Shop by piece</a> instead.
           </p>
         )}
-        {q && filteredRooms.length === 0 && (
-          <p className="mt-4 text-sm text-ink-2">
-            No room matches &quot;{query}&quot;.{" "}
-            <button type="button" className="underline underline-offset-2" onClick={() => setQuery("")}>
-              Show all rooms
-            </button>{" "}
-            or <a href="/finds/" className="underline underline-offset-2">shop by piece</a>
-          </p>
+        {q && filteredRooms.length > 0 && <h3 className="mt-10 font-display text-2xl text-ink">Rooms</h3>}
+        {q && (
+          <button type="button" className={`${filteredRooms.length ? "mt-2" : "mt-6"} min-h-11 text-sm text-ink underline underline-offset-4 cursor-pointer`} onClick={() => setQuery("")}>
+            Clear the search and show all rooms
+          </button>
         )}
         {!q && filteredRooms.length === 0 && (
           <p className="mt-4 text-sm text-ink-2">
@@ -313,6 +313,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs, pieceTypes = [] 
           {/* opened or filtered list: rooms run on without a break, the email signup moves to the end */}
           {midSlot && !limited && <div className="col-span-full">{midSlot}</div>}
         </div>
+        {q && found?.roomsFirst && <SearchPieces found={found} query={query} titles={titles} />}
       </section>
     </>
   );

@@ -9,6 +9,19 @@ const Glass = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
+/** The same box as a plain field, for pages that need one (404) */
+export function SearchField({ className = "" }: { className?: string }) {
+  return (
+    <form action="/#rooms" method="get" role="search" className={`relative ${className}`}>
+      <label>
+        <span className="sr-only">Search rooms or pieces</span>
+        <Glass className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+        <input type="search" name="q" required enterKeyHint="search" placeholder="Search rooms or pieces" className="w-full h-12 rounded-btn border border-line bg-surface pl-10 pr-3 text-base text-ink placeholder:text-muted" />
+      </label>
+    </form>
+  );
+}
+
 /** The room search of the home page, reachable from every page: a plain form to /?q=...#rooms (works without JS).
  *  Phones get an icon that opens the same box under the header (native popover: Esc and a tap outside close it). */
 export function HeaderSearch() {
@@ -16,7 +29,7 @@ export function HeaderSearch() {
   const field = (phone: boolean) => (
     <form action="/#rooms" method="get" role="search" className="relative w-full">
       <label>
-        <span className="sr-only">Find a room by code or name</span>
+        <span className="sr-only">Search rooms or pieces</span>
         <Glass className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input
           ref={phone ? input : undefined}
@@ -36,10 +49,11 @@ export function HeaderSearch() {
       <button
         type="button"
         popoverTarget="site-search"
-        aria-label="Find a room by code or name"
-        className="lg:hidden grid place-items-center w-11 h-11 text-ink cursor-pointer"
+        aria-label="Search rooms or pieces"
+        className="lg:hidden grid justify-items-center content-center gap-0.5 w-12 h-12 text-ink cursor-pointer"
       >
         <Glass />
+        <span className="text-xs leading-none font-medium">Search</span>
       </button>
       <div
         id="site-search"

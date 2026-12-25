@@ -1,4 +1,4 @@
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import type { Product } from "@/components/ProductCard";
 import { seasonOf } from "@/lib/season";
 
@@ -53,6 +53,8 @@ export function typeOf(name: string): string | null {
   return null;
 }
 
+const roomIndex = new Map(roomsData.rooms.map((r, i) => [r.slug, i]));
+
 export function findsBySlug(): Record<string, FindItem[]> {
   const out: Record<string, FindItem[]> = {};
   const seen = new Set<string>(); // same ASIN in two rooms: list it once (first room wins)
@@ -68,8 +70,8 @@ export function findsBySlug(): Record<string, FindItem[]> {
       (out[t] ||= []).push({ ...p, roomTitle: room.title, roomSlug: room.slug });
     }
   }
-  // best rated first
-  for (const k of Object.keys(out)) out[k].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+  // Newest rooms first. (Not by rating: Amazon does not let a site use its customer ratings.)
+  for (const k of Object.keys(out)) out[k].sort((a, b) => roomIndex.get(b.roomSlug)! - roomIndex.get(a.roomSlug)! || a.number - b.number);
   return out;
 }
 

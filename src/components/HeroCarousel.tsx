@@ -80,7 +80,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Browse the rooms"
-      className="max-sm:-mx-4 sm:grid sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[42rem] xl:max-w-none lg:ml-auto"
+      className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[42rem] xl:max-w-none lg:ml-auto"
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
         if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
@@ -127,31 +127,31 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         </div>
       </div>
 
-      {/* The shelf: under the photo on phones, beside it from sm up */}
-      <div className="bg-well sm:relative">
-        <div key={current.slug} className="scroll-row sm:absolute sm:inset-0 sm:flex-col">
+      {/* The shelf beside the photo, all of its pieces in view */}
+      <div className="bg-well relative">
+        <div key={current.slug} className="absolute inset-0 flex flex-col">
           {tags.map((t) => (
             <a
               key={`${current.slug}-${t.number}`}
               href={`${href}#product-${t.number}`}
               title={t.name}
-              className="group relative flex-1 max-sm:min-w-[4.6rem] sm:min-h-0 sm:shrink max-sm:aspect-square"
+              className="group relative flex-1 min-h-0"
             >
               <ProductImg
                 src={t.image}
-                sizes="(min-width: 640px) 160px, 20vw"
+                sizes="(min-width: 640px) 160px, 60px"
                 alt={t.name}
                 width={400}
                 height={400}
-                className="absolute inset-0 w-full h-full object-contain p-2 sm:p-1.5 mix-blend-multiply group-hover:scale-[1.06] transition-transform duration-300"
+                className="absolute inset-0 w-full h-full object-contain p-1.5 mix-blend-multiply group-hover:scale-[1.06] transition-transform duration-300"
               />
-              <span className="piece-no absolute left-1.5 top-1.5 sm:left-3 sm:top-3 w-5 h-5 sm:w-6 sm:h-6 text-xs">{t.number}</span>
+              <span className="piece-no absolute left-0.5 top-0.5 sm:left-3 sm:top-3 w-[1.125rem] h-[1.125rem] sm:w-6 sm:h-6 text-xs">{t.number}</span>
             </a>
           ))}
         </div>
       </div>
 
-      <p className="sm:col-span-2 max-sm:px-4 pt-3 flex items-baseline justify-between gap-4" aria-live="polite">
+      <p className="col-span-2 !max-w-none max-sm:px-4 pt-3 flex items-baseline justify-between gap-4" aria-live="polite">
         <a href={href} className="font-display text-lg leading-snug text-ink hover:underline underline-offset-4">{current.title}</a>
         <a href={href} className="shrink-0 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">Shop the room</a>
       </p>

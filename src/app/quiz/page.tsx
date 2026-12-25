@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import roomsData from "@/data/rooms.json";
+import { checkedPrice, roomsData } from "@/lib/catalog";
 import palettes from "@/data/palettes.json";
 import type { Product } from "@/components/ProductCard";
-import { lookTier, maxPrice, priceTier } from "@/lib/price";
+import { priceTier } from "@/lib/price";
 import { SITE_TAG } from "@/lib/affiliate";
 import { groupOf, isSeasonal } from "@/lib/groups";
 import { roomCode } from "@/lib/site";
@@ -32,7 +32,7 @@ export default function QuizPage() {
     group: groupOf(r.category),
     // "festive" is not a palette mood: every Christmas / holiday room gets it, so new ones join the quiz on their own
     moods: [...((palettes as Record<string, { moods?: string[] }>)[r.slug]?.moods ?? []), ...(isSeasonal(r) ? ["festive"] : []), ...themeMoods(r)],
-    tier: lookTier(r.products as Product[]),
+    tier: r.look,
     category: categoryLabel(r.category),
     // Shop-now pieces under each result (2026-12-08): in-stock Amazon items, room order, cheapest-first for budget answers
     pieces: (r.products as Product[])
@@ -43,8 +43,8 @@ export default function QuizPage() {
         image: p.image,
         asin,
         href: `https://www.amazon.com/dp/${asin}?tag=${SITE_TAG}`,
-        label: priceTier(p.priceRange),
-        max: Number.isFinite(maxPrice(p.priceRange)) ? maxPrice(p.priceRange) : 9999,
+        label: priceTier(p.tier),
+        low: (r.products as Product[]).filter((q) => checkedPrice(q.image) < checkedPrice(p.image)).length,
         number: p.number,
       })),
   }));

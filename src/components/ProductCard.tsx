@@ -1,5 +1,5 @@
 import { SaveButton } from "@/components/SaveButton";
-import { priceLabel, priceTier } from "@/lib/price";
+import { priceLabel, priceTier, type Tier } from "@/lib/price";
 import { backupUrl as backupLink, cartUrl } from "@/lib/affiliate";
 import { RUG_GRIP, rugGripUrl, wantsRugGrip } from "@/lib/addons";
 import { ProductImg } from "@/components/RoomImg";
@@ -13,8 +13,8 @@ export type Product = {
   /** Short buying facts (pack count, size, how it mounts), written by tools/product_facts.py from the listing */
   facts?: string[];
   image: string;
-  priceRange: string;
-  rating?: number;
+  /** price level, set at build time in lib/catalog.ts; the checked price itself never reaches the page */
+  tier?: Tier;
   amazonUrl?: string;
   /** Set for amzn.to short links, whose URL hides the ASIN (used by the add-all-to-cart button) */
   asin?: string;
@@ -41,7 +41,8 @@ const backupUrl = (b: ProductBackup) => backupLink(b.asin);
 /** `stack`: tile on top also on phones, for the 2-column phone grids (finds, gifts, fresh picks, saved). Default: on
  *  phones (< 640px) the piece is a row, tile left and text + buttons right, so 3-4 pieces with their written size fit one
  *  screen of a room page (2026-12-20, reports-private/iyilestirme-listesi-2026-12-20.md item 1). */
-export function ProductCard({ product, starter = false, gripTag, hideNumber = false, stack = false }: { product: Product; starter?: boolean; gripTag?: string; hideNumber?: boolean; stack?: boolean }) {
+export function ProductCard({ product, starter = false, gripTag, hideNumber = false, stack = false, level = 3, noId = false }: { /** a second list on a page that already has #product-N cards */ noId?: boolean; product: Product; /** heading level of the name: one below the heading of its list */ level?: 2 | 3 | 4; starter?: boolean; gripTag?: string; hideNumber?: boolean; stack?: boolean }) {
+  const Name = `h${level}` as "h2" | "h3" | "h4";
   const isEtsy = product.store === "etsy";
   const soldOut = !isEtsy && product.inStock === false;
   const backup = isEtsy ? undefined : product.backup;
@@ -50,19 +51,19 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
   // One-tap Amazon cart for a single in-stock item (Amazon keeps cart items attributed for 90 days)
   const oneTapCart = !isEtsy && !soldOut && asin ? cartUrl([asin]) : undefined;
   const rel = isEtsy ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored";
-  // Rugs, runners and floor mats: a small corner suggestion for rug grippers (keeps corners flat)
-  const gripTip = !isEtsy && asin !== RUG_GRIP.asin && wantsRugGrip(product.name);
+  // Rugs, runners and floor mats: a small link to rug grippers, unless the listing already says non-slip
+  const gripTip = !isEtsy && asin !== RUG_GRIP.asin && wantsRugGrip(product);
   // phone-only classes for the row layout (empty when `stack`)
   const row = (c: string) => (stack ? "" : c);
   return (
     <div
-      id={`product-${product.number}`}
+      id={noId ? undefined : `product-${product.number}`}
       data-asin={asin}
-      data-tier={isEtsy ? "etsy" : priceTier(product.priceRange)}
-      className={`group flex flex-col h-full scroll-mt-24 ${row("max-sm:flex-row max-sm:gap-4")}`}
+      data-tier={isEtsy ? "etsy" : priceTier(product.tier)}
+      className={`group flex flex-col h-full scroll-mt-24 ${row("max-lg:flex-row max-lg:gap-4")}`}
     >
       {/* Product photo well: packshots are pure white, the well stays light in dark mode too */}
-      <div className={`relative overflow-hidden aspect-square bg-well ${row("max-sm:w-[40%] max-sm:shrink-0 max-sm:self-start")}`}>
+      <div className={`relative overflow-hidden aspect-square bg-well ${row("max-lg:w-[40%] max-lg:max-w-[13rem] max-lg:shrink-0 max-lg:self-start")}`}>
         {/* The whole photo opens the listing (the Save heart sits on top, outside the link) */}
         <a href={href} target="_blank" rel={rel} className="block w-full h-full" tabIndex={-1} aria-hidden="true">
           <ProductImg
@@ -80,47 +81,45 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
               {product.number}
             </span>
           )}
-          {starter && <span className={`${row("max-sm:hidden")} rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]`}>Start here</span>}
+          {starter && <span className={`${row("max-lg:hidden")} rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]`}>Start here</span>}
         </div>
-        {gripTip && (
-          <a
-            href={rugGripUrl(gripTag)}
-            target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
-            data-cta="rug_grip_badge"
-            title="Rug grippers keep the corners flat (Amazon)"
-            className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-btn bg-white pl-1 pr-2 py-1 text-xs font-semibold text-[#1c1c1a] hover:underline underline-offset-2"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={RUG_GRIP.image} alt="" width={20} height={20} className="w-5 h-5 bg-white object-contain" />
-            <span className="max-sm:hidden">Add rug grippers?</span><span className="sm:hidden">+ Grippers</span>
-          </a>
-        )}
         {isEtsy ? (
           <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 rounded-btn px-2 py-0.5 bg-white text-xs font-semibold text-[#1c1c1a]">
             Handmade
           </span>
         ) : null}
         {/* Saved by packshot path: unique per product, the same on room and roundup pages */}
-        <SaveButton kind="products" id={product.image} label={product.name} className="absolute top-1 right-1 sm:top-2 sm:right-2" plain />
+        <SaveButton kind="products" id={product.image} label={product.name} className="absolute top-1 right-1 sm:top-2 sm:right-2" />
       </div>
 
-      <div className={`pt-3 flex flex-col flex-1 justify-between gap-3 ${row("max-sm:pt-0 max-sm:min-w-0")}`}>
+      <div className={`pt-3 flex flex-col flex-1 justify-between gap-3 ${row("max-lg:pt-0 max-lg:min-w-0")}`}>
         <div>
-          {starter && !stack && <p className="sm:hidden text-xs font-semibold text-ink-2 mb-0.5">Start here</p>}
-          <h3 className={"font-semibold text-ink text-[0.95rem] sm:text-base leading-snug"} title={product.name}>
+          {starter && !stack && <p className="lg:hidden text-xs font-semibold text-ink-2 mb-0.5">Start here</p>}
+          <Name className={"font-semibold text-ink text-[0.95rem] sm:text-base leading-snug"} title={product.name}>
             <a href={href} target="_blank" rel={rel} className="hover:underline underline-offset-2">
               {product.shortName ?? product.name}
             </a>
-          </h3>
+          </Name>
           {product.shortName && product.shortName !== product.name && (
             <p className={"text-xs text-muted mt-1 line-clamp-1 max-sm:hidden"} title={product.name}>{product.name}</p>
           )}
           {/* Size and pack count ahead of the prose: what shoppers check first for home decor (2026-12-22) */}
-          {product.facts && (
+          {!!product.facts?.length && (
             <p className={"text-sm text-ink mt-1 leading-snug"}>{product.facts.join(", ")}</p>
           )}
-          <p className={`text-sm text-muted mt-1 line-clamp-2 leading-snug`}>{product.description}</p>
+          {product.description && <p className="text-sm text-muted mt-1 line-clamp-2 leading-snug">{product.description}</p>}
+          {gripTip && (
+            <a
+              href={rugGripUrl(gripTag)}
+              target="_blank"
+              rel="noopener noreferrer nofollow sponsored"
+              data-cta="rug_grip_badge"
+              title="Rug grippers keep the corners flat (Amazon)"
+              className="mt-1 inline-flex items-center min-h-8 text-sm text-ink-2 underline underline-offset-2 hover:text-ink"
+            >
+              Add rug grippers
+            </a>
+          )}
           {isEtsy && <p className="text-xs text-ink-2 mt-2 italic">From our own handmade Etsy shop</p>}
         </div>
 

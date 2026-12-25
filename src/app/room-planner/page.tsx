@@ -11,7 +11,7 @@ const path = "/room-planner/";
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: path },
-  openGraph: { type: "website", siteName: SITE_NAME, url: path, title, description },
+  openGraph: { type: "website", siteName: SITE_NAME, url: path, title, description, images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Styled rooms with linked Amazon products" }] },
 };
 
 const RULES: [string, string][] = [

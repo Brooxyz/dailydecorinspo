@@ -28,7 +28,7 @@ export function SaveButton({
   label: string;
   variant?: "overlay" | "pill";
   className?: string;
-  /** no white circle: for hearts on a grey product tile (photos keep the circle) */
+  /** no white circle: for a heart on the page itself (on photos and product tiles it keeps the circle, or dark pieces swallow it) */
   plain?: boolean;
 }) {
   const saved = useSaved();
@@ -67,11 +67,14 @@ export function SaveButton({
       aria-pressed={on}
       aria-label={aria}
       title={on ? "Saved" : "Save"}
-      className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
-        plain ? "text-[#1c1c1a] hover:opacity-70" : on ? "bg-[#1c1c1a] text-white" : "bg-white/90 text-[#1c1c1a] hover:bg-white"
-      } ${className}`}
+      className={`group/save w-11 h-11 rounded-full flex items-center justify-center ${className}`}
     >
-      <Heart filled={on} />
+      {/* 44px to tap, 36px to see: a full-size circle covered too much of a small tile */}
+      <span className={`grid place-items-center w-9 h-9 rounded-full transition-colors ${
+        plain ? "group-hover/save:opacity-70" : on ? "bg-[#1c1c1a] text-white" : "bg-white/90 text-[#1c1c1a] group-hover/save:bg-white"
+      }`}>
+        <Heart filled={on} />
+      </span>
     </button>
   );
 }
@@ -115,9 +118,9 @@ export function SavedLink() {
   return (
     <>
     <FirstSaveToast />
-    <a href="/saved/" className="relative text-sm font-medium text-ink flex items-center justify-center gap-1.5 min-w-11 min-h-11 hover:underline underline-offset-4" aria-label={`Saved${n ? `, ${n} items` : ""}`}>
-      <Heart filled={n > 0} />
-      <span className="hidden lg:inline">Saved</span>
+    <a href="/saved/" className="relative text-sm font-medium text-ink flex max-lg:flex-col items-center justify-center gap-0.5 lg:gap-1.5 min-w-12 min-h-12 hover:underline underline-offset-4" aria-label={`Saved${n ? `, ${n} ${n === 1 ? "item" : "items"}` : ""}`}>
+      <span className="grid place-items-center h-5"><Heart filled={n > 0} /></span>
+      <span className="max-lg:text-xs max-lg:leading-none">Saved</span>
       {n > 0 && (
         <span className="absolute top-0.5 right-0 lg:static lg:ml-0.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-ink text-canvas text-xs font-bold flex items-center justify-center tabular-nums">
           {n}

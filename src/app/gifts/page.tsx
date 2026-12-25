@@ -1,7 +1,6 @@
-import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
+import { GIFT_GUIDES, giftItems, giftPeople } from "@/lib/gifts";
 import { GiftTile, GiftQuizCard } from "@/components/GiftFinder";
 import { BudgetGifts } from "@/components/GiftsBrowser";
-import { priceTier } from "@/lib/price";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { ChristmasShipCue } from "@/components/ChristmasShipCue";
 
@@ -24,8 +23,8 @@ export default function GiftsIndex() {
   // every "Budget find" pick across the guides, each product once
   const seen = new Set<string>();
   const budget = GIFT_GUIDES.flatMap((g) => giftItems(g).map((p) => ({ ...p, guide: g.slug })))
-    .filter((p) => priceTier(p.priceRange) === "Budget find" && !seen.has(p.image) && (seen.add(p.image), true));
-  const person = GIFT_GUIDES.filter((g) => g.group === "person");
+    .filter((p) => p.tier === "budget" && !seen.has(p.image) && (seen.add(p.image), true));
+  const person = giftPeople();
   const occasion = GIFT_GUIDES.filter((g) => g.group === "type");
   const grid = "mt-5 grid gap-x-3 gap-y-8 sm:gap-x-6 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 

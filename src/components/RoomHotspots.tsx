@@ -100,7 +100,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
     return () => m.removeEventListener("change", set);
   }, []);
   const pos: React.CSSProperties = !wide
-    ? { left: 12, right: 12, bottom: 12 }
+    ? { left: 8, right: "calc(0.5rem - 3.75rem)", bottom: 8 } // reaches over the shelf beside the photo
     : {
         width: "17rem",
         ...(x < 55 ? { left: `calc(${x}% + 28px)` } : { right: `calc(${100 - x}% + 28px)` }),
@@ -110,7 +110,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
   return (
     <div data-hotspot-card
       data-asin={isEtsy ? undefined : p.asin || p.amazonUrl?.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}
-      data-tier={isEtsy ? "etsy" : priceTier(p.priceRange)}
+      data-tier={isEtsy ? "etsy" : priceTier(p.tier)}
       ref={card}
       tabIndex={-1}
       id="hotspot-card"
@@ -143,7 +143,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
         ) : (
           <span>{priceLabel(p)}</span>
         )}
-        {!isEtsy && wantsRugGrip(p.name) && (
+        {!isEtsy && wantsRugGrip(p) && (
           <a
             href={RUG_GRIP.url}
             target="_blank"

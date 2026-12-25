@@ -25,14 +25,14 @@ export default function AboutPage() {
           <h2 className="font-display text-xl font-semibold text-ink">What this site is</h2>
           <p className="text-ink-2 leading-relaxed">
             Daily Decor Inspo is a collection of styled room ideas. Each piece listed with a room links to
-            its exact listing (on Amazon, except two marble sinks from an Etsy maker), so you can copy a look one item at a time or the whole room at once.
+            its exact listing (on Amazon, except the handmade marble sinks from our own Etsy shop), so you can copy a look one item at a time or the whole room at once.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-ink">How pieces are chosen</h2>
           <p className="text-ink-2 leading-relaxed">
-            We pick well-reviewed items and check the exact color and size by hand before a room goes live. Each
+            We choose each piece for the room and check the exact color and size by hand before it goes live. Each
             piece is shown on a plain white background so it is easy to compare; the Amazon listing has the
             seller&apos;s own photos and today&apos;s price and availability.
           </p>

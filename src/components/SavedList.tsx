@@ -1,27 +1,28 @@
 "use client";
 
-import roomsData from "@/data/rooms.json";
 import { RoomCard } from "@/components/RoomCard";
-import { ProductCard, type Product } from "@/components/ProductCard";
+import { ProductCard } from "@/components/ProductCard";
+import { asProduct } from "@/components/SearchResults";
+import type { CardRoom } from "@/lib/catalog";
+import { useSearch } from "@/lib/useSearch";
+import type { SearchItem } from "@/lib/search";
 import { KeepHandy } from "@/components/KeepHandy";
 import { EmailSignup } from "@/components/EmailSignup";
 import { useEffect, useRef, useState } from "react";
 import { useSaved, mergeSaved, type Saved } from "@/lib/visitor";
-import { encodeSaved, decodeSaved } from "@/lib/shareList";
+import { encodeSaved, decodeSaved, isShared } from "@/lib/shareList";
 import { SITE_URL } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cartUrl } from "@/lib/affiliate";
 
-const rooms = roomsData.rooms;
-
 /** Copy / share the list as a link, so it survives leaving an in-app browser (Pinterest, Instagram, TikTok). */
-function ShareListBar({ list }: { list: Saved }) {
+function ShareListBar({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const [canShare, setCanShare] = useState(false);
   useEffect(() => setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function"), []);
-  const url = `${SITE_URL}/saved/?${encodeSaved(list)}`;
+  const url = `${SITE_URL}/saved/?${code}`;
 
   useEffect(() => {
     if (manual) inputRef.current?.select();
@@ -72,15 +73,22 @@ function ShareListBar({ list }: { list: Saved }) {
   );
 }
 
-export function SavedList() {
+export function SavedList({ rooms }: { rooms: CardRoom[] }) {
   const own = useSaved();
+  // Pieces are looked up in the search index, which knows every piece with a heart: rooms, fixes, gifts, room planner
+  const [link, setLink] = useState(false);
+  const { data, failed } = useSearch(!!own?.products.length || link);
+  const items: SearchItem[] = data?.index.items ?? [];
   // A shared list arrives as /saved/?r=..&p=..; read client-side because the page is a static export
   const [shared, setShared] = useState<Saved | null>(null);
   const [merged, setMerged] = useState(false);
   useEffect(() => {
-    setShared(decodeSaved(window.location.search));
+    setLink(isShared(window.location.search));
   }, []);
-  if (!own) return <div className="min-h-[40vh]" />;
+  useEffect(() => {
+    if (data && link) setShared(decodeSaved(window.location.search, rooms, data.index.items));
+  }, [data, link, rooms]);
+  if (!own || (!data && !failed && (link || own.products.length > 0))) return <div className="min-h-[40vh]" />;
   const saved = shared ?? own;
 
   const leaveShared = () => {
@@ -97,14 +105,9 @@ export function SavedList() {
 
   const savedRooms = saved.rooms.map((s) => rooms.find((r) => r.slug === s)).filter((r) => r !== undefined);
   const savedProducts = saved.products
-    .map((img) => {
-      for (const r of rooms) {
-        const p = (r.products as Product[]).find((x) => x.image === img);
-        if (p) return { p, room: r };
-      }
-      return undefined;
-    })
-    .filter((x) => x !== undefined);
+    .map((img) => items.find((x) => x.i === img))
+    .filter((x) => x !== undefined)
+    .map((x) => ({ p: asProduct(x), room: rooms.find((r) => r.slug === x.r) }));
 
   if (!savedRooms.length && !savedProducts.length) {
     return (
@@ -135,10 +138,7 @@ export function SavedList() {
           </div>
         </div>
       ) : (
-        <>
-          {merged && <p role="status" className="text-sm font-semibold text-ink">Saved to this browser.</p>}
-          <ShareListBar list={own} />
-        </>
+        merged && <p role="status" className="text-sm font-semibold text-ink">Saved to this browser.</p>
       )}
       {/* FTC: one disclosure above every saved link and the cart button (round 2) */}
       <p className="text-xs text-ink-2">
@@ -146,7 +146,7 @@ export function SavedList() {
       </p>
       {savedRooms.length > 0 && (
         <section>
-          <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Rooms <span className="text-muted text-lg">{savedRooms.length}</span></h2>
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Rooms</h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-6">
             {savedRooms.map((r) => <RoomCard key={r.slug} room={r} />)}
           </div>
@@ -160,8 +160,7 @@ export function SavedList() {
             const asins = [
               ...new Set(
                 savedProducts
-                  .filter(({ p }) => p.store !== "etsy" && p.inStock !== false)
-                  .map(({ p }) => p.asin || (p.amazonUrl || "").match(/\/dp\/([A-Z0-9]{10})/)?.[1])
+                  .map(({ p }) => p.asin)
                   .filter((a): a is string => Boolean(a))
               ),
             ];
@@ -182,19 +181,23 @@ export function SavedList() {
               </div>
             );
           })()}
-          <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Pieces <span className="text-muted text-lg">{savedProducts.length}</span></h2>
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-ink mb-5">Pieces</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {savedProducts.map(({ p, room }) => (
               <div key={p.image} className="flex flex-col gap-2">
                 <ProductCard product={p} hideNumber stack />
-                <a href={`/room/${room.slug}/#product-${p.number}`} className="text-xs text-muted hover:text-ink underline-offset-4 hover:underline px-1">
-                  From {room.title}
-                </a>
+                {room && (
+                  <a href={`/room/${room.slug}/#product-${p.number}`} className="py-1 text-sm text-ink-2 hover:text-ink underline underline-offset-2">
+                    From {room.title}
+                  </a>
+                )}
               </div>
             ))}
           </div>
         </section>
       )}
+      {/* The list first, then how to keep it (2026-12-25: the box used to push a saved room off a short phone screen) */}
+      {!shared && <ShareListBar code={encodeSaved(own, rooms, items)} />}
       <div className="panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-ink-2 text-sm leading-relaxed max-w-lg">
           Saved items live in this browser. Keep the site one tap away to check back for new rooms.

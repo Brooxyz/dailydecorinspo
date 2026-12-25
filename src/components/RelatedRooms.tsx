@@ -1,12 +1,10 @@
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 
 import { ProductImg, RoomImg } from "@/components/RoomImg";
 import palettes from "@/data/palettes.json";
 import { categoryLabel } from "@/lib/categories";
-import { lookTier } from "@/lib/price";
 import { roomCode } from "@/lib/site";
 import { groupOf, isSeasonal } from "@/lib/groups";
-import type { Product } from "@/components/ProductCard";
 
 type Room = (typeof roomsData.rooms)[number];
 
@@ -53,7 +51,7 @@ export function RelatedRooms({ room }: { room: Room }) {
             </div>
             <p className="mt-3 font-display text-lg sm:text-xl text-ink leading-snug group-hover:underline underline-offset-4 decoration-1">{r.title}</p>
             <p className="text-sm text-muted mt-1">
-              Room #{roomCode(r.slug)}, {categoryLabel(r.category)}, {lookTier(r.products as Product[])}
+              Room #{roomCode(r.slug)}, {categoryLabel(r.category)}, {r.look}
             </p>
           </a>
         ))}

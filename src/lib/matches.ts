@@ -1,18 +1,21 @@
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
+import planner from "@/data/planner-products.json";
 import productColors from "@/data/product-colors.json";
 import type { Product } from "@/components/ProductCard";
-import { withTag } from "@/lib/affiliate";
+import { rugSize } from "@/lib/rugSize";
+import { TOOL_TAG, withTag } from "@/lib/affiliate";
+import type { Tier } from "@/lib/price";
 
 /** A product from one of our rooms, ready to show next to a calculator or the palette checker */
 export type Match = {
   key: string;
   name: string;
   image: string;
-  priceRange: string;
-  rating?: number;
+  tier?: Tier;
   url: string;
-  roomSlug: string;
-  roomTitle: string;
+  /** empty for a piece of the room planner, which stands in no styled room */
+  roomSlug?: string;
+  roomTitle?: string;
   /** parsed from the product name: rug size in feet, or curtain length in inches */
   size?: { kind: "rect" | "round" | "runner"; a: number; b: number } | { kind: "length"; a: number; b: number };
   lab?: [number, number, number];
@@ -28,8 +31,7 @@ function all(): Match[] {
         key,
         name: p.name,
         image: p.image,
-        priceRange: p.priceRange,
-        rating: p.rating,
+        tier: p.tier,
         url: withTag(p.amazonUrl)!,
         roomSlug: room.slug,
         roomTitle: room.title,
@@ -40,23 +42,13 @@ function all(): Match[] {
   return out;
 }
 
-function rugSize(name: string): Match["size"] {
-  const rect = name.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);
-  if (rect) {
-    const a = Math.min(+rect[1], +rect[2]);
-    const b = Math.max(+rect[1], +rect[2]);
-    return { kind: a <= 3 && b >= 5 ? "runner" : "rect", a, b };
-  }
-  const round = name.match(/(\d+(?:\.\d+)?)\s*(?:ft|')/i);
-  if (round && /round/i.test(name)) return { kind: "round", a: +round[1], b: +round[1] };
-  return undefined;
-}
-
-/** Floor rugs and runners (not bath mats), with their size when the name gives it */
+/** Floor rugs and runners (not bath mats) of our rooms, then the rugs of the room planner, so the common sizes have a match */
 export function rugMatches(): Match[] {
+  const inRooms = new Set(all().map((m) => m.url.match(/\/dp\/(\w{10})/)?.[1]));
   return all()
     .filter((m) => /\b(rug|runner)\b/i.test(m.name) && !/bath mat/i.test(m.name))
-    .map((m) => ({ ...m, size: rugSize(m.name) }));
+    .map((m): Match => ({ ...m, size: rugSize(m.name) }))
+    .concat(planner.filter((p) => p.kind === "rug" && !inRooms.has(p.asin)).map((p) => ({ key: p.asin, name: `${p.name}, ${p.facts}`, image: p.image, url: `https://www.amazon.com/dp/${p.asin}?tag=${TOOL_TAG}`, size: rugSize(`${p.facts} ${p.name}`) })));
 }
 
 /** Curtain panels, with the panel length when the name gives it */

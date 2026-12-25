@@ -74,6 +74,9 @@
   --radius-btn: 4px;
   /* 1600px: grids gain a 5th column here (DESIGN_RESEARCH.md section 6); rem so it sorts after 2xl */
   --breakpoint-3xl: 100rem;
+  /* small print: 13px, not 12 (review 2026-12-25: too much 12px text) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
 }
 
 /* Besley is a Clarendon, the letter of old store catalogs. It carries headings at normal weight (47% of the sites
@@ -306,20 +309,19 @@ html {
   }
 }
 
-/* Room page, phones and tablets (2026-12-20, reports-private/mobil-arastirma-2026-12-20.md): the room photo is as wide
-   as the screen allows while the whole photo plus the bottom shop bar still fit the visible screen
-   (13rem = header 3.5rem + #ad line + bottom bar + a first look at the shelf under the photo). Full width on a normal phone; smaller inside a short in-app
-   browser, but never under 240px. The whole photo scales, so the hotspot dots stay aligned. */
-@media (max-width: 1023.98px) {
-  .room-hero-m {
-    --hero-w: min(100vw, max(240px, calc((100svh - 11.5rem) * 2 / 3)), 640px);
-    width: var(--hero-w);
-    margin-inline: calc(50% - var(--hero-w) / 2);
-  }
-}
-/* On a room page the photo needs the first phone screen: the link row steps aside (menu and search stay in the header) */
-@media (max-width: 1023.98px) {
+/* Room page, phones (2026-12-20, reworked 2026-12-25): the room photo is as wide as the screen allows next to its 3.75rem
+   shelf while header, #ad line, title, the whole photo and the bottom shop bar still fit the visible screen (15.75rem =
+   header 3.5 + #ad line 2 + a two-line title 4 + bar 5.75 + a little air). Never under 200px. The whole photo scales, so
+   the hotspot dots stay aligned. The link row steps aside here (menu and search stay in the header). */
+@media (max-width: 767.98px) {
+  .room-hero-m { width: min(100vw - 3.75rem, max(200px, calc((100svh - 15.75rem) * 2 / 3)), 580px); }
   body:has(#room-hero) [data-site-nav] { display: none; }
+  /* what gets keyboard focus or a #jump is never hidden behind the bottom bar */
+  html:has([data-cta="sticky_mobile_bar"]) { scroll-padding-bottom: 7rem; }
+}
+/* Phones: the link row fades out at the right edge while there is more to swipe to */
+@media (max-width: 767.98px) {
+  [data-site-nav] .scroll-row { padding-inline-end: 3rem; mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
 }
 /* "Tap a number to shop it" hint on the room photo: shows, then fades out (no loop) */
 @keyframes tap-hint-out { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }

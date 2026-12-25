@@ -1,5 +1,5 @@
 import fixes from "@/data/fixes.json";
-import roomsData from "@/data/rooms.json";
+import { roomsData, tierOf } from "@/lib/catalog";
 import type { Product } from "@/components/ProductCard";
 import { TOOL_TAG, withTag } from "@/lib/affiliate";
 
@@ -47,7 +47,7 @@ export function fixItems(l: FixList): FixItem[] {
     name: p.name,
     description: p.description,
     image: p.image,
-    priceRange: p.priceRange,
+    tier: tierOf(p.priceRange),
     asin: p.asin,
     amazonUrl: withTag(`https://www.amazon.com/dp/${p.asin}`, TOOL_TAG),
     problem: p.problem,

@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-ink">
             1. Information We Collect
           </h2>
-          <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+          <p className="max-w-[34rem] text-ink-2 leading-relaxed text-base">
             Daily Decor Inspo (
             <a
               href="https://thedailydecorinspo.com"
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-ink">
             2. Pinterest API Usage
           </h2>
-          <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+          <p className="max-w-[34rem] text-ink-2 leading-relaxed text-base">
             Our internal publishing application connects to the official
             Pinterest API v5 solely to manage our own account (
             <a
@@ -83,12 +83,12 @@ export default function PrivacyPage() {
             3. Affiliate Disclosure &amp; Third-Party Links
           </h2>
           <div className="panel p-5">
-            <p className="text-ink font-medium text-sm leading-relaxed">
+            <p className="max-w-[34rem] text-ink font-medium leading-relaxed">
               This website contains curated product links to Amazon.com. As an
               Amazon Associate, we earn from qualifying purchases.
             </p>
           </div>
-          <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+          <p className="max-w-[34rem] text-ink-2 leading-relaxed text-base">
             When you click on an external merchant link or purchase products
             through our curated links, Amazon&apos;s own Privacy Policy, terms of
             service, and cookie rules apply. We do not process payments, store
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-ink">
             4. Email Updates & Saved Items
           </h2>
-          <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+          <p className="max-w-[34rem] text-ink-2 leading-relaxed text-base">
             If you sign up for our email (new rooms and renter fixes, at most once a week), your email address is stored by our email provider, Kit
             (kit.com), and used only to send you that email. You confirm your address before
             anything is sent, every email has an unsubscribe link, and we never sell or share the list. The
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-semibold text-ink">
             5. Contact Us
           </h2>
-          <p className="text-ink-2 leading-relaxed text-sm sm:text-base">
+          <p className="max-w-[34rem] text-ink-2 leading-relaxed text-base">
             For any privacy-related questions, requests, or inquiries regarding
             our content, please contact us at:{" "}
             <a

@@ -15,7 +15,7 @@ export default function FindsIndex() {
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Shop by piece</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem]">
-        Every rug, lamp and shelf from our styled rooms, grouped into {types.length} types and sorted by rating.
+        Every rug, lamp and shelf from our styled rooms, grouped into {types.length} types, newest rooms first.
         Pick a type to see the pieces and the rooms they were styled in.
       </p>
       <div className="mt-5 panel p-4 max-w-2xl">

@@ -1,5 +1,7 @@
 // Generic 404 (2026-12-08): any missing URL lands here, not only rooms, so it points to the main ways in
 // Own title: without it a missing page shows the home page title in the tab and in GA4
+import { SearchField } from "@/components/HeaderSearch";
+
 export const metadata = { title: "Page not found | Daily Decor Inspo" };
 
 export default function NotFound() {
@@ -13,8 +15,9 @@ export default function NotFound() {
     <section className="max-w-3xl mx-auto px-4 py-24 text-center">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mb-4">Page not found</h1>
       <p className="text-ink-2 mb-8 mx-auto max-w-[32em]">
-        This page moved or never existed. Try one of these instead, or type a room number like thedailydecorinspo.com/35.
+        This page moved or never existed. Search for a piece, a room or a room number, or try one of these.
       </p>
+      <SearchField className="mx-auto mb-8 max-w-md text-left" />
       <nav aria-label="Popular pages" className="flex flex-wrap justify-center gap-3">
         {links.map((l, i) => (
           <a

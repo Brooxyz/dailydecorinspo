@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GuidePin } from "@/components/GuidePin";
 import { articleMeta, articleJsonLd } from "@/lib/article";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import { PaletteChecker, type PaletteExample } from "@/components/PaletteChecker";
 import { PaletteStrip, paletteOf, paletteSummary, type PaletteData } from "@/components/RoomPalette";
 import { GuideDisclosure, GuideFaq, GuideList, GuideMore } from "@/components/GuideParts";

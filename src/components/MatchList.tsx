@@ -24,14 +24,14 @@ export function MatchList({
             </a>
             <span className="mt-2 text-sm font-semibold text-ink leading-snug line-clamp-3">{m.name}</span>
             <span className="mt-1 mb-auto text-xs text-ink-2">
-              {priceTier(m.priceRange)}
+              {m.tier && priceTier(m.tier)}
             </span>
             <a href={m.url} target="_blank" rel="noopener noreferrer nofollow sponsored" className="mt-2 grid place-items-center min-h-11 px-2 text-center rounded-btn bg-accent text-accent-ink text-[0.8125rem] sm:text-sm font-semibold leading-tight hover:bg-accent-hover transition-colors">
               See it on Amazon
             </a>
-            <a href={`/room/${m.roomSlug}/`} className="mt-2 text-xs leading-4 min-h-8 text-muted underline underline-offset-2 line-clamp-2">
+            {m.roomSlug && <a href={`/room/${m.roomSlug}/`} className="mt-2 text-xs leading-4 min-h-8 text-muted underline underline-offset-2 line-clamp-2">
               Styled in: {m.roomTitle}
-            </a>
+            </a>}
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@ import { GuidePin } from "@/components/GuidePin";
 import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { BUILD_YEAR } from "@/lib/seoTitle";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import { RugCalculator } from "@/components/RugCalculator";
 import { GuideList, GuideMore, GuideSources, type GuideSource } from "@/components/GuideParts";
 import { RugGripTip } from "@/components/RugGripTip";
@@ -272,7 +272,7 @@ export default function RugSizeGuide() {
                 />
                 <span className="block text-sm font-semibold text-ink mt-2 leading-snug">{room.title}</span>
                 <span className="block text-xs text-muted mt-0.5 leading-snug">
-                  {rug.name} · {priceTier(rug.priceRange)}
+                  {rug.name} · {priceTier(rug.tier)}
                 </span>
               </a>
             ))}

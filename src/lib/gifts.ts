@@ -1,6 +1,7 @@
 import gifts from "@/data/gifts.json";
 import type { Product } from "@/components/ProductCard";
 import { withTag } from "@/lib/affiliate";
+import { tierOf } from "@/lib/catalog";
 
 // Gift guides (src/data/gifts.json), by recipient and occasion. Two kinds of picks:
 // - new Amazon best-sellers, verified in stock / 4.3+ / exact variant, with their own packshots in /images/gifts/
@@ -23,13 +24,20 @@ export type GiftItem = Product & { room?: string; roomTitle?: string };
 
 export const GIFT_GUIDES: GiftGuide[] = gifts as GiftGuide[];
 
+/** People first on the hub and the home strip; the coffee guide sits next to the cook guide (it was two screens down) */
+export const giftPeople = (): GiftGuide[] => {
+  const people = GIFT_GUIDES.filter((g) => g.group === "person" && g.slug !== "gifts-for-coffee-lovers");
+  const coffee = GIFT_GUIDES.filter((g) => g.slug === "gifts-for-coffee-lovers");
+  return [...people.slice(0, 2), ...coffee, ...people.slice(2)];
+};
+
 export function giftItems(g: GiftGuide): GiftItem[] {
   return g.items.map((p, i) => ({
     number: i + 1,
     name: p.name,
     description: p.description,
     image: p.image,
-    priceRange: p.priceRange,
+    tier: tierOf(p.priceRange),
     asin: p.asin ?? undefined,
     amazonUrl: p.asin ? withTag(`https://www.amazon.com/dp/${p.asin}`) : withTag(p.amazonUrl),
     room: p.room,

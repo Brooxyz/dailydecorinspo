@@ -66,7 +66,7 @@ export const slimItem = (p: RotItem): RotItem => ({
   name: p.name,
   description: p.description,
   image: p.image,
-  priceRange: p.priceRange,
+  tier: p.tier,
   amazonUrl: p.amazonUrl,
   asin: p.asin,
   roomSlug: p.roomSlug,

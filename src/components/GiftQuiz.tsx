@@ -94,7 +94,7 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
         return true;
       })
       .map((g, i) => {
-        const tier = priceTier(g.priceRange);
+        const tier = priceTier(g.tier);
         const d = size === "any" ? 0 : Math.abs(SIZE_ORDER.indexOf(tier) - SIZE_ORDER.indexOf(size!));
         const whoRank = whoGuides.findIndex((s) => g.guides.includes(s));
         return {

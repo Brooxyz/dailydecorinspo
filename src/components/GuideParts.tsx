@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import { priceLabel } from "@/lib/price";
 import { RoomImg } from "@/components/RoomImg";
 
@@ -92,8 +92,10 @@ export function PrintableCard() {
           <img
             src="/printables/room-planner-preview.jpg"
             alt=""
+            width={616}
+            height={388}
             loading="lazy"
-            className="w-full rounded-lg border border-line shadow-sm"
+            className="w-full h-auto rounded-lg border border-line shadow-sm"
           />
         </a>
         <div>

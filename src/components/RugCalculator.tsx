@@ -106,7 +106,7 @@ export function RugCalculator({ rugs = [] }: { rugs?: Match[] }) {
   } else if (space === "dining") result = dining(u, shape, tableL, tableW);
   else result = hallway(u, hallL, hallW);
 
-  // Rugs from our rooms: exact size first, then the same shape, then the rest
+  // Rugs we picked: exact size first, then the same shape, then the rest
   const want = wantSize(space, roomL, roomW, bed, shape, tableL, tableW, hallL, hallW);
   const sameKind = (m: Match) => want && m.size && m.size.kind === want.kind;
   const exact = (m: Match) => sameKind(m) && m.size!.a === want!.a && m.size!.b === want!.b;
@@ -202,7 +202,7 @@ export function RugCalculator({ rugs = [] }: { rugs?: Match[] }) {
         {u.metric && <p className="text-xs text-muted mt-2">Rugs on Amazon US are sold in feet; the size in brackets is the one to search for.</p>}
       </div>
       <MatchList
-        title={anyExact ? "Rugs from our rooms in your size" : "Rugs from our rooms"}
+        title={anyExact ? "Rugs in your size" : "Rugs we picked"}
         note={
           want
             ? `${anyExact ? "Marked ones are linked in your size. " : ""}Many rug listings offer several sizes: look for ${want.kind === "round" ? `${want.a}' round` : `${want.a}' x ${want.b}'`} on the Amazon page.`

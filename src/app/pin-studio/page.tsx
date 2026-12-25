@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import palettes from "@/data/palettes.json";
 import notes from "@/data/room-notes.json";
 import type { Product } from "@/components/ProductCard";
-import { lookTier } from "@/lib/price";
 import { categoryLabel } from "@/lib/categories";
 import { SITE_URL, roomCode } from "@/lib/site";
 import { PinStudio, type StudioRoom } from "@/components/PinStudio";
@@ -26,7 +25,7 @@ export default function PinStudioPage() {
     names: (r.products as Product[]).map((p) => p.name),
     colors: [...((palettes as Record<string, Pal>)[r.slug]?.colors ?? [])].sort((a, b) => b.share - a.share).map((c) => c.hex),
     category: categoryLabel(r.category),
-    tier: lookTier(r.products as Product[]),
+    tier: r.look,
     why: (notes as unknown as Record<string, { why: string } | undefined>)[r.slug]?.why ?? r.subtitle,
   }));
   return (

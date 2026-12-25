@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import roomsData from "@/data/rooms.json";
+import { cardRoom, roomsData } from "@/lib/catalog";
 import { SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
@@ -12,7 +12,7 @@ import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
 import { PrintableCard } from "@/components/GuideParts";
 import { PlannerCard } from "@/components/PlannerCard";
-import { GIFT_GUIDES } from "@/lib/gifts";
+import { GIFT_GUIDES, giftPeople } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
 import { seasonOf, seasonalOrder } from "@/lib/season";
 import { ProductImg } from "@/components/RoomImg";
@@ -93,9 +93,9 @@ export default function HomePage() {
         </div>
         <div className="lg:row-start-3 max-lg:mt-6">
           <p className="lg:mt-6 text-base sm:text-lg leading-relaxed text-ink-2 max-w-[32rem]">
-            <span className="sm:hidden">Cozy corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see what it is.</span>
+            <span className="sm:hidden">Cozy corners styled with hand-picked Amazon finds. Tap any piece in the photo to see what it is.</span>
             <span className="hidden sm:inline">
-              Cozy, livable corners styled with well-reviewed Amazon finds. Tap any piece in the photo to see exactly
+              Cozy, livable corners styled with hand-picked Amazon finds. Tap any piece in the photo to see exactly
               what it is, then add one item or the whole room to your Amazon cart.
             </span>
           </p>
@@ -111,6 +111,78 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Four ways to get help, before the long room list (2026-12-25: they had slid 9 screens down) */}
+      <nav aria-label="Help choosing" className="max-w-6xl page-wrap mx-auto px-4 pt-8 sm:pt-12">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
+            <AnimatedGuideCard
+              href="/guides/"
+              delay={300}
+              className="flex items-center gap-3 panel px-3 py-3 sm:p-5"
+            >
+              {/* ruler: swings into place, then its marks tick in (ga-* classes in globals.css) */}
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
+                <g className="ga-ruler">
+                  <path d="M3 17L17 3l4 4L7 21z" />
+                  <path className="ga-tick ga-tick1" d="M7 13l2 2" />
+                  <path className="ga-tick ga-tick2" d="M10 10l2 2" />
+                  <path className="ga-tick ga-tick3" d="M13 7l2 2" />
+                </g>
+              </svg>
+              <span>
+                <span className="block font-semibold text-[0.95rem] sm:text-base text-ink leading-snug">Find the right size</span>
+                <span className="mt-0.5 block text-sm text-ink-2 max-sm:hidden">Rug, curtain, art and lighting calculators</span>
+              </span>
+            </AnimatedGuideCard>
+            <AnimatedGuideCard
+              href="/guides/color-palette/"
+              delay={550}
+              className="flex items-center gap-3 panel px-3 py-3 sm:p-5"
+            >
+              {/* mini palette: four colors from our rooms; the squares pop in one by one */}
+              <span className="ga grid grid-cols-2 gap-0.5 shrink-0 w-[30px] h-[30px] overflow-hidden" aria-hidden="true">
+                <span className="ga-pop ga-sw1" style={{ background: "#ece2d2" }} />
+                <span className="ga-pop ga-sw2" style={{ background: "#c39a74" }} />
+                <span className="ga-pop ga-sw4" style={{ background: "#6b7d5f" }} />
+                <span className="ga-pop ga-sw3" style={{ background: "#4a3a30" }} />
+              </span>
+              <span>
+                <span className="block font-semibold text-[0.95rem] sm:text-base text-ink leading-snug">Pick a color palette</span>
+                <span className="mt-0.5 block text-sm text-ink-2 max-sm:hidden">See our palettes, check your own</span>
+              </span>
+            </AnimatedGuideCard>
+            <AnimatedGuideCard
+              href="/quiz/"
+              delay={800}
+              className="flex items-center gap-3 panel px-3 py-3 sm:p-5"
+            >
+              {/* compass: the needle swings, settles on a direction, then a small sparkle pops (ga-* classes in globals.css) */}
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
+                <circle cx="12" cy="12" r="9" />
+                <g className="ga-needle">
+                  <path d="M15.5 8.5 13.3 13.3 8.5 15.5 10.7 10.7Z" fill="currentColor" fillOpacity="0.25" />
+                  <circle cx="12" cy="12" r="0.6" fill="currentColor" />
+                </g>
+                <path className="ga-pop ga-spark" d="M20 2.5v3M18.5 4h3" strokeWidth="1.6" />
+              </svg>
+              <span>
+                <span className="block font-semibold text-[0.95rem] sm:text-base text-ink leading-snug">Take the style quiz</span>
+                <span className="mt-0.5 block text-sm text-ink-2 max-sm:hidden">30 seconds to rooms you like</span>
+              </span>
+            </AnimatedGuideCard>
+            <AnimatedGuideCard href="/gift-quiz/" delay={1050} className="flex items-center gap-3 panel px-3 py-3 sm:p-5">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
+                <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13" />
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path className="ga-pop ga-spark" d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+              </svg>
+              <span>
+                <span className="block font-semibold text-[0.95rem] sm:text-base text-ink leading-snug">Find a gift</span>
+                <span className="mt-0.5 block text-sm text-ink-2 max-sm:hidden">Three questions, then ideas</span>
+              </span>
+            </AnimatedGuideCard>
+        </div>
+      </nav>
+
       {/* Returning visitors: what was added since they last came */}
       <div className="pt-10 empty:hidden">
         <NewSinceVisit rooms={[...rooms].reverse().map(({ slug, title, roomImage }) => ({ slug, title, roomImage }))} />
@@ -119,7 +191,7 @@ export default function HomePage() {
       {/* Rooms; the email box sits after the first cards, so people see rooms before we ask for an email */}
       <div id="rooms" className="scroll-mt-14">
         <RoomsExplorer
-          initialRooms={[...rooms].reverse()}
+          initialRooms={[...rooms].reverse().map(cardRoom)}
           buildMs={BUILD_MS}
           pieceTypes={liveFindTypes().map((t) => ({ slug: t.slug, label: t.label }))}
           midSlot={
@@ -135,7 +207,7 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl text-ink">Shop by piece</h2>
-            <p className="mt-2 text-ink-2">Every rug, lamp and shelf from our rooms, grouped and sorted by rating.</p>
+            <p className="mt-2 text-ink-2">Every rug, lamp and shelf from our rooms, grouped by type.</p>
           </div>
         </div>
         <div className="grid grid-cols-3 lg:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
@@ -166,69 +238,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Three ways to get help: size, color, style */}
-      <section className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24">
-        <div className="grid gap-3 sm:gap-6 md:grid-cols-3">
-            <AnimatedGuideCard
-              href="/guides/"
-              delay={300}
-              className="flex items-center gap-4 panel p-5 sm:p-6"
-            >
-              {/* ruler: swings into place, then its marks tick in (ga-* classes in globals.css) */}
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
-                <g className="ga-ruler">
-                  <path d="M3 17L17 3l4 4L7 21z" />
-                  <path className="ga-tick ga-tick1" d="M7 13l2 2" />
-                  <path className="ga-tick ga-tick2" d="M10 10l2 2" />
-                  <path className="ga-tick ga-tick3" d="M13 7l2 2" />
-                </g>
-              </svg>
-              <span>
-                <span className="block font-display text-lg sm:text-xl text-ink leading-snug">Not sure what size to buy?</span>
-                <span className="mt-1 block text-sm text-ink-2">Rug, curtain, art and lighting calculators</span>
-              </span>
-            </AnimatedGuideCard>
-            <AnimatedGuideCard
-              href="/guides/color-palette/"
-              delay={550}
-              className="flex items-center gap-4 panel p-5 sm:p-6"
-            >
-              {/* mini palette: four colors from our rooms; the squares pop in one by one */}
-              <span className="ga grid grid-cols-2 gap-0.5 shrink-0 w-[30px] h-[30px] overflow-hidden" aria-hidden="true">
-                <span className="ga-pop ga-sw1" style={{ background: "#ece2d2" }} />
-                <span className="ga-pop ga-sw2" style={{ background: "#c39a74" }} />
-                <span className="ga-pop ga-sw4" style={{ background: "#6b7d5f" }} />
-                <span className="ga-pop ga-sw3" style={{ background: "#4a3a30" }} />
-              </span>
-              <span>
-                <span className="block font-display text-lg sm:text-xl text-ink leading-snug">Pick a color palette</span>
-                <span className="mt-1 block text-sm text-ink-2">See our palettes, check your own</span>
-              </span>
-            </AnimatedGuideCard>
-            <AnimatedGuideCard
-              href="/quiz/"
-              delay={800}
-              className="flex items-center gap-4 panel p-5 sm:p-6"
-            >
-              {/* compass: the needle swings, settles on a direction, then a small sparkle pops (ga-* classes in globals.css) */}
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ga shrink-0 text-ink overflow-visible">
-                <circle cx="12" cy="12" r="9" />
-                <g className="ga-needle">
-                  <path d="M15.5 8.5 13.3 13.3 8.5 15.5 10.7 10.7Z" fill="currentColor" fillOpacity="0.25" />
-                  <circle cx="12" cy="12" r="0.6" fill="currentColor" />
-                </g>
-                <path className="ga-pop ga-spark" d="M20 2.5v3M18.5 4h3" strokeWidth="1.6" />
-              </svg>
-              <span>
-                <span className="block font-display text-lg sm:text-xl text-ink leading-snug">Not sure where to start?</span>
-                <span className="mt-1 block text-sm text-ink-2">Take the 30-second style quiz</span>
-              </span>
-            </AnimatedGuideCard>
-        </div>
-      </section>
-
       {/* Gift finder: one tile per gift guide (who it is for) */}
-      <GiftFinderStrip guides={GIFT_GUIDES} buildMs={BUILD_MS} />
+      <GiftFinderStrip guides={[...giftPeople(), ...GIFT_GUIDES.filter((g) => g.group === "type")]} buildMs={BUILD_MS} />
 
       {/* Fresh picks today (2026-12-16): one draw per day from every room, so a return visit shows new pieces */}
       <section id="fresh-picks" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24 scroll-mt-20">

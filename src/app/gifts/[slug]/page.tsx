@@ -107,8 +107,8 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       </section>
       <div className="mt-10 panel p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
-          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was live on Amazon and well
-          reviewed when we checked; tap any item for today&apos;s price and delivery date.
+          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was live on Amazon
+          when we checked; tap any item for today&apos;s price and delivery date.
         </p>
       </div>
       <nav className="mt-8 flex flex-wrap gap-2" aria-label="More gift guides">

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import { liveFindTypes } from "@/lib/finds";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import type { Product } from "@/components/ProductCard";
-import { priceTier } from "@/lib/price";
+import { liveFindTypes, typeOf } from "@/lib/finds";
 import { groupOf } from "@/lib/groups";
 import { BudgetFindsGrid, type BudgetFind } from "@/components/BudgetFindsGrid";
 
@@ -19,13 +19,14 @@ export default function BudgetFindsPage() {
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .flatMap((r) =>
       (r.products as Product[])
-        .filter((p) => p.store !== "etsy" && p.inStock !== false && p.amazonUrl && priceTier(p.priceRange) === "Budget find")
+        .filter((p) => p.store !== "etsy" && p.inStock !== false && p.amazonUrl && p.tier === "budget")
         .map((p) => ({
           key: `${r.slug}-${p.number}`,
           name: p.name,
           image: p.image,
           url: p.amazonUrl!,
           group: groupOf(r.category),
+          type: typeOf(p.name) ?? "",
           roomSlug: r.slug,
           roomTitle: r.title,
           roomNumber: p.number,
@@ -44,7 +45,7 @@ export default function BudgetFindsPage() {
       <p className="mt-3 text-xs text-muted">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
-      <BudgetFindsGrid items={items} />
+      <BudgetFindsGrid items={items} types={liveFindTypes().map(({ slug, label }) => ({ slug, label }))} />
       <p className="mt-10 text-xs text-ink-2">
         <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
         <a href="/disclosure/" className="underline underline-offset-2">Disclosure</a>

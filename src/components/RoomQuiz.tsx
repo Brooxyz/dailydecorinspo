@@ -7,7 +7,7 @@ import { ROOM_GROUPS } from "@/lib/groups";
 import { EmailSignup } from "@/components/EmailSignup";
 import { track } from "@/lib/analytics";
 
-export type QuizPiece = { name: string; image: string; asin: string; href: string; label: string; max: number; number: number };
+export type QuizPiece = { name: string; image: string; asin: string; href: string; label: string; /** 0 = the lowest-priced piece of its room */ low: number; number: number };
 export type QuizLink = { href: string; label: string };
 export type QuizRoom = { slug: string; title: string; image: string; code: string; group: string; moods: string[]; tier: string; category: string; pieces: QuizPiece[] };
 
@@ -100,9 +100,8 @@ export function RoomQuiz({ rooms, links = {} }: { rooms: QuizRoom[]; links?: Rec
 
   return (
     <div onClickCapture={() => { acted.current = true; }}>
-      <p className="text-sm text-muted" aria-live="polite">{step < 4 ? `Question ${step} of 3` : "Your rooms are ready"}</p>
       <div ref={stepRef} tabIndex={-1} className="scroll-mt-20 focus:outline-none">
-
+      <p className="text-sm text-muted" aria-live="polite">{step < 4 ? `Question ${step} of 3` : "Your rooms are ready"}</p>
       {step === 1 && (
         <fieldset className="mt-3">
           <legend className="font-display text-2xl text-ink">Which space are you refreshing?</legend>
@@ -260,5 +259,5 @@ function styleName(space: string | null, vibe: string | null, budget: string | n
 
 /** Pieces a result can show (3 are drawn per round): the 6 cheapest for a budget answer, otherwise the whole room in order. */
 function piecePool(r: QuizRoom, budget: string | null): QuizPiece[] {
-  return budget === "Budget-friendly look" ? [...r.pieces].sort((a, b) => a.max - b.max).slice(0, 6) : [...r.pieces].sort((a, b) => a.number - b.number);
+  return budget === "Budget-friendly look" ? [...r.pieces].sort((a, b) => a.low - b.low).slice(0, 6) : [...r.pieces].sort((a, b) => a.number - b.number);
 }

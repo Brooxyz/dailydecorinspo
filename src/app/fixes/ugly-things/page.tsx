@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import { UGLY_THINGS, UGLY_FAQ } from "@/lib/uglyThings";
 import { fixShareImage } from "@/lib/fixes";
 import { articleMeta, articleJsonLd } from "@/lib/article";

@@ -31,11 +31,12 @@ export function MobileMenu({ pieces }: { pieces: { slug: string; label: string }
         aria-expanded={open}
         aria-controls="site-menu"
         aria-label="Menu: rooms, shop by piece, style quiz"
-        className="lg:hidden grid place-items-center w-11 h-11 -ml-3 text-ink cursor-pointer"
+        className="lg:hidden grid justify-items-center content-center gap-0.5 w-12 h-12 -ml-2.5 text-ink cursor-pointer"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <path d="M3.5 7h17M3.5 12h17M3.5 17h17" />
         </svg>
+        <span className="text-xs leading-none font-medium">Menu</span>
       </button>
       <div
         ref={ref}

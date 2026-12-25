@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { UnitToggle, type Units } from "./units";
 
 export const calcField =
@@ -17,38 +17,48 @@ export function NumberField({
   kind?: "in" | "ft"; units?: Units;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  const [bad, setBad] = useState(false);
+  const errorId = useId();
   const metric = Boolean(kind && units?.metric);
   const f = !metric ? 1 : kind === "in" ? 2.54 : 0.3048;
   // a half-typed value belongs to the old unit: drop it when the unit changes
-  useEffect(() => setDraft(null), [metric]);
+  useEffect(() => { setDraft(null); setBad(false); }, [metric]);
   const shown = metric ? (kind === "in" ? Math.round(value * f) : Math.round(value * f * 10) / 10) : Math.round(value * 100) / 100;
   const label2 = metric ? (kind === "in" ? "cm" : "m") : unit ?? (kind === "ft" ? "ft" : "in");
+  const low = metric ? Math.ceil(min * f * 10) / 10 : min, high = metric ? Math.floor(max * f * 10) / 10 : max;
   return (
     <label className="block text-sm text-ink-2">
       {label} <span className="text-muted">({label2})</span>
       <input
         type="number"
         inputMode="decimal"
-        min={metric ? Math.round(min * f * 10) / 10 : min}
-        max={metric ? Math.round(max * f * 10) / 10 : max}
+        min={low}
+        max={high}
         step={metric ? (kind === "in" ? 1 : 0.1) : step}
         value={draft ?? shown}
+        aria-invalid={bad || undefined}
+        aria-describedby={bad ? errorId : undefined}
         onChange={(e) => {
-          // keep what is typed; only push values that are complete and in range, clamp on blur
+          // keep what is typed; only push values that are complete and in range. Leaving the field with
+          // anything else says which numbers work; the result keeps the last good value (it used to change the number silently)
           setDraft(e.target.value);
           const base = (metric ? Number(e.target.value) / f : Number(e.target.value));
-          if (e.target.value !== "" && base >= min && base <= max) onChange(base);
+          if (e.target.value !== "" && base >= min && base <= max) { onChange(base); setBad(false); }
         }}
         onBlur={() => {
-          if (draft !== null && draft !== "") {
-            const base = metric ? Number(draft) / f : Number(draft);
-            const next = Math.min(max, Math.max(min, base || min));
-            if (Math.abs(next - value) > 0.001) onChange(next);
-          }
-          setDraft(null);
+          if (draft === null) return;
+          const base = metric ? Number(draft) / f : Number(draft);
+          const ok = draft !== "" && base >= min - 0.001 && base <= max + 0.001;
+          setBad(!ok);
+          if (ok) setDraft(null);
         }}
-        className={`${calcField} mt-1`}
+        className={`${calcField} mt-1 ${bad ? "border-ink ring-1 ring-ink" : ""}`}
       />
+      {bad && (
+        <span id={errorId} role="alert" className="mt-1.5 block font-semibold text-ink">
+          Enter {low} to {high} {label2}. The result still uses {shown} {label2}.
+        </span>
+      )}
     </label>
   );
 }

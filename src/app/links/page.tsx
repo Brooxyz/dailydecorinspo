@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import roomsData from "@/data/rooms.json";
+import { roomsData } from "@/lib/catalog";
 import { RoomCodeSearch } from "@/components/RoomCodeSearch";
 import { EmailSignup } from "@/components/EmailSignup";
 import { GIFT_GUIDES } from "@/lib/gifts";

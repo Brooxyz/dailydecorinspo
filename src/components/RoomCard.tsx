@@ -1,16 +1,14 @@
-import roomsData from "@/data/rooms.json";
-
 import { RoomImg, BLANK_IMG, PHONE } from "@/components/RoomImg";
 import { categoryLabel } from "@/lib/categories";
 import { SaveButton } from "@/components/SaveButton";
 import { lookShort } from "@/lib/price";
 import { productWebpSrcSet } from "@/lib/roomImage";
 
-type Room = (typeof roomsData.rooms)[number];
+import type { CardRoom } from "@/lib/catalog";
 
 /** A room photo standing on its shelf: the photo stays clean, three pieces from it sit in the grey strip below, and the
  *  title is plain text on the page (never over the photo). Two columns on phones. */
-export function RoomCard({ room, isNew = false, className = "", phoneBlank = false, dataCard = false }: { room: Room; isNew?: boolean; className?: string; phoneBlank?: boolean; dataCard?: boolean }) {
+export function RoomCard({ room, isNew = false, className = "", phoneBlank = false, dataCard = false }: { room: CardRoom; isNew?: boolean; className?: string; phoneBlank?: boolean; dataCard?: boolean }) {
   return (
     // The heart sits beside the link, not inside it (a button inside a link is invalid HTML)
     <div className={`relative ${className}`} data-room-card={dataCard ? "" : undefined}>
@@ -48,7 +46,7 @@ export function RoomCard({ room, isNew = false, className = "", phoneBlank = fal
         </h3>
         <p className="mt-1 text-sm text-ink-2 leading-snug line-clamp-2 max-sm:hidden">{room.subtitle}</p>
         <p className="mt-1 sm:mt-2 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
-          <span>{categoryLabel(room.category)}, {lookShort(room.products)}</span>
+          <span>{categoryLabel(room.category)}, {lookShort(room.look)}</span>
           <span className="max-sm:hidden font-semibold text-ink underline underline-offset-4 decoration-line-strong group-hover:decoration-ink">Shop the room</span>
         </p>
       </a>
