@@ -131,7 +131,7 @@ function Header() {
         </div>
       </header>
       <nav aria-label="Main" data-site-nav className="bg-canvas border-b border-line">
-        <div className="max-w-6xl page-wrap mx-auto px-4 scroll-px-4 scroll-row gap-6 xl:gap-8">
+        <div className="max-w-6xl page-wrap mx-auto px-4 scroll-px-4 scroll-row gap-6 md:max-lg:gap-5 xl:gap-8">
           {NAV.map((l) => (
             <NavLink
               key={l.href}
@@ -155,8 +155,8 @@ const footLink = "inline-flex items-center min-h-8 py-1 leading-snug text-sm tex
 function Footer() {
   return (
     <footer className="bg-surface-2 mt-20">
-      <div className="max-w-6xl page-wrap mx-auto px-4 pt-14 pb-10">
-        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[1.25fr_1.4fr_1fr_1fr]">
+      <div className="max-w-6xl page-wrap mx-auto px-4 pt-10 lg:pt-14 pb-10">
+        <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.15fr_1.2fr_1.7fr_1.1fr]">
           <div className="space-y-4">
             <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
             <p className="text-sm text-ink-2 max-w-sm leading-relaxed">
@@ -173,33 +173,17 @@ function Footer() {
             <KeepHandy />
           </div>
 
-          <div>
-            <p className="font-semibold text-ink mb-2">Shop by piece</p>
-            <nav className="grid grid-cols-2 gap-x-6" aria-label="Shop by product">
-              {liveFindTypes().map((t) => (
-                <a key={t.slug} href={`/finds/${t.slug}/`} className={footLink}>{t.label}</a>
-              ))}
-            </nav>
+          {/* Long link groups: closed headings on phones, open on wide screens. Native <details>, so every link is in the
+              page and opens without JavaScript */}
+          <div className="max-lg:border-t max-lg:border-line-strong/40 lg:contents">
+            <FooterGroup title="Shop by piece" list="grid-cols-2" links={liveFindTypes().map((t) => [`/finds/${t.slug}/`, t.label])} />
+            <FooterGroup title="Renter & small-space fixes" list="sm:grid-cols-2" links={[["/fixes/", "All fixes"], ...FIX_LISTS.map((l) => [`/fixes/${l.slug}/`, l.title.split(":")[0]])]} />
+            <FooterGroup title="Budget picks" list="sm:max-lg:grid-cols-2" links={ROUNDUPS.map((r) => [`/picks/${r.slug}/`, r.title])} />
           </div>
-          <div>
-            <p className="font-semibold text-ink mb-2">Renter &amp; small-space fixes</p>
-            <nav className="grid" aria-label="Renter and small-space fixes">
-              {[{ slug: "", title: "All fixes" }, ...FIX_LISTS].map((f) => (
-                <a key={f.slug || "all"} href={f.slug ? `/fixes/${f.slug}/` : "/fixes/"} className={footLink}>{f.title}</a>
-              ))}
-            </nav>
-          </div>
-          <div>
-            <p className="font-semibold text-ink mb-2">Budget picks</p>
-            <nav className="grid" aria-label="Budget picks">
-              {ROUNDUPS.map((r) => (
-                <a key={r.slug} href={`/picks/${r.slug}/`} className={footLink}>{r.title}</a>
-              ))}
-            </nav>
-          </div>
+          <script dangerouslySetInnerHTML={{ __html: `if(matchMedia("(min-width:1024px)").matches)document.querySelectorAll("footer details").forEach(function(d){d.open=true})` }} />
         </div>
 
-        <div className="mt-12 pt-6 border-t border-line-strong/40 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+        <div className="mt-6 lg:mt-10 pt-4 lg:border-t border-line-strong/40 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
           <nav className="flex flex-wrap items-center gap-x-6" aria-label="Follow Daily Decor Inspo">
             {SOCIALS.map((s) => (
               <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className={`${footLink} gap-2 min-h-11`}>
@@ -220,5 +204,19 @@ function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterGroup({ title, links, list }: { title: string; links: string[][]; list: string }) {
+  return (
+    <details className="group max-lg:border-b border-line-strong/40" suppressHydrationWarning>
+      <summary className="flex items-center justify-between min-h-12 lg:min-h-8 font-semibold text-ink cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        {title}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="lg:hidden shrink-0 transition-transform group-open:rotate-180"><path d="M6 9l6 6 6-6" /></svg>
+      </summary>
+      <nav className={`grid gap-x-6 max-lg:pb-4 ${list}`} aria-label={title}>
+        {links.map(([href, label]) => <a key={href} href={href} className={footLink}>{label}</a>)}
+      </nav>
+    </details>
   );
 }

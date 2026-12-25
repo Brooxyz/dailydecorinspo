@@ -5,6 +5,7 @@ import { RoomsExplorer } from "@/components/RoomsExplorer";
 import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
 import { NewSinceVisit } from "@/components/NewSinceVisit";
 import { EmailSignup } from "@/components/EmailSignup";
+import { FollowRow } from "@/components/FollowRow";
 import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
 import { findCover, findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
@@ -40,7 +41,8 @@ export default function HomePage() {
   const rooms = roomsData.rooms;
   // The hero pages through the rooms whose every piece can carry its number inside the photo, so photo and shelf are
   // always complete (a skipped number looks like a mistake). The other rooms are in the list right below.
-  const inFrame = (p: Product) => p.hotspot && p.hotspot.y >= 10 && p.hotspot.y <= 90 && p.hotspot.x >= 5 && p.hotspot.x <= 95;
+  const inFrame = (p: Product) => p.hotspot && p.hotspot.y >= 10 && p.hotspot.y <= 90 && p.hotspot.x >= 5 && p.hotspot.x <= 95 &&
+    !(p.hotspot.y < 15 && p.hotspot.x > 50); // top right: the pause button and the arrows sit there
   const heroRooms: HeroRoom[] = [...rooms].reverse().filter((r) => r.products.length <= 8 && (r.products as Product[]).every(inFrame)).map((r) => {
     const tags = (r.products as Product[])
       .map((p) => ({ number: p.number, name: p.shortName ?? p.name, image: p.image, x: p.hotspot!.x, y: p.hotspot!.y }));
@@ -312,6 +314,7 @@ export default function HomePage() {
         </div>
         <PrintableCard />
       </section>
+      <FollowRow />
     </>
   );
 }

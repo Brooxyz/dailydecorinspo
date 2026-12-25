@@ -1,6 +1,6 @@
 import { SOCIAL_LINKS } from "@/lib/site";
 
-function PinterestIcon() {
+export function PinterestIcon() {
   return (
     <svg
       width="18"

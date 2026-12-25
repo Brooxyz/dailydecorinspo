@@ -22,6 +22,8 @@ import { RelatedRooms } from "@/components/RelatedRooms";
 import { RoomFixes } from "@/components/RoomFixes";
 import { StickyRoomBar } from "@/components/StickyRoomBar";
 import { ShareRoom } from "@/components/ShareRoom";
+import { FollowRow } from "@/components/FollowRow";
+import { roomPin } from "@/lib/pin";
 import { cartUrl as buildCartUrl } from "@/lib/affiliate";
 import { roomCode } from "@/lib/site";
 import { SITE_URL, seoTitle, metaDescription } from "@/lib/site";
@@ -279,9 +281,7 @@ export default async function RoomPage({
             <SaveButton kind="rooms" id={room.slug} label={room.title} variant="pill" className="max-md:hidden" />
             <ShareRoom
               className="contents"
-              pageUrl={pageUrl}
-              imageUrl={`${SITE_URL}${room.roomImage}`}
-              title={`${room.title}: shop every piece on Amazon`}
+              {...roomPin(room)}
               shortUrl={`${SITE_URL}/r/${roomCode(room.slug)}/`}
             />
           </div>
@@ -362,6 +362,7 @@ export default async function RoomPage({
       <RelatedRooms room={room} />
 
       <EmailSignup />
+      <FollowRow />
 
       {cartAsins.length >= 2 && (
         <>

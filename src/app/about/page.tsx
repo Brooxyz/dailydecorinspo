@@ -50,7 +50,16 @@ export default function AboutPage() {
             <a href="/#rooms" className="grid place-items-center min-h-12 px-5 sm:px-6 rounded-btn bg-ink text-canvas font-semibold hover:bg-ink-2 transition-colors">Browse the rooms</a>
             <a href="/finds/" className="grid place-items-center min-h-12 px-5 sm:px-6 rounded-btn border border-ink text-ink font-semibold hover:bg-surface-2 transition-colors">Shop by piece</a>
           </div>
-          <p className="mt-4 text-sm text-ink-2">
+          <ul className="mt-3 -ml-3 flex" aria-label="Our profiles">
+            {SOCIALS.map((s) => (
+              <li key={s.name}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name} className="grid place-items-center w-11 h-11 text-ink hover:text-ink-2 [&_svg]:w-[1.35rem] [&_svg]:h-[1.35rem]">
+                  <s.Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-ink-2">
             <strong className="text-ink">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
           </p>
         </div>
@@ -80,36 +89,36 @@ export default function AboutPage() {
         <h2 id="how" className={h2}>How it works</h2>
         <ol className="mt-5 grid gap-x-8 gap-y-10 md:grid-cols-3">
           <li>
-            <div className="grid grid-cols-3 gap-1 aspect-[4/3]" aria-hidden="true">
+            <a href="/#rooms" className="grid grid-cols-3 gap-1 aspect-[4/3]" aria-label="See all rooms">
               {rooms.map((r) => (
                 <span key={r.slug} className="relative">
                   <RoomImg src={r.roomImage} sizes="(min-width: 768px) 130px, 33vw" alt="" width={400} height={600} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
                 </span>
               ))}
-            </div>
+            </a>
             <h3 className="mt-4 font-semibold text-lg text-ink">1. Pick a room</h3>
             <p className="mt-1 text-ink-2 leading-relaxed">Browse by room, or by the piece you are looking for.</p>
           </li>
           <li>
-            <div className="relative aspect-[4/3] overflow-hidden" aria-hidden="true">
+            <a href={`/room/${room.slug}/`} className="relative aspect-[4/3] overflow-hidden" aria-label="See this room with its numbers">
               {/* the middle half of the 2:3 photo, so a spot at y% sits at (y - 25) * 2 */}
               <RoomImg src={room.roomImage} sizes="(min-width: 768px) 400px, 100vw" alt="" width={1000} height={1500} loading="lazy" className="w-full h-full object-cover" />
               {pieces.filter((p) => p.hotspot && p.hotspot.y > 30 && p.hotspot.y < 70).map((p) => (
                 <span key={p.number} className="piece-no absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 text-sm ring-2 ring-white" style={{ left: `${p.hotspot!.x}%`, top: `${(p.hotspot!.y - 25) * 2}%` }}>{p.number}</span>
               ))}
-            </div>
+            </a>
             <h3 className="mt-4 font-semibold text-lg text-ink">2. Tap a number</h3>
             <p className="mt-1 text-ink-2 leading-relaxed">Each number on the photo is one piece. Tap it to see what it is.</p>
           </li>
           <li>
-            <div className="grid grid-cols-3 aspect-[4/3] bg-well" aria-hidden="true">
+            <a href={`/room/${room.slug}/#shop-items`} className="grid grid-cols-3 aspect-[4/3] bg-well" aria-label="See the pieces of this room">
               {pieces.slice(0, 6).map((p) => (
                 <span key={p.number} className="relative">
                   <ProductImg src={p.image} sizes="(min-width: 768px) 130px, 33vw" alt="" width={400} height={400} loading="lazy" className="absolute inset-0 w-full h-full object-contain p-2 mix-blend-multiply" />
                   <span className="piece-no absolute left-2 top-2 w-6 h-6 text-xs">{p.number}</span>
                 </span>
               ))}
-            </div>
+            </a>
             <h3 className="mt-4 font-semibold text-lg text-ink">3. Open the exact listing</h3>
             <p className="mt-1 text-ink-2 leading-relaxed">Same color, same size. Add one piece or the whole room to your Amazon cart.</p>
           </li>

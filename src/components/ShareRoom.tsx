@@ -1,18 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { pinSaveUrl } from "@/lib/pin";
 
 /** Two small share buttons under the room title: save the room to a Pinterest board, or copy the
  *  short /r/NN link to send to a partner or roommate. */
 export function ShareRoom({ pageUrl, imageUrl, title, shortUrl, copyLabel = "Copy room link", className = "mt-4 flex flex-wrap items-center gap-2" }: { pageUrl: string; imageUrl: string; title: string; shortUrl: string; copyLabel?: string; className?: string }) {
   const [copied, setCopied] = useState(false);
-  const pinUrl =
-    "https://pinterest.com/pin/create/button/?url=" +
-    encodeURIComponent(`${pageUrl}?utm_source=pinterest&utm_medium=save_button`) +
-    "&media=" +
-    encodeURIComponent(imageUrl) +
-    "&description=" +
-    encodeURIComponent(title);
+  const pinUrl = pinSaveUrl(pageUrl, imageUrl, title);
 
   const copy = async () => {
     try {

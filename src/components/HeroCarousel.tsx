@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ProductImg, RoomImg } from "@/components/RoomImg";
+import { PinterestIcon } from "@/components/SocialIcons";
+import { pinSaveUrl, roomPin } from "@/lib/pin";
 import { webpSrcSet } from "@/lib/roomImage";
 import { seasonOf, roomNumber, CHRISTMAS_ROOMS, JANUARY_ROOMS, type Season } from "@/lib/season";
 
@@ -58,7 +60,7 @@ function warm(src: string, sizes: string): Promise<unknown> {
 
 /** The idea of the site in one block: a room photo with numbers, and the shelf with the same numbers.
  *  It moves on by itself, slowly (user, 2026-12-25). To keep that harmless: a pause button, it stops for the visit once
- *  someone uses the arrows, a number or the shelf, it waits while a pointer, finger or keyboard focus is on it, off screen
+ *  someone uses the arrows, a number, the shelf or the Pinterest link, it waits while a pointer, finger or keyboard focus is on it, off screen
  *  and in a hidden tab, and it never starts with "reduce motion" or data saver on. Changes by itself are not announced. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   // The build-time first room renders in the static HTML (the photo paints without JS). After mount the order is
@@ -148,10 +150,12 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
 
   const current = rooms[index];
   const href = `/room/${current.slug}/`;
+  const pin = roomPin(current);
   const moving = from >= 0 && from !== index;
   const layers = moving ? [from, index] : [index];
   const time = { "--slide": `${dir * 100}%`, "--slide-t": auto ? "1100ms" : "450ms" } as React.CSSProperties;
-  const arrow = "grid place-items-center w-11 h-11 rounded-full bg-white text-[#1c1c1a] shadow-[0_1px_6px_rgb(0_0_0/0.25)] hover:bg-[#1c1c1a] hover:text-white transition-colors cursor-pointer";
+  const ctrl = "group/c grid place-items-center w-11 h-11 cursor-pointer";
+  const circle = "grid place-items-center w-9 h-9 rounded-full bg-white text-[#1c1c1a] shadow-[0_1px_6px_rgb(0_0_0/0.25)] group-hover/c:bg-[#1c1c1a] group-hover/c:text-white transition-colors";
 
   return (
     <div
@@ -220,12 +224,32 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             </div>
           );
         })}
-        <div className="absolute z-20 top-3 right-3 flex gap-2">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous room" className={arrow}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        {/* Small circles in full-size touch areas: this row covers no number (page.tsx leaves out rooms with one up here) */}
+        <div className="absolute z-20 top-1 right-1 flex">
+          {canPlay && (
+            <button
+              ref={button}
+              type="button"
+              onClick={() => {
+                if (playing) return stop();
+                try { sessionStorage.removeItem(STOP_KEY); } catch { /* private mode */ }
+                setPlaying(true);
+              }}
+              aria-label={playing ? "Pause the slideshow" : "Play the slideshow"}
+              className={ctrl}
+            >
+              <span className={circle}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4l13 8-13 8z" />}
+                </svg>
+              </span>
+            </button>
+          )}
+          <button type="button" onClick={() => go(-1)} aria-label="Previous room" className={ctrl}>
+            <span className={circle}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></span>
           </button>
-          <button type="button" onClick={() => go(1)} aria-label="Next room" className={arrow}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          <button type="button" onClick={() => go(1)} aria-label="Next room" className={ctrl}>
+            <span className={circle}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></span>
           </button>
         </div>
       </div>
@@ -235,7 +259,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         {layers.map((l) => {
           const r = rooms[l], now = l === index;
           return (
-            <div key={r.slug} inert={!now} className={`absolute inset-0 flex flex-col ${moving ? (now ? "hero-fade-in" : "hero-fade-out") : ""}`}>
+            <div key={r.slug} inert={!now} className={`absolute inset-0 bg-well flex flex-col ${moving ? (now ? "hero-fade-in" : "hero-fade-out") : ""}`}>
               {r.tags.map((t) => (
                 <a
                   key={t.number}
@@ -260,31 +284,18 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       </div>
 
       {/* Two title lines are kept free on phones, so a longer name never pushes the page down */}
-      <div className="max-sm:pl-4 pt-3 min-h-[4.25rem] sm:min-h-14 flex items-start justify-between gap-4" aria-live={playing ? "off" : "polite"}>
-        <a href={href} className="font-display text-lg leading-snug text-ink hover:underline underline-offset-4 line-clamp-2 sm:line-clamp-1">{current.title}</a>
-        <a href={href} className="shrink-0 pt-0.5 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">Shop the room</a>
-      </div>
-      <div className="flex justify-center sm:justify-end pt-1">
-        {canPlay && (
-          <button
-            ref={button}
-            type="button"
-            onClick={() => {
-              if (playing) return stop();
-              try { sessionStorage.removeItem(STOP_KEY); } catch { /* private mode */ }
-              setPlaying(true);
-            }}
-            aria-label={playing ? "Pause the slideshow" : "Play the slideshow"}
-            title={playing ? "Pause" : "Play"}
-            className="grid place-items-center w-11 h-11 rounded-full text-ink hover:bg-surface-2 transition-colors cursor-pointer"
-          >
-            <span className="grid place-items-center w-8 h-8 rounded-full border border-line-strong" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4l13 8-13 8z" />}
-              </svg>
-            </span>
-          </button>
-        )}
+      <div className="col-span-2 max-sm:px-4 pt-3" aria-live={playing ? "off" : "polite"}>
+        <p className="!max-w-none max-sm:min-h-[3.125rem] font-display text-lg leading-snug text-ink">
+          <a href={href} className="line-clamp-2 sm:line-clamp-1 text-balance hover:underline underline-offset-4">{current.title}</a>
+        </p>
+        <p className="!max-w-none flex flex-wrap gap-x-6 text-sm font-semibold text-ink">
+          <a href={href} className="inline-flex items-center min-h-11 underline underline-offset-4 decoration-line-strong hover:decoration-ink">Shop the room</a>
+          {/* Always the room on screen: reaching this link stops the movement */}
+          <a href={pinSaveUrl(pin.pageUrl, pin.imageUrl, pin.title)} target="_blank" rel="noopener noreferrer" onFocus={stop} className="inline-flex items-center gap-1.5 min-h-11 underline underline-offset-4 decoration-line-strong hover:decoration-ink">
+            <PinterestIcon />
+            Save to Pinterest
+          </a>
+        </p>
       </div>
     </div>
   );
