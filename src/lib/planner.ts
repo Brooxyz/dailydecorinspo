@@ -460,16 +460,16 @@ function useZones(i: Item): { r: Rect; why: string }[] {
   const h = i.w / 2;
   if (i.kind === "bed") {
     const both = i.w >= 54;
-    const z = [{ r: local(i, -h - 24, -h, 20, i.d), why: "Getting into bed" }, { r: local(i, h, h + 24, 20, i.d), why: "Getting into bed" }];
+    const z = [{ r: local(i, -h - 24, -h, 20, i.d), why: "get into bed here" }, { r: local(i, h, h + 24, 20, i.d), why: "get into bed here" }];
     return both ? z : z.slice(0, 1);
   }
-  if (i.kind === "dresser") return [{ r: local(i, -h, h, i.d, i.d + 30), why: "Opening the drawers" }];
-  if (i.kind === "desk") return [{ r: local(i, -14, 14, i.d, i.d + 34), why: "Pulling out the desk chair" }];
-  if (i.kind === "bookcase" || i.kind === "console") return [{ r: local(i, -h, h, i.d, i.d + 24), why: i.kind === "console" ? "Reaching it" : "Reaching the shelves" }];
-  if (i.kind === "tv" || i.kind === "cabinet") return [{ r: local(i, -h, h, i.d, i.d + 24), why: "Opening it" }];
-  if (i.kind === "recliner") return [{ r: local(i, -h + 4, h - 4, i.d, i.d + 22), why: "Putting the footrest up" }];
-  if (i.kind === "piano") return [{ r: local(i, -16, 16, i.d, i.d + 28), why: "Sitting down to play" }];
-  if (i.kind === "dining") return [{ r: grow(box(i), i.w <= 32 ? 24 : 30), why: "Pulling out the chairs" }];
+  if (i.kind === "dresser") return [{ r: local(i, -h, h, i.d, i.d + 30), why: "open the dresser drawers" }];
+  if (i.kind === "desk") return [{ r: local(i, -14, 14, i.d, i.d + 34), why: "pull out the desk chair" }];
+  if (i.kind === "bookcase" || i.kind === "console") return [{ r: local(i, -h, h, i.d, i.d + 24), why: i.kind === "console" ? "reach the console table" : "reach the shelves" }];
+  if (i.kind === "tv" || i.kind === "cabinet") return [{ r: local(i, -h, h, i.d, i.d + 24), why: `open the ${lower(i.kind)}` }];
+  if (i.kind === "recliner") return [{ r: local(i, -h + 4, h - 4, i.d, i.d + 22), why: "put the recliner footrest up" }];
+  if (i.kind === "piano") return [{ r: local(i, -16, 16, i.d, i.d + 28), why: "sit down at the piano" }];
+  if (i.kind === "dining") return [{ r: grow(box(i), i.w <= 32 ? 24 : 30), why: "pull out the dining chairs" }];
   return [];
 }
 function blockedZones(s: Scene, items: Item[]) {
@@ -487,7 +487,7 @@ function blockedZones(s: Scene, items: Item[]) {
       const h = i.w / 2;
       const other = local(i, h, h + 24, 20, i.d);
       const free = (r: Rect) => inside(s.room, r) && !s.blocks.some((b) => hit(b, r)) && !items.some((o) => o !== i && o.kind !== "rug" && o.kind !== "nightstand" && solids(o).some((q) => hit(q, r)));
-      if (!free(other) && !free(useZones(i)[0].r)) out.push({ item: i, why: "Getting into bed", by: [] });
+      if (!free(other) && !free(useZones(i)[0].r)) out.push({ item: i, why: "get into bed here", by: [] });
       continue;
     }
     if (bad.length) out.push({ item: i, why: bad[0].why, by: bad.flatMap((b) => b.by) });
@@ -1148,7 +1148,7 @@ export function check(room: Room, items: Item[]): Note[] {
     if (solids(items[a]).some((r) => solids(items[b]).some((q) => hit(r, q)))) out.push({ level: "bad", text: `The ${nm(items[a].id)} and the ${nm(items[b].id)} overlap.`, ids: [items[a].id, items[b].id] });
   }
   if (out.some((n) => n.level === "bad")) return out;
-  for (const z of blockedZones(s, items)) out.push({ level: "tight", text: `${z.why} is tight at the ${nm(z.item.id)}.`, ids: [z.item.id, ...z.by] });
+  for (const z of blockedZones(s, items)) out.push({ level: "tight", text: `There's little room to ${z.why}.`, ids: [z.item.id, ...z.by] });
   const lost = reach(s, items, 24);
   for (const id of lost) out.push(id.startsWith("door") && !items.some((i) => i.id === id)
     ? { level: "tight", text: "The way between the doors is narrower than 24 in.", ids: [] }

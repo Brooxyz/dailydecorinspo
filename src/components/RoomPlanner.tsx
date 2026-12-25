@@ -1149,10 +1149,11 @@ const Tile = ({ label, n, onClick, children }: { label: string; n: number; onCli
 function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerProduct[]; rest: PlannerProduct[]; palette: Palette; chosen?: string; onChoose: (p: PlannerProduct) => void }) {
   const [all, setAll] = useState("");
   if (!fit.length && !rest.length) return null;
-  // the other sizes of the piece in the plan come first; every other pattern shows once
-  const mine = [...fit, ...rest].find((p) => p.asin === chosen), seen = new Set(fit.map((p) => p.image)), same = (p: PlannerProduct) => !!mine?.image && p.image === mine.image;
-  const more = [...rest.filter(same), ...oneSizeEach(rest.filter((p) => !same(p) && !(p.image && seen.has(p.image))), mine ? Math.max(mine.w, mine.d) : 0)];
-  const top = [...fit].sort((a, b) => Number(b.asin === chosen) - Number(a.asin === chosen));
+  // every photo shows once; only the piece in the plan also lists its other sizes, first in the second row
+  const mine = [...fit, ...rest].find((p) => p.asin === chosen), size = mine ? Math.max(mine.w, mine.d) : fit.length ? Math.max(fit[0].w, fit[0].d) : 0;
+  const near = oneSizeEach(fit, size, chosen), shown = new Set(near.map((p) => p.image)), same = (p: PlannerProduct) => !!mine?.image && p.image === mine.image;
+  const more = [...[...fit, ...rest].filter((p) => same(p) && !near.includes(p)), ...oneSizeEach(rest.filter((p) => !same(p) && !(p.image && shown.has(p.image))), size)];
+  const top = [...near].sort((a, b) => Number(b.asin === chosen) - Number(a.asin === chosen));
   const card = (p: PlannerProduct) => {
     const on = p.asin === chosen;
     return (
@@ -1179,9 +1180,9 @@ function Suggestions({ fit, rest, palette, chosen, onChoose }: { fit: PlannerPro
   );
   return (
     <div className="mt-3">
+      <p className="mb-2 text-xs text-muted"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
       {fit.length > 0 && <><p className="text-sm text-ink-2">About this size, and they go with {palette.name.toLowerCase()}:</p>{strip("f", top)}</>}
       {more.length > 0 && <><p className="mt-2 text-sm text-ink-2">Other sizes and shapes. Choose one and the plan takes its size:</p>{strip("r", more)}</>}
-      <p className="text-xs text-muted"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
     </div>
   );
 }
