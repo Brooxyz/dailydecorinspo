@@ -15,7 +15,7 @@ KEY = "062b81cae68b0c0a11ab508191fec3d0"
 
 
 def sitemap_urls():
-    with urllib.request.urlopen(f"{SITE}/sitemap.xml", timeout=30) as r:
+    with urllib.request.urlopen(urllib.request.Request(f"{SITE}/sitemap.xml", headers={"User-Agent": "ddi-indexnow/1.0"}), timeout=30) as r:
         return re.findall(r"<loc>([^<]+)</loc>", r.read().decode("utf-8"))
 
 

@@ -12,7 +12,7 @@ export type FixedKind = "door" | "opening" | "window" | "counter" | "island" | "
 export type ItemKind =
   | "sofa" | "sectional" | "tv" | "coffee" | "chair" | "side" | "lamp" | "rug" | "bed" | "nightstand"
   | "dresser" | "dining" | "desk" | "bookcase" | "plant" | "stools" | "seat" | "ottoman" | "console" | "bench"
-  | "recliner" | "chaise" | "cabinet" | "cart" | "mirror" | "piano" | "petbed" | "other";
+  | "recliner" | "chaise" | "cabinet" | "cart" | "mirror" | "piano" | "petbed" | "deskchair" | "other";
 
 type Pt = [number, number];
 /** p: the exact outline when the piece is round or stands at an angle; x, y, w, h is then the box around it */
@@ -75,9 +75,9 @@ export const SIZES: Partial<Record<ItemKind, Size[]>> = {
   ],
   bed: [
     { id: "queen", label: "Queen", w: 64, d: 84 },
-    { id: "king", label: "King", w: 80, d: 84 },
-    { id: "full", label: "Full", w: 57, d: 79 },
-    { id: "twin", label: "Twin", w: 42, d: 79 },
+    { id: "king", label: "King", w: 80, d: 84, only: true },
+    { id: "full", label: "Full", w: 58, d: 80 },
+    { id: "twin", label: "Twin", w: 42, d: 80 },
   ],
   dining: [
     { id: "60", label: "Seats 6", w: 60, d: 36 },
@@ -100,6 +100,7 @@ export const SIZES: Partial<Record<ItemKind, Size[]>> = {
     { id: "8x10", label: "8 x 10 ft", w: 120, d: 96 },
     { id: "6x9", label: "6 x 9 ft", w: 108, d: 72 },
     { id: "5x7", label: "5 x 7 ft", w: 84, d: 60 },
+    { id: "4x6", label: "4 x 6 ft", w: 72, d: 48, only: true },
     { id: "r8", label: "8 ft round", w: 96, d: 96, round: true, only: true },
     { id: "r6", label: "6 ft round", w: 72, d: 72, round: true, only: true },
     { id: "run", label: "Runner", w: 96, d: 30, only: true },
@@ -140,15 +141,15 @@ export const SIZES: Partial<Record<ItemKind, Size[]>> = {
 const ONE: Partial<Record<ItemKind, { w: number; d: number; round?: boolean }>> = {
   lamp: { w: 15, d: 15, round: true },
   nightstand: { w: 18, d: 16 }, plant: { w: 16, d: 16, round: true }, stools: { w: 40, d: 16 },
-  seat: { w: 18, d: 18 }, console: { w: 48, d: 14 }, bench: { w: 44, d: 16 },
-  recliner: { w: 35, d: 37 }, chaise: { w: 28, d: 62 }, cart: { w: 34, d: 16 }, mirror: { w: 28, d: 10 }, piano: { w: 58, d: 25 }, other: { w: 30, d: 20 },
+  seat: { w: 18, d: 18 }, deskchair: { w: 25, d: 25 }, console: { w: 48, d: 14 }, bench: { w: 44, d: 16 },
+  recliner: { w: 35, d: 37 }, chaise: { w: 56, d: 60 }, cart: { w: 34, d: 16 }, mirror: { w: 28, d: 10 }, piano: { w: 58, d: 25 }, other: { w: 30, d: 20 },
 };
 export const NAMES: Record<ItemKind, string> = {
   sofa: "Couch", sectional: "L-shaped couch", tv: "TV stand", coffee: "Coffee table", chair: "Armchair", side: "Side table",
   lamp: "Floor lamp", rug: "Rug", bed: "Bed", nightstand: "Nightstand", dresser: "Dresser", dining: "Dining table",
   desk: "Desk", bookcase: "Bookcase", plant: "Plant", stools: "Counter stools",
   seat: "Dining chair", ottoman: "Ottoman", console: "Console table", bench: "Bench",
-  recliner: "Recliner", chaise: "Chaise lounge", cabinet: "Sideboard", cart: "Bar cart", mirror: "Floor mirror", piano: "Piano", petbed: "Pet bed", other: "Something else",
+  recliner: "Recliner", chaise: "Chaise lounge", cabinet: "Sideboard", cart: "Bar cart", mirror: "Floor mirror", piano: "Piano", petbed: "Pet bed", deskchair: "Desk chair", other: "Something else",
 };
 /** the name inside a sentence */
 export const lower = (k: ItemKind) => (k === "tv" ? "TV stand" : k === "sectional" ? "L-shaped couch" : k === "other" ? "extra piece" : NAMES[k].toLowerCase());
@@ -158,7 +159,7 @@ export const LIMITS: Record<ItemKind, [number, number, number, number]> = {
   side: [10, 30, 10, 30], lamp: [8, 24, 8, 24], rug: [24, 180, 24, 180], bed: [36, 84, 72, 92], nightstand: [10, 34, 10, 24],
   dresser: [24, 80, 12, 24], dining: [24, 108, 24, 54], desk: [28, 84, 16, 36], bookcase: [14, 96, 8, 20], plant: [6, 36, 6, 36],
   stools: [18, 100, 14, 20], seat: [14, 26, 14, 26], ottoman: [12, 48, 12, 40], console: [20, 84, 8, 20], bench: [24, 72, 12, 24],
-  recliner: [26, 48, 28, 46], chaise: [22, 40, 44, 78], cabinet: [22, 90, 11, 24], cart: [14, 44, 10, 24], mirror: [14, 48, 3, 20], piano: [40, 66, 14, 72], petbed: [14, 60, 12, 48], other: [6, 144, 6, 144],
+  recliner: [26, 48, 28, 46], chaise: [22, 62, 44, 78], cabinet: [22, 90, 11, 24], cart: [14, 44, 10, 24], mirror: [14, 48, 3, 20], piano: [40, 66, 14, 72], petbed: [14, 60, 12, 48], deskchair: [16, 34, 16, 34], other: [6, 144, 6, 144],
 };
 export const FIXED_NAMES: Record<FixedKind, string> = {
   door: "Door", opening: "Wide opening", window: "Window", counter: "Kitchen counter", island: "Kitchen island",
@@ -174,12 +175,60 @@ export const FIXED_SIZE: Record<FixedKind, { len: number; depth: number; min: nu
 /** Fixed things that stand on the floor anywhere, not on a wall */
 export const FREE: FixedKind[] = ["island", "column", "stairs"];
 
-export const ROOM_TYPES: Record<RoomType, { label: string; wants: ItemKind[]; extra: ItemKind[] }> = {
-  living: { label: "Living room", wants: ["sofa", "tv", "coffee", "rug", "chair", "side", "lamp"], extra: ["sectional", "ottoman", "bookcase", "cabinet", "plant", "recliner", "dining", "seat", "console", "bench", "desk", "chaise", "cart", "mirror", "petbed", "piano", "stools", "other"] },
-  bedroom: { label: "Bedroom", wants: ["bed", "nightstand", "rug", "dresser", "lamp"], extra: ["chair", "desk", "bookcase", "plant"] },
-  dining: { label: "Dining room", wants: ["dining", "rug", "dresser", "plant"], extra: ["bookcase", "lamp", "stools", "chair"] },
-  office: { label: "Home office", wants: ["desk", "bookcase", "rug", "chair", "lamp"], extra: ["sofa", "side", "plant", "dresser"] },
-  studio: { label: "Studio", wants: ["bed", "sofa", "tv", "nightstand", "coffee", "dining", "rug", "lamp"], extra: ["desk", "chair", "dresser", "bookcase", "plant", "stools", "side"] },
+type RoomInfo = {
+  label: string; tab: string;
+  /** what the first plan holds */
+  wants: ItemKind[];
+  /** what else is on the "Add furniture" list */
+  extra: ItemKind[];
+  /** other mixes for "Surprise me" in a room the visitor has not changed yet */
+  mixes: ItemKind[][];
+  /** usual sizes, small to large, in inches */
+  sizes: [number, number][];
+  /** the room it starts with: size, then what is in the walls (kind, side, where along the wall, length) */
+  start: { w: number; h: number; fixed: [FixedKind, Side, number, number?][] };
+};
+const LIVING: ItemKind[] = ["sofa", "tv", "coffee", "rug", "chair", "side", "lamp"], SLEEP: ItemKind[] = ["bed", "nightstand", "nightstand", "rug", "dresser"], STUDIO: ItemKind[] = ["bed", "nightstand", "sofa", "coffee", "tv", "rug"];
+export const ROOM_TYPES: Record<RoomType, RoomInfo> = {
+  living: {
+    label: "Living room", tab: "Living", wants: LIVING,
+    extra: ["sectional", "ottoman", "bookcase", "cabinet", "plant", "recliner", "dining", "seat", "console", "bench", "desk", "deskchair", "chaise", "cart", "mirror", "petbed", "piano", "stools", "other"],
+    mixes: [
+      [...LIVING, "plant"], ["sofa", "tv", "coffee", "rug", "chair", "chair", "side", "lamp"],
+      ["sectional", "tv", "coffee", "rug", "side", "lamp", "plant"], ["sofa", "tv", "coffee", "rug", "chair", "lamp", "bookcase"],
+      ["sofa", "tv", "coffee", "rug", "ottoman", "side", "lamp", "plant"], ["sofa", "tv", "coffee", "rug", "chair", "side", "plant", "cabinet"],
+    ],
+    sizes: [[120, 144], [144, 192], [192, 240]],
+    start: { w: 144, h: 168, fixed: [["door", "s", 104], ["window", "n", 42, 60]] },
+  },
+  bedroom: {
+    label: "Bedroom", tab: "Bedroom", wants: [...SLEEP, "lamp"],
+    extra: ["bench", "chair", "mirror", "plant", "desk", "deskchair", "tv", "bookcase", "chaise", "ottoman", "side", "cabinet", "console", "recliner", "petbed", "other"],
+    mixes: [[...SLEEP, "bench"], [...SLEEP, "mirror", "plant"], [...SLEEP, "chair", "lamp"], [...SLEEP, "desk"], [...SLEEP, "bench", "plant", "mirror"], [...SLEEP, "bookcase", "lamp"]],
+    sizes: [[120, 120], [144, 156], [168, 192]],
+    start: { w: 144, h: 156, fixed: [["door", "s", 106], ["window", "w", 48, 60], ["closet", "s", 12, 60]] },
+  },
+  dining: {
+    label: "Dining room", tab: "Dining", wants: ["dining", "rug", "cabinet", "plant"],
+    extra: ["seat", "cart", "mirror", "bookcase", "lamp", "console", "bench", "chair", "side", "desk", "deskchair", "piano", "petbed", "stools", "other"],
+    mixes: [["dining", "rug", "cabinet", "cart", "plant"], ["dining", "rug", "cabinet", "mirror", "plant"], ["dining", "rug", "bookcase", "lamp", "plant"], ["dining", "rug", "console", "mirror", "plant"], ["dining", "rug", "cabinet", "lamp"]],
+    sizes: [[120, 144], [144, 168], [168, 216]],
+    start: { w: 144, h: 168, fixed: [["opening", "s", 42], ["window", "n", 42, 60]] },
+  },
+  office: {
+    label: "Home office", tab: "Office", wants: ["desk", "bookcase", "rug", "chair", "lamp"],
+    extra: ["deskchair", "plant", "side", "cabinet", "sofa", "coffee", "ottoman", "console", "dresser", "recliner", "chaise", "mirror", "bed", "nightstand", "petbed", "piano", "other"],
+    mixes: [["desk", "bookcase", "rug", "chair", "plant"], ["desk", "bookcase", "bookcase", "rug", "lamp", "plant"], ["desk", "cabinet", "rug", "chair", "lamp"], ["desk", "bookcase", "rug", "chair", "side", "plant"], ["desk", "cabinet", "bookcase", "rug", "plant"]],
+    sizes: [[96, 120], [120, 144], [144, 168]],
+    start: { w: 120, h: 144, fixed: [["door", "s", 82], ["window", "n", 36, 48]] },
+  },
+  studio: {
+    label: "Studio", tab: "Studio", wants: [...STUDIO, "dining", "lamp"],
+    extra: ["dresser", "desk", "deskchair", "chair", "side", "bookcase", "plant", "seat", "cabinet", "console", "ottoman", "bench", "mirror", "cart", "sectional", "recliner", "chaise", "petbed", "stools", "other"],
+    mixes: [[...STUDIO, "desk", "lamp"], [...STUDIO, "dining", "dresser", "plant"], [...STUDIO, "dining", "bookcase", "lamp"], [...STUDIO, "chair", "dresser", "lamp"], [...STUDIO, "desk", "bookcase", "plant"]],
+    sizes: [[168, 216], [192, 264], [216, 336]],
+    start: { w: 192, h: 264, fixed: [["door", "s", 20], ["counter", "s", 72, 114], ["window", "n", 24, 60], ["window", "n", 110, 60]] },
+  },
 };
 
 // ---------- geometry ----------
@@ -426,8 +475,9 @@ function useZones(i: Item): { r: Rect; why: string }[] {
 function blockedZones(s: Scene, items: Item[]) {
   const out: { item: Item; why: string; by: string[] }[] = [];
   for (const i of items) {
+    // chairs that belong to a table can be pushed in, so they never count as "in the way" here
     const zs = useZones(i).map((z) => {
-      const by = items.filter((o) => o !== i && o.of !== i.id && o.kind !== "rug" && !(i.kind === "bed" && o.kind === "nightstand") && solids(o).some((r) => hit(r, z.r))).map((o) => o.id);
+      const by = items.filter((o) => o !== i && !o.of && o.kind !== "rug" && !(i.kind === "bed" && o.kind === "nightstand") && solids(o).some((r) => hit(r, z.r))).map((o) => o.id);
       const wall = !inside(s.room, z.r) || s.blocks.some((b) => hit(b, z.r));
       return { why: z.why, by, bad: by.length > 0 || wall };
     });
@@ -452,7 +502,7 @@ function reach(s: Scene, items: Item[], width: number) {
   const W = Math.ceil(s.room.w / CELL), H = Math.ceil(s.room.h / CELL), half = width / 2 - 1;
   const grid = new Uint8Array(W * H);
   // chairs can be pushed aside
-  const rs = [...s.blocks, ...items.filter((i) => i.kind !== "rug" && i.kind !== "seat").flatMap(solids)];
+  const rs = [...s.blocks, ...items.filter((i) => i.kind !== "rug" && i.kind !== "seat" && i.kind !== "deskchair").flatMap(solids)];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const cx = (x + 0.5) * CELL, cy = (y + 0.5) * CELL;
     let ok = cx > half - 6 && cy > half - 6 && cx < s.room.w - half + 6 && cy < s.room.h - half + 6;
@@ -475,7 +525,7 @@ function reach(s: Scene, items: Item[], width: number) {
   const lost: string[] = [];
   s.doors.slice(1).forEach(([x, y], n) => { if (!near(x, y, 16, 2).length) lost.push(`door${n + 1}`); });
   for (const i of items) {
-    if (["rug", "lamp", "plant", "side", "coffee", "nightstand", "tv", "stools", "seat", "ottoman", "console", "bench", "mirror", "cart", "petbed", "other"].includes(i.kind)) continue;
+    if (["rug", "lamp", "plant", "side", "coffee", "nightstand", "tv", "stools", "seat", "deskchair", "ottoman", "console", "bench", "mirror", "cart", "petbed", "other"].includes(i.kind)) continue;
     // touch: any reached cell within a step of the piece
     const r = grow(box(i), half + 10);
     let ok = false;
@@ -534,7 +584,7 @@ function rugFor(s: Scene, want: Want, cx: number, cy: number, rot: Rot, items: I
   return null;
 }
 
-type Ctx = { s: Scene; r: () => number; wants: Map<ItemKind, Want>; items: Item[]; pins: Item[]; left: ItemKind[] };
+type Ctx = { s: Scene; type: RoomType; r: () => number; wants: Map<ItemKind, Want>; /** how many nightstands were asked for */ stands: number; items: Item[]; pins: Item[]; left: ItemKind[] };
 const has = (c: Ctx, k: ItemKind) => c.wants.has(k) && !c.items.some((i) => i.kind === k);
 const push = (c: Ctx, i: Item | null, gap = 0) => { if (i && fits(c.s, i, c.items, gap)) { c.items.push(i); return true; } return false; };
 
@@ -664,13 +714,17 @@ function sleeping(c: Ctx) {
     const z = sizesFor(c.wants.get("nightstand")!)[0], got = c.items.filter((i) => i.kind === "nightstand");
     const side = (i: Item) => (i.x - bed!.x) * across(bed!.rot)[0] + (i.y - bed!.y) * across(bed!.rot)[1];
     let n = got.length;
-    for (const k of [1, -1]) {
-      if (n >= (bed.w < 54 ? 1 : 2)) break;
+    for (const k of c.stands < 2 && r() < 0.5 ? [-1, 1] : [1, -1]) {
+      if (n >= Math.min(c.stands, bed.w < 54 ? 1 : 2)) break;
       if (got.some((i) => side(i) * k > 0)) continue; // a kept one already stands on this side
       const [x, y] = ahead(bed, -bed.d / 2 + z.d / 2, k * (bed.w / 2 + z.w / 2 + 2));
       if (push(c, make("nightstand", z, x, y, bed.rot, c.items.some((i) => i.id === "nightstand") ? 2 : 1))) n++;
     }
     if (!n) c.left.push("nightstand");
+  }
+  if (has(c, "bench")) {
+    const z = sizesFor(c.wants.get("bench")!)[0], [x, y] = ahead(bed, bed.d / 2 + z.d / 2 + 2);
+    push(c, make("bench", z, x, y, bed.rot)); // no room at the foot of the bed: a wall will do
   }
   if (has(c, "rug") && !c.items.some((i) => i.kind === "rug") && !(c.wants.has("sofa") || c.wants.has("sectional"))) {
     // under the lower two thirds of the bed, wide side across it
@@ -749,6 +803,13 @@ function walls(c: Ctx, kinds: ItemKind[]) {
         if (k === "desk") cost += win ? -14 : 0;
         if (k === "dresser" || k === "lamp") cost += win ? 14 : 0;
         if (k === "plant") cost += win ? -10 : 0;
+        if (c.type !== "living" && ["tv", "cabinet", "dresser", "console"].includes(k)) {
+          // long low pieces look right in the middle of a wall; a dresser or TV also faces the bed
+          const bed = c.type === "bedroom" && k !== "console" ? c.items.find((i) => i.kind === "bed") : null, flat = it.rot % 180 === 0;
+          if (bed && it.rot === opp(bed.rot)) cost += Math.min(30, Math.abs(flat ? it.x - bed.x : it.y - bed.y) / 3) - 16;
+          else cost += Math.min(...s.walls.filter((q) => q.rot === it.rot).map((q) => Math.abs((flat ? it.x : it.y) - (q.a + q.b) / 2))) / 6 + (bed && k === "tv" ? 30 : 0);
+          if (k !== "dresser" && win) cost += 14;
+        }
         if (cost < best) { best = cost; got = it; }
       }
       if (got) break;
@@ -758,17 +819,18 @@ function walls(c: Ctx, kinds: ItemKind[]) {
 }
 
 function build(s: Scene, type: RoomType, wants: Want[], pins: Item[], seed: number): Ctx {
-  const c: Ctx = { s, r: rng(seed), wants: new Map([...wants].reverse().map((w) => [w.kind, w])), items: pins.map((p) => ({ ...p })), pins, left: [] };
+  const c: Ctx = { s, type, stands: wants.filter((w) => w.kind === "nightstand").length, r: rng(seed), wants: new Map([...wants].reverse().map((w) => [w.kind, w])), items: pins.map((p) => ({ ...p })), pins, left: [] };
   if (type === "bedroom" || type === "studio") sleeping(c);
   if (type === "dining") eating(c, true);
   if (type === "office") walls(c, ["desk"]);
   if (c.wants.has("sofa") || c.wants.has("sectional")) seating(c);
   if (type !== "dining") eating(c, false);
-  walls(c, ["desk", "dresser", "tv", "bookcase", "console", "bench", "chair", "lamp", "plant"].filter((k) => !c.left.includes(k as ItemKind)) as ItemKind[]);
+  walls(c, [...["desk", "dresser", "tv"], ...(type === "living" ? [] : ["cabinet"]), ...["bookcase", "console", "bench"], ...(type === "living" ? [] : ["cart", "mirror"]), ...["chair", "lamp", "plant"]].filter((k) => !c.left.includes(k as ItemKind)) as ItemKind[]);
   // a rug that no group asked for
   if (has(c, "rug") && !c.items.some((i) => ["bed", "sofa", "sectional", "dining"].includes(i.kind))) {
     let got: Item | null = null;
-    for (const z of sizesFor(c.wants.get("rug")!)) {
+    const w0 = c.wants.get("rug")!;
+    for (const z of [...sizesFor(w0), ...(w0.size || w0.w ? [] : [{ id: "4x6", w: 72, d: 48 }])]) {
       for (let n = 0; n < 24 && !got; n++) {
         const rot = (n % 2 ? 90 : 0) as Rot, w = rot ? z.d : z.w, h = rot ? z.w : z.d;
         if (w > s.room.w - 14 || h > s.room.h - 14) continue;
@@ -784,7 +846,7 @@ function build(s: Scene, type: RoomType, wants: Want[], pins: Item[], seed: numb
   return c;
 }
 
-const WEIGHT: Partial<Record<ItemKind, number>> = { sofa: 120, sectional: 120, bed: 160, dining: 70, desk: 70, tv: 60, nightstand: 26, coffee: 34, dresser: 34, rug: 34, console: 14, bench: 12, ottoman: 10, seat: 6, chair: 22, stools: 18, bookcase: 18, side: 10, lamp: 10, plant: 6 };
+const WEIGHT: Partial<Record<ItemKind, number>> = { sofa: 120, sectional: 120, bed: 160, dining: 70, desk: 70, tv: 60, nightstand: 26, coffee: 34, dresser: 34, rug: 34, console: 14, bench: 12, ottoman: 10, seat: 6, cabinet: 24, mirror: 10, cart: 10, chair: 22, stools: 18, bookcase: 18, side: 10, lamp: 10, plant: 6 };
 
 function rate(s: Scene, c: Ctx): number {
   const { items } = c, by = (k: ItemKind) => items.find((i) => i.kind === k);
@@ -812,6 +874,9 @@ function rate(s: Scene, c: Ctx): number {
     if (f) { const q = fixedRect(s.room, f); const [x, y] = [q.x + q.w / 2 - couch.x, q.y + q.h / 2 - couch.y]; v += x * dir(couch.rot)[0] + y * dir(couch.rot)[1] > 30 ? 14 : -8; }
   }
   if (bed) {
+    if (c.stands > 1 && bed.w >= 54) v -= (2 - Math.min(2, items.filter((i) => i.kind === "nightstand").length)) * 16;
+    const foot = by("bench"); // it belongs at the foot of the bed
+    if (foot && Math.hypot(foot.x - ahead(bed, bed.d / 2 + foot.d / 2 + 2)[0], foot.y - ahead(bed, bed.d / 2 + foot.d / 2 + 2)[1]) > 4) v -= 10;
     v += faces(bed) ? 14 : 0;
     if (windowsAt(s, grow(box(bed), 2)) && bed.w > 0) v -= 6;
     const mid = bed.rot % 180 === 0 ? Math.abs(bed.x - s.room.w / 2) : Math.abs(bed.y - s.room.h / 2);
@@ -825,7 +890,7 @@ function rate(s: Scene, c: Ctx): number {
 
 /** where the big pieces stand: two plans with the same signature look the same to a person */
 export const signature = (items: Item[]) =>
-  items.filter((i) => ["sofa", "sectional", "bed", "dining", "desk", "tv", "dresser"].includes(i.kind)).map((i) => `${i.kind}${i.rot}:${Math.round(i.x / 30)},${Math.round(i.y / 30)}`).sort().join("|");
+  items.filter((i) => ["sofa", "sectional", "bed", "dining", "desk", "tv", "dresser", "cabinet"].includes(i.kind)).map((i) => `${i.kind}${i.rot}:${Math.round(i.x / 30)},${Math.round(i.y / 30)}`).sort().join("|");
 
 /** plans for a room, best first, each clearly different from the others */
 export function plans(room: Room, type: RoomType, wants: Want[], pins: Item[] = [], seed = 1, tries = 220, keep = 8): Plan[] {
@@ -872,8 +937,10 @@ export function plans(room: Room, type: RoomType, wants: Want[], pins: Item[] = 
     for (const k of new Set(wants.map((w) => w.kind))) {
       const l = wants.filter((w) => w.kind === k);
       while (count(items, k) < l.length) {
-        const it = addPiece(room, items, l[count(items, k)], seed * 100 + n);
-        if (!it) { left = [...left, k]; break; }
+        const it = addPiece(room, items, l[count(items, k)], seed * 100 + n), bed = k === "nightstand" && items.find((i) => i.kind === "bed");
+        // the second nightstand goes beside the bed or not at all
+        if (it && bed && l.length < 3 && count(items, k) && !atBed(bed, it)) break;
+        if (!it) { if (k !== "nightstand" || !count(items, k)) left = [...left, k]; break; }
         items.push(it);
       }
     }
@@ -892,9 +959,9 @@ export function plans(room: Room, type: RoomType, wants: Want[], pins: Item[] = 
 export const seatCount = (t: Item) => (t.kind === "desk" ? 1 : t.round ? (t.w < 36 ? 2 : t.w < 52 ? 4 : 6) : t.w < 44 ? (t.w >= 34 && t.d >= t.w - 6 ? 4 : 2) : t.w < 58 ? 4 : t.w < 80 ? 6 : 8);
 export const newId = (items: Item[], kind: ItemKind) => { let n = 1; while (items.some((i) => i.id === (n > 1 ? `${kind}${n}` : kind))) n++; return n > 1 ? `${kind}${n}` : kind; };
 export function seatsFor(t: Item, n: number, items: Item[]): Item[] {
-  const out: Item[] = [], z = ONE.seat!;
+  const kind: ItemKind = t.kind === "desk" ? "deskchair" : "seat", out: Item[] = [], z = ONE[kind]!;
   const [ax, ay] = across(t.rot), [fx, fy] = dir(t.rot);
-  const put = (a: number, f: number, by: number) => out.push({ ...make("seat", z, t.x + ax * a + fx * f, t.y + ay * a + fy * f, turn(t.rot, by)), id: newId([...items, ...out], "seat"), of: t.id });
+  const put = (a: number, f: number, by: number) => out.push({ ...make(kind, z, t.x + ax * a + fx * f, t.y + ay * a + fy * f, turn(t.rot, by)), id: newId([...items, ...out], kind), of: t.id });
   if (t.kind === "desk") { if (n > 0) put(0, t.d / 2 + 9, 180); return out; }
   if (t.round) {
     for (let k = 0; k < n; k++) { const g = (k * 360) / n, r = t.w / 2 + 5; put(sin(g) * r, -cos(g) * r, g); }
@@ -926,10 +993,22 @@ export const wantsOf = (items: Item[], left: ItemKind[] = []): Want[] => [
 
 // ---------- one more piece, without moving the others ----------
 const SIT: ItemKind[] = ["chair", "recliner", "chaise"];
+/** the two places next to the head of a bed */
+const atHead = (bed: Item, z: { w: number; d: number }) => [1, -1].map((q) => ahead(bed, -bed.d / 2 + z.d / 2, q * (bed.w / 2 + z.w / 2 + 2)));
+const atBed = (bed: Item, i: Item) => atHead(bed, i).some(([x, y]) => Math.hypot(i.x - x, i.y - y) < 6);
+/** a wider or narrower bed takes the nightstands beside it along */
+export const besideBed = (items: Item[], was: Item, bed: Item): Item[] =>
+  items.map((i) => {
+    const n = i.kind === "nightstand" && !i.pinned ? atHead(was, i).findIndex(([x, y]) => Math.hypot(i.x - x, i.y - y) < 6) : -1;
+    if (n < 0) return i;
+    const [x, y] = atHead(bed, i)[n];
+    return { ...i, x: Math.round(x), y: Math.round(y) };
+  });
 export function addPiece(room: Room, items: Item[], want: Want, seed = 1): Item | null {
   const worn = want.as ? { as: want.as, ...(want.flip ? { flip: true } : {}) } : {};
   const s = scene(room), r = rng(seed), k = want.kind, id = newId(items, k);
   const couch = items.find((i) => i.kind === "sofa" || i.kind === "sectional"), tv = items.find((i) => i.kind === "tv");
+  const bed = couch ? undefined : items.find((i) => i.kind === "bed"), table = couch || bed ? undefined : items.find((i) => i.kind === "dining");
   const tight = blockedZones(s, items).length, lost = reach(s, items, 24).length;
   let spare: Item | null = null, least = Infinity; // no clean spot: the one that makes the fewest things tight
   for (const z of sizesFor(want)) {
@@ -938,8 +1017,9 @@ export function addPiece(room: Room, items: Item[], want: Want, seed = 1): Item 
     const at = (x: number, y: number, rot: Rot, cost: number) => add(make(k, z, Math.round(x), Math.round(y), rot), cost);
     if (k === "rug") {
       const g = couch && (couch.kind === "sectional" ? SEAT : couch.d) - couch.d / 2;
-      const c: [number, number, Rot] = couch ? [...ahead(couch, g! - 10 + z.d / 2), couch.rot] as [number, number, Rot] : [room.w / 2, room.h / 2, z.w > room.w - 12 ? 90 : 0];
-      const it = rugFor(s, { kind: k, size: z.id, w: z.w, d: z.d }, Math.round(c[0]), Math.round(c[1]), c[2], items.filter((i) => i.kind !== "rug"), ["sofa", "sectional", "dining", "desk"]);
+      if (bed && z.w < bed.w + 16 && !want.w && !want.size) continue; // it has to show on both sides of the bed
+      const c: [number, number, Rot] = couch ? [...ahead(couch, g! - 10 + z.d / 2), couch.rot] as [number, number, Rot] : bed ? [...ahead(bed, -bed.d / 2 + 26 + z.d / 2), bed.rot] as [number, number, Rot] : table ? [table.x, table.y, table.rot] : [room.w / 2, room.h / 2, z.w > room.w - 12 ? 90 : 0];
+      const it = rugFor(s, { kind: k, size: z.id, w: z.w, d: z.d }, Math.round(c[0]), Math.round(c[1]), c[2], items.filter((i) => i.kind !== "rug"), ["sofa", "sectional", "dining", "desk", ...(bed ? ["bed" as const] : [])]);
       if (it) return { ...it, id };
       continue;
     }
@@ -953,6 +1033,10 @@ export function addPiece(room: Room, items: Item[], want: Want, seed = 1): Item 
       }
       if (k === "coffee") for (const g of [16, 14, 20, 26]) { const [x, y] = ahead(couch, front + g + z.d / 2); at(x, y, couch.rot, g); }
     }
+    for (const b of items) if (b.kind === "bed") {
+      if (k === "nightstand" && (b.w >= 54 || !items.some((i) => i.kind === "nightstand" && atBed(b, i)))) for (const [x, y] of atHead(b, z)) at(x, y, b.rot, 0);
+      if (k === "bench" || k === "ottoman") { const [x, y] = ahead(b, b.d / 2 + z.d / 2 + 2); at(x, y, b.rot, 0); }
+    }
     for (const c of items) if (SIT.includes(c.kind)) {
       if (k === "ottoman") { const [x, y] = ahead(c, c.d / 2 + 8 + z.d / 2); at(x, y, c.rot, 2); }
       if (k === "side" || k === "lamp") for (const q of [1, -1]) { const [x, y] = ahead(c, 0, q * (c.w / 2 + z.w / 2 + 2)); at(x, y, c.rot, 12); }
@@ -962,16 +1046,17 @@ export function addPiece(room: Room, items: Item[], want: Want, seed = 1): Item 
       if (q.w >= q.h) { at(cx, q.y + q.h + z.d / 2 + 1, 180, 0); at(cx, q.y - z.d / 2 - 1, 0, 4); } else { at(q.x + q.w + z.d / 2 + 1, cy, 90, 0); at(q.x - z.d / 2 - 1, cy, 270, 4); }
     }
     for (const w of s.walls) for (let n = 0; n <= 10; n++) {
-      const it = onWall(s, k, z, w, n / 10, SIT.includes(k) || k === "seat" ? 3 : 1);
+      const it = onWall(s, k, z, w, n / 10, SIT.includes(k) || k === "seat" || k === "deskchair" ? 3 : 1);
       if (!it) continue;
-      let cost = [...SIT, "ottoman", "coffee", "dining", "side", "seat"].includes(k) ? 34 : 16;
+      let cost = [...SIT, "ottoman", "coffee", "dining", "side", "seat", "deskchair"].includes(k) ? 34 : 16;
       if ((k === "lamp" || k === "plant" || k === "petbed" || k === "mirror" || SIT.includes(k)) && (n === 0 || n === 10)) cost -= 12;
       if (k === "tv" && couch) cost += w.rot === opp(couch.rot) ? Math.abs((it.x - couch.x) * across(couch.rot)[0] + (it.y - couch.y) * across(couch.rot)[1]) / 4 - 16 : 40;
+      if (k === "tv" && bed) cost += w.rot === opp(bed.rot) ? Math.abs((it.x - bed.x) * across(bed.rot)[0] + (it.y - bed.y) * across(bed.rot)[1]) / 4 - 16 : 30;
       if (["tv", "dresser", "lamp", "cabinet", "piano"].includes(k) && windowsAt(s, box(it))) cost += 14;
       if ((k === "desk" || k === "plant") && windowsAt(s, box(it))) cost -= 8;
       add(it, cost);
     }
-    if ([...SIT, "ottoman", "coffee", "dining", "side", "seat", "plant", "petbed", "other"].includes(k))
+    if ([...SIT, "ottoman", "coffee", "dining", "side", "seat", "deskchair", "petbed", "other"].includes(k)) // a plant or lamp in the middle of the floor looks lost: walls only
       for (let y = z.d / 2 + 4; y < room.h; y += 12) for (let x = z.w / 2 + 4; x < room.w; x += 12) at(x, y, k === "dining" && z.w > z.d && (x + y) % 24 < 12 ? 90 : 0, 44);
     for (const q of list) if (k === "dining" && items.some((o) => o.kind === "rug" && hit(box(o), box(q.it)))) q.cost += 9; // half on a rug wobbles
     list.sort((a, b) => a.cost - b.cost);

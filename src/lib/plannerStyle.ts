@@ -37,18 +37,21 @@ const LOOKS = data.looks as Record<string, string[][]>, TINT = data.tint as Reco
 export const LOOK_COUNT = 3;
 const setOf = (palette: string, look: number) => LOOKS[palette]?.[look % LOOK_COUNT] ?? [];
 /** the size of the first piece of this kind in a set, so the plan can be arranged around the real thing; rugs follow the room instead */
-export function lookSize(kind: ItemKind, palette: string, look: number): { w: number; d: number; round?: boolean } | null {
-  const p = kind === "rug" ? null : setOf(palette, look).map((a) => PRODUCTS.find((q) => q.asin === a)).find((q) => q?.kind === kind);
+export function lookSize(kind: ItemKind, palette: string, look: number, like?: Item): { w: number; d: number; round?: boolean } | null {
+  const p = kind === "rug" ? null : setOf(palette, look).map((a) => PRODUCTS.find((q) => q.asin === a)).find((q) => q?.kind === kind && (!like || sameBed(like, q)));
   return p ? { w: p.w, d: p.d, round: !!p.round } : null;
 }
+const mixed = (a: string, b: string, k: number) => `#${[1, 3, 5].map((n) => Math.round(parseInt(a.slice(n, n + 2), 16) * (1 - k) + parseInt(b.slice(n, n + 2), 16) * k).toString(16).padStart(2, "0")).join("")}`;
 /** the palette with the color of the real piece on it, so the plan looks like the photos */
 export function dressed(p: Palette, product: PlannerProduct | null | undefined): Palette {
   const t = product && TINT[product.asin];
   if (!t) return p;
   switch (product.kind) {
     case "rug": return { ...p, rug: t[0], rug2: t[1] };
-    case "sofa": case "sectional": case "recliner": case "seat": case "stools": return { ...p, soft: t[0] };
+    case "sofa": case "sectional": case "recliner": case "seat": case "deskchair": case "chaise": case "stools": return { ...p, soft: t[0] };
     case "chair": case "ottoman": return { ...p, accent: t[0] };
+    case "bed": return { ...p, wood: t[0], soft: mixed(p.soft, "#ffffff", 0.45) }; // the frame shows at the edge, the bedding stays in the palette
+    case "bench": return { ...p, soft: t[0] };
     case "petbed": return { ...p, rug2: t[0] };
     case "lamp": case "plant": case "mirror": case "cart": return p;
     default: return { ...p, wood: t[0] };
@@ -61,11 +64,17 @@ const rank = (i: Item, palette: string, look: number) => (p: PlannerProduct) =>
   (setOf(palette, look).includes(p.asin) ? 0 : LOOKS[palette]?.some((l) => l.includes(p.asin)) ? 40 : 80) +
   (p.palettes.includes(palette) ? 0 : 10) + Math.abs(Math.max(i.w, i.d) - Math.max(p.w, p.d)) / 4 + (!!p.round === !!i.round ? 0 : 8) + (p.image ? 0 : 2);
 
+/** beds are sold by mattress size (twin 38, full 54, queen 60, king 76 in wide); the frame is a little wider */
+const bedSize = (w: number, d: number) => { const m = Math.min(w, d); return m < 50 ? "twin" : m < 59.5 ? "full" : m < 73 ? "queen" : "king"; };
+/** a queen bed stays a queen when another one takes its place; true for every other kind */
+export const sameBed = (i: Item, p: PlannerProduct) => i.kind !== "bed" || p.kind !== "bed" || bedSize(p.w, p.d) === bedSize(i.w, i.d);
+/** the photo shows another size of the same bed */
+export const otherSizePhoto = (p: PlannerProduct) => p.kind === "bed" && !!p.image && !p.image.includes(p.asin.toLowerCase());
 /** the stated size is right for the spot, whatever the color */
 export function fitsSpot(i: Item, p: PlannerProduct): boolean {
   const spare = i.kind === "rug" ? 4 : 2, L = Math.max(i.w, i.d), S = Math.min(i.w, i.d), l = Math.max(p.w, p.d), s = Math.min(p.w, p.d);
   if (p.kind !== i.kind || (p.kind === "rug" && !!p.round !== !!i.round)) return false;
-  if (p.kind === "bed" && s < S - 5) return false; // a full bed is not an answer to a queen
+  if (!sameBed(i, p)) return false; // a full bed is not an answer to a queen
   // a rug much smaller than planned would look lost; other pieces may be a bit smaller
   return l <= L + spare && s <= S + spare && l >= L * (i.kind === "rug" ? 0.86 : 0.72);
 }

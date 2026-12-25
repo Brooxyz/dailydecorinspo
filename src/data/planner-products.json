@@ -2152,5 +2152,1155 @@
   "palettes": [],
   "round": true,
   "image": "/images/products/fixes/plan-b07zgckmd7.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B08TW32QTV",
+  "name": "Green velvet desk chair with gold legs",
+  "facts": "23 x 23 in",
+  "w": 23.0,
+  "d": 23.0,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b08tw32qtv.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B08TW3JZZ7",
+  "name": "Pink velvet desk chair with gold legs",
+  "facts": "23 x 23 in",
+  "w": 23.0,
+  "d": 23.0,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08tw3jzz7.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0F1CPLNHT",
+  "name": "Cream velvet desk chair with gold legs",
+  "facts": "21.6 x 17.3 in",
+  "w": 21.6,
+  "d": 17.32,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0f1cplnht.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0FG7ZSD59",
+  "name": "Beige fabric desk chair with armrests",
+  "facts": "26 x 26.2 in",
+  "w": 26.0,
+  "d": 26.2,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0fg7zsd59.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0GQ3LSYZV",
+  "name": "Brown faux leather desk chair without arms",
+  "facts": "23.2 x 23.2 in",
+  "w": 23.2,
+  "d": 23.2,
+  "palettes": [
+   "terracotta",
+   "chocolate",
+   "olive",
+   "navy",
+   "beige",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0gq3lsyzv.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B08G2MQS4V",
+  "name": "Light gray fabric desk chair",
+  "facts": "23.2 x 25 in",
+  "w": 23.2,
+  "d": 25.0,
+  "palettes": [
+   "gray",
+   "blue",
+   "navy",
+   "blush",
+   "dark",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08g2mqs4v.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0GVDX3VN2",
+  "name": "Black mesh desk chair",
+  "facts": "21 x 21 in",
+  "w": 21.0,
+  "d": 21.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0gvdx3vn2.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B09J1T9MCF",
+  "name": "Small walnut-look desk with black legs",
+  "facts": "40 x 19 in",
+  "w": 40.0,
+  "d": 19.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b09j1t9mcf.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0C3WTPZJS",
+  "name": "Wide walnut-look desk with black legs",
+  "facts": "55 x 24 in",
+  "w": 55.0,
+  "d": 24.0,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0c3wtpzjs.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B089DKV9MQ",
+  "name": "Wide black desk",
+  "facts": "55 x 24 in",
+  "w": 55.0,
+  "d": 24.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b089dkv9mq.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0HB94GQ33",
+  "name": "Fluted oak-look desk with 2 drawers",
+  "facts": "47.3 x 18.9 in",
+  "w": 47.3,
+  "d": 18.9,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0hb94gq33.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0D4Y53T5D",
+  "name": "Long walnut-look desk with a shelf",
+  "facts": "55.1 x 19.7 in",
+  "w": 55.1,
+  "d": 19.69,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0d4y53t5d.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B09J7Q3VCY",
+  "name": "White desk with gold legs and 2 drawers",
+  "facts": "47.2 x 21.6 in",
+  "w": 47.2,
+  "d": 21.6,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/room-17/desk.jpg"
+ },
+ {
+  "kind": "desk",
+  "asin": "B0BBKG7R4Q",
+  "name": "Small white desk with gold legs",
+  "facts": "39.4 x 18.9 in",
+  "w": 39.4,
+  "d": 18.9,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0bbkg7r4q.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0GHMGZNDX",
+  "name": "Slim fluted walnut nightstand",
+  "facts": "15.7 x 11.8 in",
+  "w": 15.7,
+  "d": 11.8,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0ghmgzndx.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B07ZKNKXRS",
+  "name": "Mid-century solid wood nightstand",
+  "facts": "17.5 x 15 in",
+  "w": 17.5,
+  "d": 15.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b07zknkxrs.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0FG7J2W95",
+  "name": "White and gold nightstand with a drawer",
+  "facts": "15.7 x 11.8 in",
+  "w": 15.7,
+  "d": 11.8,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0fg7j2w95.jpg"
+ },
+ {
+  "kind": "nightstand",
+  "asin": "B0DP64LYTG",
+  "name": "Dark brown nightstand with 3 drawers",
+  "facts": "23 x 15.6 in",
+  "w": 23.0,
+  "d": 15.59,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0dp64lytg.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0GRJFHJXJ",
+  "name": "Wide white fluted dresser, 6 drawers",
+  "facts": "55.1 x 15.8 in",
+  "w": 55.1,
+  "d": 15.75,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0grjfhjxj.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0GQDXGLTH",
+  "name": "Light oak fluted dresser, 6 drawers",
+  "facts": "47.2 x 15.8 in",
+  "w": 47.2,
+  "d": 15.75,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0gqdxglth.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0GQDHHTMW",
+  "name": "Walnut fluted dresser, 6 drawers",
+  "facts": "47.2 x 15.8 in",
+  "w": 47.2,
+  "d": 15.75,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0gqdhhtmw.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0GQT3NFB6",
+  "name": "Wide walnut fluted dresser, 6 drawers",
+  "facts": "55.1 x 15.8 in",
+  "w": 55.1,
+  "d": 15.75,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0gqt3nfb6.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0DKTMSY3G",
+  "name": "Black dresser, 6 drawers",
+  "facts": "47.2 x 15.7 in",
+  "w": 47.2,
+  "d": 15.7,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0dktmsy3g.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0HHDFNG44",
+  "name": "Tall walnut dresser, 5 drawers",
+  "facts": "31.4 x 15.7 in",
+  "w": 31.4,
+  "d": 15.7,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0hhdfng44.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0CRHN1KQ3",
+  "name": "Tall white dresser, 5 drawers",
+  "facts": "29 x 15.7 in",
+  "w": 29.0,
+  "d": 15.7,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0crhn1kq3.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0DYDQF5YW",
+  "name": "Small round white tulip table",
+  "facts": "31.5 in across",
+  "w": 31.5,
+  "d": 31.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0dydqf5yw.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0D8NQHBBH",
+  "name": "Round walnut-look dining table",
+  "facts": "47.2 in across",
+  "w": 47.2,
+  "d": 47.24,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "round": true,
+  "image": "/images/products/fixes/plan-b0d8nqhbbh.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0F2YBGV4J",
+  "name": "Long walnut-look table with black legs",
+  "facts": "70.9 x 35.4 in",
+  "w": 70.9,
+  "d": 35.43,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0f2ybgv4j.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0G59JJM72",
+  "name": "Long natural wood-look dining table",
+  "facts": "71 x 35.5 in",
+  "w": 71.0,
+  "d": 35.5,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0g59jjm72.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0GY2X8CM6",
+  "name": "Walnut-look dining table with black legs",
+  "facts": "63 x 31.5 in",
+  "w": 63.0,
+  "d": 31.5,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0gy2x8cm6.jpg"
+ },
+ {
+  "kind": "dining",
+  "asin": "B0D7HWZQML",
+  "name": "Walnut brown table for four",
+  "facts": "47.2 x 31.5 in",
+  "w": 47.2,
+  "d": 31.5,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0d7hwzqml.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0BVZFBM47",
+  "name": "White fluted sideboard with gold legs",
+  "facts": "57 x 16 in",
+  "w": 57.0,
+  "d": 16.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0bvzfbm47.jpg"
+ },
+ {
+  "kind": "cabinet",
+  "asin": "B0BW4PVH49",
+  "name": "Mid-century walnut sideboard",
+  "facts": "60 x 15.8 in",
+  "w": 60.0,
+  "d": 15.75,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b0bw4pvh49.jpg"
+ },
+ {
+  "kind": "bench",
+  "asin": "B0F24L194P",
+  "name": "Cream linen bench with wood legs",
+  "facts": "44 x 16.1 in",
+  "w": 44.0,
+  "d": 16.1,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0f24l194p.jpg"
+ },
+ {
+  "kind": "bench",
+  "asin": "B0B9BG1PY4",
+  "name": "Black tufted velvet bench",
+  "facts": "45.3 x 16.9 in",
+  "w": 45.3,
+  "d": 16.93,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0b9bg1py4.jpg"
+ },
+ {
+  "kind": "bench",
+  "asin": "B0C4L6YT3J",
+  "name": "Black channel bench with gold legs",
+  "facts": "44.8 x 15 in",
+  "w": 44.8,
+  "d": 15.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0c4l6yt3j.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0DY7C1KLH",
+  "name": "Beige corduroy chaise lounge",
+  "facts": "55.9 x 59.4 in",
+  "w": 55.9,
+  "d": 59.4,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dy7c1klh.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0DSVWPN5P",
+  "name": "Green corduroy chaise lounge",
+  "facts": "55.9 x 59.4 in",
+  "w": 55.9,
+  "d": 59.4,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0dsvwpn5p.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0DXK6MQCV",
+  "name": "Dark gray corduroy chaise lounge",
+  "facts": "55.9 x 59.4 in",
+  "w": 55.9,
+  "d": 59.4,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b0dxk6mqcv.jpg"
+ },
+ {
+  "kind": "chaise",
+  "asin": "B0F8MDY664",
+  "name": "Cream lounge chaise without legs",
+  "facts": "50 x 67 in",
+  "w": 50.0,
+  "d": 67.0,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0f8mdy664.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0DTYHWZNJ",
+  "name": "Cream boucle queen bed frame",
+  "facts": "60.9 x 82.7 in",
+  "w": 60.9,
+  "d": 82.7,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dtyhwznj.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0DTXVG471",
+  "name": "Cream boucle king bed frame",
+  "facts": "75.9 x 84.6 in",
+  "w": 75.9,
+  "d": 84.6,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dtyhwznj.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0FDKNWB5Z",
+  "name": "Cream boucle full bed frame",
+  "facts": "55.8 x 78.7 in",
+  "w": 55.8,
+  "d": 78.7,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dtyhwznj.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0DTYH7VD1",
+  "name": "Cream boucle twin bed frame",
+  "facts": "39.8 x 78.7 in",
+  "w": 39.8,
+  "d": 78.7,
+  "palettes": [],
+  "image": "/images/products/fixes/plan-b0dtyhwznj.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0F8NKQ11Z",
+  "name": "Natural wood queen bed frame",
+  "facts": "64 x 84 in",
+  "w": 64.0,
+  "d": 84.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0f8nkq11z.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0F8NQ6TLH",
+  "name": "Natural wood king bed frame",
+  "facts": "80 x 84 in",
+  "w": 80.0,
+  "d": 84.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0f8nkq11z.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0F8NMFJYN",
+  "name": "Natural wood full bed frame",
+  "facts": "58 x 84 in",
+  "w": 58.0,
+  "d": 84.0,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0f8nkq11z.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B072DY2MHK",
+  "name": "Dark wood queen bed frame with headboard",
+  "facts": "59.7 x 81.3 in",
+  "w": 59.7,
+  "d": 81.3,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b072dy2mhk.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0716FHHC3",
+  "name": "Dark wood king bed frame with headboard",
+  "facts": "75.7 x 81.3 in",
+  "w": 75.7,
+  "d": 81.3,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b072dy2mhk.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B07256KYH4",
+  "name": "Dark wood full bed frame with headboard",
+  "facts": "53.7 x 76.3 in",
+  "w": 53.7,
+  "d": 76.3,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b072dy2mhk.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B071RPDB4W",
+  "name": "Dark wood twin bed frame with headboard",
+  "facts": "38.2 x 76.3 in",
+  "w": 38.2,
+  "d": 76.3,
+  "palettes": [
+   "dark",
+   "chocolate",
+   "olive",
+   "navy",
+   "burgundy",
+   "terracotta"
+  ],
+  "image": "/images/products/fixes/plan-b072dy2mhk.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0C7G1S611",
+  "name": "Gold metal queen bed frame",
+  "facts": "61 x 83 in",
+  "w": 61.0,
+  "d": 83.0,
+  "palettes": [
+   "burgundy",
+   "blush",
+   "olive",
+   "plum",
+   "chocolate",
+   "navy"
+  ],
+  "image": "/images/products/fixes/plan-b0c7g1s611.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B08VN6W69N",
+  "name": "Black metal queen bed frame",
+  "facts": "61 x 83 in",
+  "w": 61.0,
+  "d": 83.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08vn6w69n.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0B8YKTPCF",
+  "name": "Black metal king bed frame",
+  "facts": "78.5 x 82.5 in",
+  "w": 78.5,
+  "d": 82.5,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08vn6w69n.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B08VN21XNQ",
+  "name": "Black metal full bed frame",
+  "facts": "54.5 x 78 in",
+  "w": 54.5,
+  "d": 78.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08vn6w69n.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B08VJG192N",
+  "name": "Black metal twin bed frame",
+  "facts": "41 x 78 in",
+  "w": 41.0,
+  "d": 78.0,
+  "palettes": [
+   "dark",
+   "gray",
+   "navy",
+   "blue",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b08vn6w69n.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B086M58PQ3",
+  "name": "Dark gray upholstered queen bed frame",
+  "facts": "60.8 x 81.5 in",
+  "w": 60.8,
+  "d": 81.5,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b086m58pq3.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0953V8DDX",
+  "name": "Dark gray upholstered king bed frame",
+  "facts": "76.7 x 82.2 in",
+  "w": 76.7,
+  "d": 82.2,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b086m58pq3.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B086M3X7KD",
+  "name": "Dark gray upholstered full bed frame",
+  "facts": "54.7 x 76.8 in",
+  "w": 54.7,
+  "d": 76.77,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b086m58pq3.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0F9YS1ZXP",
+  "name": "Dark gray upholstered twin bed frame",
+  "facts": "39.8 x 76.8 in",
+  "w": 39.8,
+  "d": 76.77,
+  "palettes": [
+   "gray",
+   "dark",
+   "navy",
+   "blue"
+  ],
+  "image": "/images/products/fixes/plan-b086m58pq3.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CKFLX7KB",
+  "name": "Olive green upholstered queen bed frame",
+  "facts": "63.8 x 84.6 in",
+  "w": 63.8,
+  "d": 84.6,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0ckflx7kb.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CKFDK4WQ",
+  "name": "Olive green upholstered king bed frame",
+  "facts": "79.3 x 82.1 in",
+  "w": 79.3,
+  "d": 82.1,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0ckflx7kb.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CKFB7SV7",
+  "name": "Olive green upholstered full bed frame",
+  "facts": "57.5 x 80.3 in",
+  "w": 57.5,
+  "d": 80.3,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0ckflx7kb.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CKFB2B96",
+  "name": "Olive green upholstered twin bed frame",
+  "facts": "42.9 x 80.3 in",
+  "w": 42.9,
+  "d": 80.3,
+  "palettes": [
+   "sage",
+   "olive",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0ckflx7kb.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CDBQFMNS",
+  "name": "Pink velvet queen bed frame",
+  "facts": "62.4 x 83.3 in",
+  "w": 62.4,
+  "d": 83.3,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cdbqfmns.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CDBPB6PF",
+  "name": "Pink velvet full bed frame",
+  "facts": "56.1 x 78.5 in",
+  "w": 56.1,
+  "d": 78.5,
+  "palettes": [
+   "blush",
+   "burgundy",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0cdbqfmns.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CDBT9T4R",
+  "name": "Navy velvet queen bed frame",
+  "facts": "62.4 x 83.3 in",
+  "w": 62.4,
+  "d": 83.3,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0cdbt9t4r.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CDBQR9HK",
+  "name": "Navy velvet king bed frame",
+  "facts": "78.1 x 83.3 in",
+  "w": 78.1,
+  "d": 83.3,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0cdbt9t4r.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0CDBTH4JB",
+  "name": "Navy velvet full bed frame",
+  "facts": "56.1 x 78.5 in",
+  "w": 56.1,
+  "d": 78.5,
+  "palettes": [
+   "navy",
+   "blue",
+   "gray"
+  ],
+  "image": "/images/products/fixes/plan-b0cdbt9t4r.jpg"
+ },
+ {
+  "kind": "bed",
+  "asin": "B0F9X4XLFF",
+  "name": "Brown upholstered queen bed frame",
+  "facts": "60.6 x 82.3 in",
+  "w": 60.6,
+  "d": 82.3,
+  "palettes": [
+   "terracotta",
+   "chocolate",
+   "olive",
+   "navy",
+   "beige",
+   "dark"
+  ],
+  "image": "/images/products/fixes/plan-b0f9x4xlff.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0H33HSHXD",
+  "name": "Tall oak fluted dresser, 5 drawers",
+  "facts": "31.5 x 15.6 in",
+  "w": 31.5,
+  "d": 15.59,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "terracotta",
+   "blush",
+   "gray",
+   "olive"
+  ],
+  "image": "/images/products/fixes/plan-b0h33hshxd.jpg"
+ },
+ {
+  "kind": "dresser",
+  "asin": "B0GT8QQRXL",
+  "name": "Medium white fluted dresser, 6 drawers",
+  "facts": "47.2 x 15.8 in",
+  "w": 47.2,
+  "d": 15.75,
+  "palettes": [
+   "beige",
+   "sage",
+   "blue",
+   "blush",
+   "gray",
+   "plum"
+  ],
+  "image": "/images/products/fixes/plan-b0gt8qqrxl.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B08TW3YK79",
+  "name": "Blue velvet desk chair with silver legs",
+  "facts": "23 x 23 in",
+  "w": 23.0,
+  "d": 23.0,
+  "palettes": [
+   "blue",
+   "sage"
+  ],
+  "image": "/images/products/fixes/plan-b08tw3yk79.jpg"
+ },
+ {
+  "kind": "deskchair",
+  "asin": "B0D2QQBCT4",
+  "name": "Burgundy velvet desk chair with silver legs",
+  "facts": "23 x 23 in",
+  "w": 23.0,
+  "d": 23.0,
+  "palettes": [
+   "burgundy"
+  ],
+  "image": "/images/products/fixes/plan-b0d2qqbct4.jpg"
  }
 ]

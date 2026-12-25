@@ -100,7 +100,7 @@ export function PrintableCard() {
           <h2 id="printable-title" className="font-display text-2xl text-ink leading-snug">Free printable room planner</h2>
           <p className="text-sm text-ink-2 mt-2 leading-relaxed">
             A two-page sheet to fill in by hand before you shop, so you buy the right sizes the first time.
-            Rather do it on screen? Use the <a href="/room-planner/" className="text-ink underline underline-offset-2">living room planner</a>.
+            Rather do it on screen? Use the <a href="/room-planner/" className="text-ink underline underline-offset-2">room planner</a>.
             It is just for you: nothing to send back or upload.
           </p>
           <ol className="mt-3 space-y-1.5 text-sm text-ink-2 list-decimal pl-5">
@@ -144,7 +144,7 @@ export function GuideSources({ items }: { items: GuideSource[] }) {
 }
 
 const GUIDES = [
-  { href: "/room-planner/", label: "Plan your whole living room" },
+  { href: "/room-planner/", label: "Plan your whole room" },
   { href: "/guides/rug-size/", label: "What size rug you need" },
   { href: "/guides/curtain-size/", label: "How high and wide to hang curtains" },
   { href: "/guides/hang-art/", label: "How high to hang art" },

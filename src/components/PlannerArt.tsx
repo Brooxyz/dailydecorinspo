@@ -57,14 +57,16 @@ export function PieceShape({ item: i, p }: { item: Pick<Item, "kind" | "w" | "d"
           <rect x={x + 7} y={y + 11 + d * 0.5} width={w - 14} height={d * 0.5 - 13} rx={3} fill={p.rug2} fillOpacity={0.55} {...line} />
         </g>
       );
-    case "chaise":
+    case "chaise": {
+      const arm = w > 40 ? 8 : 3; // the deep ones have arms
       return (
         <g>
           <rect x={x} y={y} width={w} height={d} rx={7} fill={p.soft} {...line} />
-          <rect x={x + 3} y={y + 14} width={w - 6} height={d - 17} rx={5} fill="#fff" fillOpacity={0.35} {...line} />
-          <rect x={x + 5} y={y + 5} width={w - 10} height={8} rx={3} fill={p.accent} />
+          <rect x={x + arm} y={y + 14} width={w - 2 * arm} height={d - 17} rx={5} fill="#fff" fillOpacity={0.35} {...line} />
+          <rect x={x + arm + 2} y={y + 5} width={w - 2 * arm - 4} height={8} rx={3} fill={p.accent} />
         </g>
       );
+    }
     case "cart":
       return (
         <g>
@@ -130,6 +132,14 @@ export function PieceShape({ item: i, p }: { item: Pick<Item, "kind" | "w" | "d"
         <g>
           <rect x={x + 1} y={y + 1} width={w - 2} height={d - 2} rx={3} fill={p.soft} {...line} />
           <path d={`M${x + 2} ${y + 1}H${w / 2 - 2}`} stroke={EDGE} strokeOpacity={0.7} strokeWidth={2.4} strokeLinecap="round" />
+        </g>
+      );
+    case "deskchair":
+      return (
+        <g>
+          <circle r={w / 2 - 1} fill="none" stroke={EDGE} strokeOpacity={0.25} strokeWidth={1.4} strokeDasharray="5 4" />
+          <rect x={x + w * 0.14} y={y + d * 0.2} width={w * 0.72} height={d * 0.66} rx={6} fill={p.soft} {...line} />
+          <rect x={x + w * 0.18} y={y + d * 0.1} width={w * 0.64} height={d * 0.17} rx={3} fill={p.soft} {...line} />
         </g>
       );
     case "ottoman":
