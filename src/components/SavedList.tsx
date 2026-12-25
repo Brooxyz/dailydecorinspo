@@ -66,7 +66,7 @@ function ShareListBar({ code }: { code: string }) {
       {manual && (
         <div className="mt-3">
           <label htmlFor="saved-link" className="text-xs text-muted">Copy this link:</label>
-          <input id="saved-link" ref={inputRef} readOnly value={url} onFocus={(e) => e.currentTarget.select()} className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink" />
+          <input id="saved-link" ref={inputRef} readOnly value={url} onFocus={(e) => e.currentTarget.select()} className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 text-base sm:text-xs text-ink" />
         </div>
       )}
     </div>

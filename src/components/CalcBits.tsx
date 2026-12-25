@@ -3,8 +3,9 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { UnitToggle, type Units } from "./units";
 
+// 16px on phones: iOS Safari zooms the page into any smaller field when it gets focus
 export const calcField =
-  "w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-accent";
+  "w-full text-base sm:text-sm rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-accent";
 
 /**
  * Number input. `value` is always in the base unit (inches for kind "in", feet for kind "ft");

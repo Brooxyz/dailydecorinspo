@@ -890,8 +890,7 @@
           "shortName": "Seagrass Storage Baskets",
           "description": "Handwoven natural seagrass stackable baskets with cut-out handles for shoes, scarves & mail",
           "facts": [
-            "Set of 4",
-            "12.2 x 8.7 in, 6.3 in high"
+            "Set of 4"
           ],
           "image": "/images/products/room-09/baskets.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B077L7PD74?tag=dailydecorins-20",
@@ -1754,6 +1753,9 @@
           "name": "Gold Mirrored Glass Vanity Tray",
           "shortName": "Gold Mirrored Vanity Tray",
           "description": "Octagon perfume tray with a gold frame and mirror base",
+          "facts": [
+            "8 x 5.7 in"
+          ],
           "image": "/images/products/room-17/tray.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07T4GDPPW?tag=dailydecorins-20",
           "priceRange": "$18-20",
@@ -1777,6 +1779,9 @@
           "name": "Pink Velvet Vanity Stool with Gold Legs",
           "shortName": "Pink Velvet Vanity Stool",
           "description": "Round padded velvet stool on gold hairpin legs",
+          "facts": [
+            "17.5 in high"
+          ],
           "image": "/images/products/room-17/stool.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0BDRWCYM6?tag=dailydecorins-20",
           "priceRange": "$29-32",
@@ -2013,6 +2018,9 @@
           "name": "Round Gold Mirrored Tray",
           "shortName": "Round Gold Mirrored Tray",
           "description": "Round mirrored tray with an ornate gold rim for bottles and glasses",
+          "facts": [
+            "6.8 in across"
+          ],
           "image": "/images/products/room-19/tray.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CPDPJYRW?tag=dailydecorins-20",
           "priceRange": "$17-19",
@@ -2060,7 +2068,11 @@
           "name": "Mkono Wall-Mounted Wine Rack with Glass Holder, Set of 2 (White & Gold)",
           "shortName": "Wall-Mounted Wine Rack",
           "description": "White and gold floating shelves with stemware holders",
-          "facts": ["Set of 2", "Wall-mounted"],
+          "facts": [
+            "Set of 2",
+            "Wall-mounted",
+            "16.9 in wide, 5.1 in high each"
+          ],
           "image": "/images/products/room-19/wall-rack.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B08QVR5YNR?tag=dailydecorins-20",
           "priceRange": "$30-33",
@@ -2123,7 +2135,11 @@
           "name": "SONGMICS Rolling 3-Section Laundry Hamper with Lid (Natural)",
           "shortName": "Rolling Laundry Hamper with Lid",
           "description": "Woven natural hamper on wheels with three removable bags",
-          "facts": ["3 sections", "On wheels"],
+          "facts": [
+            "3 sections",
+            "On wheels",
+            "29.9 in wide, 13 in deep, 26 in high"
+          ],
           "image": "/images/products/room-20/hamper.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0BR5BBF8B?tag=dailydecorins-20",
           "priceRange": "$57-63",
@@ -2283,6 +2299,9 @@
           "name": "LED Desk Lamp with USB Charging Ports (Black)",
           "shortName": "LED Desk Lamp with USB Ports",
           "description": "Dimmable desk lamp with outlets and USB ports in the base",
+          "facts": [
+            "14 in high, 4.8 in wide"
+          ],
           "image": "/images/products/room-21/desk-lamp.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B09HBHQ7KG?tag=dailydecorins-20",
           "priceRange": "$21-23",
@@ -2306,7 +2325,10 @@
           "name": "BedShelfie Clip-On Bedside Shelf (Black)",
           "shortName": "Clip-On Bedside Shelf",
           "description": "Clip-on shelf with a cable catch for a phone, glasses and a drink",
-          "facts": ["Clips on"],
+          "facts": [
+            "Clips on",
+            "12.8 x 9.5 in"
+          ],
           "image": "/images/products/room-21/bedside-shelf.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B09XLWZ1T1?tag=dailydecorins-20",
           "priceRange": "$20-22",
@@ -2570,6 +2592,9 @@
           "name": "upsimples Natural Wood Floating Shelves",
           "shortName": "Natural Wood Floating Shelves",
           "description": "Light wood picture-ledge shelves for books and small decor",
+          "facts": [
+            "15.7 in wide, 5.1 in deep"
+          ],
           "image": "/images/products/room-23/shelves.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DGGQZ4HQ?tag=dailydecorins-20",
           "priceRange": "$24-26",
@@ -2755,7 +2780,11 @@
           "name": "Rechargeable Brass Wall Sconces with Linen Shades and Remote, Set of 2",
           "shortName": "Rechargeable Brass Wall Sconces",
           "description": "Battery-powered plug-in-free sconces with a slim brass rod, cream linen shades and dimming remote",
-          "facts": ["Set of 2", "Battery powered, no wiring"],
+          "facts": [
+            "Set of 2",
+            "Battery powered, no wiring",
+            "8.5 in wide, 19.7 in high each"
+          ],
           "image": "/images/products/room-25/sconces.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0BXNHKBPD?tag=dailydecorins-20",
           "priceRange": "$60-66",
@@ -2803,6 +2832,9 @@
           "name": "Pinch Pleat Linen Blackout Curtains (Natural)",
           "shortName": "Pinch Pleat Blackout Curtains",
           "description": "Floor-length pinch-pleat panels in a natural linen look that block light",
+          "facts": [
+            "2 panels, 40 x 84 in each"
+          ],
           "image": "/images/products/room-25/curtains.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CSSDGWVT?tag=dailydecorins-20",
           "priceRange": "$37-40",
@@ -2866,7 +2898,10 @@
           "name": "Cordless Rechargeable Brushed Gold Mushroom Table Lamp",
           "shortName": "Brushed Gold Mushroom Lamp",
           "description": "Portable stepless-dimming metal mushroom lamp with brushed gold finish for wire-free ambient glow",
-          "facts": ["Rechargeable, no cord"],
+          "facts": [
+            "Rechargeable, no cord",
+            "5.9 in across, 8.1 in high"
+          ],
           "image": "/images/products/room-26/mushroom-lamp.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0HHJ95764?tag=dailydecorins-20",
           "priceRange": "$25-28",
@@ -3073,7 +3108,10 @@
           "name": "Wall-Mounted Wood Mail & Key Organizer with Drawer (Brown)",
           "shortName": "Wall-Mounted Mail and Key Organizer",
           "description": "Compact warm brown wood wall mail slot with small storage drawer and six key hooks",
-          "facts": ["Wall-mounted"],
+          "facts": [
+            "Wall-mounted",
+            "11.6 in wide, 7.8 in high"
+          ],
           "image": "/images/products/room-28/key-shelf.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DRCFNJFT?tag=dailydecorins-20",
           "priceRange": "$24-28",
@@ -3097,6 +3135,9 @@
           "name": "Narrow Rattan Flip-Drawer Shoe Storage Cabinet (Rustic Oak)",
           "shortName": "Narrow Rattan Shoe Cabinet",
           "description": "Slim rustic-oak entryway cabinet with two woven rattan flip shoe drawers and two top storage drawers",
+          "facts": [
+            "31.5 in wide, 10 in deep, 45.5 in high"
+          ],
           "image": "/images/products/room-28/shoe-cabinet.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DSTBKNB1?tag=dailydecorins-20",
           "priceRange": "$135-145",
@@ -3120,7 +3161,10 @@
           "name": "Lidded Woven Seagrass Storage Baskets, Set of 2 (Natural)",
           "shortName": "Lidded Seagrass Storage Baskets",
           "description": "Two nested natural hand-woven seagrass rectangular boxes with fitted lids for small entry clutter",
-          "facts": ["Set of 2"],
+          "facts": [
+            "Set of 2",
+            "10.2 x 6.3 in and 9.1 x 5.1 in"
+          ],
           "image": "/images/products/room-28/baskets.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CZCL3XQ6?tag=dailydecorins-20",
           "priceRange": "$20-24",
@@ -3269,7 +3313,10 @@
           "name": "2-Tier Wooden Countertop Coffee Station Organizer (Rustic Brown)",
           "shortName": "Two-Tier Coffee Station Organizer",
           "description": "Compact 2-tier rustic warm brown wood tray shelf with matte-black side metal frame for coffee bar counters",
-          "facts": ["2 tiers"],
+          "facts": [
+            "2 tiers",
+            "13.4 in wide, 13.4 in high"
+          ],
           "image": "/images/products/room-30/coffee-shelf.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0D1YN96V1?tag=dailydecorins-20",
           "priceRange": "$25-30",
@@ -3367,7 +3414,10 @@
           "name": "Clear Stackable Pantry Organizer Bins with Handles (4-Pack)",
           "shortName": "Stackable Pantry Organizer Bins",
           "description": "Four transparent rectangular open-top stackable pantry bins with oval cutout handles and ribbed bases",
-          "facts": ["4-pack"],
+          "facts": [
+            "4-pack",
+            "10 x 5.9 in, 5 in high each"
+          ],
           "image": "/images/products/room-31/pantry-bins.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DPJ9Z5XM?tag=dailydecorins-20",
           "priceRange": "$27-33",
@@ -3391,7 +3441,10 @@
           "name": "Woven Water-Hyacinth Pantry Baskets with Wood Handles (Set of 2)",
           "shortName": "Woven Pantry Baskets",
           "description": "Set of two chunky braided natural water-hyacinth rectangular storage baskets with smooth wood side handles",
-          "facts": ["Set of 2"],
+          "facts": [
+            "Set of 2",
+            "15.5 x 10.5 in, 5.5 in high"
+          ],
           "image": "/images/products/room-31/woven-baskets.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0D5B9F5PW?tag=dailydecorins-20",
           "priceRange": "$32-38",
@@ -3415,7 +3468,11 @@
           "name": "Matte Black Slide-In Under-Shelf Wire Storage Baskets (2-Pack)",
           "shortName": "Under-Shelf Wire Storage Baskets",
           "description": "Two no-drill matte-black metal grid hanging baskets that slide cleanly onto pantry shelves for extra storage",
-          "facts": ["2-pack", "Slides on, no drilling"],
+          "facts": [
+            "2-pack",
+            "Slides on, no drilling",
+            "15 x 10 in, 5.6 in high"
+          ],
           "image": "/images/products/room-31/under-shelf-basket.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07CZG3314?tag=dailydecorins-20",
           "priceRange": "$20-25",
@@ -3935,7 +3992,10 @@
           "name": "Cordless Rechargeable Matte Black Minimalist LED Table Lamp",
           "shortName": "Rechargeable Black LED Table Lamp",
           "description": "Dimmable matte-black aluminum cordless bar lamp with slender stem and flared conical downward-glowing shade",
-          "facts": ["Rechargeable, no cord"],
+          "facts": [
+            "Rechargeable, no cord",
+            "4 in across, 13.6 in high"
+          ],
           "image": "/images/products/room-37/bar-lamp.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B08YP31Q9R?tag=dailydecorins-20",
           "priceRange": "$27-33",
@@ -3974,6 +4034,9 @@
           "name": "Folding White Wood Luggage Rack with Lower Shoe Shelf",
           "shortName": "Folding White Luggage Rack",
           "description": "Crisp white X-frame folding guest-room suitcase stand with four black support straps and slatted lower shoe shelf",
+          "facts": [
+            "26.8 in wide, 16 in deep, 22.3 in high"
+          ],
           "image": "/images/products/room-38/luggage-rack.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07GTHF38X?tag=dailydecorins-20",
           "priceRange": "$35-43",
@@ -4071,7 +4134,11 @@
           "name": "6-Shelf Hanging Closet Storage Organizer with Side Pockets (Grey)",
           "shortName": "Hanging Closet Storage Organizer",
           "description": "Tall rectangular 6-tier light-grey fabric hanging closet shelf organizer with two top chrome hooks and mesh side pockets",
-          "facts": ["6 shelves", "Hangs from the rod"],
+          "facts": [
+            "6 shelves",
+            "Hangs from the rod",
+            "12 in wide, 47.2 in high"
+          ],
           "image": "/images/products/room-39/hanging-organizer.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07SYPLVTG?tag=dailydecorins-20",
           "priceRange": "$13-19",
@@ -4168,7 +4235,10 @@
           "name": "2-Tier White Wood & Metal Kitchen Countertop Organizer Shelf",
           "shortName": "White Kitchen Countertop Organizer",
           "description": "Clean two-tier powder-coated matte white metal countertop spice and jar organizer with perforated shelves",
-          "facts": ["2 tiers"],
+          "facts": [
+            "2 tiers",
+            "15.8 in wide, 10.8 in high"
+          ],
           "image": "/images/products/room-40/counter-organizer.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CH7THK5D?tag=dailydecorins-20",
           "priceRange": "$26-34",
@@ -4546,6 +4616,9 @@
           "name": "White Portable Mini Projector with 180-Degree Swivel Stand and Remote",
           "shortName": "Mini Projector with Stand",
           "description": "Compact white cylindrical smart portable mini projector on a 180-degree swivel cradle base with black remote control",
+          "facts": [
+            "3.4 in across, 6.9 in high"
+          ],
           "image": "/images/products/room-44/mini-projector.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0H4TKY7WG?tag=dailydecorins-20",
           "priceRange": "$88-98",
@@ -4764,7 +4837,11 @@
           "name": "Beige 4-Pocket Over-the-Door Hanging Closet Organizer",
           "shortName": "Over-the-Door Organizer",
           "description": "Warm beige non-woven fabric over-the-door hanging organizer with four deep tapered storage pockets, clear front viewing windows, and metal over-door hooks.",
-          "facts": ["4 pockets", "Hangs over a door"],
+          "facts": [
+            "4 pockets",
+            "Hangs over a door",
+            "13 in wide, 36.3 in high"
+          ],
           "image": "/images/products/room-46/beige-over-door-closet-organizer.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07MHYJXN6?tag=dailydecorins-20",
           "priceRange": "$15-19",
@@ -4776,7 +4853,11 @@
           "name": "White 3-Tier Metal Rolling Storage Cart",
           "shortName": "White Rolling Cart",
           "description": "Matte white powder-coated steel 3-tier rolling utility cart with perforated metal mesh baskets, curved side push handles, and four 2-inch caster wheels.",
-          "facts": ["3 tiers", "On wheels"],
+          "facts": [
+            "3 tiers",
+            "On wheels",
+            "17 in wide, 12.5 in deep, 31.5 in high"
+          ],
           "image": "/images/products/room-46/white-rolling-utility-cart.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B081KBXT5N?tag=dailydecorins-20",
           "priceRange": "$34-42",
@@ -4788,7 +4869,10 @@
           "name": "White Wood Clip-On Bedside Shelf",
           "shortName": "White Bedside Shelf",
           "description": "Minimalist matte white wooden clip-on bedside tray shelf with raised lip border, dual cord-pass slots, and white screw-clamp brackets for headboard-free dorm bed frames.",
-          "facts": ["Clamps on"],
+          "facts": [
+            "Clamps on",
+            "9.5 in wide"
+          ],
           "image": "/images/products/room-46/white-clip-on-bedside-shelf.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07NRV39WC?tag=dailydecorins-20",
           "priceRange": "$38-48",
