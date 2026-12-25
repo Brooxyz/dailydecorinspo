@@ -700,6 +700,9 @@
           "name": "Brushed Gold Towel Ring",
           "shortName": "Brushed Gold Towel Ring",
           "description": "Round wall-mounted hand towel ring in brushed gold stainless steel",
+          "facts": [
+            "6.8 in long, 6.5 in wide"
+          ],
           "image": "/images/products/room-07/ring.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DXVPN9DX?tag=dailydecorins-20",
           "priceRange": "$13-16",
@@ -1228,7 +1231,10 @@
           "name": "Boho Rattan Plug-In Pendant Light",
           "shortName": "Rattan Plug-In Pendant Light",
           "description": "Zigzag woven rattan drum shade with a white inner drum, plug-in cord & dimmer",
-          "facts": ["Plug-in"],
+          "facts": [
+            "Plug-in",
+            "About 12 in wide"
+          ],
           "image": "/images/products/room-12/pendant.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CF8LBQ4W?tag=dailydecorins-20",
           "priceRange": "$32-38",
@@ -1368,7 +1374,7 @@
           "hotspot": {"x": 82, "y": 44},
           "name": "PoKat Ribbed Ceramic Table Lamps (Set of 2)",
           "shortName": "Ribbed Ceramic Table Lamps",
-          "description": "Two matching lamps with textured off-white ceramic bases and beige linen drum shades",
+          "description": "Two matching lamps (the picture shows one) with textured off-white ceramic bases and beige linen drum shades",
           "facts": [
             "Set of 2",
             "23 in high, 12.5 in across each"
@@ -1694,7 +1700,10 @@
           "name": "Gaiam Cork Yoga Mat, 5mm",
           "shortName": "Cork Yoga Mat",
           "description": "Natural cork top with a grippy black base; non-slip even when you sweat",
-          "facts": ["5 mm thick"],
+          "facts": [
+            "5 mm thick",
+            "68 x 24 in"
+          ],
           "image": "/images/products/room-16/yoga-mat.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B079W4FX8B?tag=dailydecorins-20",
           "priceRange": "$27-30",
@@ -2521,6 +2530,9 @@
           "name": "EFFORTICH Wooden Cookbook Stand (Brown)",
           "shortName": "Wooden Cookbook Stand",
           "description": "Folding X-shaped wood stand that props up recipes or a tablet",
+          "facts": [
+            "8.5 in wide, 6.5 in high"
+          ],
           "image": "/images/products/room-22/cookbook-stand.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0C1GR61VV?tag=dailydecorins-20",
           "priceRange": "$9-11",
@@ -3360,6 +3372,9 @@
           "name": "Electric Handheld Milk Frother Wand with Stand (Matte Black)",
           "shortName": "Electric Milk Frother Wand",
           "description": "Ergonomic matte-black handheld milk frother with stainless steel whisk and circular wire counter stand",
+          "facts": [
+            "9.9 in high"
+          ],
           "image": "/images/products/room-30/milk-frother.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B074ZL35DH?tag=dailydecorins-20",
           "priceRange": "$24-29",
@@ -3422,6 +3437,9 @@
           "name": "Electric Coffee Mug Warmer Pad with Auto Shut-Off (Wood Grain)",
           "shortName": "Electric Coffee Mug Warmer",
           "description": "Low-profile square dark walnut wood-grain mug warmer with round black heating plate and temperature display",
+          "facts": [
+            "5.9 x 5.9 in"
+          ],
           "image": "/images/products/room-30/mug-warmer.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CCP46DK9?tag=dailydecorins-20",
           "priceRange": "$18-22",
@@ -3783,7 +3801,10 @@
           "name": "100% Cotton Waffle-Weave Hand Towels, Set of 2 (Cream)",
           "shortName": "Cotton Waffle-Weave Hand Towels",
           "description": "Quick-dry warm cream cotton honeycomb waffle hand towels with neat flat woven borders",
-          "facts": ["Set of 2"],
+          "facts": [
+            "Set of 2",
+            "40 x 20 in each"
+          ],
           "image": "/images/products/room-34/hand-towels.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B084617LPL?tag=dailydecorins-20",
           "priceRange": "$22-28",
@@ -4176,7 +4197,10 @@
           "name": "6-Piece Hotel Combed Cotton Bath & Hand Towel Set (White)",
           "shortName": "Cotton Bath and Hand Towel Set",
           "description": "Crisp pure-white 500 GSM cotton towel set with two bath towels, two hand towels and two washcloths",
-          "facts": ["6 pieces"],
+          "facts": [
+            "6 pieces",
+            "Bath towels 54 x 27 in"
+          ],
           "image": "/images/products/room-38/guest-towels.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0D361XBY8?tag=dailydecorins-20",
           "priceRange": "$21-27",
@@ -4449,6 +4473,9 @@
           "name": "Blush Pink Handheld Electric Milk Frother with Gold Metal Stand",
           "shortName": "Pink Milk Frother with Stand",
           "description": "Slim blush-pink battery-powered double-coil milk frother wand paired with a matching warm gold wire countertop stand",
+          "facts": [
+            "9.6 in high"
+          ],
           "image": "/images/products/room-41/milk-frother.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0C2SXHKL3?tag=dailydecorins-20",
           "priceRange": "$13-18",
@@ -4510,7 +4537,10 @@
           "name": "6-Quart Stainless Steel Programmable Kitchen Slow Cooker",
           "shortName": "Programmable Slow Cooker",
           "description": "6-quart brushed stainless steel oval programmable slow cooker with digital timer panel, black side handles, and clear locking glass lid",
-          "facts": ["6 quarts"],
+          "facts": [
+            "6 quarts",
+            "17 x 11.8 in, 9.8 in high"
+          ],
           "image": "/images/products/room-42/slow-cooker.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B004P2NG0K?tag=dailydecorins-20",
           "priceRange": "$58-68",
@@ -4534,7 +4564,10 @@
           "name": "2-Gallon Clear Glass Beverage Dispenser with Black Metal Stand",
           "shortName": "Glass Beverage Dispenser with Stand",
           "description": "2-gallon clear glass mason-style beverage dispenser with brushed 18/8 stainless steel spigot, metal lid, and black wire stand",
-          "facts": ["2 gallons"],
+          "facts": [
+            "2 gallons",
+            "8 x 6.5 in, 12.5 in high"
+          ],
           "image": "/images/products/room-42/beverage-dispenser.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0C3R4NGCP?tag=dailydecorins-20",
           "priceRange": "$35-43",
@@ -4570,6 +4603,9 @@
           "name": "Yellow and White Countertop Hot Air Popcorn Popper",
           "shortName": "Hot Air Popcorn Popper",
           "description": "Compact white countertop electric hot-air popcorn popper with clear angled chute cover and top butter-melting measuring cup",
+          "facts": [
+            "9 x 6.5 in, 14 in high"
+          ],
           "image": "/images/products/room-42/popcorn-popper.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B00006IUWA?tag=dailydecorins-20",
           "priceRange": "$31-39",

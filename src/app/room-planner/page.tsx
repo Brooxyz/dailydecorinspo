@@ -36,13 +36,13 @@ export default function RoomPlannerPage() {
     <section className="max-w-6xl page-wrap mx-auto px-4 py-5 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <h1 className="font-display text-[1.7rem] sm:text-5xl font-medium text-ink tracking-tight leading-tight">Room planner</h1>
-      <p className="mt-1.5 mb-3 text-[0.95rem] sm:mt-3 sm:mb-6 max-w-[46rem] sm:text-lg leading-relaxed text-ink-2">Pick a room, set its size and doors. It fills the room with real pieces. You change the rest.</p>
+      <p className="mt-1.5 mb-3 text-[0.95rem] sm:mt-3 sm:mb-6 max-w-[38rem] sm:text-lg leading-relaxed text-ink-2">Pick a room, set its size and doors. It fills the room with real pieces. You change the rest.</p>
       <RoomPlanner />
       <h2 className="mt-16 font-display text-2xl sm:text-3xl text-ink">How it decides</h2>
       <dl className="mt-5 grid gap-x-12 gap-y-6 sm:grid-cols-2">
         {RULES.map(([a, b]) => <div key={a}><dt className="font-medium text-ink">{a}</dt><dd className="mt-1 text-ink-2 leading-relaxed">{b}</dd></div>)}
       </dl>
-      <p className="mt-8 max-w-[44rem] text-ink-2 leading-relaxed">
+      <p className="mt-8 max-w-[36rem] text-ink-2 leading-relaxed">
         It is a plan from above, so check heights yourself: window sills, sloped ceilings and outlets are not in it. Measure the door and the hallway too before you order anything big.
         Every room type keeps its own plan. Your rooms stay in this browser. One is only in a link if you copy it.
       </p>

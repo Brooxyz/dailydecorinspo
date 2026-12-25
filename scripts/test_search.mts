@@ -51,6 +51,9 @@ storage bins|bin,basket,storage,box,organizer|-|
 coffee mug|mug|-|
 gift for coffee lover|-|gifts/gifts-for-coffee-lovers|
 gifts for mom|-|gifts/mothers-day|
+gifts for dad|throw,blanket,candle,mug,lamp,pillow,light|gifts/cozy-gifts|
+gift for teacher|-|gifts/cozy-stocking|
+gift|-|gifts/|
 christmas tree|tree|finds/christmas|room
 fake plant|faux,artificial,plant,tree|finds/plants|
 olive tree|olive|-|

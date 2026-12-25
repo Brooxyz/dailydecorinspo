@@ -28,6 +28,12 @@ const GUIDE_WORDS: Record<string, string> = {
   "rug-size": "rug size runner", "curtain-size": "curtain size length rod", "hang-art": "wall art height hang mirror frame size", lighting: "lamp pendant size height bulb", "color-palette": "color palette paint combination",
 };
 
+/** Who people type after "gift for", and the guide that suits them (as in the gift quiz) */
+const GIFT_FOR: Record<string, string> = {
+  "cozy-gifts": "dad father grandpa grandma grandparents husband wife boyfriend girlfriend him her",
+  "cozy-stocking-stuffers": "teacher coworker boss neighbor secret santa",
+  "desk-and-dorm-gifts": "student college",
+};
 export function searchIndex(): SearchIndex {
   const items: SearchItem[] = [], asins = new Set<string>(), images = new Set<string>();
   const add = (p: Product, words: string, extra: Partial<SearchItem>) => {
@@ -57,7 +63,7 @@ export function searchIndex(): SearchIndex {
     links: [
       ...liveFindTypes().map((t) => ({ h: `/finds/${t.slug}/`, l: t.label, w: LIST_WORDS[t.slug] ?? "", k: "list" as const })),
       ...GUIDES.map((g) => ({ h: `/guides/${g.slug}/`, l: ({ "rug-size": "Rug size guide", "curtain-size": "Curtain size guide", "hang-art": "How high to hang art", lighting: "Light size guide", "color-palette": "Color palette guide" } as Record<string, string>)[g.slug] ?? g.title, w: `guide ${GUIDE_WORDS[g.slug] ?? ""}`, k: "guide" as const })),
-      ...GIFT_GUIDES.map((g) => ({ h: `/gifts/${g.slug}/`, l: g.title, w: `gift ${g.label}`, p: giftItems(g).map(at).filter((n) => n >= 0), k: "gift" as const })),
+      ...GIFT_GUIDES.map((g) => ({ h: `/gifts/${g.slug}/`, l: g.title, w: `gift ${g.label} ${GIFT_FOR[g.slug] ?? ""}`, p: giftItems(g).map(at).filter((n) => n >= 0), k: "gift" as const })),
       ...FIX_LISTS.map((l) => ({ h: `/fixes/${l.slug}/`, l: l.short, w: "renter small space fix", k: "fix" as const })),
       ...FIX_PAGES.map((p) => ({ h: `/fixes/${p.slug}/`, l: p.title, w: "renter fix", k: "fix" as const })),
       ...ROUNDUPS.map((r) => ({ h: `/picks/${r.slug}/`, l: r.title, w: "budget", k: "page" as const })),

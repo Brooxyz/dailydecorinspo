@@ -117,15 +117,20 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
   const inColor = colors.length ? pool.filter((g) => g.colors.some((c) => colors.includes(c))) : [];
   // Rotating results (2026-12-16): 6 drawn from the best 18 (or the color matches), unseen gifts first,
   // so a return visit or "Show me different gifts" brings new ideas (src/lib/rotate.ts)
+  // The asked size comes first; other sizes only fill up the six, under their own heading
   const [round, setRound] = useState(0);
-  const results = useMemo(() => {
-    if (step !== 4) return [] as QuizGift[];
-    const base = colors.length && inColor.length ? inColor : ranked.slice(0, 18);
-    return pickFresh(base, 6, (g) => g.asin || g.image, loadSeen());
-  }, [step, ranked, colors.join(","), round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [results, others] = useMemo(() => {
+    if (step !== 4) return [[], []] as QuizGift[][];
+    const id = (g: QuizGift) => g.asin || g.image, seen = loadSeen();
+    const base = colors.length && inColor.length ? inColor : ranked;
+    const fits = (g: QuizGift) => size === "any" || priceTier(g.tier) === size;
+    const first = pickFresh(base.filter(fits).slice(0, 18), 6, id, seen);
+    const near = first.length < 6 ? pickFresh(base.filter((g) => !fits(g)).slice(0, 6), 6 - first.length, id, seen) : [];
+    return [first, near];
+  }, [step, ranked, size, colors.join(","), round]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (results.length) markSeen(results.map((g) => g.asin || g.image));
-  }, [results]);
+    if (results.length + others.length) markSeen([...results, ...others].map((g) => g.asin || g.image));
+  }, [results, others]);
   const toggleColor = (id: string) => {
     const next = colors.includes(id) ? colors.filter((x) => x !== id) : [...colors, id];
     setColors(next);
@@ -235,11 +240,31 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
             )}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-6" aria-live="polite">
-            {results.map((p, i) => (
-              <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} hideNumber stack />
-            ))}
+          <div aria-live="polite">
+            {results.length > 0 ? (
+              <div className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-6">
+                {results.map((p, i) => (
+                  <ProductCard key={p.asin || p.image} product={{ ...p, number: i + 1 }} gripTag={TOOL_TAG} hideNumber stack />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-5 text-ink-2">We have no {SIZES.find((x) => x.id === size)!.label.toLowerCase()} for this yet. These come closest.</p>
+            )}
           </div>
+          {others.length > 0 && (
+            <>
+              {results.length > 0 && (
+                <h3 className="mt-10 font-display text-xl text-ink">
+                  {size === "Budget find" ? "A few bigger ideas" : size === "Investment piece" ? "A few smaller ideas" : "Other sizes they might like"}
+                </h3>
+              )}
+              <div className="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-6">
+                {others.map((p, i) => (
+                  <ProductCard key={p.asin || p.image} product={{ ...p, number: results.length + i + 1 }} gripTag={TOOL_TAG} hideNumber stack />
+                ))}
+              </div>
+            </>
+          )}
           <PrimeTrial where="quiz" className="mt-5" />
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <button

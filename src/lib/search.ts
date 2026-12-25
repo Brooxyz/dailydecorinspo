@@ -216,7 +216,8 @@ export function search(query: string, e: Engine): Found {
     .map((x) => x.s);
 
   // "gift for a coffee lover": the pieces of that gift guide come first, then whatever else matched
-  const guide = q.includes("gift") && (!head || head === "gift") ? links.find((x) => x.it.p && x.for) : undefined;
+  // ("gift" alone, or for somebody no guide names: the first guide)
+  const guide = q.includes("gift") && (!head || head === "gift") ? links.find((x) => x.it.p && x.for) ?? (clear.length ? undefined : links.find((x) => x.it.p)) : undefined;
   const gifts = (guide?.it.p ?? []).map((n) => e.all[n]);
   return { items: [...gifts, ...clear.map((x) => x.it).filter((p) => !gifts.includes(p))], links: links.map((x) => x.it), rooms, shown: changed ? shown : "", instead, roomsFirst: !head && !gifts.length && rooms.length > 0 && !ask.every((w) => COLOR.has(w)) };
 }
