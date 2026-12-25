@@ -8,13 +8,14 @@ export function roomCode(slug: string): string {
   return slug.match(/-(\d+)$/)?.[1] ?? "";
 }
 
-/** Our social profiles (header, footer and /links read these) */
+/** Our social profiles, in the order they are shown (footer, phone menu, /about/, /links/ and the structured data read these) */
 export const SOCIAL_LINKS = [
   { name: "Pinterest", href: "https://pinterest.com/dailydecorinspo_" },
   { name: "Instagram", href: "https://www.instagram.com/dailydecorinspo0/" },
-  { name: "TikTok", href: "https://www.tiktok.com/@dailydecorinspoo" },
   { name: "YouTube", href: "https://www.youtube.com/@dailydecorinspo" },
   { name: "Facebook", href: "https://www.facebook.com/dailydecorinspo0/" },
+  { name: "TikTok", href: "https://www.tiktok.com/@dailydecorinspoo" },
+  { name: "Threads", href: "https://www.threads.com/@dailydecorinspo0" },
 ] as const;
 
 /** Google Analytics 4 measurement ID (public, it is in every page's HTML anyway). Empty = GA off. */

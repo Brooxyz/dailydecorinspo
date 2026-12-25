@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { NavLink } from "@/components/NavLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { KeepHandy } from "@/components/KeepHandy";
+import { SOCIALS } from "@/components/SocialIcons";
 
 // Phone / tablet header menu (below lg). Native popover: light dismiss, Esc to close, focus returns to the button;
 // a tap on a link closes it too (same-page #rooms links do not navigate away). The piece types sit on the first level
@@ -16,8 +17,10 @@ const LINKS: { href: string; label: string; match?: string[] }[] = [
   { href: "/fixes/", label: "Renter & small-space fixes" },
   { href: "/budget-finds/", label: "Budget finds", match: ["/budget-finds/", "/picks/"] },
   { href: "/quiz/", label: "Style quiz" },
-  { href: "/finds/", label: "Shop by piece" },
 ];
+
+const ROW = "flex items-center min-h-12 text-lg hover:underline underline-offset-4";
+const CURRENT = "font-semibold underline underline-offset-4 decoration-2";
 
 export function MobileMenu({ pieces }: { pieces: { slug: string; label: string }[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,14 +55,28 @@ export function MobileMenu({ pieces }: { pieces: { slug: string; label: string }
                 <NavLink
                   href={l.href}
                   match={l.match}
-                  current="font-semibold underline underline-offset-4 decoration-2"
+                  current={CURRENT}
                   onClick={close}
-                  className="flex items-center min-h-12 text-lg hover:underline underline-offset-4"
+                  className={ROW}
                 >
                   {l.label}
                 </NavLink>
               </li>
             ))}
+            {/* About and our profiles share one row above the long piece list, so both are seen without scrolling */}
+            <li className="flex flex-wrap items-center justify-between gap-x-2">
+              <NavLink href="/about/" current={CURRENT} onClick={close} className={ROW}>About us</NavLink>
+              <span role="group" aria-label="Follow Daily Decor Inspo" className="flex -mx-2.5">
+                {SOCIALS.map((s) => (
+                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name} className="grid place-items-center w-10 h-11 text-ink hover:text-ink-2 [&_svg]:w-5 [&_svg]:h-5">
+                    <s.Icon />
+                  </a>
+                ))}
+              </span>
+            </li>
+            <li>
+              <NavLink href="/finds/" current={CURRENT} onClick={close} className={ROW}>Shop by piece</NavLink>
+            </li>
           </ul>
           <ul className="grid grid-cols-2 gap-x-4 pl-4 border-l-2 border-line">
             {pieces.map((p) => (

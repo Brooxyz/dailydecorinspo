@@ -195,15 +195,19 @@ html {
 }
 
 /* Home hero room carousel: the photo that comes forward settles in, its tag pops after it */
-@keyframes hero-in {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
 @keyframes hero-tag {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.hero-in { animation: hero-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* Home photo: the next room slides in from the side of the arrow, slower when it moves by itself */
+@keyframes hero-slide-in { from { transform: translateX(var(--slide)); } }
+@keyframes hero-slide-out { to { transform: translateX(calc(var(--slide) * -1)); } }
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-fade-out { to { opacity: 0; } }
+.hero-slide-in { animation: hero-slide-in var(--slide-t) cubic-bezier(0.45, 0.05, 0.2, 1) both; }
+.hero-slide-out { animation: hero-slide-out var(--slide-t) cubic-bezier(0.45, 0.05, 0.2, 1) both; }
+.hero-fade-in { animation: hero-fade var(--slide-t) ease both; }
+.hero-fade-out { animation: hero-fade-out var(--slide-t) ease both; }
 .hero-tag { animation: hero-tag 0.35s 0.25s ease-out both; }
 /* hotspot product card: same pop, no delay, so a tap feels instant (round 2) */
 .hotspot-pop { animation: hero-tag 0.16s 0s ease-out both; }

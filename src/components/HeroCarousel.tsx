@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ProductImg, RoomImg } from "@/components/RoomImg";
+import { webpSrcSet } from "@/lib/roomImage";
 import { seasonOf, roomNumber, CHRISTMAS_ROOMS, JANUARY_ROOMS, type Season } from "@/lib/season";
 
 export type HeroRoom = {
@@ -41,9 +42,24 @@ function weightedOrder<T extends { slug: string }>(rooms: T[], season: Season): 
 // bottom, so a hotspot's height is re-mapped to the visible part (used through a CSS variable, no JS measuring).
 const cropY = (y: number) => ((y / 100) * 1.5 - 0.125) / 1.25 * 100;
 
-/** The idea of the site in one block: a room photo with numbers, and the shelf with the same numbers. Arrows, keyboard
- *  and swipe page through every room; it never moves on its own (Baymard: most people never see later slides, and
- *  auto-rotation on phones hurts). */
+const PHOTO_SIZES = "(min-width: 1280px) 520px, (min-width: 640px) 480px, 100vw";
+const SHELF_SIZES = "(min-width: 640px) 160px, 60px";
+const STAY = 7000; // how long a room stays before the next one slides in
+const SETTLE = 1500; // right after a change by itself, a tap may have been meant for the room before
+const STOP_KEY = "ddi_hero_stop";
+
+/** Loads the file the <picture> will pick, so a photo is there before it slides in. */
+function warm(src: string, sizes: string): Promise<unknown> {
+  const img = new Image();
+  const set = webpSrcSet(src);
+  if (set) { img.sizes = sizes; img.srcset = set; } else img.src = src;
+  return img.decode().catch(() => undefined);
+}
+
+/** The idea of the site in one block: a room photo with numbers, and the shelf with the same numbers.
+ *  It moves on by itself, slowly (user, 2026-12-25). To keep that harmless: a pause button, it stops for the visit once
+ *  someone uses the arrows, a number or the shelf, it waits while a pointer, finger or keyboard focus is on it, off screen
+ *  and in a hidden tab, and it never starts with "reduce motion" or data saver on. Changes by itself are not announced. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   // The build-time first room renders in the static HTML (the photo paints without JS). After mount the order is
   // redrawn on every visit (2026-12-17, user: "the middle photo never changes"): each slot is a seasonal room with
@@ -55,38 +71,113 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
     setReady(true);
   }, [given]);
   const n = rooms.length;
-  const [index, setIndex] = useState(0);
-  const [moved, setMoved] = useState(false);
-  const touchX = useRef<number | null>(null);
-  const go = useCallback((step: number) => { setIndex((i) => wrap(i + step, n)); setMoved(true); }, [n]);
+  // i: the room shown, from: the one sliding out (-1: none), dir: 1 = the right arrow
+  const [view, setView] = useState({ i: 0, from: -1, dir: 1, auto: false });
+  const { i: index, from, dir, auto } = view;
+  const step = useCallback((d: number, byItself: boolean) => setView((v) => ({ i: wrap(v.i + d, n), from: v.i, dir: d, auto: byItself })), [n]);
 
-  // Warm the cache for the next photo (both neighbours once someone pages), so paging never shows a blank photo
+  const [canPlay, setCanPlay] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [paged, setPaged] = useState(false);
+  const stop = useCallback(() => { setPlaying(false); try { sessionStorage.setItem(STOP_KEY, "1"); } catch { /* private mode */ } }, []);
+  const go = useCallback((d: number) => { stop(); setPaged(true); step(d, false); }, [stop, step]);
+  useEffect(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const set = () => {
+      let stopped = false;
+      try { stopped = !!sessionStorage.getItem(STOP_KEY); } catch { /* private mode */ }
+      const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+      setCanPlay(!calm.matches);
+      setPlaying(!calm.matches && !stopped && !saver);
+    };
+    set();
+    calm.addEventListener("change", set);
+    return () => calm.removeEventListener("change", set);
+  }, []);
+
+  // What holds it for a moment
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [touch, setTouch] = useState(false);
+  const [seen, setSeen] = useState(false); // on screen, in a visible tab
+  const onButton = (t: EventTarget) => !!button.current?.contains(t as Node);
+  useEffect(() => {
+    let inView = false;
+    const set = () => setSeen(inView && document.visibilityState === "visible");
+    const io = new IntersectionObserver(([e]) => { inView = e.intersectionRatio >= 0.5; set(); }, { threshold: [0, 0.5] });
+    if (box.current) io.observe(box.current);
+    document.addEventListener("visibilitychange", set);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", set); };
+  }, []);
+
+  // The next photo and its shelf load once the photo on screen is there (both neighbours after someone pages)
+  const next = useRef<{ slug: string; done: Promise<unknown> } | null>(null);
+  const [painted, setPainted] = useState(false);
   useEffect(() => {
     if (!ready) return;
-    for (const d of moved ? [-1, 1] : [1]) {
-      const img = new Image();
-      // same file the <picture> will pick (WebP), not the full JPG
-      img.src = rooms[wrap(index + d, n)].roomImage.replace(/^\/images\/rooms\/(room-\d+)\.jpg$/, "/images/rooms/webp/$1-800.webp");
-    }
-  }, [index, n, rooms, ready, moved]);
+    const img = box.current?.querySelector<HTMLImageElement>("[data-now] img");
+    const t = window.setTimeout(() => { img ? img.decode().catch(() => undefined).then(() => setPainted(true)) : setPainted(true); }, 1200);
+    return () => window.clearTimeout(t);
+  }, [ready]);
+  useEffect(() => {
+    if (!painted) return;
+    const r = rooms[wrap(index + 1, n)];
+    next.current = { slug: r.slug, done: Promise.all([warm(r.roomImage, PHOTO_SIZES), ...(playing ? r.tags.map((t) => warm(t.image, SHELF_SIZES)) : [])]) };
+    if (paged) warm(rooms[wrap(index - 1, n)].roomImage, PHOTO_SIZES);
+  }, [index, n, rooms, painted, paged, playing]);
+
+  const running = playing && painted && seen && !hover && !focus && !touch;
+  const changedAt = useRef(-SETTLE);
+  useEffect(() => {
+    if (!running) return;
+    let live = true;
+    const t = window.setTimeout(async () => {
+      await next.current?.done;
+      if (!live) return;
+      changedAt.current = performance.now();
+      step(1, true);
+    }, STAY);
+    return () => { live = false; window.clearTimeout(t); };
+  }, [running, index, step]);
+
+  const touchX = useRef<number | null>(null);
+  const touchEnd = useRef(0);
+  const release = () => { window.clearTimeout(touchEnd.current); touchEnd.current = window.setTimeout(() => setTouch(false), SETTLE); };
 
   const current = rooms[index];
   const href = `/room/${current.slug}/`;
-  const tags = current.tags;
+  const moving = from >= 0 && from !== index;
+  const layers = moving ? [from, index] : [index];
+  const time = { "--slide": `${dir * 100}%`, "--slide-t": auto ? "1100ms" : "450ms" } as React.CSSProperties;
   const arrow = "grid place-items-center w-11 h-11 rounded-full bg-white text-[#1c1c1a] shadow-[0_1px_6px_rgb(0_0_0/0.25)] hover:bg-[#1c1c1a] hover:text-white transition-colors cursor-pointer";
 
   return (
     <div
+      ref={box}
       role="region"
       aria-roledescription="carousel"
       aria-label="Browse the rooms"
       className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[50rem] lg:max-w-[42rem] xl:max-w-none lg:ml-auto"
+      style={time}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
         if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       }}
-      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+      onPointerOver={(e) => { if (e.pointerType === "mouse") setHover(!onButton(e.target)); }}
+      onPointerLeave={() => setHover(false)}
+      onFocus={(e) => setFocus(!onButton(e.target) && e.target.matches(":focus-visible"))}
+      onBlur={() => setFocus(false)}
+      onClickCapture={(e) => {
+        if (!(e.target as Element).closest("a")) return;
+        if (performance.now() - changedAt.current < SETTLE) { e.preventDefault(); e.stopPropagation(); changedAt.current = -SETTLE; } // once: the next tap counts
+        stop();
+      }}
+      onTouchStart={(e) => { window.clearTimeout(touchEnd.current); setTouch(true); touchX.current = e.touches[0].clientX; }}
+      onTouchCancel={() => { touchX.current = null; release(); }}
       onTouchEnd={(e) => {
+        release();
         if (touchX.current === null) return;
         const dx = e.changedTouches[0].clientX - touchX.current;
         touchX.current = null;
@@ -94,29 +185,41 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       }}
     >
       <div className="relative aspect-[4/5] lg:aspect-[2/3] overflow-hidden bg-surface-2">
-        <a href={href} aria-label={current.title} className="block w-full h-full">
-          <RoomImg
-            key={current.slug}
-            src={current.roomImage}
-            sizes="(min-width: 1280px) 520px, (min-width: 640px) 480px, 100vw"
-            alt={current.title}
-            className={`${moved ? "hero-in " : ""}w-full h-full object-cover`}
-            width={1000}
-            height={1500}
-            fetchPriority="high"
-          />
-        </a>
-        {tags.map((t) => (
-          <a
-            key={`${current.slug}-${t.number}`}
-            href={`${href}#product-${t.number}`}
-            aria-label={`${t.number}. ${t.name}`}
-            className="absolute z-10 grid place-items-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 left-[var(--x)] top-[var(--y4)] lg:top-[var(--y)] hover:z-20"
-            style={{ "--x": `${t.x}%`, "--y": `${t.y}%`, "--y4": `${cropY(t.y)}%` } as React.CSSProperties}
-          >
-            <span className="piece-no w-7 h-7 text-sm ring-2 ring-white shadow-md">{t.number}</span>
-          </a>
-        ))}
+        {layers.map((l) => {
+          const r = rooms[l], now = l === index, to = `/room/${r.slug}/`;
+          return (
+            <div
+              key={r.slug}
+              data-now={now || undefined}
+              inert={!now}
+              className={`absolute inset-0 ${moving ? (now ? "hero-slide-in" : "hero-slide-out") : ""}`}
+              onAnimationEnd={(e) => { if (now && e.target === e.currentTarget) setView((v) => ({ ...v, from: -1 })); }}
+            >
+              <a href={to} aria-label={r.title} className="block w-full h-full">
+                <RoomImg
+                  src={r.roomImage}
+                  sizes={PHOTO_SIZES}
+                  alt={r.title}
+                  className="w-full h-full object-cover"
+                  width={1000}
+                  height={1500}
+                  fetchPriority="high"
+                />
+              </a>
+              {r.tags.map((t) => (
+                <a
+                  key={t.number}
+                  href={`${to}#product-${t.number}`}
+                  aria-label={`${t.number}. ${t.name}`}
+                  className="absolute z-10 grid place-items-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 left-[var(--x)] top-[var(--y4)] lg:top-[var(--y)] hover:z-20"
+                  style={{ "--x": `${t.x}%`, "--y": `${t.y}%`, "--y4": `${cropY(t.y)}%` } as React.CSSProperties}
+                >
+                  <span className="piece-no w-7 h-7 text-sm ring-2 ring-white shadow-md">{t.number}</span>
+                </a>
+              ))}
+            </div>
+          );
+        })}
         <div className="absolute z-20 top-3 right-3 flex gap-2">
           <button type="button" onClick={() => go(-1)} aria-label="Previous room" className={arrow}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
@@ -128,33 +231,61 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       </div>
 
       {/* The shelf beside the photo, all of its pieces in view */}
-      <div className="bg-well relative">
-        <div key={current.slug} className="absolute inset-0 flex flex-col">
-          {tags.map((t) => (
-            <a
-              key={`${current.slug}-${t.number}`}
-              href={`${href}#product-${t.number}`}
-              title={t.name}
-              className="group relative flex-1 min-h-0"
-            >
-              <ProductImg
-                src={t.image}
-                sizes="(min-width: 640px) 160px, 60px"
-                alt={t.name}
-                width={400}
-                height={400}
-                className="absolute inset-0 w-full h-full object-contain p-1.5 mix-blend-multiply group-hover:scale-[1.06] transition-transform duration-300"
-              />
-              <span className="piece-no absolute left-0.5 top-0.5 sm:left-3 sm:top-3 w-[1.125rem] h-[1.125rem] sm:w-6 sm:h-6 text-xs">{t.number}</span>
-            </a>
-          ))}
-        </div>
+      <div className="bg-well relative overflow-hidden">
+        {layers.map((l) => {
+          const r = rooms[l], now = l === index;
+          return (
+            <div key={r.slug} inert={!now} className={`absolute inset-0 flex flex-col ${moving ? (now ? "hero-fade-in" : "hero-fade-out") : ""}`}>
+              {r.tags.map((t) => (
+                <a
+                  key={t.number}
+                  href={`/room/${r.slug}/#product-${t.number}`}
+                  title={t.name}
+                  className="group relative flex-1 min-h-0"
+                >
+                  <ProductImg
+                    src={t.image}
+                    sizes={SHELF_SIZES}
+                    alt={t.name}
+                    width={400}
+                    height={400}
+                    className="absolute inset-0 w-full h-full object-contain p-1.5 mix-blend-multiply group-hover:scale-[1.06] transition-transform duration-300"
+                  />
+                  <span className="piece-no absolute left-0.5 top-0.5 sm:left-3 sm:top-3 w-[1.125rem] h-[1.125rem] sm:w-6 sm:h-6 text-xs">{t.number}</span>
+                </a>
+              ))}
+            </div>
+          );
+        })}
       </div>
 
-      <p className="col-span-2 !max-w-none max-sm:px-4 pt-3 flex items-baseline justify-between gap-4" aria-live="polite">
-        <a href={href} className="font-display text-lg leading-snug text-ink hover:underline underline-offset-4">{current.title}</a>
-        <a href={href} className="shrink-0 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">Shop the room</a>
-      </p>
+      {/* Two title lines are kept free on phones, so a longer name never pushes the page down */}
+      <div className="max-sm:pl-4 pt-3 min-h-[4.25rem] sm:min-h-14 flex items-start justify-between gap-4" aria-live={playing ? "off" : "polite"}>
+        <a href={href} className="font-display text-lg leading-snug text-ink hover:underline underline-offset-4 line-clamp-2 sm:line-clamp-1">{current.title}</a>
+        <a href={href} className="shrink-0 pt-0.5 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">Shop the room</a>
+      </div>
+      <div className="flex justify-center sm:justify-end pt-1">
+        {canPlay && (
+          <button
+            ref={button}
+            type="button"
+            onClick={() => {
+              if (playing) return stop();
+              try { sessionStorage.removeItem(STOP_KEY); } catch { /* private mode */ }
+              setPlaying(true);
+            }}
+            aria-label={playing ? "Pause the slideshow" : "Play the slideshow"}
+            title={playing ? "Pause" : "Play"}
+            className="grid place-items-center w-11 h-11 rounded-full text-ink hover:bg-surface-2 transition-colors cursor-pointer"
+          >
+            <span className="grid place-items-center w-8 h-8 rounded-full border border-line-strong" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4l13 8-13 8z" />}
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
     </div>
   );
 }
