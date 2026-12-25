@@ -608,7 +608,11 @@
           "name": "EUDELE 5-Pack Adhesive Matte Black Shower Caddies",
           "shortName": "Matte Black Shower Caddies",
           "description": "Rustproof powder-coated stainless steel floating wire shower organizer baskets with razor hooks",
-          "facts": ["5-pack", "Adhesive, no drilling"],
+          "facts": [
+            "5-pack",
+            "Adhesive, no drilling",
+            "12 in wide, 4 in deep each"
+          ],
           "image": "/images/products/room-06/caddy.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0BLSCY6PR?tag=dailydecorins-20",
           "priceRange": "$18-24",
@@ -695,6 +699,9 @@
           "name": "Uphome Black & White Checkered Bath Mat",
           "shortName": "Black and White Checkered Bath Mat",
           "description": "Soft tufted checkerboard bath rug, non-slip and machine washable",
+          "facts": [
+            "18 x 26 in"
+          ],
           "image": "/images/products/room-07/mat.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B09NCXNMBS?tag=dailydecorins-20",
           "priceRange": "$17-22",
@@ -1338,11 +1345,12 @@
         {
           "number": 5,
           "hotspot": {"x": 82, "y": 44},
-          "name": "PoKat Ribbed Ceramic Table Lamp",
-          "shortName": "Ribbed Ceramic Table Lamp",
-          "description": "Textured off-white ceramic base with a beige linen drum shade",
+          "name": "PoKat Ribbed Ceramic Table Lamps (Set of 2)",
+          "shortName": "Ribbed Ceramic Table Lamps",
+          "description": "Two matching lamps with textured off-white ceramic bases and beige linen drum shades",
           "facts": [
-            "23 in high, 12.5 in across"
+            "Set of 2",
+            "23 in high, 12.5 in across each"
           ],
           "image": "/images/products/room-13/lamp.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0C4SZBN64?tag=dailydecorins-20",
@@ -1418,7 +1426,7 @@
         {
           "number": 3,
           "hotspot": {"x": 35.4, "y": 61.7},
-          "name": "Konssy Muslin Crib Sheets (2-Pack, Sage & Floral)",
+          "name": "Konssy Muslin Crib Sheets (2-Pack, Sage & Bunny Floral)",
           "shortName": "Muslin Crib Sheets",
           "description": "Breathable cotton muslin fitted sheets for standard crib mattresses",
           "facts": [
@@ -1677,6 +1685,9 @@
           "name": "Amazon Basics High Density Foam Roller",
           "shortName": "High Density Foam Roller",
           "description": "Firm black speckled roller for stretching & muscle recovery",
+          "facts": [
+            "18 in long, 5.75 in across"
+          ],
           "image": "/images/products/room-16/foam-roller.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B072J37MQF?tag=dailydecorins-20",
           "priceRange": "$17-19",
@@ -1894,6 +1905,9 @@
           "name": "Rustic Wood Candle Lantern, Large",
           "shortName": "Rustic Wood Candle Lantern",
           "description": "Arched wood lantern with a glass hurricane and metal ring",
+          "facts": [
+            "10 x 5 x 7 in"
+          ],
           "image": "/images/products/room-18/lantern.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CFPYX5VP?tag=dailydecorins-20",
           "priceRange": "$30-35",
@@ -2313,7 +2327,10 @@
           "name": "Fabric Storage Bins with Lids, Set of 6 (Beige)",
           "shortName": "Fabric Storage Bins with Lids",
           "description": "Lidded beige cubes with leather handles for under-bed storage",
-          "facts": ["Set of 6"],
+          "facts": [
+            "Set of 6",
+            "13.8 x 9.8 in, 9.8 in high each"
+          ],
           "image": "/images/products/room-21/bins.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0FKH9LY3F?tag=dailydecorins-20",
           "priceRange": "$26-29",
@@ -2442,6 +2459,9 @@
           "name": "Mango Wood Footed Fruit Bowl",
           "shortName": "Mango Wood Fruit Bowl",
           "description": "Round footed wood bowl that turns fruit into counter decor",
+          "facts": [
+            "12 in across, 5 in high"
+          ],
           "image": "/images/products/room-22/fruit-bowl.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CNLL2R7L?tag=dailydecorins-20",
           "priceRange": "$24-26",
@@ -3085,6 +3105,9 @@
           "name": "Handmade Rattan Cable Management Box with Lid (Natural)",
           "shortName": "Rattan Cable Management Box",
           "description": "Woven rattan cord organizer box with hinged lid and side slots to hide Wi-Fi routers and power strips",
+          "facts": [
+            "13 in long, 5.1 in wide"
+          ],
           "image": "/images/products/room-28/cable-box.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CMLQNX3V?tag=dailydecorins-20",
           "priceRange": "$20-24",
@@ -3096,7 +3119,11 @@
           "name": "Adhesive Wood & Black Wall Hooks, 4-Pack (Carbon Brown)",
           "shortName": "Adhesive Wood Wall Hooks",
           "description": "No-drill heavy-duty adhesive dark walnut wood wall hooks with matte black hooks for bags and coats",
-          "facts": ["4-pack", "Adhesive, no drilling"],
+          "facts": [
+            "4-pack",
+            "Adhesive, no drilling",
+            "2.2 in wide, 2.6 in high each"
+          ],
           "image": "/images/products/room-28/wall-hooks.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0FHVXZRBT?tag=dailydecorins-20",
           "priceRange": "$16-20",
@@ -3203,7 +3230,10 @@
           "name": "Curved No-Drill Tension Shower Curtain Rod (Brushed Nickel)",
           "shortName": "Curved No-Drill Shower Rod",
           "description": "Adjustable curved brushed-nickel tension rod that adds elbow room in rental tubs with zero drilling",
-          "facts": ["Tension rod, no drilling"],
+          "facts": [
+            "Tension rod, no drilling",
+            "60 in, adjustable"
+          ],
           "image": "/images/products/room-29/tension-rod.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0845HDBJ2?tag=dailydecorins-20",
           "priceRange": "$90-100",
@@ -3227,7 +3257,11 @@
           "name": "Clear Adhesive Corner Shower Caddies, 2-Pack (No Drill)",
           "shortName": "Clear Adhesive Corner Shower Caddies",
           "description": "Two-tier clear rustproof acrylic corner shower shelves with strong no-drill adhesive strips and side hooks",
-          "facts": ["2-pack", "Adhesive, no drilling"],
+          "facts": [
+            "2-pack",
+            "Adhesive, no drilling",
+            "11.9 in wide, 4.5 in deep each"
+          ],
           "image": "/images/products/room-29/shower-caddies.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DBZWJM5V?tag=dailydecorins-20",
           "priceRange": "$22-28",
@@ -3263,7 +3297,10 @@
           "name": "Bamboo Vanity Tray & Glass Apothecary Jar Set (2 Jars)",
           "shortName": "Bamboo Vanity Tray and Jar Set",
           "description": "Rounded natural bamboo bathroom countertop tray with two clear glass cotton-swab jars and fitted bamboo lids",
-          "facts": ["Tray and 2 jars"],
+          "facts": [
+            "Tray and 2 jars",
+            "Jars 3 x 3 in"
+          ],
           "image": "/images/products/room-29/vanity-tray.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B08PL5H3B3?tag=dailydecorins-20",
           "priceRange": "$18-22",
@@ -3429,7 +3466,11 @@
           "name": "3-Tier Expandable Bamboo Spice Rack Step Shelf Organizer",
           "shortName": "Expandable Bamboo Spice Rack",
           "description": "Adjustable 3-tier natural bamboo tiered pantry shelf with curved side rails for spices and jars",
-          "facts": ["3 tiers", "Adjustable width"],
+          "facts": [
+            "3 tiers",
+            "Adjustable width",
+            "22.2 in wide, 7.7 in deep"
+          ],
           "image": "/images/products/room-31/spice-rack.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07R4H5J2C?tag=dailydecorins-20",
           "priceRange": "$18-24",
@@ -3585,6 +3626,9 @@
           "name": "Asymmetric LED Monitor Light Bar with Wireless Dimmer (Matte Black)",
           "shortName": "Asymmetric Monitor Light Bar",
           "description": "No-glare matte-black cylindrical LED screen light bar with weighted monitor clip and round wireless rotary dimmer puck",
+          "facts": [
+            "16.7 in long"
+          ],
           "image": "/images/products/room-33/monitor-light.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CLNGTPLW?tag=dailydecorins-20",
           "priceRange": "$30-36",
@@ -3805,7 +3849,10 @@
           "name": "Real-Wax Flickering Flameless LED Pillar Candles with Remote, Set of 3 (Ivory)",
           "shortName": "Flickering LED Pillar Candles",
           "description": "Three staggered smooth ivory real-wax battery pillar candles with melted rims, warm flickering LED flames and remote",
-          "facts": ["Set of 3"],
+          "facts": [
+            "Set of 3",
+            "3 in across each"
+          ],
           "image": "/images/products/room-35/flameless-candles.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0CJBY1Z3S?tag=dailydecorins-20",
           "priceRange": "$25-31",
@@ -4122,7 +4169,10 @@
           "name": "Under-Bed Fabric Storage Bags with Clear Window, 2-Pack (Light Grey)",
           "shortName": "Under-Bed Storage Bags",
           "description": "Two stacked low-profile light-grey breathable fabric under-bed storage bags with clear zip-top windows and stitched front handles",
-          "facts": ["2-pack"],
+          "facts": [
+            "2-pack",
+            "42 x 18 in, 6 in high each"
+          ],
           "image": "/images/products/room-39/underbed-bins.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07JGWSB8T?tag=dailydecorins-20",
           "priceRange": "$10-15",
@@ -4162,7 +4212,10 @@
           "name": "6-Pack Collapsible Fabric Cube Storage Bins (Light Grey)",
           "shortName": "Collapsible Fabric Storage Cubes",
           "description": "Set of six structured square light-grey fabric cube storage baskets with silver-rimmed oval cutout front handles",
-          "facts": ["6-pack"],
+          "facts": [
+            "6-pack",
+            "10.5 x 10.5 in, 11 in high each"
+          ],
           "image": "/images/products/room-39/storage-cubes.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B07TXL7CPQ?tag=dailydecorins-20",
           "priceRange": "$22-28",
@@ -4186,7 +4239,10 @@
           "name": "6-Pack Clear Stackable Drop-Front Shoe Storage Boxes (White Frame)",
           "shortName": "Stackable Shoe Storage Boxes",
           "description": "Six transparent stackable drop-front shoe storage boxes with crisp white plastic frames and clear magnetic front doors",
-          "facts": ["6-pack"],
+          "facts": [
+            "6-pack",
+            "13.5 x 10.5 in, 7.2 in high each"
+          ],
           "image": "/images/products/room-39/shoe-boxes.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0B42B6NZF?tag=dailydecorins-20",
           "priceRange": "$32-40",
@@ -4752,7 +4808,10 @@
           "name": "Wall-Mounted Yoga Mat Holder with Wood Shelf and Hooks",
           "shortName": "Wall Yoga Mat Holder",
           "description": "Wall-mounted yoga mat holder with a natural wood floating shelf, black metal 3-tier mat arms and 4 bottom hooks (color: Carbonized Black)",
-          "facts": ["Wall-mounted"],
+          "facts": [
+            "Wall-mounted",
+            "8.4 in wide, 17.2 in high"
+          ],
           "image": "/images/products/room-45/wall-yoga-mat-holder.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0987L8X3J?tag=dailydecorins-20",
           "priceRange": "$24-30",

@@ -75,6 +75,14 @@ export function findsBySlug(): Record<string, FindItem[]> {
   return out;
 }
 
+// The picture on a type's tile: a piece that says at a glance what is behind it (the newest piece can be a curtain rod)
+const COVERS: Record<string, string> = {
+  curtains: "room-12/curtains.jpg", rugs: "room-25/rug.jpg", "bar-entertaining": "room-19/bar-cart.jpg", "closet-storage": "room-39/velvet-hangers.jpg",
+  storage: "room-43/storage-baskets.jpg", "desk-accessories": "room-04/riser.jpg", furniture: "room-23/chair.jpg", "kitchen-coffee": "room-41/coffee-mugs.jpg",
+};
+export const findCover = (slug: string, items: FindItem[]): string | undefined =>
+  (items.find((p) => COVERS[slug] && p.image.endsWith(`/${COVERS[slug]}`)) ?? items[0])?.image;
+
 export function liveFindTypes() {
   const by = findsBySlug();
   const live = FIND_TYPES.filter((t) => (by[t.slug] || []).length >= 3);

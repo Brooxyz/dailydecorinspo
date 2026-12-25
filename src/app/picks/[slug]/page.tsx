@@ -46,7 +46,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
         {items.length} {r.title}
       </h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
-        {r.intro} Newest rooms first; each card shows the room it was styled in.
+        {r.intro} Each card shows the room it was styled in.
       </p>
       {/* Disclosure above the first affiliate link (site audit 2026-12-08) */}
       <p className="mt-3 text-xs text-muted">

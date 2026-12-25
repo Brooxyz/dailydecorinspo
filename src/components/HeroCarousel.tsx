@@ -37,7 +37,7 @@ function weightedOrder<T extends { slug: string }>(rooms: T[], season: Season): 
   return out;
 }
 
-// Phones show the photo at 4:5 instead of 2:3 so the shelf fits on the first screen. The crop takes 1/12 off the top and
+// Phones and tablets show the photo at 4:5 instead of 2:3 so the shelf fits on the first screen. The crop takes 1/12 off the top and
 // bottom, so a hotspot's height is re-mapped to the visible part (used through a CSS variable, no JS measuring).
 const cropY = (y: number) => ((y / 100) * 1.5 - 0.125) / 1.25 * 100;
 
@@ -60,15 +60,15 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   const touchX = useRef<number | null>(null);
   const go = useCallback((step: number) => { setIndex((i) => wrap(i + step, n)); setMoved(true); }, [n]);
 
-  // Warm the cache for the neighbours, so paging never shows a blank photo
+  // Warm the cache for the next photo (both neighbours once someone pages), so paging never shows a blank photo
   useEffect(() => {
     if (!ready) return;
-    for (const d of [-1, 1]) {
+    for (const d of moved ? [-1, 1] : [1]) {
       const img = new Image();
       // same file the <picture> will pick (WebP), not the full JPG
       img.src = rooms[wrap(index + d, n)].roomImage.replace(/^\/images\/rooms\/(room-\d+)\.jpg$/, "/images/rooms/webp/$1-800.webp");
     }
-  }, [index, n, rooms, ready]);
+  }, [index, n, rooms, ready, moved]);
 
   const current = rooms[index];
   const href = `/room/${current.slug}/`;
@@ -80,7 +80,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Browse the rooms"
-      className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[42rem] xl:max-w-none lg:ml-auto"
+      className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[50rem] lg:max-w-[42rem] xl:max-w-none lg:ml-auto"
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
         if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
@@ -93,7 +93,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
-      <div className="relative aspect-[4/5] sm:aspect-[2/3] overflow-hidden bg-surface-2">
+      <div className="relative aspect-[4/5] lg:aspect-[2/3] overflow-hidden bg-surface-2">
         <a href={href} aria-label={current.title} className="block w-full h-full">
           <RoomImg
             key={current.slug}
@@ -111,7 +111,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             key={`${current.slug}-${t.number}`}
             href={`${href}#product-${t.number}`}
             aria-label={`${t.number}. ${t.name}`}
-            className="absolute z-10 grid place-items-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 left-[var(--x)] top-[var(--y4)] sm:top-[var(--y)] hover:z-20"
+            className="absolute z-10 grid place-items-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 left-[var(--x)] top-[var(--y4)] lg:top-[var(--y)] hover:z-20"
             style={{ "--x": `${t.x}%`, "--y": `${t.y}%`, "--y4": `${cropY(t.y)}%` } as React.CSSProperties}
           >
             <span className="piece-no w-7 h-7 text-sm ring-2 ring-white shadow-md">{t.number}</span>

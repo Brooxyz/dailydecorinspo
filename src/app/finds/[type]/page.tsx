@@ -71,15 +71,12 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
       </nav>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-4">{t.title}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem]">
-        {t.label} from our styled rooms, each one picked by hand, with the newest rooms first. Each card shows the room it was styled in, so you can see it next to other pieces before you buy.
+        {t.label} picked by hand from our styled rooms, newest first. Each card links the room it was styled in.
       </p>
       {/* FTC: disclosure sits above the first affiliate link (moved up 2026-12-08) */}
-      <div className="mt-5 panel p-4 max-w-2xl">
-        <p className="text-xs text-ink-2 leading-relaxed">
-          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Prices may vary;
-          check each listing for current details.
-        </p>
-      </div>
+      <p className="mt-3 text-xs text-muted">
+        <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
+      </p>
       {starter.length >= 2 && (
         <a
           href={cartUrl(starter)}
@@ -92,8 +89,8 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
         </a>
       )}
       {t.slug === "rugs" && (
-        <p className="mt-4 text-ink-2">
-          Not sure which size you need? <a href="/guides/rug-size/" className="text-ink underline underline-offset-4">Use the rug size guide</a>; it also shows more rugs in your size.
+        <p className="mt-3 text-sm text-ink-2">
+          Not sure of the size? <a href="/guides/rug-size/" className="text-ink underline underline-offset-4">Use the rug size guide</a>
         </p>
       )}
       <h2 className="sr-only">All picks</h2>

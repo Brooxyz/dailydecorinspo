@@ -119,7 +119,7 @@ function Header() {
         <div className="max-w-6xl page-wrap mx-auto px-4 h-14 sm:h-16 lg:h-[4.5rem] flex items-center gap-1 lg:gap-6">
           <MobileMenu pieces={liveFindTypes().map(({ slug, label }) => ({ slug, label }))} />
           <a href="/" className="shrink-0 py-2" aria-label="Daily Decor Inspo home">
-            <span className="font-display text-[1.3rem] sm:text-2xl lg:text-[1.7rem] text-ink whitespace-nowrap">Daily Decor Inspo</span>
+            <span className="font-display text-[1.3rem] max-[339px]:text-[1.15rem] sm:text-2xl lg:text-[1.7rem] text-ink whitespace-nowrap">Daily Decor Inspo</span>
           </a>
           <div className="ml-auto flex items-center lg:gap-4">
             <HeaderSearch />

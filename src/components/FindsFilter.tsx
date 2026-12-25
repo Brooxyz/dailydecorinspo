@@ -5,8 +5,8 @@ import { Children, useEffect, useState, type ReactNode } from "react";
 
 // Filter pills for /finds/<type>/ (2026-12-08): price tier words (never prices) and the room types the
 // picks come from. Cards are rendered on the server and passed in as children, in the same order as `meta`.
-// On phones the room row scrolls sideways (one line) instead of wrapping into a tall block.
-// Linkable: ?tier=budget&room=bedroom. Pills with no matching item are hidden (the active one always stays).
+// Two native menus side by side (budget, room) and, for rugs, one swipeable row of sizes, so the first piece stays high on
+// the page. Linkable: ?tier=budget&room=bedroom. Choices with no matching item are hidden (the active one always stays).
 
 export type FindMeta = { tier: "budget" | "mid" | "splurge"; rooms: string[]; /** rug size group (lib/rugSize.ts); only set on the rugs list */ size?: string };
 export type RoomOption = { id: string; label: string };
@@ -31,6 +31,9 @@ export function FilterPill({ active, onClick, label }: { active: boolean; onClic
     </button>
   );
 }
+
+const menu = (on: boolean) =>
+  `min-w-0 max-sm:flex-1 min-h-11 px-3 rounded-btn border bg-surface text-ink text-base sm:text-sm font-medium cursor-pointer ${on ? "border-ink ring-1 ring-ink" : "border-line hover:border-muted"}`;
 
 export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms: RoomOption[]; children: ReactNode }) {
   const cards = Children.toArray(children);
@@ -72,7 +75,7 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
 
   return (
     <>
-      <div className="mt-8 flex flex-col gap-3">
+      <div className="mt-5 sm:mt-8 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-6">
         {sizes.length > 0 && (
           <div className="chip-row flex flex-wrap items-center gap-2" role="group" aria-label="Filter rugs by size in feet">
             <FilterPill active={size === "all"} onClick={() => pick(tier, room, "all")} label="All sizes" />
@@ -81,22 +84,18 @@ export function FindsFilter({ meta, rooms, children }: { meta: FindMeta[]; rooms
             ))}
           </div>
         )}
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter picks by price level">
-          <FilterPill active={tier === "all"} onClick={() => pick("all", room)} label="All" />
-          {TIERS.filter((t) => tier === t.id || count(t.id, room, size) > 0).map((t) => (
-            <FilterPill key={t.id} active={tier === t.id} onClick={() => pick(t.id, room)} label={t.label} />
-          ))}
+        <div className="flex gap-2">
+          <select aria-label="Filter picks by price level" value={tier} onChange={(e) => pick(e.target.value, room)} className={menu(tier !== "all")}>
+            <option value="all">Any budget</option>
+            {TIERS.filter((t) => tier === t.id || count(t.id, room, size) > 0).map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+          </select>
+          {rooms.length > 1 && (
+            <select aria-label="Filter picks by room" value={room} onChange={(e) => pick(tier, e.target.value)} className={menu(room !== "all")}>
+              <option value="all">All rooms</option>
+              {rooms.filter((r) => room === r.id || count(tier, r.id, size) > 0).map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+            </select>
+          )}
         </div>
-        {rooms.length > 1 && (
-          <div className="flex flex-wrap gap-2 relative max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:-mx-4 max-sm:px-4 max-sm:pb-1 [scrollbar-width:thin]" role="group" aria-label="Filter picks by room">
-            <FilterPill active={room === "all"} onClick={() => pick(tier, "all")} label="All rooms" />
-            {rooms
-              .filter((r) => room === r.id || count(tier, r.id, size) > 0)
-              .map((r) => (
-                <FilterPill key={r.id} active={room === r.id} onClick={() => pick(tier, r.id)} label={r.label} />
-              ))}
-          </div>
-        )}
       </div>
       <p className="sr-only" aria-live="polite">
         Showing {shownCount} of {meta.length} picks

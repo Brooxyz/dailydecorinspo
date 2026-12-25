@@ -306,6 +306,8 @@ html {
   @media (min-width: 768px) {
     .page-wrap p { max-width: 34rem; }
     .page-wrap p:is(.text-xs, .text-sm) { max-width: 34em; }
+    article :is(p, li):not(.text-center) { max-width: 36rem; }
+    article :is(p, li):is(.text-xs, .text-sm):not(.text-center) { max-width: 36em; }
   }
 }
 

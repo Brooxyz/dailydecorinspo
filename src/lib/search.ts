@@ -6,7 +6,8 @@ import type { Tier } from "@/lib/price";
 /** Short keys keep the file small: name, facts, description, image, asin, tier, room slug, number in that room, extra
  *  search words, guide tracking tag, a repeat of a piece already listed (kept so old saved hearts still resolve), our Etsy shop link */
 export type SearchItem = { n: string; s?: string; f?: string[]; d?: string; i: string; a?: string; t?: Tier; r?: string; o?: number; w?: string; g?: 1; x?: 1; e?: string };
-export type SearchLink = { h: string; l: string; w: string; k: "list" | "guide" | "gift" | "fix" | "page" };
+/** p: the pieces of a gift guide, as places in SearchIndex.items */
+export type SearchLink = { h: string; l: string; w: string; p?: number[]; k: "list" | "guide" | "gift" | "fix" | "page" };
 export type SearchRoom = { s: string; l: string; w: string };
 export type SearchIndex = { items: SearchItem[]; links: SearchLink[]; rooms: SearchRoom[] };
 
@@ -69,6 +70,8 @@ const THINGS = new Set(("sofa sectional loveseat chaise recliner armchair chair 
   "rug runner bathmat curtain showercurtain lamp pendant sconce lantern stringlight candle mirror wallart frame plant tree vase flower eucalyptus pampas wreath garland ornament stocking ribbon bedding sheet throw blanket pillow canopy " +
   "shoerack hangingstrip basket hamper organizer hook rack hanger box jar canister tray riser cart barcart caddy ladder mug kettle frother coaster decanter glass dinnerware plate bowl napkin placemat tablecloth towel faucet soap dispenser mat dumbbell kettlebell treadmill yoga monitor keyboard speaker bulletin projector popcorn diffuser clock cover hanger rod gift pump skirt grippers gripper").split(" "));
 
+// A search for just a color is about pieces, even when a room has it in its name
+const COLOR = new Set("blue green pink red burgundy yellow orange purple black white ivory gray beige brown tan gold brass silver sage terracotta".split(" "));
 // Size and mood words: they rank pieces, they never decide alone
 const WEAK = new Set("small tiny big large little cozy modern simple easy".split(" "));
 const BREAK = /\b(?:for|with|in|on|under|near|over|above|behind)\b/i;
@@ -103,7 +106,7 @@ function away(a: string, b: string): number {
 }
 
 type Doc<T> = { it: T; /** what the name says it is: "Desk Lamp with Shelf" is a lamp */ is: string | undefined; name: Set<string>; kind: Set<string>; more: Set<string> };
-export type Engine = { items: Doc<SearchItem>[]; links: Doc<SearchLink>[]; rooms: Doc<SearchRoom>[]; vocab: Map<string, number>; spell: Map<string, string> };
+export type Engine = { items: Doc<SearchItem>[]; links: Doc<SearchLink>[]; rooms: Doc<SearchRoom>[]; all: SearchItem[]; vocab: Map<string, number>; spell: Map<string, string> };
 
 export function build(ix: SearchIndex): Engine {
   const vocab = new Map<string, number>(), spell = new Map<string, string>();
@@ -118,7 +121,7 @@ export function build(ix: SearchIndex): Engine {
     items: ix.items.filter((p) => !p.x).map((p) => doc(p, `${p.n} ${p.s ?? ""}`, p.w ?? "", `${(p.f ?? []).join(" ")} ${p.d ?? ""}`)),
     links: ix.links.map((l) => doc(l, l.l, l.w, "")),
     rooms: ix.rooms.map((r) => doc(r, r.l, "", r.w)),
-    vocab, spell,
+    all: ix.items, vocab, spell,
   };
   for (const w of [...Object.keys(SAME), ...Object.keys(NEAR)]) spell.set(w, w);
   return e;
@@ -199,7 +202,7 @@ export function search(query: string, e: Engine): Found {
   const links = e.links
     .map((d, i) => {
       const h = head ? hit(d, head) * 2 : 0, s = h + q.filter((w) => w !== head).reduce((n, w) => n + hit(d, w), 0);
-      return { it: d.it, s: s + (d.it.k === "list" && h ? 3 : 0) + (q.includes("size") && d.it.k === "guide" && h ? 6 : 0) + (q.includes("gift") && d.it.k === "gift" ? 6 : 0), i, h };
+      return { it: d.it, s: s + (d.it.k === "list" && h ? 3 : 0) + (q.includes("size") && d.it.k === "guide" && h ? 6 : 0) + (q.includes("gift") && d.it.k === "gift" ? 6 + q.filter((w) => w !== "gift" && d.kind.has(w)).length * 2 : 0), i, h, for: q.some((w) => w !== "gift" && hit(d, w)) };
     })
     .filter((x) => (head && head !== "gift" ? x.h > 0 : x.s >= 3))
     .sort((a, b) => b.s - a.s || a.i - b.i)
@@ -212,7 +215,10 @@ export function search(query: string, e: Engine): Found {
     .sort((a, b) => b.w - a.w || a.i - b.i)
     .map((x) => x.s);
 
-  return { items: clear.map((x) => x.it), links: links.map((x) => x.it), rooms, shown: changed ? shown : "", instead, roomsFirst: !head && rooms.length > 0 };
+  // "gift for a coffee lover": the pieces of that gift guide come first, then whatever else matched
+  const guide = q.includes("gift") && (!head || head === "gift") ? links.find((x) => x.it.p && x.for) : undefined;
+  const gifts = (guide?.it.p ?? []).map((n) => e.all[n]);
+  return { items: [...gifts, ...clear.map((x) => x.it).filter((p) => !gifts.includes(p))], links: links.map((x) => x.it), rooms, shown: changed ? shown : "", instead, roomsFirst: !head && !gifts.length && rooms.length > 0 && !ask.every((w) => COLOR.has(w)) };
 }
 
 /** "24", "room 24", "#24" -> 24 */

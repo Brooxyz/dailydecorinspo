@@ -87,6 +87,8 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
     const loveGuide = LOVES.find((x) => x.id === love)!.guide;
     const seen = new Set<string>();
     return gifts
+      // what they love decides: a coffee lover never gets dumbbells to fill the list (every guide holds 6+ gifts)
+      .filter((g) => !loveGuide || g.guides.includes(loveGuide))
       .filter((g) => {
         const k = g.asin || g.image;
         if (seen.has(k)) return false;
@@ -101,7 +103,6 @@ export function GiftQuiz({ gifts }: { gifts: QuizGift[] }) {
           g,
           i,
           score:
-            (loveGuide && g.guides.includes(loveGuide) ? 6 : 0) +
             (whoRank === -1 ? 0 : 4 - Math.min(whoRank, 3)) +
             (size === "any" ? 0 : d === 0 ? 4 : d === 1 ? 1 : -3),
         };

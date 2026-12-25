@@ -6,7 +6,7 @@ import { HeroCarousel, type HeroRoom } from "@/components/HeroCarousel";
 import { NewSinceVisit } from "@/components/NewSinceVisit";
 import { EmailSignup } from "@/components/EmailSignup";
 import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
-import { findsBySlug, liveFindTypes } from "@/lib/finds";
+import { findCover, findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
@@ -213,7 +213,7 @@ export default function HomePage() {
         <div className="grid grid-cols-3 lg:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
           {liveFindTypes().map((t) => {
             const items = finds[t.slug] || [];
-            const cover = items[0];
+            const cover = findCover(t.slug, items);
             return (
               <a
                 key={t.slug}
@@ -223,7 +223,7 @@ export default function HomePage() {
                 <div className="aspect-square bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
                     <ProductImg
-                      src={cover.image}
+                      src={cover}
                       sizes="(min-width: 1024px) 230px, 30vw"
                       alt=""
                       loading="lazy"

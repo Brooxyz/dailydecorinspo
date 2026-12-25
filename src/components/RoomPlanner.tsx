@@ -852,7 +852,7 @@ export function RoomPlanner() {
                         <span className={`grid h-[4.5rem] place-items-center overflow-hidden rounded-xl border bg-white p-1.5 ${item?.kind === i.kind ? "border-accent ring-2 ring-accent" : "border-[#14232b]/20"}`}>
                           {p!.image && <ProductImg src={p!.image} sizes="72px" alt="" className="h-full w-full object-contain" />}
                         </span>
-                        <span className="mt-1 block truncate text-xs">{NAMES[i.kind]}</span>
+                        <span className="mt-1 block text-xs leading-tight">{NAMES[i.kind]}</span>
                       </button>
                     </li>
                   ))}

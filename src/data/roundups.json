@@ -11,7 +11,17 @@
       "nursery"
     ],
     "intro": "Small things that make a bedroom feel finished: throws, lamps, storage and decor, all small-budget pieces used in our styled rooms.",
-    "board": "Small Bedroom Hacks"
+    "board": "Small Bedroom Hacks",
+    "first": [
+      "B0C1YFF81V",
+      "B0BPLB81LX",
+      "B0CSVNYZYQ",
+      "B0CJHZYHGB",
+      "B085HFHW42",
+      "B0DSLCR6G9",
+      "B0DSBFXXCL",
+      "B0B58WG12H"
+    ]
   },
   {
     "slug": "bathroom-upgrades-under-25",
@@ -24,7 +34,17 @@
       "vanity"
     ],
     "intro": "Soap dispensers, towels, mats and organizers that make a plain bathroom look styled, all small-budget pieces.",
-    "board": "Small Bathroom Hacks"
+    "board": "Small Bathroom Hacks",
+    "first": [
+      "B0D3KNHBZV",
+      "B085HFHW42",
+      "B0CFQXKJ5N",
+      "B0DXVPN9DX",
+      "B07T4GDPPW",
+      "B0DDQ31HTJ",
+      "B06XD5LYNR",
+      "B07H79VSDQ"
+    ]
   },
   {
     "slug": "kitchen-coffee-bar-finds-under-30",
@@ -35,7 +55,17 @@
       "kitchen"
     ],
     "intro": "Canisters, utensil crocks, cutting boards, soap dispensers and counter organizers for a kitchen that looks put together, all small-budget pieces. Coffee corner pieces have their own page.",
-    "board": "Kitchen Decor Ideas"
+    "board": "Kitchen Decor Ideas",
+    "first": [
+      "B085LRFK95",
+      "B0CKQNP26P",
+      "B0CS2HLX7L",
+      "B0H38BC3CG",
+      "B08NDCYX5Z",
+      "B0F9NZRR3P",
+      "B0D3X6NJWS",
+      "B08DV991BD"
+    ]
   },
   {
     "slug": "living-room-finds-under-35",
@@ -46,11 +76,25 @@
       "living-room",
       "entryway",
       "reading-nook",
-      "desktop-setup",
-      "home-gym"
+      "desktop-setup"
     ],
     "intro": "Pillows, plants, lighting and decor that warm up a living room, entry or reading corner, all small-budget pieces.",
-    "board": "Cozy Fall Apartment Decor"
+    "board": "Cozy Fall Apartment Decor",
+    "first": [
+      "B0F6XRMGKS",
+      "B0FR12VBNY",
+      "B0BXH1M3C3",
+      "B0HHJ95764",
+      "B0C7WH88W7",
+      "B0DGGQZ4HQ",
+      "B0DPC5KD18",
+      "B09CL9DM28",
+      "B08V5HM1VR",
+      "B081QFYRVF"
+    ],
+    "last": [
+      "B088396TM2"
+    ]
   },
   {
     "slug": "entryway-laundry-finds-under-35",
@@ -62,7 +106,17 @@
       "laundry-room"
     ],
     "intro": "Hooks, runners, mirrors, baskets and laundry jars that make a small entry or laundry room work harder, all small-budget pieces.",
-    "board": "Entryway Decor Ideas"
+    "board": "Entryway Decor Ideas",
+    "first": [
+      "B082CYKMHB",
+      "B01HJON6RI",
+      "B0D89V1RX1",
+      "B0HNN2XWW7",
+      "B085HFHW42",
+      "B0CFQXKJ5N",
+      "B0FN3Z911R",
+      "B0CMLQNX3V"
+    ]
   },
   {
     "slug": "home-office-dorm-finds-under-40",
@@ -71,11 +125,25 @@
     "max": 40,
     "categories": [
       "desktop-setup",
-      "dorm-room",
-      "home-gym"
+      "dorm-room"
     ],
-    "intro": "Desk lamps, desk pads, cable fixes, storage bins and workout basics for a desk corner, dorm room or home gym, all small-budget pieces.",
-    "board": "Aesthetic Desk Setups"
+    "intro": "Desk lamps, desk pads, cable fixes, storage bins and a few workout basics for a desk corner or dorm room, all small-budget pieces.",
+    "board": "Aesthetic Desk Setups",
+    "first": [
+      "B08V5HM1VR",
+      "B0CKLSG5M8",
+      "B081QFYRVF",
+      "B09L62NFJ2",
+      "B0C1YFF81V",
+      "B082F5CMGG",
+      "B0FKH9LY3F",
+      "B0BXH1M3C3",
+      "B0C1NP6GG8"
+    ],
+    "last": [
+      "B072J37MQF",
+      "B088396TM2"
+    ]
   },
   {
     "slug": "dining-hosting-finds-under-35",
@@ -87,7 +155,17 @@
       "home-bar"
     ],
     "intro": "Candle holders, glassware, tablecloths, coasters and serving pieces for a dining nook or bar cart that looks ready for guests, all small-budget pieces.",
-    "board": "Dining Nook Ideas"
+    "board": "Dining Nook Ideas",
+    "first": [
+      "B0DX9YDM7H",
+      "B09FHNXQHY",
+      "B0DSVY8SNZ",
+      "B0BL3HHP2D",
+      "B0C1S8332K",
+      "B0DYNB5K2V",
+      "B08QVR5YNR",
+      "B091PYL8BV"
+    ]
   },
   {
     "slug": "kids-room-nursery-finds-under-40",
@@ -99,7 +177,17 @@
       "nursery"
     ],
     "intro": "Book ledges, rope baskets, soft rugs, wall art and night lights for a kids room or nursery, all small-budget pieces.",
-    "board": "Kids Room Ideas"
+    "board": "Kids Room Ideas",
+    "first": [
+      "B085HFHW42",
+      "B0DSBFXXCL",
+      "B0FX9WDRZ2",
+      "B0CJHZYHGB",
+      "B0BZKH62S1",
+      "B0B58WG12H",
+      "B0DC64M2YN",
+      "B0BP7KDDYL"
+    ]
   },
   {
     "slug": "reading-nook-finds-under-40",
@@ -110,7 +198,16 @@
       "reading-nook"
     ],
     "intro": "Throws, side tables, shelves, pillows and soft light for a reading corner you will actually use, all small-budget pieces.",
-    "board": "Cozy Reading Nooks & Corners"
+    "board": "Cozy Reading Nooks & Corners",
+    "first": [
+      "B0DGGQZ4HQ",
+      "B0BB1JM547",
+      "B097NHLL8R",
+      "B0GLYL3VXR",
+      "B0B18NB7ZF",
+      "B0GFTJJD3N",
+      "B08VDQN8H5"
+    ]
   },
   {
     "slug": "tiny-budget-finds-under-15",
@@ -136,7 +233,17 @@
       "vanity"
     ],
     "intro": "The smallest-budget pieces from every room we styled: pillow covers, candle holders, string lights, desk pads and small organizers that still change how a room looks.",
-    "board": "Small Bedroom Hacks"
+    "board": "Small Bedroom Hacks",
+    "first": [
+      "B0C1YFF81V",
+      "B08NDCYX5Z",
+      "B081MWG191",
+      "B0F9NZRR3P",
+      "B0BXLBKJDJ",
+      "B0C1GR61VV",
+      "B0BB1JM547",
+      "B0BCX3KPYM"
+    ]
   },
   {
     "slug": "coffee-bar-finds-under-30",
@@ -147,6 +254,16 @@
       "coffee-bar"
     ],
     "intro": "Mug trees, syrup pumps, frothers, mug warmers and coffee station shelves for a coffee corner that looks like a cafe, all small-budget pieces. Kitchen counter pieces have their own page.",
-    "board": "Coffee Bar Ideas"
+    "board": "Coffee Bar Ideas",
+    "first": [
+      "B0FH9DTQJM",
+      "B0D1YN96V1",
+      "B0CHVD1NXP",
+      "B0CCP46DK9",
+      "B0D6LZ7PBZ",
+      "B0BXLBKJDJ",
+      "B08TF5CTQW",
+      "B0DS7T4JJZ"
+    ]
   }
 ]

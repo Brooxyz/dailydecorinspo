@@ -10,9 +10,11 @@ export function FixCard({ item }: { item: FixItem }) {
         <span className="text-ink-2">Problem:</span> {item.problem}
       </p>
       <ProductCard product={item} gripTag={TOOL_TAG} hideNumber />
-      <p className="text-xs text-ink-2 leading-relaxed">
-        <span className="font-semibold text-ink">Fit check:</span> {item.fit}
-      </p>
+      {!item.fit ? <span /> : (
+        <p className="text-xs text-ink-2 leading-relaxed">
+          <span className="font-semibold text-ink">Fit check:</span> {item.fit}
+        </p>
+      )}
       {item.rooms.length === 0 ? <span /> : (
         <p className="text-xs text-ink-2 leading-relaxed">
           Seen in:{" "}

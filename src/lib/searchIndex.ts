@@ -50,12 +50,14 @@ export function searchIndex(): SearchIndex {
   for (const g of GIFT_GUIDES) for (const p of giftItems(g)) add(p, "", { g: 1 });
   for (const p of planner) add({ number: 0, name: p.name, description: "", facts: p.facts ? [p.facts] : undefined, image: p.image, asin: p.asin }, KIND[p.kind] ?? "", { g: 1 });
 
+  // where each gift of a guide sits in `items` (the first entry of its ASIN, or of its picture)
+  const at = (p: Product) => { const a = asinOf(p); return items.findIndex((x) => !x.x && (a ? x.a === a : x.i === p.image)); };
   return {
     items,
     links: [
       ...liveFindTypes().map((t) => ({ h: `/finds/${t.slug}/`, l: t.label, w: LIST_WORDS[t.slug] ?? "", k: "list" as const })),
       ...GUIDES.map((g) => ({ h: `/guides/${g.slug}/`, l: ({ "rug-size": "Rug size guide", "curtain-size": "Curtain size guide", "hang-art": "How high to hang art", lighting: "Light size guide", "color-palette": "Color palette guide" } as Record<string, string>)[g.slug] ?? g.title, w: `guide ${GUIDE_WORDS[g.slug] ?? ""}`, k: "guide" as const })),
-      ...GIFT_GUIDES.map((g) => ({ h: `/gifts/${g.slug}/`, l: g.title, w: `gift ${g.label}`, k: "gift" as const })),
+      ...GIFT_GUIDES.map((g) => ({ h: `/gifts/${g.slug}/`, l: g.title, w: `gift ${g.label}`, p: giftItems(g).map(at).filter((n) => n >= 0), k: "gift" as const })),
       ...FIX_LISTS.map((l) => ({ h: `/fixes/${l.slug}/`, l: l.short, w: "renter small space fix", k: "fix" as const })),
       ...FIX_PAGES.map((p) => ({ h: `/fixes/${p.slug}/`, l: p.title, w: "renter fix", k: "fix" as const })),
       ...ROUNDUPS.map((r) => ({ h: `/picks/${r.slug}/`, l: r.title, w: "budget", k: "page" as const })),

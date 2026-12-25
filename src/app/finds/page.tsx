@@ -1,4 +1,4 @@
-import { findsBySlug, liveFindTypes } from "@/lib/finds";
+import { findCover, findsBySlug, liveFindTypes } from "@/lib/finds";
 import { ProductImg } from "@/components/RoomImg";
 
 export const metadata = {
@@ -27,13 +27,13 @@ export default function FindsIndex() {
       <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 3xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-6">
         {types.map((t) => {
           const items = finds[t.slug] || [];
-          const cover = items[0];
+          const cover = findCover(t.slug, items);
           return (
             <li key={t.slug}>
               <a href={`/finds/${t.slug}/`} className="group block">
                 <div className="aspect-square bg-well overflow-hidden flex items-center justify-center">
                   {cover && (
-                    <ProductImg src={cover.image} sizes="(min-width: 1024px) 260px, 40vw" alt="" loading="lazy" className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
+                    <ProductImg src={cover} sizes="(min-width: 1024px) 260px, 40vw" alt="" loading="lazy" className="w-[82%] h-[82%] object-contain mix-blend-multiply group-hover:scale-[1.04] transition-transform duration-300" />
                   )}
                 </div>
                 <p className="mt-2.5 font-semibold text-ink group-hover:underline underline-offset-4">{t.label}</p>
