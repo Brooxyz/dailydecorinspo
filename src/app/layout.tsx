@@ -198,7 +198,7 @@ function Footer() {
         <div className="space-y-4">
           <p className="font-display text-2xl text-ink">Daily Decor Inspo</p>
           <p className="text-sm text-ink-2 max-w-md leading-relaxed">
-            Styled rooms built only from things you can buy today, each piece linked so you can
+            Styled rooms built only from real products, each piece linked so you can
             copy the whole look or just the part you love.
           </p>
           {/* Amazon Associates Disclosure — REQUIRED */}
@@ -262,7 +262,7 @@ function Footer() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-5 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
             <a href="/room-planner/" className="hover:text-ink underline underline-offset-2 transition-colors">
               Room planner
             </a>

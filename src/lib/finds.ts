@@ -1,5 +1,6 @@
 import roomsData from "@/data/rooms.json";
 import type { Product } from "@/components/ProductCard";
+import { seasonOf } from "@/lib/season";
 
 // Roundup pages ("Best Amazon Rugs for Cozy Rooms") built from every room's products.
 // A product goes to the first type whose pattern matches its name. Etsy items are left out.
@@ -74,5 +75,9 @@ export function findsBySlug(): Record<string, FindItem[]> {
 
 export function liveFindTypes() {
   const by = findsBySlug();
-  return FIND_TYPES.filter((t) => (by[t.slug] || []).length >= 3);
+  const live = FIND_TYPES.filter((t) => (by[t.slug] || []).length >= 3);
+  // Christmas leads FIND_TYPES only for the name matching. In lists it goes last once the season is over
+  // (build date, one day ahead, so a build on Dec 25 already has it last).
+  if (seasonOf(Date.now() + 86_400_000) === "christmas") return live;
+  return [...live.filter((t) => t.slug !== "christmas-decor"), ...live.filter((t) => t.slug === "christmas-decor")];
 }

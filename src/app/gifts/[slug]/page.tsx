@@ -15,10 +15,10 @@ import { articleMeta, articleJsonLd } from "@/lib/article";
 import { fillTitle } from "@/lib/seoTitle";
 import type { GiftGuide } from "@/lib/gifts";
 
-// "Best-Sellers" only where every pick was checked on a best-seller list; room-based guides say "Amazon Finds"
-const sourceLabel = (g: GiftGuide) => (g.items.some((p) => p.room) ? "Amazon Finds" : "Amazon Best-Sellers");
+// Always "Amazon Finds": a best-seller rank goes stale, so we do not claim one (rule 2026-12-07)
+const sourceLabel = "Amazon Finds";
 // h1 / <title> / JSON-LD use the AI-search title when a guide has one (seoTitle); cards and pins keep `title`
-const pageTitle = (g: GiftGuide) => (g.seoTitle ? fillTitle(g.seoTitle, { count: g.items.length, label: sourceLabel(g) }) : g.title);
+const pageTitle = (g: GiftGuide) => (g.seoTitle ? fillTitle(g.seoTitle, { count: g.items.length, label: sourceLabel }) : g.title);
 
 // Gift guides went live 2026-12-01 (Article Rich Pin date)
 const giftArticle = (g: GiftGuide) => ({
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = GIFT_GUIDES.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    title: seoTitle(g.seoTitle ? pageTitle(g) : `${g.title} (${sourceLabel(g)})`),
+    title: seoTitle(g.seoTitle ? pageTitle(g) : `${g.title} (${sourceLabel})`),
     description: metaDescription(g.intro),
     ...articleMeta(giftArticle(g)),
   };
@@ -107,7 +107,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
       </section>
       <div className="mt-10 bg-surface-2 rounded-2xl p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
-          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was in stock and well
+          <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every pick was live on Amazon and well
           reviewed when we checked; tap any item for today&apos;s price and delivery date.
         </p>
       </div>

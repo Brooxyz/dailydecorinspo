@@ -291,7 +291,7 @@ export function RoomsExplorer({ initialRooms, midSlot, buildMs }: { initialRooms
 
           <div className={`${limited ? "hidden" : ""} rounded-2xl border border-dashed border-line flex items-center justify-center min-h-[320px] bg-surface-2 p-8`}>
             <div className="text-center max-w-xs flex flex-col items-center">
-              <p className="font-display text-2xl text-ink">A new room every few days</p>
+              <p className="font-display text-2xl text-ink">New rooms are on the way</p>
               <p className="text-sm text-ink-2 mt-3 leading-relaxed">
                 <a href="#newsletter" className="text-ink underline underline-offset-4">Get each one by email</a>, keep the
                 site handy, or follow{" "}

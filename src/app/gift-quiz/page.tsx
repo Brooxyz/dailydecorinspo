@@ -4,7 +4,7 @@ import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
 import { GiftQuiz, type QuizGift } from "@/components/GiftQuiz";
 
 export const metadata: Metadata = {
-  title: "Gift Finder Quiz: What Should I Buy Them? — Daily Decor Inspo",
+  title: "Gift Finder Quiz: What Should I Buy Them?",
   description:
     "Three quick taps (who it's for, what they love, gift size), an optional color filter, and we pick gifts from our hand-checked Amazon gift guides.",
   alternates: { canonical: "/gift-quiz/" },
@@ -26,7 +26,7 @@ export default function GiftQuizPage() {
     <section className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Not sure what to get them?</h1>
       <p className="text-ink-2 mt-3 leading-relaxed max-w-[38rem]">
-        Answer a few quick questions and we&apos;ll pick gifts from our guides. Every gift is checked in stock on Amazon.
+        Answer a few quick questions and we&apos;ll pick gifts from our guides. Every gift links to the exact version shown on Amazon.
       </p>
       {/* FTC: disclosure above the first Amazon link (round 2) */}
       <p className="mt-4 text-xs text-ink-2">

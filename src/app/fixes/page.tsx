@@ -13,7 +13,7 @@ const DESCRIPTION =
   "Small home problems, simple fixes: no-drill upgrades for renters, small bathroom, closet, kitchen and entryway storage, dorm room fixes, cozy winter lighting and draft stoppers. Every item is a real Amazon find we checked.";
 
 export const metadata: Metadata = {
-  title: `${TITLE}: No-Drill, Small Bathroom, Closet, Dorm & Kitchen Fixes — ${SITE_NAME}`,
+  title: `${TITLE}: No-Drill, Small Bathroom, Closet, Dorm & Kitchen Fixes`,
   description: DESCRIPTION,
   alternates: { canonical: "/fixes/" },
   openGraph: {
@@ -78,7 +78,7 @@ export default function FixesHub() {
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{TITLE}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
         No drill, no remodel, no deposit at risk. Pick the problem you have; each list has five fixes, what each one
-        solves and what to measure first. Every item is a real Amazon find we checked, in stock and in the exact
+        solves and what to measure first. Every item is a real Amazon find we checked, linked to the exact
         version shown.
       </p>
       <p className="mt-3 text-xs text-muted">

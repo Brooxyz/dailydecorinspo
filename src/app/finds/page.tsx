@@ -2,7 +2,7 @@ import { findsBySlug, liveFindTypes } from "@/lib/finds";
 import { ProductImg } from "@/components/RoomImg";
 
 export const metadata = {
-  title: "Shop by Piece: Amazon Rugs, Lamps, Shelves & More — Daily Decor Inspo",
+  title: "Shop by Piece: Amazon Rugs, Lamps, Shelves & More",
   description: "Every rug, lamp, shelf and throw from our styled rooms, grouped by type with direct Amazon links.",
   alternates: { canonical: "/finds/" },
 };

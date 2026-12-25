@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { asinOf, findsBySlug, liveFindTypes } from "@/lib/finds";
 import { cartUrl } from "@/lib/affiliate";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, seoTitle } from "@/lib/site";
 import { FindsFilter, type FindMeta, type RoomOption } from "@/components/FindsFilter";
 import { maxPrice } from "@/lib/price";
 import { CHRISTMAS_ROOMS, roomNumber } from "@/lib/season";
@@ -17,8 +17,6 @@ const tierOf = (range: string | undefined): FindMeta["tier"] => {
   return m <= 30 ? "budget" : m <= 100 ? "mid" : "splurge";
 };
 
-// "Christmas Decor" keeps its capital C in running text; other labels read lowercase ("17 rugs picks")
-const inText = (label: string) => (label.startsWith("Christmas") ? "Christmas " + label.slice(10).toLowerCase() : label.toLowerCase());
 
 export function generateStaticParams() {
   return liveFindTypes().map((t) => ({ type: t.slug }));
@@ -30,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ type: str
   if (!t) return {};
   const items = findsBySlug()[t.slug] || [];
   return {
-    title: `${t.title} (${items.length} Picks) — Daily Decor Inspo`,
-    description: `${items.length} hand-picked, well-reviewed Amazon ${inText(t.label)} we used in real styled rooms, with direct links.`,
+    title: seoTitle(`${t.title} (${items.length} Picks)`),
+    description: `${t.label}: ${items.length} hand-picked, well-reviewed Amazon pieces from our AI-styled rooms, with direct links.`,
     alternates: { canonical: `/finds/${t.slug}/` },
   };
 }
@@ -79,8 +77,8 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
       </nav>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-4">{t.title}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem]">
-        {items.length} {inText(t.label)} picks from our styled rooms, all well-reviewed on Amazon and sorted by rating.
-        Each card shows the room it was styled in, so you can see it in a real space before you buy.
+        {t.label}: {items.length} picks from our styled rooms, all well-reviewed on Amazon and sorted by rating.
+        Each card shows the room it was styled in, so you can see it next to other pieces before you buy.
       </p>
       {/* FTC: disclosure sits above the first affiliate link (moved up 2026-12-08) */}
       <div className="mt-5 bg-surface-2 rounded-2xl p-4 max-w-2xl">
@@ -97,7 +95,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
           data-cta="finds_starter_cart"
           className="mt-4 inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full bg-accent text-accent-ink font-semibold text-sm hover:bg-accent-hover transition-colors max-w-2xl text-center"
         >
-          Start with the top {starter.length} {starterIsBudget ? "budget " : ""}{inText(t.label)} picks (Amazon cart)
+          Start with our top {starter.length} {starterIsBudget ? "budget " : ""}picks (Amazon cart)
         </a>
       )}
       <h2 className="sr-only">All {items.length} picks</h2>

@@ -4,14 +4,14 @@
     "title": "Cozy Winter Gifts",
     "seoTitle": "Cozy Gift Ideas ({year}): {count} Warm {label} for a Night In",
     "group": "person",
-    "kicker": "Best-sellers and home favorites",
+    "kicker": "Easy gifts and home favorites",
     "intro": "The coziest gifts for a night in are a soft throw (sherpa, heated or faux fur), a candle warmer lamp, a balsam-and-cedar candle, an oil diffuser and flameless candles. For the bathroom, add waffle towels, an amber soap set or a lighted vanity mirror.",
     "board": "Christmas Gift Ideas",
     "items": [
       {
         "asin": "B0158EQJSY",
         "name": "Bedsure GentleSoft Sherpa Fleece Throw Blanket (Grey, 50x60)",
-        "description": "Thick plush throw with a sherpa back; one of Amazon's best-selling blankets for years",
+        "description": "Thick plush throw with a sherpa back, warm enough for movie nights",
         "image": "/images/gifts/throw.jpg",
         "priceRange": "$15-18",
         "rating": 4.7
@@ -43,7 +43,7 @@
       {
         "asin": "B00V9JP8EE",
         "name": "InnoGear Essential Oil Diffuser (White)",
-        "description": "Simple ultrasonic diffuser with a soft night light; a long-time best-seller",
+        "description": "Simple ultrasonic diffuser with a soft night light",
         "image": "/images/gifts/diffuser.jpg",
         "priceRange": "$12-15",
         "rating": 4.4
@@ -178,7 +178,7 @@
       {
         "asin": "B0CJF94M8J",
         "name": "TrendPlain 16 oz Glass Olive Oil Sprayer (Black)",
-        "description": "Mist or pour oil for salads, air fryers and pans; a best-seller in its category",
+        "description": "Mist or pour oil for salads, air fryers and pans",
         "image": "/images/gifts/oil-sprayer.jpg",
         "priceRange": "$7-10",
         "rating": 4.6
@@ -186,7 +186,7 @@
       {
         "asin": "B09V57Y5NV",
         "name": "PUERSI Wooden Cookbook Stand (Rustic Brown)",
-        "description": "Keeps a cookbook or tablet open on the counter; a #1 best-seller in its category",
+        "description": "Keeps a cookbook or tablet open on the counter",
         "image": "/images/gifts/cookbook-stand.jpg",
         "priceRange": "$11-13",
         "rating": 4.4
@@ -317,7 +317,7 @@
   {
     "slug": "cozy-stocking-stuffers",
     "title": "Cozy Stocking Stuffers",
-    "kicker": "Small gifts, big best-sellers",
+    "kicker": "Small gifts, easy to love",
     "intro": "Little gifts that fit in a stocking and still feel thoughtful: fuzzy socks, a book light for late-night reading, hand warmers, warm fairy lights and more, all well-loved on Amazon.",
     "board": "Christmas Gift Ideas",
     "items": [

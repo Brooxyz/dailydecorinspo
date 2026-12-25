@@ -24,7 +24,7 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "What Size Light Fixture Do I Need? Room Size Chart, Chandeliers & Pendants — Daily Decor Inspo",
+  title: "What Size Light Fixture Do I Need? Room Size Chart, Chandeliers & Pendants",
   description:
     "Ceiling light size by room, chandelier and pendant width, hanging height over tables and islands, and the right bulb color for each room.",
   ...articleMeta(ART),
@@ -165,7 +165,7 @@ export default function LightingGuide() {
       <GuideRooms
         match={/(lamp|pendant|sconce|string lights|light bar|lantern)/i}
         exclude={/duvet|vanity mirror/i}
-        intro="Each room lists the exact lamp or fixture we used."
+        intro="Each room links the exact lamp or fixture shown in it."
       />
       <GuideFaq items={FAQ} />
       <GuideSources items={SOURCES} />

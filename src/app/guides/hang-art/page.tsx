@@ -23,7 +23,7 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing — Daily Decor Inspo",
+  title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing",
   description:
     "Hang art at eye level (57-60 in or 145-152 cm to the center), 8 in (20 cm) above a sofa, at 2/3 of the furniture width. Nail height calculator and gallery wall spacing.",
   ...articleMeta(ART),
@@ -115,7 +115,7 @@ export default function HangArtGuide() {
 
       <GuideRooms
         match={/(wall art|framed .*art|canvas|wall mirror|bathroom mirror|arched black mirror)/i}
-        intro="Each room lists the exact art or mirror we used, with its size."
+        intro="Each room links the exact art or mirror shown in it, with its size."
       />
       <GuideFaq items={FAQ} />
       <GuideSources items={SOURCES} />

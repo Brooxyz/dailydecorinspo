@@ -13,13 +13,13 @@ import { RoomImg } from "@/components/RoomImg";
 const ART = {
   path: "/guides/color-palette/",
   title: "How to Choose a Room Color Palette (What the Research Says)",
-  description: "Related hues, light-to-dark contrast, muted saturation and 60-30-10, measured on real rooms.",
+  description: "Related hues, light-to-dark contrast, muted saturation and 60-30-10, measured on our styled rooms.",
   image: "/images/guides/color-palette-pin.jpg",
   published: "2026-11-29",
 };
 
 export const metadata: Metadata = {
-  title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker — Daily Decor Inspo",
+  title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker",
   description:
     "Why some room palettes look calm and put together: related hues, light-to-dark contrast, muted saturation and the 60-30-10 split, with the palettes of our rooms measured and a palette checker.",
   ...articleMeta(ART),

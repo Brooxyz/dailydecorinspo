@@ -21,10 +21,10 @@ export const primeTrialLive = (now = Date.now()) => PRIME_TRIAL_ON && now <= end
 type Where = "gifts" | "guide" | "quiz" | "home" | "room";
 
 const LEAD: Record<Where, string> = {
-  gifts: "Shipping gifts this month?",
+  gifts: "Need a gift fast?",
   guide: "Shipping this gift?",
   quiz: "Sending one of these?",
-  home: "Shipping gifts this month?",
+  home: "Need a gift fast?",
   room: "Need it fast?",
 };
 

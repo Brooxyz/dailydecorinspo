@@ -23,7 +23,7 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "How to Hang Curtains: Rod Height, Width & Length Calculator — Daily Decor Inspo",
+  title: "How to Hang Curtains: Rod Height, Width & Length Calculator",
   description:
     "Hang curtains high and wide: what size curtain rod you need by window width, which panel length to buy and how many panels. Free calculator.",
   ...articleMeta(ART),
@@ -135,7 +135,7 @@ export default function CurtainGuide() {
 
       <GuideRooms
         match={/curtain/i}
-        intro="Each room lists the exact curtains we used, with their length."
+        intro="Each room links the exact curtains shown in it, with their length."
       />
       <GuideFaq items={FAQ} />
       <GuideSources items={SOURCES} />

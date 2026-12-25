@@ -28,7 +28,7 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: `What Size Rug Do I Need? Living Room, Bedroom & Dining Rug Size Guide (${BUILD_YEAR}) — Daily Decor Inspo`,
+  title: `What Size Rug Do I Need? Living Room, Bedroom & Dining Rug Size Guide (${BUILD_YEAR})`,
   description:
     "Rug sizes for living rooms, bedrooms, dining rooms and hallways, plus what 2x4, 2x6, 4x6 and 5x8 rugs measure in inches and cm. Chart and free calculator.",
   ...articleMeta(ART),
@@ -259,7 +259,7 @@ export default function RugSizeGuide() {
       {RUG_ROOMS.length > 0 && (
         <>
           <h2 className="font-display text-3xl text-ink mt-12">See it in our rooms</h2>
-          <p className="text-ink-2 mt-2">Each room lists the exact rug we used, with its size.</p>
+          <p className="text-ink-2 mt-2">Each room links the exact rug shown in it, with its size.</p>
           <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
             {RUG_ROOMS.map(({ room, rug }) => (
               <a key={room.slug} href={`/room/${room.slug}/`} className="group block">

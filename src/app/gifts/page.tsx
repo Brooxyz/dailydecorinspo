@@ -8,7 +8,7 @@ import { ChristmasShipCue } from "@/components/ChristmasShipCue";
 const BUILD_MS = Date.now();
 
 export const metadata = {
-  title: "Gift Guides: Thoughtful Amazon Gift Ideas for Everyone — Daily Decor Inspo",
+  title: "Gift Guides: Thoughtful Amazon Gift Ideas for Everyone",
   description:
     "Find a gift fast: ideas for cooks and coffee lovers, book lovers, self-care fans, students, kids and new parents, new homeowners, plus stocking stuffers and budget finds.",
   alternates: { canonical: "/gifts/" },
@@ -33,8 +33,8 @@ export default function GiftsIndex() {
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Gift guides</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
-        Find a gift in a minute: pick who it&apos;s for, or jump to small gifts and budget finds. Every pick is checked in
-        stock on Amazon, in the exact version shown.
+        Find a gift in a minute: pick who it&apos;s for, or jump to small gifts and budget finds. Every pick links to
+        the exact version shown on Amazon.
       </p>
       <p className="mt-3 text-xs text-muted">
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.

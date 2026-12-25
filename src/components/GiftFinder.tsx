@@ -76,7 +76,7 @@ export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buil
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 id="find-a-gift" className="font-display text-2xl sm:text-3xl text-ink">Find a gift</h2>
-          <p className="text-sm text-ink-2 mt-1">Pick who it&apos;s for. Every gift is checked in stock on Amazon.</p>
+          <p className="text-sm text-ink-2 mt-1">Pick who it&apos;s for. Every gift links to the exact version shown on Amazon.</p>
         </div>
         <a href="/gifts/" className="shrink-0 text-sm font-semibold text-accent hover:text-accent-hover underline underline-offset-4">
           All gift guides

@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Daily Decor Inspo",
     short_name: "Decor Inspo",
-    description: "Styled rooms you can shop piece by piece. A new room every few days.",
+    description: "Styled rooms you can shop piece by piece. New rooms are added regularly.",
     start_url: "/",
     scope: "/",
     display: "standalone",

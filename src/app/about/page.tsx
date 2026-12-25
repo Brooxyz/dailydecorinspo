@@ -32,17 +32,17 @@ export default function AboutPage() {
         <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-ink">How pieces are chosen</h2>
           <p className="text-ink-2 leading-relaxed">
-            We pick items that are in stock and well reviewed. Before a room goes live we check the exact color and
-            size variant by hand, and each piece is shown as a packshot on a plain white background so you see what
-            you would receive.
+            We pick well-reviewed items and check the exact color and size by hand before a room goes live. Each
+            piece is shown on a plain white background so it is easy to compare; the Amazon listing has the
+            seller&apos;s own photos and today&apos;s price and availability.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-ink">What AI is used for</h2>
           <p className="text-ink-2 leading-relaxed">
-            AI is used for the room photos only. They are styled scenes meant to show how the pieces look together.
-            The products themselves are real listings.
+            The room photos are AI-styled scenes meant to show how the pieces look together, and the white-background
+            product images are our own AI renders of each piece. The products themselves are real listings.
           </p>
         </section>
 

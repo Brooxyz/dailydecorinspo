@@ -18,7 +18,7 @@ const themeMoods = (r: { title: string; subtitle?: string; tags?: string[] }) =>
 };
 
 export const metadata: Metadata = {
-  title: "Find Your Amazon Room Style in 30 Seconds — Daily Decor Inspo",
+  title: "Find Your Amazon Room Style in 30 Seconds",
   description: "Three quick questions (space, vibe, budget) and we match you with styled rooms you can shop piece by piece on Amazon.",
   alternates: { canonical: "/quiz/" },
 };

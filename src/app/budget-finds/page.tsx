@@ -6,7 +6,7 @@ import { groupOf } from "@/lib/groups";
 import { BudgetFindsGrid, type BudgetFind } from "@/components/BudgetFindsGrid";
 
 export const metadata: Metadata = {
-  title: "Budget Home Decor Finds on Amazon (From Our Styled Rooms) — Daily Decor Inspo",
+  title: "Budget Home Decor Finds on Amazon (From Our Styled Rooms)",
   description:
     "Every budget-friendly piece from our styled rooms in one place: Amazon finds for bedrooms, kitchens, bathrooms, reading nooks and more, each checked by hand.",
   alternates: { canonical: "/budget-finds/" },

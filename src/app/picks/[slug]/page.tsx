@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
 import { TOOL_TAG } from "@/lib/affiliate";
 import { ROUNDUPS, roundupItems } from "@/lib/roundups";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, metaDescription, seoTitle } from "@/lib/site";
 
 export function generateStaticParams() {
   return ROUNDUPS.map((r) => ({ slug: r.slug }));
@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!r) return {};
   const items = roundupItems(r);
   return {
-    title: `${items.length} ${r.title} (Amazon) — Daily Decor Inspo`,
-    description: `${items.length} well-reviewed, small-budget Amazon finds, each styled in one of our rooms. ${r.intro}`,
+    title: seoTitle(`${items.length} ${r.title} (Amazon)`),
+    description: metaDescription(`${items.length} Amazon picks: ${r.intro}`),
     alternates: { canonical: `/picks/${r.slug}/` },
     openGraph: { images: [{ url: `/images/pins/picks/${r.slug}.jpg` }] },
   };

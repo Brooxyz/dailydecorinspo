@@ -1,4 +1,7 @@
 // Generic 404 (2026-12-08): any missing URL lands here, not only rooms, so it points to the main ways in
+// Own title: without it a missing page shows the home page title in the tab and in GA4
+export const metadata = { title: "Page not found | Daily Decor Inspo" };
+
 export default function NotFound() {
   const links = [
     { href: "/#rooms", label: "Browse all rooms" },
