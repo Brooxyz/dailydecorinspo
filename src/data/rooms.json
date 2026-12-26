@@ -924,7 +924,7 @@
           "hotspot": {"x": 15.3, "y": 47.5},
           "name": "VIVATREES 5ft Faux Olive Tree in White Planter",
           "shortName": "Faux Olive Tree in White Planter",
-          "description": "Lifelike artificial olive tree with natural wood trunk in a tall white planter, zero upkeep greenery",
+          "description": "Lifelike artificial olive tree with natural wood trunk in a white planter, zero upkeep greenery",
           "facts": ["5 ft tall"],
           "image": "/images/products/room-09/tree.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0D5HK2KHW?tag=dailydecorins-20",
@@ -1092,8 +1092,8 @@
         {
           "number": 3,
           "hotspot": {"x": 42.5, "y": 76},
-          "name": "MAXYOYO 3-in-1 Kids Bean Bag Chair (Beige)",
-          "shortName": "Kids Bean Bag Chair",
+          "name": "MAXYOYO 3-in-1 Kids Bean Bag Floor Sofa (Beige)",
+          "shortName": "Kids Bean Bag Floor Sofa",
           "description": "Foam-filled floor sofa that folds out into a lounger, removable cover",
           "facts": [
             "50 x 35 in opened"
@@ -1218,7 +1218,7 @@
           "description": "Woven rattan backs with cream boucle seats & black metal legs",
           "facts": [
             "Set of 2",
-            "18 in wide, 19.3 in deep each"
+            "22.4 in wide, 20.9 in deep each"
           ],
           "image": "/images/products/room-12/chairs.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0DZBM5YYY?tag=dailydecorins-20",
@@ -1281,7 +1281,7 @@
           "hotspot": {"x": 81.4, "y": 38},
           "name": "Vintage Lemon Bowl Still Life Framed Art (12x16\")",
           "shortName": "Vintage Lemon Bowl Framed Art",
-          "description": "European-style fruit oil painting print in an ornate gold frame",
+          "description": "European-style fruit oil painting print in a classic gold-tone frame",
           "facts": ["12 x 16 in"],
           "image": "/images/products/room-12/art.jpg",
           "amazonUrl": "https://www.amazon.com/dp/B0FP4FVS44?tag=dailydecorins-20",
@@ -2111,7 +2111,7 @@
           "hotspot": {"x": 89.6, "y": 26.1},
           "name": "Mkono Wall-Mounted Wine Rack with Glass Holder, Set of 2 (White & Gold)",
           "shortName": "Wall-Mounted Wine Rack",
-          "description": "White and gold floating shelves with stemware holders",
+          "description": "White and gold floating shelves with stemware holders (1 shown)",
           "facts": [
             "Set of 2",
             "Wall-mounted",
@@ -2359,7 +2359,7 @@
           "hotspot": {"x": 40, "y": 82.3},
           "name": "Fabric Storage Bins with Lids, Set of 6 (Beige)",
           "shortName": "Fabric Storage Bins with Lids",
-          "description": "Lidded beige cubes with leather handles for under-bed storage",
+          "description": "Lidded beige cubes with leather handles for under-bed storage (3 shown)",
           "facts": [
             "Set of 6",
             "13.8 x 9.8 in, 9.8 in high each"
@@ -2651,7 +2651,7 @@
         {
           "number": 8,
           "hotspot": {"x": 56.4, "y": 31.6},
-          "name": "upsimples Natural Wood Floating Shelves",
+          "name": "upsimples Natural Wood Floating Shelves, Set of 6",
           "shortName": "Natural Wood Floating Shelves",
           "description": "Light wood picture-ledge shelves for books and small decor",
           "facts": [
@@ -3663,7 +3663,7 @@
       "id": "tiny-apartment-closet-office-cloffice-33",
       "slug": "tiny-apartment-closet-office-cloffice-33",
       "title": "Tiny Apartment Closet Office (Cloffice)",
-      "subtitle": "Compact walnut desk, white wall pegboard, monitor light bar and Echo Dot for a calm work-from-home nook",
+      "subtitle": "White wall pegboard, monitor light bar, clamp-on cable tray, desk pad and Echo Dot for a calm work-from-home nook",
       "constraint": "No Spare Room",
       "category": "desktop-setup",
       "tags": ["closet office ideas", "cloffice setup", "small space desk setup", "monitor light bar", "amazon home office finds"],
@@ -3739,7 +3739,7 @@
       "id": "small-bathroom-vanity-refresh-34",
       "slug": "small-bathroom-vanity-refresh-34",
       "title": "Small Bathroom Vanity Counter Refresh",
-      "subtitle": "Arched gold vanity mirror, fluted glass jars and a 2-tier wood-and-gold organizer for calm morning routines",
+      "subtitle": "Arched gold vanity mirror, fluted glass jars, an amber soap dispenser and waffle hand towels for calm morning routines",
       "constraint": "Cluttered Counter",
       "category": "bathroom",
       "tags": ["small bathroom vanity", "bathroom counter organization", "arched gold mirror", "fluted glass apothecary jars", "amazon bathroom finds"],
@@ -3965,14 +3965,14 @@
         {
           "number": 4,
           "hotspot": {"x": 49, "y": 30},
-          "name": "10-Inch Dripless Unscented Wax Taper Candles, 12-Pack (Ivory)",
+          "name": "10-Inch Dripless Unscented Taper Candles, 12-Pack (Ivory)",
           "shortName": "Ivory Wax Taper Candles",
-          "description": "Twelve smooth hand-poured 10-inch warm ivory dripless dinner taper candles with 8-hour burn time",
+          "description": "Twelve smooth 10-inch ivory dripless, unscented dinner taper candles with up to 7 hours of burn time",
           "facts": ["12-pack", "10 in tall"],
           "image": "/images/products/room-36/taper-candles.jpg",
-          "amazonUrl": "https://www.amazon.com/dp/B0C3J6H3P2?tag=dailydecorins-20",
+          "amazonUrl": "https://www.amazon.com/dp/B0H6XF8YNC?tag=dailydecorins-20",
           "priceRange": "$14-19",
-          "rating": 4.3
+          "rating": 4.5
         },
         {
           "number": 5,
@@ -4120,11 +4120,11 @@
     {
       "id": "holiday-guest-room-refresh-38",
       "slug": "holiday-guest-room-refresh-38",
-      "title": "Holiday Guest Room Ready in an Hour",
+      "title": "Guest Room Ready in an Hour",
       "subtitle": "Crisp white sheets, dusty blue waffle linen, a folding luggage rack and bedside touches for welcoming guests",
       "constraint": "Last-Minute Guests",
       "category": "bedroom",
-      "tags": ["holiday guest room", "guest bedroom essentials", "blue and white bedroom", "folding luggage rack", "amazon guest room finds"],
+      "tags": ["guest room refresh", "guest bedroom essentials", "blue and white bedroom", "folding luggage rack", "amazon guest room finds"],
       "roomImage": "/images/rooms/room-38.jpg",
       "createdAt": "2026-12-06",
       "totalPrice": "$202-247",

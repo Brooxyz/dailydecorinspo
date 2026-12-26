@@ -639,13 +639,13 @@
   "share": 0.51
  },
  "boho-kids-reading-nook-11#3": {
-  "hex": "#c8b49b",
+  "hex": "#b5a498",
   "lab": [
-   74.5,
-   3.2,
-   15.5
+   68.5,
+   4.2,
+   8.2
   ],
-  "share": 0.41
+  "share": 0.38
  },
  "boho-kids-reading-nook-11#4": {
   "hex": "#bebcb5",
@@ -711,13 +711,13 @@
   "share": 0.48
  },
  "warm-cafe-dining-nook-12#2": {
-  "hex": "#c5a37b",
+  "hex": "#b59673",
   "lab": [
-   69.1,
-   7.0,
-   25.5
+   64.0,
+   6.8,
+   22.7
   ],
-  "share": 0.37
+  "share": 0.56
  },
  "warm-cafe-dining-nook-12#3": {
   "hex": "#cea97e",
@@ -747,22 +747,22 @@
   "share": 0.61
  },
  "warm-cafe-dining-nook-12#6": {
-  "hex": "#c2a478",
+  "hex": "#c4a57b",
   "lab": [
-   69.1,
-   4.5,
-   27.2
+   69.6,
+   5.5,
+   25.9
   ],
-  "share": 0.38
+  "share": 0.44
  },
  "warm-cafe-dining-nook-12#7": {
-  "hex": "#2a2720",
+  "hex": "#bb9e6f",
   "lab": [
-   15.6,
-   0.0,
-   5.2
+   66.6,
+   4.0,
+   28.2
   ],
-  "share": 0.6
+  "share": 0.44
  },
  "warm-cafe-dining-nook-12#8": {
   "hex": "#c1beb4",
@@ -2385,13 +2385,13 @@
   "share": 0.44
  },
  "festive-christmas-dining-table-36#4": {
-  "hex": "#e8d8b3",
+  "hex": "#f2eccc",
   "lab": [
-   86.6,
-   0.0,
-   19.9
+   93.2,
+   -3.5,
+   16.1
   ],
-  "share": 0.41
+  "share": 0.42
  },
  "festive-christmas-dining-table-36#5": {
   "hex": "#242f2a",
