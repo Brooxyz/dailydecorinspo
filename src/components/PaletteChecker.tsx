@@ -156,7 +156,7 @@ export function PaletteChecker({ examples, products = [] }: { examples: PaletteE
       <ul className="mt-5 space-y-2" aria-live="polite">
         {notes.map((n) => (
           <li key={n.text} className="flex gap-2 text-sm text-ink-2 leading-relaxed">
-            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.ok ? "bg-sage" : "bg-[#c2410c]"}`} aria-hidden="true" />
+            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.ok ? "bg-sage" : "bg-warn"}`} aria-hidden="true" />
             <span>
               <span className="sr-only">{n.ok ? "Looks good: " : "Consider: "}</span>
               {n.text}

@@ -25,7 +25,7 @@ export function RoomCard({ room, isNew = false, className = "", phoneBlank = fal
             loading="lazy"
           />
           {isNew && (
-            <span className="absolute top-3 left-3 rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]">New</span>
+            <span className="absolute top-3 left-3 rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-ink-fixed">New</span>
           )}
         </div>
         <div className="grid grid-cols-3 bg-well">

@@ -6,44 +6,69 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Redesign 2026-12-25, "the photo and its shelf": white page, big square-cornered room photos, and under or beside
-   each photo a flat grey shelf holding the pieces from it. The blue number on the photo is the number on the shelf.
-   Blue means "a real piece, buy it on Amazon" and nothing else; buttons that stay on the site are charcoal.
-   The blue was measured: furthest from the photo at all 338 hotspots (median Delta E 93; the old petrol 44). */
+   each photo a flat shelf holding the pieces from it. The number on the photo is the number on the shelf.
+
+   Palette 2026-12-26, "fired clay": every colour of the site is set here and nowhere else. It starts from the logo arch
+   (#7a4a2b): the accent is that brown fired redder, the numbers are the same clay burnt darker, and the greys lean warm.
+   Clay means "a real piece, buy it on Amazon" and nothing else; buttons that stay on the site are near-black.
+   The page itself stays white.
+   Numbers sit on wood, wicker and white tile alike, so colour alone cannot carry them. --piece is dark enough (10.4:1 on
+   its white ring) that the disc or the ring always stands out: 3:1 or better around all 338 hotspots, worst spot 3.2. */
 :root {
   --canvas: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f3f3f1;   /* the shelf */
-  --shelf-hover: #eaeae7;
-  --ink: #1c1c1a;
-  --ink-2: #41413d;
-  --muted: #666661;       /* 5.2:1 on the shelf */
-  --line: #e1e1dd;
-  --line-strong: #8b8b85; /* 3:1 on white: edges of things you can press */
-  --accent: #1f45c4;
-  --accent-hover: #16349a;
-  --accent-ink: #ffffff;
-  --piece: #1f45c4;       /* number markers: same blue in both themes, they sit on photos */
+  --surface-2: #f5f2ee;   /* the shelf */
+  --shelf-hover: #ece7e1;
+  --ink: #1f1a17;
+  --ink-2: #463e39;
+  --muted: #6a615a;
+  --line: #e5dfd9;
+  --line-strong: #8d837b; /* 3:1 on white and on the shelf: edges of things you can press */
+  --accent: #a0431c;
+  --accent-hover: #7d3212;
+  --accent-ink: #ffffff;  /* text on the accent */
+  --accent-soft: #f8e9e1; /* light accent ground: selected text, the chosen option */
+  --focus: #a0431c;
+  --piece: #6b2e14;       /* number markers: same in both themes, they sit on photos */
+  --warn: #b0123b;        /* planner and palette notes; crimson, so it is not read as the accent */
   --sage: #2f6b47;
-  --well: #f3f3f1;        /* product tile: packshots are pure white and blend into it (mix-blend-multiply) */
+  --well: #f5f2ee;        /* product tile: packshots are pure white and blend into it (mix-blend-multiply) */
+  --ink-fixed: #1f1a17;   /* ink on things that stay light in both themes: photo buttons, the plan sheet */
   color-scheme: light;
 }
 
 .dark {
-  --canvas: #161615;
-  --surface: #1e1e1c;
-  --surface-2: #272725;
-  --shelf-hover: #32322f;
-  --ink: #f1f1ed;
-  --ink-2: #cdcdc7;
-  --muted: #a0a099;
-  --line: #373733;
-  --line-strong: #77776f;
-  --accent: #9db2ff;
-  --accent-hover: #bccaff;
-  --accent-ink: #0f1738;
+  --canvas: #181412;
+  --surface: #211c19;
+  --surface-2: #2b2521;
+  --shelf-hover: #37302b;
+  --ink: #f5f0ea;
+  --ink-2: #d4cbc3;
+  --muted: #a89d94;
+  --line: #3d352f;
+  --line-strong: #857a71;
+  --accent: #e8976e;
+  --accent-hover: #f3b594;
+  --accent-ink: #32150a;
+  --accent-soft: #48291b;
+  --focus: #e8976e;
+  --warn: #ff8fa3;
   --sage: #9cc9ab;
-  --well: #dcdcd8;
+  --well: #ded8d1;
   color-scheme: dark;
+}
+/* The product tile and the plan sheet stay light in the dark theme, so what is drawn on them uses the light accent */
+.dark .bg-well {
+  --accent: #96411e;      /* a shade deeper: this tile is a little darker than the light one */
+  --accent-hover: #7d3212;
+  --accent-ink: #ffffff;
+  --accent-soft: #f8e9e1;
+  --focus: #96411e;
+  --warn: #a81037;
+}
+.dark [data-print-sheet].bg-well {
+  --ink: var(--ink-fixed);
+  --canvas: #ffffff;
 }
 
 @theme inline {
@@ -58,7 +83,11 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus);
   --color-piece: var(--piece);
+  --color-warn: var(--warn);
+  --color-ink-fixed: var(--ink-fixed);
   --color-sage: var(--sage);
   --color-well: var(--well);
 }
@@ -93,7 +122,7 @@ h1.font-display,
 }
 
 @layer components {
-  /* Flat shelf-grey block. As a link it darkens under the pointer; boxes inside it turn white. */
+  /* Flat shelf-coloured block. As a link it darkens under the pointer; boxes inside it turn white. */
   .panel { background-color: var(--surface-2); }
   a.panel { transition: background-color 0.15s ease; }
   @media (hover: hover) { a.panel:hover { background-color: var(--shelf-hover); } }
@@ -173,10 +202,18 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* on a photo the focus ring gets a white band, so it shows on wood too */
+[data-ev="hotspot_open"]:focus-visible {
+  border-radius: 999px;
+  outline-color: var(--piece);
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #fff;
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
 
 /* standard scrollbar styling (Firefox, Chrome 121+); the ::-webkit rules stay for older Safari */
 html {

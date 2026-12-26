@@ -111,7 +111,7 @@ const PRESETS = ["Small", "Medium", "Large"];
 const chip = (on: boolean) => `min-h-11 px-3.5 rounded-btn text-sm font-medium border transition-colors ${on ? "bg-ink text-canvas border-ink" : "border-line-strong text-ink-2 hover:text-ink"}`;
 const tool = "min-h-11 px-3.5 rounded-btn text-sm font-medium border border-line-strong text-ink hover:border-accent disabled:opacity-40 disabled:hover:border-line-strong";
 /** buttons on the plan card, which stays light in the dark theme */
-const onWell = "min-h-11 rounded-btn border border-[#14232b]/40 bg-white text-sm font-medium text-[#14232b] hover:border-[#14232b] disabled:opacity-45";
+const onWell = "min-h-11 rounded-btn border border-ink-fixed/40 bg-white text-sm font-medium text-ink-fixed hover:border-ink-fixed disabled:opacity-45";
 const Icon = ({ d, className = "h-5 w-5" }: { d: string; className?: string }) => <svg viewBox="0 0 20 20" className={className} aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const ICON = {
   turn: "M15.5 6.5A6.5 6.5 0 1 0 16.5 10M16 2.5v4.2h-4.2",
@@ -762,7 +762,7 @@ export function RoomPlanner() {
       </div>
       <div className="grid gap-3 lg:gap-10 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start">
         <div className="lg:sticky lg:top-20">
-          <div data-print-sheet className="rounded-2xl bg-well text-[#14232b]">
+          <div data-print-sheet className="rounded-2xl bg-well text-ink-fixed">
             <div className="print:hidden flex items-center gap-2 px-2 pt-2 sm:px-3 sm:pt-3">
               <button type="button" onClick={surprise} className="min-h-11 px-4 sm:px-5 rounded-btn bg-ink text-canvas font-semibold hover:bg-ink-2">Surprise me</button>
               <button type="button" onClick={shuffle} className={`${onWell} px-3.5`}>New layout</button>
@@ -796,7 +796,7 @@ export function RoomPlanner() {
                   >
                     <rect x={-Math.max(i.w / 2 + g, (i.of ? 9 : 18) * px)} y={-Math.max(i.d / 2 + g, (i.of ? 9 : 18) * px)} width={2 * Math.max(i.w / 2 + g, (i.of ? 9 : 18) * px)} height={2 * Math.max(i.d / 2 + g, (i.of ? 9 : 18) * px)} fill="transparent" />
                     <PieceShape item={i} p={inColor(i)} />
-                    <rect className={`ring ${on || warn ? "opacity-100" : "opacity-0"}`} x={-i.w / 2 - g} y={-i.d / 2 - g} width={i.w + 2 * g} height={i.d + 2 * g} rx={3 * px} fill="none" stroke={warn ? "#c2410c" : "var(--accent)"} strokeWidth={2 * px} strokeDasharray={warn ? `${5 * px} ${4 * px}` : undefined} />
+                    <rect className={`ring ${on || warn ? "opacity-100" : "opacity-0"}`} x={-i.w / 2 - g} y={-i.d / 2 - g} width={i.w + 2 * g} height={i.d + 2 * g} rx={3 * px} fill="none" stroke={warn ? "var(--warn)" : "var(--accent)"} strokeWidth={2 * px} strokeDasharray={warn ? `${5 * px} ${4 * px}` : undefined} />
                     {i.pinned && !on && <circle cx={i.w / 2 - 3 * px} cy={-i.d / 2 + 3 * px} r={4.5 * px} fill="var(--accent)" stroke="#fff" strokeWidth={1.5 * px} />}
                   </g>
                 );
@@ -808,7 +808,7 @@ export function RoomPlanner() {
                   tabIndex={0}
                   aria-label={`${FIXED_NAMES[f.kind]}. Arrow keys move it, Delete removes it.`}
                   aria-pressed={f.id === sel}
-                  className="cursor-grab active:cursor-grabbing outline-none focus-visible:outline-2 focus-visible:outline-accent"
+                  className="cursor-grab active:cursor-grabbing outline-none focus-visible:outline-2 focus-visible:outline-focus"
                   {...hold(f.id)}
                   onClick={() => setSel(f.id)}
                   onKeyDown={(e) => keys(e, f.id)}
@@ -822,12 +822,12 @@ export function RoomPlanner() {
                 const off = l.label === "couch to TV" ? 24 : 0, [a, b] = v ? [off, 0] : [0, off];
                 return (
                   <g key={l.label} pointerEvents="none">
-                    <path d={`M${l.from[0] + a} ${l.from[1] + b}L${l.to[0] + a} ${l.to[1] + b}`} stroke="#14232b" strokeWidth={1.5 * px} />
+                    <path d={`M${l.from[0] + a} ${l.from[1] + b}L${l.to[0] + a} ${l.to[1] + b}`} stroke="var(--ink-fixed)" strokeWidth={1.5 * px} />
                     <Tag x={x + a} y={y + b} px={px} text={u.len(l.len)} />
                   </g>
                 );
               })}
-              <g fontSize={12.5 * px} fontWeight={600} fill="#14232b" textAnchor="middle" pointerEvents="none">
+              <g fontSize={12.5 * px} fontWeight={600} fill="var(--ink-fixed)" textAnchor="middle" pointerEvents="none">
                 <text x={s.room.w / 2} y={-14 * px}>{feet(s.room.w, u)}</text>
                 <text transform={`translate(${-15 * px} ${s.room.h / 2}) rotate(-90)`}>{feet(s.room.h, u)}</text>
               </g>
@@ -835,12 +835,12 @@ export function RoomPlanner() {
             </svg>
             <div className="flex items-start gap-3 px-3 pb-2.5">
             <p aria-live="polite" className="min-h-11 flex-1 max-w-none text-sm leading-snug">
-              {status && !say.startsWith("No free spot") ? <><span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-[#c2410c]" />{status}</> : say ? <>{say}{tight && !busy && <span className="block text-[#14232b]/75">{tight}</span>}</> : "Drag a piece to move it. Tap it to turn it, resize it or swap it."}
+              {status && !say.startsWith("No free spot") ? <><span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-warn" />{status}</> : say ? <>{say}{tight && !busy && <span className="block text-ink-fixed/75">{tight}</span>}</> : "Drag a piece to move it. Tap it to turn it, resize it or swap it."}
             </p>
             <button type="button" onClick={openShare} className={`${onWell} print:hidden shrink-0 px-4`}>Share</button>
             </div>
             {rows.some((r) => r.p) && (
-              <div className="print:hidden border-t border-[#14232b]/10 px-3 pb-3 pt-1">
+              <div className="print:hidden border-t border-ink-fixed/10 px-3 pb-3 pt-1">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-sm font-semibold">Real pieces in this plan</h2>
                   <button type="button" onClick={otherSet} className="min-h-11 text-sm font-semibold underline underline-offset-2">Other pieces</button>
@@ -849,14 +849,14 @@ export function RoomPlanner() {
                   {rows.filter((r) => r.p).map(({ i, p }) => (
                     <li key={i.kind} className="w-[4.5rem] shrink-0">
                       <button type="button" aria-current={item?.kind === i.kind || undefined} onClick={() => { setSharing(false); setSel(i.id); toPanel(); }} aria-label={`${NAMES[i.kind]}: ${p!.name}. Show the link and others that fit.`} className="block w-full text-center">
-                        <span className={`grid h-[4.5rem] place-items-center overflow-hidden rounded-xl border bg-white p-1.5 ${item?.kind === i.kind ? "border-accent ring-2 ring-accent" : "border-[#14232b]/20"}`}>
+                        <span className={`grid h-[4.5rem] place-items-center overflow-hidden rounded-xl border bg-white p-1.5 ${item?.kind === i.kind ? "border-accent ring-2 ring-accent" : "border-ink-fixed/20"}`}>
                           {p!.image && <ProductImg src={p!.image} sizes="72px" alt="" className="h-full w-full object-contain" />}
                         </span>
                         <span className="mt-1 block text-xs leading-tight">{NAMES[i.kind]}</span>
                       </button>
                     </li>
                   ))}
-                  <li className="w-[4.5rem] shrink-0"><a href="#pieces" className="grid h-[4.5rem] place-items-center rounded-xl border border-[#14232b]/40 p-1 text-center text-xs font-semibold leading-tight">See the full list</a></li>
+                  <li className="w-[4.5rem] shrink-0"><a href="#pieces" className="grid h-[4.5rem] place-items-center rounded-xl border border-ink-fixed/40 p-1 text-center text-xs font-semibold leading-tight">See the full list</a></li>
                 </ul>
               </div>
             )}
@@ -1022,7 +1022,7 @@ export function RoomPlanner() {
               <div className="grid grid-flow-col auto-cols-[6.750rem] gap-2 overflow-x-auto p-1 pb-2 sm:grid-flow-row sm:grid-cols-3 sm:auto-cols-auto" role="group" aria-label="Color palette">
                 {PALETTES.map((p) => (
                   <button key={p.id} type="button" aria-pressed={p.id === s.palette} onClick={() => { if (p.id === s.palette) return; keep(s); set(refit({ ...s, palette: p.id, look: 0, picks: held() })); setSay(`${p.name}.`); track("planner_palette", { palette: p.id }); }}
-                    className={`rounded-xl border p-2 text-left ${p.id === s.palette ? "border-accent ring-2 ring-accent" : "border-line-strong"}`}>
+                    className={`rounded-xl border p-2 text-left ${p.id === s.palette ? "border-accent bg-accent-soft ring-2 ring-accent" : "border-line-strong"}`}>
                     <svg viewBox="-62 -46 124 84" className="block w-full rounded-md" style={{ background: p.floor }} aria-hidden="true">
                       <PieceShape item={{ kind: "rug", w: 104, d: 60 }} p={p} />
                       <g transform="translate(-6 -24)"><PieceShape item={{ kind: "sofa", w: 76, d: 34 }} p={p} /></g>
@@ -1039,7 +1039,7 @@ export function RoomPlanner() {
           {(notes.length > 0 || s.left.length > 0) && (
             <div className="mt-5 border-t border-line pt-4 text-sm leading-relaxed">
               <ul className="space-y-1.5">
-                {notes.slice(0, 5).map((n) => <li key={n.text + n.ids.join()} className="flex gap-2 text-ink"><span aria-hidden="true" className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-[#c2410c]" />{n.text}</li>)}
+                {notes.slice(0, 5).map((n) => <li key={n.text + n.ids.join()} className="flex gap-2 text-ink"><span aria-hidden="true" className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-warn" />{n.text}</li>)}
               </ul>
               {s.left.length > 0 && <p className="mt-2 text-ink-2">Left out, no good spot: {s.left.map((q) => lower(q)).join(", ")}.</p>}
             </div>
@@ -1099,8 +1099,8 @@ function Tag({ x, y, px, text }: { x: number; y: number; px: number; text: strin
   const w = (text.length * 6.7 + 12) * px;
   return (
     <g pointerEvents="none">
-      <rect x={x - w / 2} y={y - 9 * px} width={w} height={18 * px} rx={5 * px} fill="#fff" stroke="#14232b" strokeOpacity={0.25} strokeWidth={px} />
-      <text x={x} y={y + 4.3 * px} textAnchor="middle" fontSize={12 * px} fontWeight={600} fill="#14232b">{text}</text>
+      <rect x={x - w / 2} y={y - 9 * px} width={w} height={18 * px} rx={5 * px} fill="#fff" stroke="var(--ink-fixed)" strokeOpacity={0.25} strokeWidth={px} />
+      <text x={x} y={y + 4.3 * px} textAnchor="middle" fontSize={12 * px} fontWeight={600} fill="var(--ink-fixed)">{text}</text>
     </g>
   );
 }
@@ -1109,14 +1109,14 @@ type HandleProps = { p: [number, number]; px: number; d: string; label: string; 
 /** a round button on the plan: 32 px to look at, 44 px to touch */
 function Handle({ p, px, d, label, r = 0, main, on, onClick, onPointerDown, onKeyDown, ...rest }: HandleProps) {
   return (
-    <g role="button" tabIndex={0} aria-label={label} transform={`translate(${p[0]} ${p[1]}) scale(${px})`} className="cursor-pointer text-[#14232b] !outline-none [&:focus-visible>.dot]:stroke-[4]"
+    <g role="button" tabIndex={0} aria-label={label} transform={`translate(${p[0]} ${p[1]}) scale(${px})`} className="cursor-pointer text-ink-fixed !outline-none [&:focus-visible>.dot]:stroke-[4]"
       onPointerDown={onPointerDown ?? ((e) => e.stopPropagation())}
       onClick={onClick}
       onKeyDown={onKeyDown ?? ((e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick?.(); } })}
       {...rest}>
       <title>{label}</title>
       <circle r={22} fill="transparent" />
-      <circle className="dot" r={15.5} fill={main || on ? "var(--accent)" : "#fff"} stroke={main || on ? "#fff" : "#14232b"} strokeWidth={1.5} />
+      <circle className="dot" r={15.5} fill={main || on ? "var(--accent)" : "#fff"} stroke={main || on ? "#fff" : "var(--ink-fixed)"} strokeWidth={1.5} />
       <g transform={`rotate(${r}) translate(-9 -9) scale(0.9)`}><path d={d} fill="none" stroke={main || on ? "var(--accent-ink)" : "currentColor"} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" /></g>
     </g>
   );

@@ -19,8 +19,9 @@ export async function planPicture(svg: SVGSVGElement, title: string, sub: string
   const W = 1080, H = 1350, c = document.createElement("canvas"), g = c.getContext("2d");
   if (!g) return null;
   c.width = W; c.height = H;
-  g.fillStyle = "#eef1ee"; g.fillRect(0, 0, W, H);
-  g.fillStyle = "#14232b"; g.textAlign = "center";
+  const css = getComputedStyle(svg), color = (v: string) => css.getPropertyValue(v).trim(); // the site palette, globals.css
+  g.fillStyle = color("--well"); g.fillRect(0, 0, W, H);
+  g.fillStyle = color("--ink-fixed"); g.textAlign = "center";
   g.font = "700 58px Arial, Helvetica, sans-serif"; g.fillText(title, W / 2, 92);
   g.font = "400 32px Arial, Helvetica, sans-serif"; g.fillText(sub, W / 2, 144);
   const card = (x: number, y: number, w: number, h: number, r: number) => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
@@ -37,9 +38,9 @@ export async function planPicture(svg: SVGSVGElement, title: string, sub: string
     const x = x0 + n * (size + 14), y = 1036, i = pics[n];
     card(x, y, size, size, 16);
     if (i) { const q = Math.min((size - 18) / i.naturalWidth, (size - 18) / i.naturalHeight); g.drawImage(i, x + (size - i.naturalWidth * q) / 2, y + (size - i.naturalHeight * q) / 2, i.naturalWidth * q, i.naturalHeight * q); }
-    g.fillStyle = "#3d4c54"; g.fillText(t.label, x + size / 2, y + size + 32, size + 10);
+    g.fillStyle = color("--ink-fixed"); g.fillText(t.label, x + size / 2, y + size + 32, size + 10);
   });
-  g.fillStyle = "#14232b"; g.font = "600 30px Arial, Helvetica, sans-serif";
+  g.fillStyle = color("--ink-fixed"); g.font = "600 30px Arial, Helvetica, sans-serif";
   g.fillText("Plan your own room: thedailydecorinspo.com/room-planner", W / 2, 1306);
   return new Promise((ok) => c.toBlob(ok, "image/png"));
 }

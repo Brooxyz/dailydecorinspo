@@ -71,7 +71,7 @@ export function SaveButton({
     >
       {/* 44px to tap, 36px to see: a full-size circle covered too much of a small tile */}
       <span className={`grid place-items-center w-9 h-9 rounded-full transition-colors ${
-        plain ? "group-hover/save:opacity-70" : on ? "bg-[#1c1c1a] text-white" : "bg-white/90 text-[#1c1c1a] group-hover/save:bg-white"
+        plain ? "group-hover/save:opacity-70" : on ? "bg-ink-fixed text-white" : "bg-white/90 text-ink-fixed group-hover/save:bg-white"
       }`}>
         <Heart filled={on} />
       </span>

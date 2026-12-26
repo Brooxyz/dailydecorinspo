@@ -253,7 +253,7 @@ export default async function RoomPage({
           <div id="room-hero" className="room-hero-m relative z-20 md:mx-auto md:max-w-[min(100%,calc((100dvh-6.75rem)*2/3))]">
             <RoomImg src={room.roomImage} sizes="(min-width: 1280px) 620px, (min-width: 1024px) 480px, (min-width: 768px) 360px, 88vw" alt={room.title} width={1000} height={1500} fetchPriority="high" className="w-full aspect-[2/3] object-cover" />
             {/* Phones: one-time hint that the numbers are tappable; fades out on its own (no layout shift: it sits on the photo) */}
-            <span aria-hidden="true" className="tap-hint md:hidden pointer-events-none absolute z-[5] left-3 top-3 rounded-btn bg-[#1c1c1a]/85 px-3 py-1.5 text-xs font-semibold text-white">
+            <span aria-hidden="true" className="tap-hint md:hidden pointer-events-none absolute z-[5] left-3 top-3 rounded-btn bg-ink-fixed/85 px-3 py-1.5 text-xs font-semibold text-white">
               Tap a number to shop it
             </span>
             <RoomHotspots products={room.products as Product[]} />

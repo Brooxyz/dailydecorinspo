@@ -117,7 +117,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
       role="dialog"
       aria-label={p.name}
       style={{ ...pos, pointerEvents: "auto" }}
-      className="hotspot-pop absolute z-30 bg-surface shadow-[0_10px_40px_-8px_rgb(0_0_0/0.45)] p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+      className="hotspot-pop absolute z-30 bg-surface shadow-[0_10px_40px_-8px_rgb(0_0_0/0.45)] p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-focus"
     >
       <div className="flex items-start gap-3">
         <span className="piece-no w-7 h-7 text-sm">

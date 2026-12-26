@@ -81,10 +81,10 @@ export function ProductCard({ product, starter = false, gripTag, hideNumber = fa
               {product.number}
             </span>
           )}
-          {starter && <span className={`${row("max-lg:hidden")} rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-[#1c1c1a]`}>Start here</span>}
+          {starter && <span className={`${row("max-lg:hidden")} rounded-btn bg-white px-2 py-0.5 text-xs font-semibold text-ink-fixed`}>Start here</span>}
         </div>
         {isEtsy ? (
-          <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 rounded-btn px-2 py-0.5 bg-white text-xs font-semibold text-[#1c1c1a]">
+          <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 rounded-btn px-2 py-0.5 bg-white text-xs font-semibold text-ink-fixed">
             Handmade
           </span>
         ) : null}

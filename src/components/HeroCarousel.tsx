@@ -155,7 +155,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   const layers = moving ? [from, index] : [index];
   const time = { "--slide": `${dir * 100}%`, "--slide-t": auto ? "1100ms" : "450ms" } as React.CSSProperties;
   const ctrl = "group/c grid place-items-center w-11 h-11 cursor-pointer";
-  const circle = "grid place-items-center w-9 h-9 rounded-full bg-white text-[#1c1c1a] shadow-[0_1px_6px_rgb(0_0_0/0.25)] group-hover/c:bg-[#1c1c1a] group-hover/c:text-white transition-colors";
+  const circle = "grid place-items-center w-9 h-9 rounded-full bg-white text-ink-fixed shadow-[0_1px_6px_rgb(0_0_0/0.25)] group-hover/c:bg-ink-fixed group-hover/c:text-white transition-colors";
 
   return (
     <div
