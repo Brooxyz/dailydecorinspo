@@ -45,7 +45,9 @@ export default function HomePage() {
     !(p.hotspot.y < 20 && p.hotspot.x > 45); // top right: the pause button and the arrows sit there
   const heroRooms: HeroRoom[] = [...rooms].reverse().filter((r) => r.products.length <= 8 && (r.products as Product[]).every(inFrame)).map((r) => {
     const tags = (r.products as Product[])
-      .map((p) => ({ number: p.number, name: p.shortName ?? p.name, image: p.image, x: p.hotspot!.x, y: p.hotspot!.y }));
+      .map((p) => ({ number: p.number, name: p.shortName ?? p.name, image: p.image, x: p.hotspot!.x, y: p.hotspot!.y,
+        // for the card a number opens
+        tier: p.tier, amazonUrl: p.amazonUrl, asin: p.amazonUrl?.includes("/dp/") ? undefined : p.asin, store: p.store, shopUrl: p.shopUrl, inStock: p.inStock, backup: p.inStock === false ? p.backup : undefined }));
     return { slug: r.slug, title: r.title, roomImage: r.roomImage, tags };
   });
   const finds = findsBySlug();

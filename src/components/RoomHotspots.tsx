@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/components/ProductCard";
 import { backupUrl } from "@/lib/affiliate";
 import { priceLabel, priceTier } from "@/lib/price";
+import { ProductImg } from "@/components/RoomImg";
 import { RUG_GRIP, wantsRugGrip } from "@/lib/addons";
 
 /** Numbered dots on the room photo. Clicking one opens a small card beside it (it may reach past the
@@ -79,13 +80,18 @@ export function RoomHotspots({ products }: { products: Product[] }) {
   );
 }
 
+/** What the card shows. The home page sends no description, so its HTML stays light. */
+export type CardPiece = Pick<Product, "number" | "name" | "image" | "tier" | "facts" | "amazonUrl" | "asin" | "store" | "shopUrl" | "hotspot" | "inStock" | "backup"> & { description?: string };
+
 // onJump: "See it in the list" only closes the card; focus follows the #product-N jump, not back to the dot
-function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; onJump: () => void }) {
+/** `home`: the card on the home page photo (HeroCarousel, 2026-12-26). It shows the product picture instead of the notes,
+ *  links to the room page, carries its own #ad line and is placed by the carousel (`place`). */
+export function HotspotCard({ p, onClose, onJump, home }: { p: CardPiece; onClose: () => void; onJump?: () => void; home?: { room: string; place: React.CSSProperties } }) {
   const isEtsy = p.store === "etsy";
   // Same rule as the product card: a sold-out item points to its backup pick
   const soldOut = !isEtsy && p.inStock === false;
   const href = isEtsy ? p.shopUrl : soldOut && p.backup ? backupUrl(p.backup.asin) : p.amazonUrl;
-  const { x, y } = p.hotspot!;
+  const { x, y } = p.hotspot ?? { x: 50, y: 50 };
   // Phones: dock to the bottom of the photo. Larger screens: beside the dot, on the side with more
   // room, vertically centred on it but kept inside the photo.
   const [wide, setWide] = useState(false);
@@ -99,7 +105,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
     m.addEventListener("change", set);
     return () => m.removeEventListener("change", set);
   }, []);
-  const pos: React.CSSProperties = !wide
+  const pos: React.CSSProperties = home ? home.place : !wide
     ? { left: 8, right: "calc(0.5rem - 3.75rem)", bottom: 8 } // reaches over the shelf beside the photo
     : {
         width: "17rem",
@@ -111,6 +117,8 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
     <div data-hotspot-card
       data-asin={isEtsy ? undefined : p.asin || p.amazonUrl?.match(/\/dp\/([A-Z0-9]{10})/)?.[1]}
       data-tier={isEtsy ? "etsy" : priceTier(p.tier)}
+      data-cta={home ? "home_card" : undefined}
+      data-ev-room={home?.room}
       ref={card}
       tabIndex={-1}
       id="hotspot-card"
@@ -120,10 +128,17 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
       className="hotspot-pop absolute z-30 bg-surface shadow-[0_10px_40px_-8px_rgb(0_0_0/0.45)] p-4 text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-focus"
     >
       <div className="flex items-start gap-3">
-        <span className="piece-no w-7 h-7 text-sm">
-          {p.number}
-        </span>
-        <h3 className="flex-1 font-semibold text-ink text-sm leading-snug">{p.name}</h3>
+        {home ? (
+          <span className="relative shrink-0 w-20 h-20 bg-well">
+            <ProductImg src={p.image} sizes="80px" alt="" width={80} height={80} className="w-full h-full object-contain p-1.5 mix-blend-multiply" />
+            <span className="piece-no absolute left-0.5 top-0.5 w-6 h-6 text-xs">{p.number}</span>
+          </span>
+        ) : (
+          <span className="piece-no w-7 h-7 text-sm">
+            {p.number}
+          </span>
+        )}
+        <h3 className="flex-1 min-w-0 font-semibold text-ink text-sm leading-snug">{p.name}</h3>
         <button
           type="button"
           onClick={onClose}
@@ -136,8 +151,8 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
         </button>
       </div>
       {p.facts && <p className="text-xs font-medium text-ink-2 mt-2">{p.facts.join(", ")}</p>}
-      <p className="text-xs text-muted mt-2 leading-relaxed line-clamp-2">{p.description}</p>
-      <div className="mt-3 flex items-center gap-2 text-xs text-ink-2">
+      {p.description && <p className="text-xs text-muted mt-2 leading-relaxed line-clamp-2">{p.description}</p>}
+      {!home && <div className="mt-3 flex items-center gap-2 text-xs text-ink-2">
         {isEtsy ? (
           <span className="rounded-btn bg-surface-2 px-2 py-0.5 font-semibold">Handmade, our Etsy shop</span>
         ) : (
@@ -157,7 +172,7 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
             Add rug grippers?
           </a>
         )}
-      </div>
+      </div>}
       {soldOut && (
         <p className="mt-2 text-xs text-ink-2">
           {p.backup ? `Out of stock right now. Similar pick: ${p.backup.name}.` : "Out of stock right now; check back soon."}
@@ -177,9 +192,18 @@ function HotspotCard({ p, onClose, onJump }: { p: Product; onClose: () => void; 
           {isEtsy ? "Shop on Etsy" : soldOut && p.backup ? "See a similar pick" : "Check price on Amazon"}
         </a>
       </div>
-      <a href={`#product-${p.number}`} onClick={onJump} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">
-        See it in the list
-      </a>
+      {home ? (
+        <>
+          <a href={`/room/${home.room}/`} className="mt-1 flex items-center justify-center min-h-11 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">
+            See the whole room
+          </a>
+          <p className="!max-w-none text-xs leading-snug text-muted text-center"><strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
+        </>
+      ) : (
+        <a href={`#product-${p.number}`} onClick={onJump} className="mt-2 inline-block text-xs text-muted hover:text-ink underline-offset-4 hover:underline">
+          See it in the list
+        </a>
+      )}
     </div>
   );
 }

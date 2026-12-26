@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HotspotCard, type CardPiece } from "@/components/RoomHotspots";
 import { ProductImg, RoomImg } from "@/components/RoomImg";
 import { PinterestIcon } from "@/components/SocialIcons";
 import { pinSaveUrl, roomPin } from "@/lib/pin";
@@ -12,7 +13,7 @@ export type HeroRoom = {
   title: string;
   roomImage: string;
   // products worth tagging in the hero (hotspot in the readable middle of the photo)
-  tags: { number: number; name: string; image: string; x: number; y: number }[];
+  tags: (Omit<CardPiece, "hotspot" | "description" | "facts"> & { x: number; y: number })[];
 };
 
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
@@ -50,6 +51,22 @@ const STAY = 7000; // how long a room stays before the next one slides in
 const SETTLE = 1500; // right after a change by itself, a tap may have been meant for the room before
 const STOP_KEY = "ddi_hero_stop";
 
+/** Where the card of a number goes. Phones: under the number when the screen has room for it there, else above it, so the
+ *  number stays in view and nothing scrolls. Wider: beside the number, over the shelf or over the text on the left. */
+function cardPlace(t: { x: number; y: number }, photo: DOMRect): React.CSSProperties {
+  const y = window.matchMedia("(min-width: 1024px)").matches ? t.y : cropY(t.y);
+  if (window.matchMedia("(max-width: 639.98px)").matches) {
+    const dot = photo.top + (photo.height * y) / 100, below = window.innerHeight - dot, above = dot - 64; // 64: the header
+    const side = below >= 290 || below >= above ? { top: `calc(${y}% + 26px)` } : { bottom: `calc(${100 - y}% + 26px)` };
+    return { left: 8, right: "calc(0.5rem - 3.75rem)", ...side };
+  }
+  return {
+    width: "17rem",
+    ...(t.x < 63 ? { left: `calc(${t.x}% + 28px)` } : { right: `calc(${100 - t.x}% + 28px)` }),
+    ...(y < 25 ? { top: 16 } : y > 75 ? { bottom: 16 } : { top: `${y}%`, translate: "0 -50%" }),
+  };
+}
+
 /** Loads the file the <picture> will pick, so a photo is there before it slides in. */
 function warm(src: string, sizes: string): Promise<unknown> {
   const img = new Image();
@@ -61,7 +78,7 @@ function warm(src: string, sizes: string): Promise<unknown> {
 /** The idea of the site in one block: a room photo with numbers, and the shelf with the same numbers.
  *  It moves on by itself, slowly (user, 2026-12-25). To keep that harmless: a pause button, it stops for the visit once
  *  someone uses the arrows, a number, the shelf or the Pinterest link, it waits while a pointer, finger or keyboard focus is on it, off screen
- *  and in a hidden tab, and it never starts with "reduce motion" or data saver on. Changes by itself are not announced. */
+ *  and in a hidden tab, or a number's card is open, and it never starts with "reduce motion" or data saver on. Changes by itself are not announced. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   // The build-time first room renders in the static HTML (the photo paints without JS). After mount the order is
   // redrawn on every visit (2026-12-17, user: "the middle photo never changes"): each slot is a seasonal room with
@@ -82,7 +99,48 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   const [playing, setPlaying] = useState(false);
   const [paged, setPaged] = useState(false);
   const stop = useCallback(() => { setPlaying(false); try { sessionStorage.setItem(STOP_KEY, "1"); } catch { /* private mode */ } }, []);
-  const go = useCallback((d: number) => { stop(); setPaged(true); step(d, false); }, [stop, step]);
+  const go = useCallback((d: number) => { stop(); setPaged(true); setCard(null); step(d, false); }, [stop, step]);
+
+  // The card of a number (user, 2026-12-26): the product and its Amazon button right here, one page less. Without
+  // JavaScript, or with ctrl/cmd, the number is a plain link to the room page.
+  const [card, setCard] = useState<{ number: number; place: React.CSSProperties } | null>(null);
+  const photo = useRef<HTMLDivElement>(null);
+  const openNo = card?.number ?? null;
+  const closeCard = useCallback(() => {
+    setCard(null);
+    if (openNo !== null) window.setTimeout(() => photo.current?.querySelector<HTMLElement>(`[data-now] [data-ev="hero_number"][data-ev-label="${openNo}"]`)?.focus({ preventScroll: true }));
+  }, [openNo]);
+  useEffect(() => {
+    if (openNo === null) return;
+    const inside = (t: Element) => !!t.closest('[data-hotspot-card], [data-ev="hero_number"]');
+    const onPhoto = (t: Element) => !!t.closest("a") && !!photo.current?.contains(t);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeCard(); };
+    // A tap beside the card on the photo (itself a link to the room) only closes the card
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as Element;
+      if (!e.detail || inside(t) || !onPhoto(t)) return;
+      e.preventDefault();
+      closeCard();
+    };
+    // Anywhere else: pointerup, because iPhones send no click for plain text; a scroll ends in pointercancel and keeps the card
+    const onUp = (e: PointerEvent) => {
+      const t = e.target as Element;
+      if (inside(t) || onPhoto(t)) return;
+      if (t.closest("a, button, input, select, textarea, summary")) setCard(null); else closeCard();
+    };
+    let w = window.innerWidth;
+    const onResize = () => { if (window.innerWidth !== w) { w = window.innerWidth; setCard(null); } };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("pointerup", onUp);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("pointerup", onUp);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [openNo, closeCard]);
   useEffect(() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const set = () => {
@@ -130,7 +188,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
     if (paged) warm(rooms[wrap(index - 1, n)].roomImage, PHOTO_SIZES);
   }, [index, n, rooms, painted, paged, playing]);
 
-  const running = playing && painted && seen && !hover && !focus && !touch;
+  const running = playing && painted && seen && !hover && !focus && !touch && openNo === null;
   const changedAt = useRef(-SETTLE);
   useEffect(() => {
     if (!running) return;
@@ -151,6 +209,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   const current = rooms[index];
   const href = `/room/${current.slug}/`;
   const pin = roomPin(current);
+  const open = card && current.tags.find((t) => t.number === card.number);
   const moving = from >= 0 && from !== index;
   const layers = moving ? [from, index] : [index];
   const time = { "--slide": `${dir * 100}%`, "--slide-t": auto ? "1100ms" : "450ms" } as React.CSSProperties;
@@ -166,6 +225,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[50rem] lg:max-w-[42rem] xl:max-w-none lg:ml-auto"
       style={time}
       onKeyDown={(e) => {
+        if (openNo !== null) return;
         if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
         if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       }}
@@ -188,6 +248,8 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
+      {/* The card may reach past the photo, so it sits beside the clipped box, not in it */}
+      <div ref={photo} className="relative z-20 min-w-0">
       <div className="relative aspect-[4/5] lg:aspect-[2/3] overflow-hidden bg-surface-2">
         {layers.map((l) => {
           const r = rooms[l], now = l === index, to = `/room/${r.slug}/`;
@@ -215,13 +277,21 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
                   key={t.number}
                   href={`${to}#product-${t.number}`}
                   aria-label={`${t.number}. ${t.name}`}
+                  aria-expanded={now && openNo === t.number}
+                  aria-controls="hotspot-card"
+                  onClick={(e) => {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey || !photo.current) return;
+                    e.preventDefault();
+                    if (openNo === t.number) return closeCard();
+                    setCard({ number: t.number, place: cardPlace(t, photo.current.getBoundingClientRect()) });
+                  }}
                   data-ev="hero_number"
                   data-ev-label={String(t.number)}
                   data-ev-room={r.slug}
                   className="absolute z-10 grid place-items-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 left-[var(--x)] top-[var(--y4)] lg:top-[var(--y)] hover:z-20"
                   style={{ "--x": `${t.x}%`, "--y": `${t.y}%`, "--y4": `${cropY(t.y)}%` } as React.CSSProperties}
                 >
-                  <span className="piece-no w-7 h-7 text-sm ring-2 ring-white shadow-md">{t.number}</span>
+                  <span className={`piece-no w-7 h-7 text-sm ring-2 shadow-md ${now && openNo === t.number ? "!bg-white !text-piece ring-piece" : "ring-white"}`}>{t.number}</span>
                 </a>
               ))}
             </div>
@@ -255,6 +325,12 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
             <span className={circle}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></span>
           </button>
         </div>
+      </div>
+      {open && card && (
+        <div onTouchStart={(e) => e.stopPropagation()} onTouchEnd={(e) => e.stopPropagation()}>
+          <HotspotCard key={open.number} p={open} onClose={closeCard} home={{ room: current.slug, place: card.place }} />
+        </div>
+      )}
       </div>
 
       {/* The shelf beside the photo, all of its pieces in view */}

@@ -62,7 +62,8 @@ export function GoogleAnalytics() {
       const a = (e.target as Element | null)?.closest?.("a") as HTMLAnchorElement | null;
       if (!a || !/^https:\/\/(www\.amazon\.com|amzn\.to)\//.test(a.href)) return;
       const asin = a.href.match(/\/dp\/([A-Z0-9]{10})/)?.[1] || a.closest("[data-asin]")?.getAttribute("data-asin") || "";
-      const room = window.location.pathname.match(/^\/room\/([^/]+)/)?.[1] || "";
+      // the card on the home photo names its room itself (data-ev-room) and counts as cta_type home_card
+      const room = window.location.pathname.match(/^\/room\/([^/]+)/)?.[1] || a.closest("[data-ev-room]")?.getAttribute("data-ev-room") || "";
       window.gtag?.("event", "amazon_outbound_click", {
         room_id: room,
         page_path: window.location.pathname,
