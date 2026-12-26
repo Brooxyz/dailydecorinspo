@@ -6,6 +6,7 @@
 //       such as /guides/rug-size/; must exist in src/app); footer shows p.url (short /NN) or the p.link path
 //   P6  drawn guide: kicker + question, 3 to-scale diagrams (guide-diagrams.mjs) with the number beside each -> p.link.
 //       The two best pins of Dec 2026 were drawn diagrams, so guides use P6, not P4 text lists.
+//       panel "hide": true = teaser panel: diagram without numbers, "?" for the answer; q.note says what the page tells.
 // Teaser on the image (<= 8 words), never prices or ratings; #ad on the image and in every description.
 // spec: scripts/p-pins.json. Output: public/images/pins/p/<id>.jpg (deploy before upload) and
 // ../pinterest-uploads/p-pins.csv (bulk-create columns; add it with tools/pin_queue.py or upload directly).
@@ -15,7 +16,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { text, wrap } from './pin-text.mjs';
-import { DIAGRAMS, DEFS } from './guide-diagrams.mjs';
+import { DIAGRAMS, DEFS, setLabels } from './guide-diagrams.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thedailydecorinspo.com';
@@ -208,13 +209,15 @@ async function p6(p) {
   p.panels.forEach((q, i) => {
     const y = hy + 44 + i * 324;
     if (!DIAGRAMS[q.diagram]) throw new Error(`${p.id}: no diagram ${q.diagram}`);
+    setLabels(!q.hide);
     s += `<rect x="50" y="${y}" width="900" height="310" rx="26" fill="#ffffff"/>` +
       `<g transform="translate(70 ${y + 20})"><svg width="360" height="270" viewBox="0 0 360 270"><rect width="360" height="270" rx="16" fill="${c.soft}"/>${DIAGRAMS[q.diagram]()}</svg></g>` +
       text(q.label, { font: F.bold, size: 32, x: 465, y: y + 72, fill: c.accent, maxWidth: 455 }) +
-      text(q.big, { font: F.display, size: 66, x: 465, y: y + 146, fill: c.ink, maxWidth: 455 });
+      text(q.hide ? '?' : q.big, { font: F.display, size: q.hide ? 84 : 66, x: 465, y: y + (q.hide ? 154 : 146), fill: q.hide ? c.accent : c.ink, maxWidth: 455 });
     const lines = wrap(q.note, { font: F.sans, size: 31, maxWidth: 455, maxLines: 3 });
     lines.forEach((l, k) => { s += text(l, { font: F.sans, size: 31, x: 465, y: y + 200 + k * 39, fill: c.ink2 }); });
   });
+  setLabels(true);
   s += text(p.cta, { font: F.bold, size: 32, x: CX, y: hy + 44 + 958 + 42, anchor: 'middle', fill: c.ink, maxWidth: 880 });
   s += foot(link.replace(/\/$/, ''), c, 1360);
   return { layers: [{ input: Buffer.from(svgDoc(s)), left: 0, top: 0 }], link, board: p.board };

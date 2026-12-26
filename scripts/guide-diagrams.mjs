@@ -5,7 +5,10 @@ const C = { ink: '#14232b', accent: '#1f5260', rug: '#cfdfdf', rugEdge: '#7fa3a8
 const BW = 360, BH = 270;
 const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 const line = (x1, y1, x2, y2, c = C.furn, w = 4) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
-const label = (s, x, y, anchor = 'middle', size = 23, fill = C.accent) => text(s, { font: 'archBold', size, x, y, anchor, fill });
+// teaser pins (P6 panel "hide": true) draw the diagram without its numbers
+let labels = true;
+export const setLabels = (on) => { labels = on; };
+const label = (s, x, y, anchor = 'middle', size = 23, fill = C.accent) => (labels ? text(s, { font: 'archBold', size, x, y, anchor, fill }) : '');
 const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.accent}" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>`;
 const rugBox = (x, y, w, h) => rect(x, y, w, h, C.rug, `rx="4" stroke="${C.rugEdge}" stroke-width="3"`) + rect(x + 8, y + 8, w - 16, h - 16, 'none', `stroke="${C.rugEdge}" stroke-width="1.5" stroke-dasharray="6 5"`);
 const chair = (x, y, s) => rect(x, y, s, s, C.furnLight, `rx="6" stroke="${C.furn}" stroke-width="2"`);
