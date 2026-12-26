@@ -78,7 +78,9 @@ export function GoogleAnalytics() {
     // Engagement events (2026-12-20, reports-private/iyilestirme-listesi-2026-12-20.md item 2): any element marked
     // data-ev="name" sends that event on tap, so we can see what story visitors do before (or instead of) an
     // Amazon click. Marked today: hotspot_open (photo dots, only when opening), strip_tap (phone strip under the
-    // photo), see_pieces (bottom bar). Plus scroll_half once per page when half the page has been seen.
+    // photo), see_pieces (bottom bar), hero_number / hero_shelf (home page: a number on the photo / the shelf beside
+    // it; data-ev-room names the room, because the home page has none in its address). Plus scroll_half once per page
+    // when half the page has been seen.
     const base = () => ({
       room_id: window.location.pathname.match(/^\/room\/([^/]+)/)?.[1] || "",
       page_path: window.location.pathname,
@@ -89,7 +91,9 @@ export function GoogleAnalytics() {
     const onEv = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest?.("[data-ev]");
       if (!el || el.getAttribute("aria-expanded") === "true") return;
-      window.gtag?.("event", el.getAttribute("data-ev") || "tap", { ...base(), ev_label: el.getAttribute("data-ev-label") || "" });
+      if (e.defaultPrevented) return; // HeroCarousel cancels a tap made just as the photo changed: it opens nothing
+      const room = el.getAttribute("data-ev-room");
+      window.gtag?.("event", el.getAttribute("data-ev") || "tap", { ...base(), ...(room ? { room_id: room } : {}), ev_label: el.getAttribute("data-ev-label") || "" });
     };
     // real_visitor (2026-12-22): once per session, on the first real tap, key press or wheel/touch scroll. GA4 counted
     // about 195 of 313 sessions from Meta and cloud data-center cities (link checkers that run the page but never

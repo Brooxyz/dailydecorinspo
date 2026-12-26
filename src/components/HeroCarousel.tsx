@@ -215,6 +215,9 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
                   key={t.number}
                   href={`${to}#product-${t.number}`}
                   aria-label={`${t.number}. ${t.name}`}
+                  data-ev="hero_number"
+                  data-ev-label={String(t.number)}
+                  data-ev-room={r.slug}
                   className="absolute z-10 grid place-items-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 left-[var(--x)] top-[var(--y4)] lg:top-[var(--y)] hover:z-20"
                   style={{ "--x": `${t.x}%`, "--y": `${t.y}%`, "--y4": `${cropY(t.y)}%` } as React.CSSProperties}
                 >
@@ -265,6 +268,9 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
                   key={t.number}
                   href={`/room/${r.slug}/#product-${t.number}`}
                   title={t.name}
+                  data-ev="hero_shelf"
+                  data-ev-label={String(t.number)}
+                  data-ev-room={r.slug}
                   className="group relative flex-1 min-h-0"
                 >
                   <ProductImg

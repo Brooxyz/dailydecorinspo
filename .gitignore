@@ -24,4 +24,10 @@ CLAUDE.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python and local tool settings
+__pycache__/
+*.pyc
+.claude/
+
 social/
