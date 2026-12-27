@@ -90,7 +90,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
       {/* Hero: what the site does in one line, then a real room with its shelf. Phones: headline, photo, shelf all fit the
           first screen; the longer text and the buttons follow. */}
-      <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 sm:pt-10 lg:pt-12 grid grid-cols-1 gap-x-12 xl:gap-x-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr]">
+      <section className="hero-fit max-w-6xl page-wrap mx-auto px-4 pt-5 sm:pt-10 lg:pt-12 grid grid-cols-1 gap-x-12 xl:gap-x-20 lg:grid-rows-[1fr_auto_auto_1fr]">
         <h1 className="lg:row-start-2 font-display text-[1.9rem] leading-[1.12] sm:text-5xl xl:text-[3.75rem] xl:leading-[1.06] text-ink max-lg:mb-4 max-lg:sm:mb-6 max-lg:max-w-xl">
           Rooms you can buy, piece by piece.
         </h1>

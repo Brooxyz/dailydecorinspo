@@ -362,6 +362,27 @@ html {
   /* what gets keyboard focus or a #jump is never hidden behind the bottom bar */
   html:has([data-cta="sticky_mobile_bar"]) { scroll-padding-bottom: 7rem; }
 }
+/* Home page, desktop layout (user, 2026-12-27: the big photo was cut off on a low window): the photo keeps its 2:3 shape and
+   ends above the bottom edge of the window (11.375rem = header 4.5 + link row 2.8 + space 3 + a 1rem gap). Never under 280px
+   wide. --hero-photo is only the most the window's height allows: on a tall window the column share (1 / 1.85) decides, as
+   before. The column shrinks with the photo and the shelf narrows a little; the headline grows into the room this leaves
+   (60px as before while the photo has its full size, 80px at most), so no hole opens between text and photo. */
+@media (min-width: 1024px) {
+  .hero-fit {
+    --hero-photo: max(280px, calc((100svh - 11.375rem) * 2 / 3));
+    --hero-shelf: 9.5rem;
+    --hero-gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) min(calc((100% - var(--hero-gap)) / 1.85), calc(var(--hero-photo) + var(--hero-shelf)));
+  }
+  .hero-fit-box { grid-template-columns: minmax(0, 1fr) var(--hero-shelf); }
+}
+@media (min-width: 1280px) {
+  .hero-fit { --hero-wide: calc(min(100vw, 1400px) - 9rem); --hero-shelf: clamp(9.5rem, calc(var(--hero-photo) * 0.4), 12rem); --hero-gap: 5rem; }
+  .hero-fit h1 { font-size: clamp(3.75rem, calc((var(--hero-wide) - min(var(--hero-wide) / 1.85, var(--hero-photo) + var(--hero-shelf))) * 0.0895), 5rem); }
+}
+@media (min-width: 1536px) {
+  .hero-fit { --hero-wide: calc(min(100vw, 1600px) - 9rem); }
+}
 /* Phones: the link row fades out at the right edge while there is more to swipe to */
 @media (max-width: 767.98px) {
   [data-site-nav] .scroll-row { padding-inline-end: 3rem; mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }

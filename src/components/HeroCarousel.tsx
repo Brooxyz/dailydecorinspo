@@ -45,7 +45,8 @@ function weightedOrder<T extends { slug: string }>(rooms: T[], season: Season): 
 // bottom, so a hotspot's height is re-mapped to the visible part (used through a CSS variable, no JS measuring).
 const cropY = (y: number) => ((y / 100) * 1.5 - 0.125) / 1.25 * 100;
 
-const PHOTO_SIZES = "(min-width: 1280px) 520px, (min-width: 640px) 480px, 100vw";
+// Desktop: as wide as the window's height allows (.hero-fit in globals.css), at most its share of the width
+const PHOTO_SIZES = "(min-width: 1024px) max(280px, min(36vw, 595px, (100vh - 182px) * 2 / 3)), (min-width: 640px) 480px, 100vw";
 const SHELF_SIZES = "(min-width: 640px) 160px, 60px";
 const STAY = 7000; // how long a room stays before the next one slides in
 const SETTLE = 1500; // right after a change by itself, a tap may have been meant for the room before
@@ -61,7 +62,8 @@ function cardPlace(t: { x: number; y: number }, photo: DOMRect): React.CSSProper
   }
   return {
     width: "17rem",
-    ...(t.x < 63 ? { left: `calc(${t.x}% + 28px)` } : { right: `calc(${100 - t.x}% + 28px)` }),
+    // to the right, unless the card would leave the window there (272: its width, plus the 28 px and a little air)
+    ...(t.x < 63 && photo.left + (photo.width * t.x) / 100 + 28 + 272 + 8 <= window.innerWidth ? { left: `calc(${t.x}% + 28px)` } : { right: `calc(${100 - t.x}% + 28px)` }),
     ...(y < 25 ? { top: 16 } : y > 75 ? { bottom: 16 } : { top: `${y}%`, translate: "0 -50%" }),
   };
 }
@@ -213,7 +215,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Browse the rooms"
-      className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] xl:grid-cols-[minmax(0,1fr)_12rem] sm:max-w-[50rem] lg:max-w-[42rem] xl:max-w-none lg:ml-auto"
+      className="max-sm:-mx-4 grid grid-cols-[minmax(0,1fr)_3.75rem] sm:grid-cols-[minmax(0,1fr)_9.5rem] hero-fit-box sm:max-w-[50rem] lg:max-w-[42rem] xl:max-w-none lg:ml-auto"
       style={time}
       onKeyDown={(e) => {
         if (openNo !== null) return;
