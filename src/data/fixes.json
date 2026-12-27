@@ -191,7 +191,18 @@
     "groups": [
       "bedrooms",
       "living"
-    ]
+    ],
+    "advice": {
+      "title": "Before you stick or hang anything",
+      "items": [
+        "Try adhesive on a hidden patch first. Heavy texture, fresh paint and damp walls hold poorly and can peel.",
+        "Measure the tension rod span inside the window opening, where the ends will press. This one fits 28 to 48 in and holds up to 13 lb, so weigh heavy curtains.",
+        "Read the weight printed on the picture strip package and use as many pairs as it asks for your frame, glass included.",
+        "For the plug-in pendant, run a tape from the outlet up and across to where the shade should hang. The cord is 16.4 ft, turns included.",
+        "When you move out, remove strips the way the package shows. Yanking them straight off the wall is what takes paint with them."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "small-kitchen-storage-fixes",
@@ -267,7 +278,18 @@
     ],
     "groups": [
       "kitchen"
-    ]
+    ],
+    "advice": {
+      "title": "Five spots to measure first",
+      "items": [
+        "Under the sink: width, depth and height, plus where the pipes and any disposal sit. The organizer here is listed at 25 x 11.75 x 15.25 in.",
+        "Beside the fridge: measure the gap at its narrowest, front and back. The cart is 7.1 in wide and needs about 7.5 in.",
+        "Side of the fridge: touch a fridge magnet to it. Not every finish holds one, and a loaded spice rack needs a good grip.",
+        "On the shelf: check depth and the height to the shelf above against the bins, 11 x 7.5 in and 6 in high.",
+        "Around the sink: width including the counter on both sides, then clearance under the wall cabinets and around the faucet for a 21.5 in high rack."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "winter-draft-fixes",
@@ -345,7 +367,18 @@
     "groups": [
       "living",
       "bedrooms"
-    ]
+    ],
+    "advice": {
+      "title": "Find the leak before you buy",
+      "items": [
+        "On a windy day, move a damp hand or a strip of tissue slowly around doors, sashes and trim. Where it cools or flutters is where to start.",
+        "Measure the gap under the door at both ends; old floors are rarely level. The stopper suits gaps of 0.25 to 1.25 in.",
+        "Foam tape has to squash to seal, so this 1/4 in strip is for gaps a bit narrower than that. If the door gets hard to close, it is too thick there.",
+        "Put window film only on a window you can leave shut until spring, and clean the frame first so the tape holds.",
+        "Lay the rug pad so it sits just inside the rug's edges. A pad that shows also catches toes."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "small-bathroom-storage-fixes",
@@ -419,7 +452,17 @@
           "soft-pink-makeup-vanity-17"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Measure around what you can't move",
+      "items": [
+        "Over the toilet: check the rack clears the tank and lid (25.2 in wide, 70.9 in high), and that you can still lift the lid and reach the shutoff valve.",
+        "Stick shower caddies to smooth tile or glass, not across grout lines or textured walls, and give the adhesive the waiting time on the package before loading it.",
+        "Hold a towel where the ring will go. It should not drape into the sink, block a drawer or catch the door.",
+        "Set out what you use every morning, then see whether it fits the tray or the 9.4 in organizer. What is left over belongs in a cabinet."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "dorm-room-fixes",
@@ -494,7 +537,18 @@
           "sage-cozy-dorm-room-21"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Check these before move-in day",
+      "items": [
+        "Read the housing rules before you order. They decide what you may plug in, hang or stick to a wall, and they differ from hall to hall.",
+        "Look at the bed frame where you want the shelf: a clip needs an edge it can close around. Measure its thickness if you can get the room specs.",
+        "Close the door with the mirror's hooks over the top. If the gap at the frame is tight, the door will rub or not latch.",
+        "Measure under the bed at the lowest point, often a crossbar and not the mattress base. The bins here stand 9.8 in high.",
+        "Find the outlets on move-in day before you place the lamp and string lights; a cord that does not reach means one more extension."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "cozy-winter-lighting-fixes",
@@ -570,7 +624,18 @@
           "no-drill-boutique-hotel-bedroom-25"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Place the light before you add more",
+      "items": [
+        "Stand in the room after dark and note the dim spots: a sofa corner, a bedside, the end of a hall. Give each one its own small light at a different height.",
+        "Decide how you will keep cordless lights going. A lamp or sconce that runs out halfway through an evening soon stays off, so pick a charging day.",
+        "Measure your candle jar, height and width, against the space under the warmer's lamp before you order.",
+        "Cut a paper shape 8.5 in wide and 19.7 in high and tape it where a sconce would go. These are bigger than they look on a screen.",
+        "Keep the bulbs warm: around 2700K reads soft and yellow, while cooler bulbs make the same corner feel like an office."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "small-closet-storage-fixes",
@@ -644,7 +709,18 @@
           "january-reset-under-bed-closet-storage-39"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Count and measure before you empty the closet",
+      "items": [
+        "Count the pieces that actually hang. That is how many slim hangers you need, and it tells you whether one pack is enough.",
+        "The hanging shelves take 12 in of rod and drop 47.2 in, so see what is below: shoes, a hamper or a second rod may be in the way.",
+        "Slide a tape under the bed at its lowest rail before ordering bags that are 6 in high and 42 x 18 in across.",
+        "Measure inside a drawer, not the drawer front, and include the height so the dividers do not stop it closing.",
+        "Set your biggest pair of shoes against 13.5 x 10.5 x 7.2 in. Tall boots need another home."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "small-entryway-fixes",
@@ -718,7 +794,18 @@
           "winter-mudroom-drop-zone-43"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Watch how you come through the door",
+      "items": [
+        "For a few days, notice where keys, shoes, bags and mail land. Put each fix there, not where it would look neatest.",
+        "Open the door all the way before placing the boot tray (23.75 x 15.5 in) or the umbrella stand (16.5 in round).",
+        "Adhesive hooks suit light jackets, caps and leashes within the weight on the package; a loaded backpack wants something sturdier.",
+        "Hang the mirror so the people who use it can see their face without stooping.",
+        "The mail organizer is wall mounted: look at the hardware in the box and your lease before you make holes."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "rental-kitchen-upgrades",
@@ -773,7 +860,7 @@
         "name": "Acacia Wood Countertop Riser Stand, 8.7 x 4 in",
         "problem": "Soap and sponges leave rings on the counter.",
         "fit": "8.7 x 4 in footed acacia wood riser",
-        "description": "Compact footed acacia wood pedestal tray to elevate soap, sponges or oils off the counter",
+        "description": "Compact footed acacia wood pedestal tray to keep soap, sponges or oils off the counter",
         "image": "/images/products/room-27/wood-riser.jpg",
         "priceRange": "$11-14",
         "rooms": [
@@ -792,7 +879,18 @@
           "smart-kitchen-counter-echo-spot-40"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Try one corner before the whole wall",
+      "items": [
+        "Stick a single backsplash tile on clean, degreased wall and leave it a week. If it lifts, or takes paint when you pull it, you have saved the rest.",
+        "Multiply the wall's length by its height, compare that with the coverage printed on the pack, and leave spare tiles for cuts around outlets.",
+        "Check the tile maker's note on heat before using it behind the stove.",
+        "Two 10 in light bars cover about 20 in of counter; measure the stretch you actually work on.",
+        "The two-tier shelf is 10.8 in high, so measure from the counter to the underside of the cabinet."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "small-living-room-fixes",
@@ -865,7 +963,18 @@
         "priceRange": "$36-42",
         "rooms": []
       }
-    ]
+    ],
+    "advice": {
+      "title": "Walk the room before you add to it",
+      "items": [
+        "Trace the path you take from door to sofa to window. Nothing new should stick into it.",
+        "A C-table only works if its base slides under: check the clearance beneath your sofa or chair and whether the legs leave room.",
+        "See that the corner for the shelves is free of a door swing, a curtain or a heat vent.",
+        "Keep frames on the damage-free picture ledge light, and stay within the weight printed for its strips.",
+        "The floor lamp's base is 16 x 20.5 in; mark that on the floor with tape and live with it for a day."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "laundry-room-fixes",
@@ -939,7 +1048,18 @@
           "bright-organized-laundry-room-20"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Measure with every door open",
+      "items": [
+        "Washer gap: measure behind the machine too, where hoses and the plug take space the front view hides.",
+        "Keep glass jars and dispensers on a shelf rather than on top of the machine, where a spin cycle can walk them to the edge.",
+        "Young children at home or visiting? Leave pods in their original closed container, high and out of sight, instead of a clear jar.",
+        "Unfold a tape to the drying rack's size where you want it and open the dryer and the room door: all three need to share the space.",
+        "Hold your longest shirt on a hanger at rod height; its hem should clear the machine and the basket below."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "home-office-cable-fixes",
@@ -1013,7 +1133,18 @@
           "tiny-apartment-closet-office-cloffice-33"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Start at the power strip",
+      "items": [
+        "Lay out every plug and power brick, then choose where the strip lives. Everything else follows that one spot.",
+        "Measure the desktop's thickness for the clamp-on tray, and skip clamps on glass.",
+        "Check your strip against the box (13 in long, 5.1 in wide) and do not pack it so tight that bricks cannot shed heat.",
+        "Leave the router in the open if you can; hide the cords, not the antennas.",
+        "Before the light bar, look at your monitor's top edge: a 16.7 in bar needs room to sit there, next to or around a webcam."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "renter-bathroom-upgrades",
@@ -1087,14 +1218,25 @@
           "15-minute-spa-rental-bathroom-29"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Check the shower before you order",
+      "items": [
+        "Measure wall to wall at the height the rod will sit, and look at how far a curved rod will bow out toward the toilet or vanity.",
+        "Keep the old showerhead in a bag so it can go back on when you move out.",
+        "A filter showerhead needs new filters; see what they are and how you get them before you commit.",
+        "The curtain is 72 x 72 in. Work out where the hem lands from your rod height so it does not sit in standing water.",
+        "Make sure the bathroom door swings over the teak mat, which is thicker than a fabric one."
+      ]
+    },
+    "modified": "2026-12-28"
   },
   {
     "slug": "pet-friendly-washable-rugs",
     "title": "Pet-Friendly Rugs: 5 Washable Rugs and Runners",
     "short": "Pet-friendly washable rugs",
     "kicker": "Muddy paws, no panic",
-    "intro": "The easiest rug to live with when you have a dog or cat is low pile or flat woven, patterned and machine washable. All five picks here are washable: an area rug, a round rug and three runners for the entry, hallway and laundry room.",
+    "intro": "The easiest rug to live with when you have a dog or cat is low pile or flat woven, patterned and machine washable. All five picks here are washable: an area rug, a round rug and three runners for the entry, hallway and laundry room. For a dog that pees indoors, choose a size your washer can handle, check the label and backing, and put a pad underneath.",
     "board": "Home Decor Size Guides & Tips",
     "published": "2026-12-16",
     "groups": [
@@ -1165,7 +1307,7 @@
       }
     ],
     "seoTitle": "Pet-Friendly Washable Rugs ({year}): {count} Picks for Dogs and Cats",
-    "modified": "2026-12-22",
+    "modified": "2026-12-28",
     "advice": {
       "title": "How to choose a rug when you have pets",
       "items": [
@@ -1173,10 +1315,18 @@
         "Choose a pattern or a mid-tone color close to your pet's fur. Solid white and solid black show every hair.",
         "Skip jute and sisal if your cat scratches: the rough texture feels like a scratching post, and most natural-fiber rugs cannot go in the washer.",
         "Look for a non-slip backing, or add a rug pad, so the rug stays put when a dog runs across it.",
-        "Check your washer before you buy. Runners and small rugs fit most home machines; a 5 x 7 needs a roomy drum, and larger rugs may mean a trip to the laundromat."
+        "Check your washer before you buy. As one rug maker's guide puts it, a standard 3.5 to 4.4 cu ft machine takes rugs up to about 5 x 7 ft and 4.5 cu ft or more is needed for 8 x 10; a small washer is for small rugs and runners."
       ]
     },
     "faq": [
+      {
+        "q": "Are washable rugs good for dogs that pee?",
+        "a": "Yes, if the rug is low pile and small enough to wash at home every time. It is not waterproof unless the listing says so, so urine can reach the floor: put a pad underneath, and wash the rug soon after an accident."
+      },
+      {
+        "q": "How do you get dog pee smell out of a washable rug?",
+        "a": "Soak up as much as you can, rinse the spot with cool water and blot it, then wash the rug with a one-pound box of baking soda added to your usual detergent and air dry it. If you can still smell it, wash it again with an enzyme cleaner. Skip steam and high heat, which can set the smell."
+      },
       {
         "q": "What type of rug is best for dogs?",
         "a": "A low-pile or flat-woven rug that is machine washable, in a pattern that hides fur and paw prints. Avoid loop pile, because claws can catch in the loops."
@@ -1272,6 +1422,16 @@
           "clutter-free-small-entryway-28"
         ]
       }
-    ]
+    ],
+    "advice": {
+      "title": "Check the openings first",
+      "items": [
+        "The cube bins here are 10.5 in deep and the white bookshelf is 9.4 in deep, so they are not a matched set. Measure the inside of your own cubes first.",
+        "A leaning blanket ladder needs a clear stretch of wall away from the door. With climbing kids or pets, choose a basket instead.",
+        "Pick a nightstand whose top sits about level with your mattress, so a glass is easy to reach.",
+        "Give each lidded basket one kind of thing. Mixed baskets turn into the pile you were trying to clear."
+      ]
+    },
+    "modified": "2026-12-28"
   }
 ]
