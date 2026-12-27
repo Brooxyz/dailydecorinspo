@@ -49,7 +49,6 @@ const PHOTO_SIZES = "(min-width: 1280px) 520px, (min-width: 640px) 480px, 100vw"
 const SHELF_SIZES = "(min-width: 640px) 160px, 60px";
 const STAY = 7000; // how long a room stays before the next one slides in
 const SETTLE = 1500; // right after a change by itself, a tap may have been meant for the room before
-const STOP_KEY = "ddi_hero_stop";
 
 /** Where the card of a number goes. Phones: under the number when the screen has room for it there, else above it, so the
  *  number stays in view and nothing scrolls. Wider: beside the number, over the shelf or over the text on the left. */
@@ -76,9 +75,10 @@ function warm(src: string, sizes: string): Promise<unknown> {
 }
 
 /** The idea of the site in one block: a room photo with numbers, and the shelf with the same numbers.
- *  It moves on by itself, slowly (user, 2026-12-25). To keep that harmless: a pause button, it stops for the visit once
- *  someone uses the arrows, a number, the shelf or the Pinterest link, it waits while a pointer, finger or keyboard focus is on it, off screen
- *  and in a hidden tab, or a number's card is open, and it never starts with "reduce motion" or data saver on. Changes by itself are not announced. */
+ *  It starts to move by itself, slowly, every time the page is opened or reloaded (user, 2026-12-25 and 12-27). To keep that
+ *  harmless: a pause button, it stops for as long as this page is open once someone uses the arrows, a number or the Pinterest link, it
+ *  waits while a pointer, finger or keyboard focus is on it, off screen and in a hidden tab, or a number's card is open. With "reduce
+ *  motion" the photo changes without any movement; with data saver only the next photo loads ahead. Changes by itself are not announced. */
 export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   // The build-time first room renders in the static HTML (the photo paints without JS). After mount the order is
   // redrawn on every visit (2026-12-17, user: "the middle photo never changes"): each slot is a seasonal room with
@@ -93,12 +93,14 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   // i: the room shown, from: the one sliding out (-1: none), dir: 1 = the right arrow
   const [view, setView] = useState({ i: 0, from: -1, dir: 1, auto: false });
   const { i: index, from, dir, auto } = view;
-  const step = useCallback((d: number, byItself: boolean) => setView((v) => ({ i: wrap(v.i + d, n), from: v.i, dir: d, auto: byItself })), [n]);
+  const step = useCallback((d: number, byItself: boolean) => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; // then no slide: the new photo is just there
+    setView((v) => ({ i: wrap(v.i + d, n), from: calm ? -1 : v.i, dir: d, auto: byItself }));
+  }, [n]);
 
-  const [canPlay, setCanPlay] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [paged, setPaged] = useState(false);
-  const stop = useCallback(() => { setPlaying(false); try { sessionStorage.setItem(STOP_KEY, "1"); } catch { /* private mode */ } }, []);
+  const stop = useCallback(() => setPlaying(false), []); // only for the page that is open: nothing is stored
   const go = useCallback((d: number) => { stop(); setPaged(true); setCard(null); step(d, false); }, [stop, step]);
 
   // The card of a number (user, 2026-12-26): the product and its Amazon button right here, one page less. Without
@@ -141,19 +143,7 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       window.removeEventListener("resize", onResize);
     };
   }, [openNo, closeCard]);
-  useEffect(() => {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const set = () => {
-      let stopped = false;
-      try { stopped = !!sessionStorage.getItem(STOP_KEY); } catch { /* private mode */ }
-      const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-      setCanPlay(!calm.matches);
-      setPlaying(!calm.matches && !stopped && !saver);
-    };
-    set();
-    calm.addEventListener("change", set);
-    return () => calm.removeEventListener("change", set);
-  }, []);
+  useEffect(() => setPlaying(true), []);
 
   // What holds it for a moment
   const box = useRef<HTMLDivElement>(null);
@@ -184,8 +174,9 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
   useEffect(() => {
     if (!painted) return;
     const r = rooms[wrap(index + 1, n)];
-    next.current = { slug: r.slug, done: Promise.all([warm(r.roomImage, PHOTO_SIZES), ...(playing ? r.tags.map((t) => warm(t.image, SHELF_SIZES)) : [])]) };
-    if (paged) warm(rooms[wrap(index - 1, n)].roomImage, PHOTO_SIZES);
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    next.current = { slug: r.slug, done: Promise.all([warm(r.roomImage, PHOTO_SIZES), ...(playing && !saver ? r.tags.map((t) => warm(t.image, SHELF_SIZES)) : [])]) };
+    if (paged && !saver) warm(rooms[wrap(index - 1, n)].roomImage, PHOTO_SIZES);
   }, [index, n, rooms, painted, paged, playing]);
 
   const running = playing && painted && seen && !hover && !focus && !touch && openNo === null;
@@ -234,9 +225,11 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
       onFocus={(e) => setFocus(!onButton(e.target) && e.target.matches(":focus-visible"))}
       onBlur={() => setFocus(false)}
       onClickCapture={(e) => {
-        if (!(e.target as Element).closest("a")) return;
-        if (performance.now() - changedAt.current < SETTLE) { e.preventDefault(); e.stopPropagation(); changedAt.current = -SETTLE; } // once: the next tap counts
-        stop();
+        const link = (e.target as Element).closest("a");
+        if (!link) return;
+        // A link to the room leaves the page, so it needs no stop: after "back" the photo goes on
+        if (link.matches('[data-ev="hero_number"], [target="_blank"]')) stop();
+        if (performance.now() - changedAt.current < SETTLE) { e.preventDefault(); e.stopPropagation(); changedAt.current = -SETTLE; stop(); } // once: the next tap counts
       }}
       onTouchStart={(e) => { window.clearTimeout(touchEnd.current); setTouch(true); touchX.current = e.touches[0].clientX; }}
       onTouchCancel={() => { touchX.current = null; release(); }}
@@ -299,15 +292,11 @@ export function HeroCarousel({ rooms: given }: { rooms: HeroRoom[] }) {
         })}
         {/* Small circles in full-size touch areas: this row covers no number (page.tsx leaves out rooms with one up here) */}
         <div className="absolute z-20 top-1 right-1 flex">
-          {canPlay && (
+          {ready && (
             <button
               ref={button}
               type="button"
-              onClick={() => {
-                if (playing) return stop();
-                try { sessionStorage.removeItem(STOP_KEY); } catch { /* private mode */ }
-                setPlaying(true);
-              }}
+              onClick={() => setPlaying(!playing)}
               aria-label={playing ? "Pause the slideshow" : "Play the slideshow"}
               className={ctrl}
             >

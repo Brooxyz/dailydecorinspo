@@ -15,7 +15,7 @@ import { PrintableCard } from "@/components/GuideParts";
 import { PlannerCard } from "@/components/PlannerCard";
 import { GIFT_GUIDES, giftPeople } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
-import { seasonOf, seasonalOrder } from "@/lib/season";
+import { roomNumber, seasonOf, seasonalOrder } from "@/lib/season";
 import { ProductImg } from "@/components/RoomImg";
 import { FIX_LISTS, fixItems } from "@/lib/fixes";
 import { RotatingPicks } from "@/components/RotatingPicks";
@@ -23,6 +23,9 @@ import { slimItem, type RotItem } from "@/lib/rotate";
 
 // Build time: sets the first paint of the seasonal order and cues; the browser re-checks its own date on load
 const BUILD_MS = Date.now();
+
+// Never in the big home photo, in any season (user, 2026-12-27: room 39). Everywhere else these rooms stay as they are.
+const NOT_IN_HERO = [39];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -43,7 +46,7 @@ export default function HomePage() {
   // always complete (a skipped number looks like a mistake). The other rooms are in the list right below.
   const inFrame = (p: Product) => p.hotspot && p.hotspot.y >= 10 && p.hotspot.y <= 90 && p.hotspot.x >= 5 && p.hotspot.x <= 95 &&
     !(p.hotspot.y < 20 && p.hotspot.x > 45); // top right: the pause button and the arrows sit there
-  const heroRooms: HeroRoom[] = [...rooms].reverse().filter((r) => r.products.length <= 8 && (r.products as Product[]).every(inFrame)).map((r) => {
+  const heroRooms: HeroRoom[] = [...rooms].reverse().filter((r) => !NOT_IN_HERO.includes(roomNumber(r.slug)) && r.products.length <= 8 && (r.products as Product[]).every(inFrame)).map((r) => {
     const tags = (r.products as Product[])
       .map((p) => ({ number: p.number, name: p.shortName ?? p.name, image: p.image, x: p.hotspot!.x, y: p.hotspot!.y,
         // for the card a number opens
