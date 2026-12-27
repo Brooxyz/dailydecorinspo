@@ -46,8 +46,8 @@ function weightedOrder<T extends { slug: string }>(rooms: T[], season: Season): 
 const cropY = (y: number) => ((y / 100) * 1.5 - 0.125) / 1.25 * 100;
 
 // Desktop: as wide as the window's height allows (.hero-fit in globals.css), at most its share of the width
-const PHOTO_SIZES = "(min-width: 1024px) max(280px, min(36vw, 595px, (100vh - 182px) * 2 / 3)), (min-width: 640px) 480px, 100vw";
-const SHELF_SIZES = "(min-width: 640px) 160px, 60px";
+const PHOTO_SIZES = "(min-width: 1024px) max(280px, min(36vw, 900px, (100vh - 182px) * 2 / 3)), (min-width: 640px) 480px, 100vw";
+const SHELF_SIZES = "(min-width: 1920px) 220px, (min-width: 640px) 160px, 60px";
 const STAY = 7000; // how long a room stays before the next one slides in
 const SETTLE = 1500; // right after a change by itself, a tap may have been meant for the room before
 
