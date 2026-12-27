@@ -2,7 +2,8 @@
 // guides are part of the page code, which an image search cannot list. Drawn by scripts/make-guide-charts.mjs from those
 // same drawings: when a number changes in a guide, change it there and here, build, draw again, build again.
 // File name and alt text use the words people search. rug-size gets its chart after the Jan 5, 2027 comparison.
-export type GuideChartInfo = { src: string; width: number; height: number; alt: string; caption: string };
+/** `guide`: the guide that shows it, when the key is not that guide's own name (a second chart) */
+export type GuideChartInfo = { src: string; width: number; height: number; alt: string; caption: string; guide?: string };
 export const GUIDE_CHARTS: Record<string, GuideChartInfo> = {
   "hang-art": {
     src: "/images/guides/how-high-to-hang-art-chart.png",
@@ -24,5 +25,13 @@ export const GUIDE_CHARTS: Record<string, GuideChartInfo> = {
     height: 1320,
     alt: "What size light fixture chart: room length plus width in feet gives the fixture width in inches, a pendant 30 to 36 inches above a dining table, island pendants at least 6 inches in from each end, three layers of light",
     caption: "Ceiling light size and hanging heights, in one chart",
+  },
+  "vanity-light": {
+    guide: "lighting",
+    src: "/images/guides/what-size-light-for-60-inch-vanity-chart.png",
+    width: 1200,
+    height: 1880,
+    alt: "What size light for a 60 inch vanity: 38 to 52 inches wide over one mirror, or two lights of 17 to 23 inches over two mirrors. For a 36 inch vanity 20 to 29 inches, 42 inch 24 to 34 inches, 48 inch 28 to 40 inches",
+    caption: "Bathroom vanity light width for 36, 42, 48 and 60 inch vanities",
   },
 };

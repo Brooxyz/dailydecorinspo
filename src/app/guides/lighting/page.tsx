@@ -137,6 +137,7 @@ export default function LightingGuide() {
         its width.
       </p>
       <SizeTable head={["Vanity width", "Light width", "Mirror width"]} rows={VANITY_ROWS} wrap />
+      <GuideChart slug="vanity-light" />
       <p className="text-sm text-ink-2 mt-3 leading-relaxed">
         Hang a light above the mirror with its bottom edge about 75 to 80 inches (191-203 cm) above the floor, and follow
         the fixture&apos;s own mounting instructions.

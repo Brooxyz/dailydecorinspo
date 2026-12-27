@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...roomsData.rooms.map((r) => entry(`/room/${r.slug}/`, "monthly", 0.8, [r.roomImage, ...r.products.map((p) => p.image)])),
     ...liveFindTypes().map((t) => entry(`/finds/${t.slug}/`, "weekly", 0.7)),
     entry("/guides/", "weekly", 0.7),
-    ...GUIDES.map((g) => entry(`/guides/${g.slug}/`, "monthly", 0.8, GUIDE_CHARTS[g.slug] ? [GUIDE_CHARTS[g.slug].src] : [])),
+    ...GUIDES.map((g) => entry(`/guides/${g.slug}/`, "monthly", 0.8, Object.entries(GUIDE_CHARTS).filter(([k, c]) => (c.guide ?? k) === g.slug).map(([, c]) => c.src))),
     ...ROUNDUPS.map((r) => entry(`/picks/${r.slug}/`, "weekly", 0.7)),
   ];
 }
