@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 const SITE_NAME = "Daily Decor Inspo";
 // Free room planner, all in the visitor's browser: nothing about their home is sent to us (rule 2026-12-24).
 const title = "Free Room Planner: Furniture Layout for Your Exact Room";
-const description = "Plan a living room, bedroom, dining room, home office or studio. Set its size and doors, get a layout that fits, then shuffle colors and real pieces. No sign-up.";
+const description = "Plan a living room, bedroom, dining room, home office or studio. Set its size and doors, get a layout that fits, then shuffle colors and pieces. No sign-up.";
 const path = "/room-planner/";
 
 export const metadata: Metadata = {

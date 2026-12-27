@@ -13,7 +13,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'out');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
-// cells: [start of the drawing's aria-label, the number, what it means]
+// The ceiling light rule has no drawing in the guide, so it is drawn here (same 12 x 14 ft example as the guide's FAQ).
+const ROOM = `<svg viewBox="0 0 240 150" font-family="inherit"><rect x="45" y="20" width="150" height="105" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="2"/><circle cx="120" cy="72" r="24" fill="#f3d9a4" stroke="var(--accent)" stroke-width="2"/><text x="120" y="77" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">26 in</text><text x="120" y="142" text-anchor="middle" font-size="13" fill="var(--ink-2)">14 ft</text><text x="38" y="77" text-anchor="end" font-size="13" fill="var(--ink-2)">12 ft</text></svg>`;
+
+// cells: [start of the drawing's aria-label (or an <svg>), the number, what it means]
 const CHARTS = {
   'hang-art': {
     file: 'how-high-to-hang-art-chart.png', height: 1320, title: 'How High to Hang Art',
@@ -22,6 +25,24 @@ const CHARTS = {
       ['Art about two-thirds', '2/3 as wide', 'as the sofa or bed below it'],
       ['Gallery wall', '2–3 in apart', 'the same gap everywhere'],
       ['Mirror hung', '6–10 in above', 'a console or a vanity'],
+    ],
+  },
+  'curtain-size': {
+    file: 'how-to-hang-curtains-rod-size-chart.png', height: 1320, title: 'How to Hang Curtains',
+    cells: [
+      ['Curtain rod hung', '4+ in above', 'the window frame'],
+      ['Curtain rod extending', '8–12 in past', 'the frame on each side'],
+      ['Curtain panels ending', '1/2 in above', 'the floor'],
+      ['Gathered curtain panel', '2x as wide', 'as the rod, all panels together'],
+    ],
+  },
+  'lighting': {
+    file: 'what-size-light-fixture-chart.png', height: 1320, title: 'What Size Light Fixture?',
+    cells: [
+      [ROOM, '12 + 14 ft = 26 in', 'room length + width = light width'],
+      ['Pendant over a dining', '30–36 in above', 'the dining table'],
+      ['Two pendants', '6+ in from', 'each end of the kitchen island'],
+      ['Three layers', '3 kinds of light', 'ceiling, task and accent'],
     ],
   },
 };
@@ -37,7 +58,7 @@ for (const [slug, c] of Object.entries(CHARTS)) {
   const html = fs.readFileSync(path.join(OUT, 'guides', slug, 'index.html'), 'utf8');
   const svgs = [...html.matchAll(/<svg [^>]*role="img"[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g)];
   const cells = c.cells.map(([start, big, small]) => {
-    const hit = svgs.find((m) => m[1].startsWith(start));
+    const hit = start.startsWith('<svg') ? [start] : svgs.find((m) => m[1].startsWith(start));
     if (!hit) throw new Error(`${slug}: no drawing starts with "${start}"`);
     return `<div class="cell"><div class="draw">${hit[0]}</div><b>${big}</b><span>${small}</span></div>`;
   });

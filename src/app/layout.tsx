@@ -17,7 +17,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Daily Decor Inspo — Shop the Room",
+  title: "Room Ideas You Can Shop, Piece by Piece | Daily Decor Inspo",
   description:
     "Curated room designs with budget-friendly Amazon finds. Shop the exact items from our styled rooms.",
   keywords: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "shop the look",
   ],
   openGraph: {
-    title: "Daily Decor Inspo — Shop the Room",
+    title: "Room Ideas You Can Shop, Piece by Piece | Daily Decor Inspo",
     description:
       "Curated room designs with budget-friendly Amazon finds. Shop the exact items from our styled rooms.",
     type: "website",

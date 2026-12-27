@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { GuidePin } from "@/components/GuidePin";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { GuideChart } from "@/components/GuideChart";
 import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { LightCalculator } from "@/components/LightCalculator";
@@ -26,7 +29,7 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "What Size Light Fixture Do I Need? Room Size Chart, Chandeliers & Pendants",
+  title: "What Size Light Fixture Do I Need? Room & Vanity Size Chart",
   description:
     "Ceiling light size by room, vanity light width for 36 to 60 inch vanities, hanging height over tables and islands, and bulb colors.",
   ...articleMeta(ART),
@@ -94,6 +97,7 @@ export default function LightingGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
+      <Breadcrumbs trail={[["Decorating guides", "/guides/"], ["Light fixture size and height", ART.path]]} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>
@@ -114,8 +118,10 @@ export default function LightingGuide() {
         <LightCalculator />
         <div className="mt-6"><EmailSignup compact /></div>
         <MatchList title="Lamps and fixtures from our rooms" note="Check the fixture width and cord length on each listing against the numbers above." items={lightMatches()} />
+        <Related path={ART.path} className="mt-4 text-ink-2 leading-relaxed" />
       </div>
 
+      <GuideChart slug="lighting" />
       <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
       <h2 id="ceiling-light-size" className="font-display text-3xl text-ink mt-10 scroll-mt-24">Ceiling light size by room</h2>
       <p className="text-ink-2 mt-3 leading-relaxed">

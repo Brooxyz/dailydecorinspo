@@ -21,9 +21,9 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "How to Choose a Room Color Palette: What the Research Says + Palette Checker",
+  title: "How to Choose a Room Color Palette + Palette Checker",
   description:
-    "Why some room palettes look calm and put together: related hues, light-to-dark contrast, muted saturation and the 60-30-10 split, with the palettes of our rooms measured and a palette checker.",
+    "Why some room palettes look calm: related hues, light-to-dark contrast, muted colors and the 60-30-10 split, measured in our rooms. With a palette checker.",
   ...articleMeta(ART),
 };
 

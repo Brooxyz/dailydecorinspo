@@ -23,7 +23,9 @@ export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G
 
 /** <title> with the site name only when it still fits Google's ~60-character title display (item 4,
  *  reports-private/iyilestirme-listesi-2026-12-20.md); the page's own words come first and are never cut. */
-export function seoTitle(title: string, sep = " — "): string {
+export function seoTitle(title: string, sep = " — ", extra = ""): string {
+  // `extra` ("(Amazon Finds)", "(14 Picks)") only while Google still shows it whole
+  if (extra && `${title} ${extra}`.length <= 60) title = `${title} ${extra}`;
   const full = `${title}${sep}Daily Decor Inspo`;
   return full.length <= 60 ? full : title;
 }

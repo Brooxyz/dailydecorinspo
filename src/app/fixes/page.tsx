@@ -11,10 +11,10 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const TITLE = "Renter & Small-Space Fixes";
 const DESCRIPTION =
-  "Small home problems, simple fixes: no-drill upgrades for renters, small bathroom, closet, kitchen and entryway storage, dorm room fixes, cozy winter lighting and draft stoppers. Every item is a real Amazon find we checked.";
+  "No-drill upgrades for renters, storage for small bathrooms, closets, kitchens and entryways, dorm fixes and draft stoppers, each a checked Amazon find.";
 
 export const metadata: Metadata = {
-  title: `${TITLE}: No-Drill, Small Bathroom, Closet, Dorm & Kitchen Fixes`,
+  title: `${TITLE}: No-Drill, Bathroom & Closet`,
   description: DESCRIPTION,
   alternates: { canonical: "/fixes/" },
   openGraph: {

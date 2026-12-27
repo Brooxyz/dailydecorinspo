@@ -30,7 +30,7 @@ const NOT_IN_HERO = [39];
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Daily Decor Inspo — Shop the Room",
+    title: "Room Ideas You Can Shop, Piece by Piece | Daily Decor Inspo",
     description:
       "Curated room designs with budget-friendly Amazon finds. Shop the exact items from our styled rooms.",
     type: "website",

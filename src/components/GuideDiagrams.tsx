@@ -164,7 +164,7 @@ export function CurtainHeightDiagram() {
     <Fig label="Curtain rod hung well above the window frame" caption="High rod, taller-looking window">
       <CurtainBase>
         <Dim x1={210} y1={32} x2={210} y2={58} />
-        <T x={206} y={50} anchor="end">4 in+</T>
+        <T x={210} y={74}>4 in+</T>
       </CurtainBase>
     </Fig>
   );
@@ -186,8 +186,8 @@ export function CurtainLengthDiagram() {
   return (
     <Fig label="Curtain panels ending just above the floor" caption="Kiss the floor: about 1/2 in above it">
       <CurtainBase>
-        <circle cx={72} cy={168} r={12} fill="none" stroke={ACC} strokeWidth={1.4} />
-        <T x={100} y={160} anchor="start">just above the floor</T>
+        <circle cx={72} cy={168} r={10} fill="none" stroke={ACC} strokeWidth={1.4} />
+        <T x={120} y={160}>1/2 in</T>
       </CurtainBase>
     </Fig>
   );
@@ -303,7 +303,7 @@ export function IslandDiagram() {
       <Dim x1={40} y1={100} x2={70} y2={100} />
       <T x={55} y={94}>6 in+</T>
       <Dim x1={210} y1={82} x2={210} y2={124} />
-      <T x={206} y={140} anchor="end">30–36 in</T>
+      <T x={210} y={76}>30–36 in</T>
     </Fig>
   );
 }

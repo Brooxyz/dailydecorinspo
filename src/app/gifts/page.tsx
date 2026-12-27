@@ -10,7 +10,7 @@ const BUILD_MS = Date.now();
 export const metadata = {
   title: "Gift Guides: Thoughtful Amazon Gift Ideas for Everyone",
   description:
-    "Find a gift fast: ideas for cooks and coffee lovers, book lovers, self-care fans, students, kids and new parents, new homeowners, plus stocking stuffers and budget finds.",
+    "Find a gift fast: ideas for cooks, coffee and book lovers, students, kids, new parents and new homeowners, plus stocking stuffers and budget finds.",
   alternates: { canonical: "/gifts/" },
 };
 

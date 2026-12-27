@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = GIFT_GUIDES.find((x) => x.slug === slug);
   if (!g) return {};
   return {
-    title: seoTitle(g.seoTitle ? pageTitle(g) : `${g.title} (${sourceLabel})`),
+    title: g.seoTitle ? seoTitle(pageTitle(g)) : seoTitle(g.title, " — ", `(${sourceLabel})`),
     description: metaDescription(g.intro),
     ...articleMeta(giftArticle(g)),
   };

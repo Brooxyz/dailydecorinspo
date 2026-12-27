@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ type: str
   if (!t) return {};
   const items = findsBySlug()[t.slug] || [];
   return {
-    title: seoTitle(`${t.title} (${items.length} Picks)`),
+    title: seoTitle(t.title, " — ", `(${items.length} Picks)`),
     description: FIND_DESCRIPTIONS[t.slug] ?? `${t.label}: ${items.length} hand-picked Amazon pieces from our AI-styled rooms, with direct links.`,
     alternates: { canonical: `/finds/${t.slug}/` },
   };

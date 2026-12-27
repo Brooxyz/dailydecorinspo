@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { GuidePin } from "@/components/GuidePin";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { GuideChart } from "@/components/GuideChart";
 import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { CurtainCalculator } from "@/components/CurtainCalculator";
@@ -68,6 +71,7 @@ export default function CurtainGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
+      <Breadcrumbs trail={[["Decorating guides", "/guides/"], ["How to hang curtains", ART.path]]} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>
@@ -94,8 +98,10 @@ export default function CurtainGuide() {
       <div className="mt-8">
         <CurtainCalculator curtains={curtainMatches()} />
         <div className="mt-6"><EmailSignup compact /></div>
+        <Related path={ART.path} className="mt-4 text-ink-2 leading-relaxed" />
       </div>
 
+      <GuideChart slug="curtain-size" />
       <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
       <GuideList
         title="Rod height"

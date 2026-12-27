@@ -84,6 +84,8 @@ export const RELATED: Record<string, string> = {
 
   // Guides (rug-size, curtain-size and lighting are edited in their own files)
   "/guides/hang-art/": "Every piece from our rooms is in two lists: [wall art](/finds/wall-art/) and [wall mirrors](/finds/mirrors/).",
+  "/guides/curtain-size/": "All the [curtains, rods and no-drill brackets](/finds/curtains/) from our rooms are in one list. Renting? See the [no-drill fixes](/fixes/renter-friendly-no-drill-fixes/).",
+  "/guides/lighting/": "All the [lamps, sconces and pendants](/finds/lighting/) from our rooms are in one list. No wiring? Try the [cozy winter lighting fixes](/fixes/cozy-winter-lighting-fixes/).",
   "/guides/color-palette/": "Start with the largest pieces, because they set the main color: [rugs](/finds/rugs/), [curtains](/finds/curtains/), then [bedding and throws](/finds/bedding-throws/).",
 };
 

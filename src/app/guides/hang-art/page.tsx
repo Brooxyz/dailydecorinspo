@@ -26,9 +26,9 @@ const ART = {
 };
 
 export const metadata: Metadata = {
-  title: "How High to Hang Art: Nail Height Calculator + Gallery Wall Spacing",
+  title: "How High to Hang Art: Nail Height Calculator",
   description:
-    "Hang art at eye level (57-60 in or 145-152 cm to the center), 8 in (20 cm) above a sofa, at 2/3 of the furniture width. Nail height calculator and gallery wall spacing.",
+    "Hang art with its center 57 to 60 inches from the floor, about 8 inches above a sofa. Nail height calculator, art size and gallery wall spacing.",
   ...articleMeta(ART),
 };
 

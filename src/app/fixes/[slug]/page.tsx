@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!l) return {};
   const meta = articleMeta(fixArticle(l));
   return {
-    title: seoTitle(l.seoTitle ? pageTitle(l) : `${l.title} (Amazon Finds)`),
+    title: l.seoTitle ? seoTitle(pageTitle(l)) : seoTitle(l.title, " — ", "(Amazon Finds)"),
     description: metaDescription(l.intro),
     ...meta,
     openGraph: { ...meta.openGraph, images: [{ url: fixShareImage(l.slug), width: 1200, height: 630, alt: l.title }] },
