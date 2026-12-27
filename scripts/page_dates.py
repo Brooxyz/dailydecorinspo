@@ -9,7 +9,8 @@ of the build that was just made. A page without a stored date has no <lastmod> u
   python scripts/page_dates.py --dry      only list the pages that would get a new date
 
 Not counted as a change: styling, order on the page, the header and footer, structured data, texts that stand on 30 or
-more pages (buttons, the #ad line, sign-up box).
+more pages (buttons, the #ad line, sign-up box). Such a text stays "shared" for good (the list "shared" in the JSON), so a
+page does not look changed when an old shared text falls to 29 pages, or a new one reaches 30, because of other pages.
 "hold" in the JSON: a page whose sitemap date must stay as it is until a day (its real date is still recorded).
 """
 import collections
@@ -64,15 +65,38 @@ class Page(HTMLParser):
             self.tokens.add(("title " if self.title and not self.main else "") + text)
 
 
-def fingerprints(paths, out=OUT):
+def short(text):
+    return hashlib.sha1(text.encode()).hexdigest()[:8]
+
+
+def read_pages(paths, out=OUT):
     pages = {}
     for path in paths:
         parser = Page()
         parser.feed((out / path.strip("/") / "index.html").read_text(encoding="utf-8"))
-        pages[path] = parser.tokens
-    count = collections.Counter(t for tokens in pages.values() for t in tokens)
-    return {p: hashlib.sha1("\n".join(sorted(t for t in tokens if count[t] < SHARED)).encode()).hexdigest()[:12]
+        pages[path] = {short(t): t for t in parser.tokens}
+    return pages
+
+
+def marks(pages, shared):
+    return {p: hashlib.sha1("\n".join(sorted(t for h, t in tokens.items() if h not in shared)).encode()).hexdigest()[:12]
             for p, tokens in pages.items()}
+
+
+def compare(texts, store, today):
+    """-> ({path: {date, mark}}, changed paths, shared texts). Changed = differs with the old AND with the new shared list."""
+    count = collections.Counter(h for tokens in texts.values() for h in tokens)
+    before = set(store.get("shared", []))
+    shared = before | {h for h, n in count.items() if n >= SHARED}
+    now, as_before = marks(texts, shared), marks(texts, before)
+    pages, changed = {}, []
+    for path, mark in now.items():
+        old = store["pages"].get(path)
+        same = old and old["mark"] in (mark, as_before[path])
+        pages[path] = {"date": old["date"] if same else today, "mark": mark}
+        if not same:
+            changed.append(path)
+    return pages, changed, sorted(shared)
 
 
 def main() -> int:
@@ -81,14 +105,7 @@ def main() -> int:
     xml_path = OUT / "sitemap.xml"
     xml = xml_path.read_text(encoding="utf-8")
     paths = [re.sub(r"^https?://[^/]+", "", u) for u in re.findall(r"<url>\s*<loc>([^<]+)</loc>", xml)]
-    old = store["pages"]
-    pages, changed = {}, []
-    for path, mark in fingerprints(paths).items():
-        if old.get(path, {}).get("mark") == mark:
-            pages[path] = old[path]
-        else:
-            pages[path] = {"date": today, "mark": mark}
-            changed.append(path)
+    pages, changed, shared = compare(read_pages(paths), store, today)
     print(f"[page_dates] {len(paths)} pages, {len(changed)} changed since the last run")
     for path in changed[:12]:
         print("  ", path)
@@ -106,7 +123,7 @@ def main() -> int:
     xml_path.write_text(re.sub(r"(<url>\s*<loc>([^<]+)</loc>)(.*?</url>)", dated, xml, flags=re.S), encoding="utf-8", newline="\n")
     lines = ",\n".join(f"    {json.dumps(p)}: {json.dumps(pages[p])}" for p in sorted(pages))
     holds = ",\n".join(f"    {json.dumps(p)}: {json.dumps(h)}" for p, h in store["hold"].items())
-    STORE.write_text(f'{{\n  "hold": {{\n{holds}\n  }},\n  "pages": {{\n{lines}\n  }}\n}}\n', encoding="utf-8", newline="\n")
+    STORE.write_text(f'{{\n  "hold": {{\n{holds}\n  }},\n  "shared": {json.dumps(shared)},\n  "pages": {{\n{lines}\n  }}\n}}\n', encoding="utf-8", newline="\n")
     return 0
 
 
