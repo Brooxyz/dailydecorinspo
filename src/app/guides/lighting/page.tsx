@@ -10,6 +10,8 @@ import { PendantDiningDiagram, IslandDiagram, LayersDiagram, BulbColorBar } from
 
 const SOURCES: GuideSource[] = [
   { title: "Visual Comfort, How to Pick the Right Chandelier Size", url: "https://www.visualcomfort.com/inspiration/how-to-pick-the-right-chandelier-size-for-your-room/", says: "one-half to two-thirds of the table width, hung 30 to 36 inches above the table." },
+  { title: "ZEVNI, Vanity Lighting Dimensions Guide (maker's PDF on Lowe's)", url: "https://pdf.lowes.com/productdocuments/26061228-b1c6-407a-93d4-d6e442549735/70315620.pdf", says: "light width by vanity width, about 70 to 90 percent of the mirror's width; with two mirrors, apply it to each." },
+  { title: "Lighting New York, Vanity Light Size Guidelines", url: "https://lightingnewyork.com/k/lighting/wall-lights/vanity-lights/vanity-light-size-guidelines", says: "the bottom of the fixture about 75 to 80 inches above the floor." },
   { title: "U.S. Department of Energy, Purchasing Energy-Efficient Light Bulbs", url: "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-bulbs", says: "2,700 K is the warm light listed for homes; 3,000 K is a little less warm." },
 ];
 
@@ -19,14 +21,14 @@ const ART = {
   description: "Chandeliers, island pendants, ceiling lights and bulb colors.",
   image: "/images/guides/lighting-pin.jpg",
   published: "2026-11-29",
-  modified: "2026-12-23",
+  modified: "2026-12-28",
   sources: SOURCES,
 };
 
 export const metadata: Metadata = {
   title: "What Size Light Fixture Do I Need? Room Size Chart, Chandeliers & Pendants",
   description:
-    "Ceiling light size by room, chandelier and pendant width, hanging height over tables and islands, and the right bulb color for each room.",
+    "Ceiling light size by room, vanity light width for 36 to 60 inch vanities, hanging height over tables and islands, and bulb colors.",
   ...articleMeta(ART),
 };
 
@@ -46,6 +48,16 @@ const ROOM_ROWS = ([[8, 10, "Small bedroom, home office"], [10, 12, "Bedroom, ki
     [use],
   ],
 );
+
+// Bathroom vanity light width by vanity width (2026-12-28, searches: "what size light fixture for 60 inch vanity").
+// Figures from the ZEVNI dimensions guide listed in SOURCES.
+const VANITY_ROWS: [string, string?][][] = [
+  [["36 in", "91 cm"], ["20 to 29 in", "51 to 74 cm"], ["28 to 32 in"]],
+  [["42 in", "107 cm"], ["24 to 34 in", "61 to 86 cm"], ["34 to 38 in"]],
+  [["48 in", "122 cm"], ["28 to 40 in", "71 to 102 cm"], ["40 to 44 in"]],
+  [["60 in, one mirror", "152 cm"], ["38 to 52 in", "97 to 132 cm"], ["54 to 58 in"]],
+  [["60 in, two mirrors", "152 cm"], ["two lights, 17 to 23 in each", "43 to 58 cm"], ["two of 24 to 26 in"]],
+];
 
 const FAQ = [
   {
@@ -67,6 +79,10 @@ const FAQ = [
   {
     q: "What size ceiling light for a room?",
     a: "Add the room's length and width in feet; the total is roughly the fixture width in inches. A 12 x 14-foot (3.7 x 4.3 m) room takes a fixture about 26 inches (66 cm) wide.",
+  },
+  {
+    q: "What size light fixture for a 60 inch vanity?",
+    a: "With one wide mirror, a bar 38 to 52 inches (97-132 cm) wide. With two mirrors, hang one light over each, 17 to 23 inches (43-58 cm) wide.",
   },
   {
     q: "What color light bulb is best for a living room?",
@@ -107,6 +123,18 @@ export default function LightingGuide() {
         smaller. Keep at least 7 feet (2.1 m) clear under a fixture people walk beneath.
       </p>
       <SizeTable head={["Room", "Fixture width", "Typical room"]} rows={ROOM_ROWS} />
+
+      <h2 id="vanity-light-size" className="font-display text-3xl text-ink mt-10 scroll-mt-24">What size light for a 36, 42 or 60 inch vanity?</h2>
+      <p className="text-ink-2 mt-3 leading-relaxed">
+        Over a 36-inch vanity use a light 20 to 29 inches wide, over a 42-inch vanity 24 to 34 inches, and over a 60-inch
+        vanity with one mirror 38 to 52 inches. Measure the mirror first: the light should be about 70 to 90 percent of
+        its width.
+      </p>
+      <SizeTable head={["Vanity width", "Light width", "Mirror width"]} rows={VANITY_ROWS} />
+      <p className="text-sm text-ink-2 mt-3 leading-relaxed">
+        Hang a light above the mirror with its bottom edge about 75 to 80 inches (191-203 cm) above the floor, and follow
+        the fixture&apos;s own mounting instructions.
+      </p>
 
       <GuideList
         title="Over a dining table"
@@ -170,7 +198,7 @@ export default function LightingGuide() {
       <GuideFaq items={FAQ} />
       <GuideSources items={SOURCES} />
       <GuideMore current="/guides/lighting/" />
-      <GuideDisclosure updated="December 23, 2026" />
+      <GuideDisclosure updated="December 28, 2026" />
     </article>
   );
 }

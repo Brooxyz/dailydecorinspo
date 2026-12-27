@@ -8,7 +8,7 @@ import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, SizeTable, GuideMore,
 import { CurtainHeightDiagram, CurtainWidthDiagram, CurtainLengthDiagram, CurtainFullnessDiagram } from "@/components/GuideDiagrams";
 
 const SOURCES: GuideSource[] = [
-  { title: "This Old House, How to Hang a Curtain Rod", url: "https://www.thisoldhouse.com/house-one/how-to-hang-a-curtain-rod", says: "the rod about 4 inches above the window or higher, 8 to 15 inches past the frame on each side for full daylight, and panels about twice the window width." },
+  { title: "This Old House, How to Hang a Curtain Rod", url: "https://www.thisoldhouse.com/house-one/how-to-hang-a-curtain-rod", says: "the rod about 4 inches above the window or higher; 8 to 15 inches past the frame on each side for the most daylight, or 2 to 5 inches when the drapes may partly cover the window; a center support for rods longer than four feet." },
   { title: "Homes & Gardens, How High Should I Hang My Curtains?", url: "https://www.homesandgardens.com/interior-design/how-high-should-i-hang-my-curtains", says: "4 to 6 inches above the window trim, or halfway to the ceiling." },
 ];
 
@@ -18,7 +18,7 @@ const ART = {
   description: "Rod height, rod width, panel length and panel count for your window.",
   image: "/images/guides/curtain-size-pin.jpg",
   published: "2026-11-29",
-  modified: "2026-12-23",
+  modified: "2026-12-28",
   sources: SOURCES,
 };
 
@@ -44,7 +44,7 @@ const ROD_ROWS = [24, 30, 36, 48, 60, 72, 96].map((w): [string, string?][] => {
 const FAQ = [
   {
     q: "What size curtain rod do I need?",
-    a: "Measure the outside width of the window frame and add 16 to 24 inches (41-61 cm): 8 to 12 inches for each side. A 36-inch window needs a rod of 52 to 60 inches (132-152 cm), a 48-inch window 64 to 72 inches (163-183 cm) and a 72-inch window 88 to 96 inches (224-244 cm). Adjustable rods list a range, so check that your number falls inside it.",
+    a: "Measure the outside width of the window frame and add 16 to 24 inches (41-61 cm): 8 to 12 inches for each side. A 36-inch window needs a rod of 52 to 60 inches (132-152 cm), a 48-inch window 64 to 72 inches (163-183 cm), a 60-inch window 76 to 84 inches (193-213 cm) and a 72-inch window 88 to 96 inches (224-244 cm). Adjustable rods list a range, so check that your number falls inside it.",
   },
   {
     q: "How high should I hang curtains?",
@@ -84,6 +84,13 @@ export default function CurtainGuide() {
         look smaller and darker.
       </p>
 
+      <h2 id="rod-each-side" className="font-display text-3xl text-ink mt-10 scroll-mt-24">How much curtain rod on each side of the window?</h2>
+      <p className="text-ink-2 mt-3 leading-relaxed">
+        Leave 8 to 12 inches (20-30 cm) of rod past the window frame on each side, so the rod is 16 to 24 inches longer
+        than the frame is wide. Go up to 15 inches if you want the panels fully off the glass; if wall space is tight and
+        the curtains may cover part of the window when open, 2 to 5 inches per side works.
+      </p>
+
       <div className="mt-8">
         <CurtainCalculator curtains={curtainMatches()} />
         <div className="mt-6"><EmailSignup compact /></div>
@@ -104,14 +111,22 @@ export default function CurtainGuide() {
         figure={<CurtainWidthDiagram />}
         items={[
           "8 to 12 inches (20-30 cm) past the frame on each side, so open panels cover the wall, not the glass.",
-          "Rods longer than about 5 feet need a center bracket, or they sag.",
+          "Give any rod longer than about 4 feet a center bracket so it does not sag.",
         ]}
       />
       <h2 id="rod-size" className="font-display text-3xl text-ink mt-10 scroll-mt-24">What size curtain rod do I need?</h2>
       <p className="text-ink-2 mt-3 leading-relaxed">
         Find the outside width of your window frame. The rod is the length between the two finials, without the finials.
       </p>
+      <p className="text-ink-2 mt-3 leading-relaxed">
+        Curtain rod length for a 36-inch window is 52 to 60 inches, for a 60-inch window 76 to 84 inches and for a
+        72-inch window 88 to 96 inches.
+      </p>
       <SizeTable head={["Window width", "Curtain rod", "52 in panels"]} rows={ROD_ROWS} />
+      <p className="text-sm text-ink-2 mt-3 leading-relaxed">
+        Double rod (sheers behind drapes): pick the length the same way. The sheer goes on the back rod, and the brackets
+        stick out farther from the wall than single ones, so check that measurement on the listing before you drill.
+      </p>
 
       <GuideList
         title="Panel length"
@@ -140,7 +155,7 @@ export default function CurtainGuide() {
       <GuideFaq items={FAQ} />
       <GuideSources items={SOURCES} />
       <GuideMore current="/guides/curtain-size/" />
-      <GuideDisclosure updated="December 23, 2026" />
+      <GuideDisclosure updated="December 28, 2026" />
     </article>
   );
 }
