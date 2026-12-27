@@ -136,7 +136,7 @@ export default function LightingGuide() {
         vanity with one mirror 38 to 52 inches. Measure the mirror first: the light should be about 70 to 90 percent of
         its width.
       </p>
-      <SizeTable head={["Vanity width", "Light width", "Mirror width"]} rows={VANITY_ROWS} />
+      <SizeTable head={["Vanity width", "Light width", "Mirror width"]} rows={VANITY_ROWS} wrap />
       <p className="text-sm text-ink-2 mt-3 leading-relaxed">
         Hang a light above the mirror with its bottom edge about 75 to 80 inches (191-203 cm) above the floor, and follow
         the fixture&apos;s own mounting instructions.

@@ -37,7 +37,8 @@ export function GuideRooms({ match, exclude, intro }: { match: RegExp; exclude?:
 }
 
 /** Small measurement table (3 columns fit a 360 px phone). Each cell: main text, optional second line in cm. */
-export function SizeTable({ head, rows }: { head: string[]; rows: [string, string?][][] }) {
+/** `wrap`: long cells may break, otherwise the last column is cut off on phones */
+export function SizeTable({ head, rows, wrap = false }: { head: string[]; rows: [string, string?][][]; wrap?: boolean }) {
   return (
     <div className="mt-4 rounded-2xl border border-line overflow-hidden">
       <table className="w-full text-sm">
@@ -48,7 +49,7 @@ export function SizeTable({ head, rows }: { head: string[]; rows: [string, strin
           {rows.map((r) => (
             <tr key={r[0][0]}>
               {r.map(([main, sub], i) => (
-                <td key={i} className={`p-3 align-top ${i < 2 ? "whitespace-nowrap" : ""} ${i === 0 ? "font-semibold text-ink" : ""}`}>
+                <td key={i} className={`p-3 align-top ${i < 2 && !wrap ? "whitespace-nowrap" : ""} ${i === 0 ? "font-semibold text-ink" : ""}`}>
                   {main}
                   {sub && <span className="block font-normal text-muted">{sub}</span>}
                 </td>
