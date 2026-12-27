@@ -981,7 +981,7 @@
     "title": "Small Laundry Room Fixes: 5 Ways to Organize a Tiny Laundry Nook",
     "short": "Laundry room fixes",
     "kicker": "Tiny laundry nook, sorted",
-    "intro": "Five laundry room fixes for a closet-size laundry nook: glass detergent dispensers, pod jars, a fold-flat drying rack, a pipe rod for hanging shirts and a slim cart for the gap beside the washer.",
+    "intro": "Five laundry room fixes for a closet-size laundry nook: glass detergent dispensers, a lidded hamper, a fold-flat drying rack, a pipe rod for hanging shirts and a slim cart for the gap beside the washer.",
     "board": "Home Decor Size Guides & Tips",
     "published": "2026-12-16",
     "groups": [
@@ -1001,15 +1001,15 @@
         ]
       },
       {
-        "asin": "B0CFQXKJ5N",
-        "name": "Glass Laundry Pod Jars with Bamboo Lids, Set of 2",
-        "problem": "Pods and scent beads sit in torn bags.",
-        "fit": "",
-        "description": "Airtight glass jars with bamboo lids for pods and scent beads",
-        "image": "/images/products/room-20/jars.jpg",
-        "priceRange": "$20-22",
+        "asin": "B0BP7KDDYL",
+        "name": "SONGMICS Wicker Laundry Hamper with Lid",
+        "problem": "Dirty clothes pile up on the machine and the floor.",
+        "fit": "13.4 x 13.4 in, 23.6 in high",
+        "description": "Handwoven synthetic rattan hamper with removable liner & handles",
+        "image": "/images/products/room-14/hamper.jpg",
+        "priceRange": "$28-34",
         "rooms": [
-          "bright-organized-laundry-room-20"
+          "sage-woodland-nursery-14"
         ]
       },
       {
@@ -1053,8 +1053,8 @@
       "title": "Measure with every door open",
       "items": [
         "Washer gap: measure behind the machine too, where hoses and the plug take space the front view hides.",
-        "Keep glass jars and dispensers on a shelf rather than on top of the machine, where a spin cycle can walk them to the edge.",
-        "Young children at home or visiting? Leave pods in their original closed container, high and out of sight, instead of a clear jar.",
+        "Keep glass dispensers on a shelf rather than on top of the machine, where a spin cycle can walk them to the edge.",
+        "Young children at home or visiting? Leave laundry pods in their original closed container, high and out of sight.",
         "Unfold a tape to the drying rack's size where you want it and open the dryer and the room door: all three need to share the space.",
         "Hold your longest shirt on a hanger at rod height; its hem should clear the machine and the basket below."
       ]
@@ -1355,7 +1355,7 @@
     "title": "Small Bedroom Storage Fixes: 5 Ways to Hide the Clutter",
     "short": "Small bedroom storage",
     "kicker": "Calm bedroom, hidden clutter",
-    "intro": "Five small bedroom storage fixes: fabric cube bins, a 5-cube bookshelf, a blanket ladder, a nightstand with a drawer and lidded baskets for the small things.",
+    "intro": "Five small bedroom storage fixes: under-bed storage boxes, a 5-cube bookshelf, a blanket ladder, a nightstand with a drawer and lidded baskets for the small things.",
     "board": "Home Decor Size Guides & Tips",
     "published": "2026-12-16",
     "groups": [
@@ -1363,21 +1363,21 @@
     ],
     "items": [
       {
-        "asin": "B07TXL7CPQ",
-        "name": "6-Pack Collapsible Fabric Cube Storage Bins (Light Grey)",
-        "problem": "Clothes and extras pile up on chairs and floors.",
-        "fit": "10.5 x 10.5 in, 11 in high each; check your cube shelf opening",
-        "description": "Set of six structured square light-grey fabric cube storage baskets with silver-rimmed oval cutout front handles",
-        "image": "/images/products/room-39/storage-cubes.jpg",
-        "priceRange": "$22-28",
+        "asin": "B0CPSZT8FM",
+        "name": "Beige Linen Under-Bed Storage Containers (2-Pack, 60L)",
+        "problem": "Spare bedding and off-season clothes have no home.",
+        "fit": "33.7 x 17.1 in, 6 in high each; measure the gap under your bed",
+        "description": "Two low-profile beige linen storage bins with clear zippered tops and pull handles",
+        "image": "/images/products/room-46/beige-under-bed-storage-bins.jpg",
+        "priceRange": "$26-33",
         "rooms": [
-          "january-reset-under-bed-closet-storage-39"
+          "fresh-start-dusty-blue-dorm-room-46"
         ]
       },
       {
         "asin": "B074NH61RT",
         "name": "White Cube Bookshelf",
-        "problem": "Books and baskets have no home off the floor.",
+        "problem": "Books have no home off the floor.",
         "fit": "19.5 in wide, 9.4 in deep",
         "description": "5-cube open shelf bookcase organizer, stackable clean white modern design",
         "image": "/images/products/room-01/bookshelf.jpg",
@@ -1426,7 +1426,7 @@
     "advice": {
       "title": "Check the openings first",
       "items": [
-        "The cube bins here are 10.5 in deep and the white bookshelf is 9.4 in deep, so they are not a matched set. Measure the inside of your own cubes first.",
+        "The under-bed boxes are 6 in high: measure the gap under your bed frame first.",
         "A leaning blanket ladder needs a clear stretch of wall away from the door. With climbing kids or pets, choose a basket instead.",
         "Pick a nightstand whose top sits about level with your mattress, so a glass is easy to reach.",
         "Give each lidded basket one kind of thing. Mixed baskets turn into the pile you were trying to clear."
