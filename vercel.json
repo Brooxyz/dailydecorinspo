@@ -37,6 +37,16 @@
       "permanent": true
     },
     {
+      "source": "/room",
+      "destination": "/#rooms",
+      "permanent": true
+    },
+    {
+      "source": "/room/",
+      "destination": "/#rooms",
+      "permanent": true
+    },
+    {
       "source": "/picks",
       "destination": "/guides/",
       "permanent": true

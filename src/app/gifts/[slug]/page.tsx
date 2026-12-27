@@ -14,6 +14,8 @@ import { SITE_URL, seoTitle, metaDescription } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { fillTitle } from "@/lib/seoTitle";
 import type { GiftGuide } from "@/lib/gifts";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 // Always "Amazon Finds": a best-seller rank goes stale, so we do not claim one (rule 2026-12-07)
 const sourceLabel = "Amazon Finds";
@@ -68,6 +70,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
     <section className="max-w-6xl page-wrap mx-auto px-4 pt-5 pb-10 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(giftArticle(g))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Breadcrumbs trail={[["Gift guides", "/gifts/"], [g.title, `/gifts/${g.slug}/`]]} />
       <a href="/gifts/" className="text-sm text-muted hover:text-ink">All gift guides</a>
       <p className="mt-3 sm:mt-4 text-ink-2">{g.kicker}</p>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-1">{pageTitle(g)}</h1>
@@ -98,6 +101,7 @@ export default async function GiftGuidePage({ params }: { params: Promise<{ slug
           </div>
         ))}
       </div>
+      <Related path={`/gifts/${g.slug}/`} />
       {/* Rotating "More gift ideas" from the other guides (2026-12-16): the static HTML has a per-guide draw,
           the browser swaps in gifts this visitor has not seen yet */}
       <section className="mt-12" aria-labelledby="more-gift-ideas">

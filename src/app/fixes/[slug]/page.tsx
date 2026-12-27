@@ -8,6 +8,8 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { SITE_URL, seoTitle, metaDescription } from "@/lib/site";
 import { articleMeta, articleJsonLd } from "@/lib/article";
 import { fillTitle } from "@/lib/seoTitle";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 // h1 / <title> / JSON-LD use the AI-search title when a list has one (seoTitle); cards, pins and emails keep `title`
 const pageTitle = (l: FixList) => (l.seoTitle ? fillTitle(l.seoTitle, { count: l.items.length }) : l.title);
@@ -58,10 +60,24 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
     })),
   };
   const pageUrl = `${SITE_URL}/fixes/${l.slug}/`;
+  // Next-step links: the list's own `more` line (fixes.json), then the one from related.ts. Under the advice when there is
+  // some, else right under the picks (until 2026-12-28 a list without advice lost its `more` link).
+  const more = (
+    <div className={`max-w-2xl space-y-2 text-ink-2 leading-relaxed ${l.advice ? "mt-4" : "mt-10"}`}>
+      {l.more && (
+        <p>
+          {l.more.lead}{" "}
+          <a href={l.more.href} className="underline underline-offset-2 text-ink">{l.more.label}</a>.
+        </p>
+      )}
+      <Related path={`/fixes/${l.slug}/`} className="" />
+    </div>
+  );
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(fixArticle(l))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Breadcrumbs trail={[["Renter & small-space fixes", "/fixes/"], [l.title, `/fixes/${l.slug}/`]]} />
       <a href="/fixes/" className="text-sm text-muted hover:text-ink">All renter &amp; small-space fixes</a>
       <p className="mt-4 text-ink-2">{l.kicker}</p>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-1">{pageTitle(l)}</h1>
@@ -88,14 +104,10 @@ export default async function FixListPage({ params }: { params: Promise<{ slug: 
               <li key={t}>{t}</li>
             ))}
           </ul>
-          {l.more && (
-            <p className="text-ink-2 mt-4 leading-relaxed">
-              {l.more.lead}{" "}
-              <a href={l.more.href} className="underline text-ink">{l.more.label}</a>.
-            </p>
-          )}
+          {more}
         </div>
       )}
+      {!l.advice && more}
       {l.faq && (
         <div className="max-w-2xl">
           <GuideFaq items={l.faq} />

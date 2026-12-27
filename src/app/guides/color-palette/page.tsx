@@ -9,6 +9,8 @@ import { hexToLab } from "@/lib/color";
 import { colorMatches } from "@/lib/matches";
 import { SixtyThirtyTenBar } from "@/components/GuideDiagrams";
 import { RoomImg } from "@/components/RoomImg";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const ART = {
   path: "/guides/color-palette/",
@@ -144,6 +146,7 @@ export default function ColorPaletteGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
+      <Breadcrumbs trail={[["Decorating guides", "/guides/"], ["How to choose a room color palette", ART.path]]} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>
@@ -173,6 +176,7 @@ export default function ColorPaletteGuide() {
         <li>Check paint and fabric under your own bulbs: 2700K warm light shifts every color.</li>
       </ol>
       <SixtyThirtyTenBar />
+      <Related path={ART.path} className="mt-4 text-ink-2 leading-relaxed" />
       <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
 
       <h2 className="font-display text-3xl text-ink mt-12">What the research says</h2>

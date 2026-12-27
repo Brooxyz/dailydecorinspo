@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import giftColors from "@/data/gift-colors.json";
 import { GIFT_GUIDES, giftItems } from "@/lib/gifts";
 import { GiftQuiz, type QuizGift } from "@/components/GiftQuiz";
+import { Related } from "@/components/Related";
 
 export const metadata: Metadata = {
   title: "Gift Finder Quiz: What Should I Buy Them?",
@@ -35,6 +36,7 @@ export default function GiftQuizPage() {
       <div className="mt-8">
         <GiftQuiz gifts={[...byKey.values()]} />
       </div>
+      <Related path="/gift-quiz/" />
     </section>
   );
 }

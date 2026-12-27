@@ -1,61 +1,55 @@
 import type { MetadataRoute } from "next";
 import { roomsData } from "@/lib/catalog";
 import { liveFindTypes } from "@/lib/finds";
-import { GUIDES } from "@/lib/guides";
-import { ROUNDUPS } from "@/lib/roundups";
-import { GIFT_GUIDES } from "@/lib/gifts";
 import { FIX_LISTS, FIX_PAGES } from "@/lib/fixes";
+import { GIFT_GUIDES } from "@/lib/gifts";
+import { GUIDE_CHARTS } from "@/lib/guideCharts";
+import { GUIDES } from "@/lib/guides";
+import pageDates from "@/lib/page-dates.json";
+import { ROUNDUPS } from "@/lib/roundups";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
-const BASE = SITE_URL;
+
+// <lastmod> is the day the page's own content last changed (scripts/page_dates.py finds it after each build), never the
+// build time: Google only uses the date when it is right. A page the script has not seen yet has none.
+const DATES = pageDates.pages as Record<string, { date: string }>;
+const HOLD = pageDates.hold as Record<string, { date: string; until: string }>;
+const TODAY = new Date().toISOString().slice(0, 10);
+
+type Freq = "weekly" | "monthly" | "yearly";
+function entry(path: string, changeFrequency: Freq, priority: number, images: string[] = []): MetadataRoute.Sitemap[number] {
+  const date = HOLD[path] && TODAY < HOLD[path].until ? HOLD[path].date : DATES[path]?.date;
+  return {
+    url: `${SITE_URL}${path}`,
+    ...(date ? { lastModified: new Date(date) } : {}),
+    changeFrequency,
+    priority,
+    // pictures of the page, so Google Images can find them (image sitemap)
+    ...(images.length ? { images: [...new Set(images)].map((src) => `${SITE_URL}${src}`) } : {}),
+  };
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const rooms = roomsData.rooms.map((r) => ({
-    url: `${BASE}/room/${r.slug}/`,
-    lastModified: new Date(r.createdAt),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-    // room photo + product photos, so Google Images can find them (image sitemap)
-    images: [r.roomImage, ...r.products.map((p) => p.image)].map((src) => `${BASE}${src}`),
-  }));
-  const finds = liveFindTypes().map((t) => ({
-    url: `${BASE}/finds/${t.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-  const guides = [
-    { url: `${BASE}/guides/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
-    ...GUIDES.map((g) => ({
-      url: `${BASE}/guides/${g.slug}/`,
-      lastModified: new Date(g.updated),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+  return [
+    entry("/", "weekly", 1),
+    entry("/finds/", "weekly", 0.7),
+    entry("/budget-finds/", "weekly", 0.7),
+    entry("/room-planner/", "monthly", 0.8),
+    entry("/quiz/", "monthly", 0.5),
+    entry("/gift-quiz/", "monthly", 0.5),
+    entry("/links/", "weekly", 0.5),
+    entry("/about/", "yearly", 0.3),
+    entry("/disclosure/", "yearly", 0.3),
+    entry("/gifts/", "weekly", 0.8),
+    ...GIFT_GUIDES.map((g) => entry(`/gifts/${g.slug}/`, "weekly", 0.8, g.items.map((p) => p.image))),
+    entry("/fixes/", "weekly", 0.8),
+    ...FIX_PAGES.map((p) => entry(`/fixes/${p.slug}/`, "monthly", 0.8)),
+    ...FIX_LISTS.map((l) => entry(`/fixes/${l.slug}/`, "weekly", 0.8, l.items.map((p) => p.image))),
+    ...roomsData.rooms.map((r) => entry(`/room/${r.slug}/`, "monthly", 0.8, [r.roomImage, ...r.products.map((p) => p.image)])),
+    ...liveFindTypes().map((t) => entry(`/finds/${t.slug}/`, "weekly", 0.7)),
+    entry("/guides/", "weekly", 0.7),
+    ...GUIDES.map((g) => entry(`/guides/${g.slug}/`, "monthly", 0.8, GUIDE_CHARTS[g.slug] ? [GUIDE_CHARTS[g.slug].src] : [])),
+    ...ROUNDUPS.map((r) => entry(`/picks/${r.slug}/`, "weekly", 0.7)),
   ];
-  const picks = ROUNDUPS.map((r) => ({
-    url: `${BASE}/picks/${r.slug}/`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-  const gifts = [
-    { url: `${BASE}/gifts/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
-    ...GIFT_GUIDES.map((g) => ({ url: `${BASE}/gifts/${g.slug}/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
-  ];
-  const fixes = [
-    { url: `${BASE}/fixes/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
-    ...FIX_PAGES.map((p) => ({ url: `${BASE}/fixes/${p.slug}/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 })),
-    ...FIX_LISTS.map((l) => ({ url: `${BASE}/fixes/${l.slug}/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
-  ];
-  return [{ url: `${BASE}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/finds/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
-    { url: `${BASE}/budget-finds/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
-    { url: `${BASE}/room-planner/`, lastModified: new Date("2026-12-25"), changeFrequency: "monthly" as const, priority: 0.8 },
-    { url: `${BASE}/quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${BASE}/gift-quiz/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${BASE}/links/`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.5 },
-    { url: `${BASE}/about/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
-    { url: `${BASE}/disclosure/`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 }, ...gifts, ...fixes, ...rooms, ...finds, ...guides, ...picks];
 }

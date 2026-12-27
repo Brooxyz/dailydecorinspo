@@ -3,6 +3,8 @@ import { ProductCard } from "@/components/ProductCard";
 import { TOOL_TAG } from "@/lib/affiliate";
 import { ROUNDUPS, roundupItems } from "@/lib/roundups";
 import { SITE_URL, metaDescription, seoTitle } from "@/lib/site";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export function generateStaticParams() {
   return ROUNDUPS.map((r) => ({ slug: r.slug }));
@@ -41,6 +43,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Breadcrumbs trail={[["Budget finds", "/budget-finds/"], [r.title, `/picks/${r.slug}/`]]} />
       <a href="/" className="text-sm text-muted hover:text-ink">All rooms</a>
       <h1 className="font-display text-3xl max-sm:text-[1.75rem] max-sm:leading-tight sm:text-4xl font-medium text-ink mt-4">
         {items.length} {r.title}
@@ -63,6 +66,7 @@ export default async function PicksPage({ params }: { params: Promise<{ slug: st
           </div>
         ))}
       </div>
+      <Related path={`/picks/${r.slug}/`} />
       <div className="mt-10 panel p-5">
         <p className="text-xs text-ink-2 leading-relaxed">
           <strong>#ad</strong> — As an Amazon Associate, I earn from qualifying purchases. Every item was a budget find when we

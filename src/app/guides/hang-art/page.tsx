@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuideChart } from "@/components/GuideChart";
 import { GuidePin } from "@/components/GuidePin";
 import { EmailSignup } from "@/components/EmailSignup";
 import { articleMeta, articleJsonLd } from "@/lib/article";
@@ -7,6 +8,8 @@ import { MatchList } from "@/components/MatchList";
 import { artMatches } from "@/lib/matches";
 import { GuideDisclosure, GuideFaq, GuideList, GuideRooms, GuideMore, GuideSources, type GuideSource } from "@/components/GuideParts";
 import { ArtHeightDiagram, ArtSizeDiagram, GalleryDiagram, MirrorDiagram } from "@/components/GuideDiagrams";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const SOURCES: GuideSource[] = [
   { title: "Apartment Therapy, the 57-Inch Rule", url: "https://www.apartmenttherapy.com/how-to-hang-artwork-properly-57-inches-from-the-floor-6174", says: "the center of the picture at 57 inches, about average eye level." },
@@ -18,7 +21,7 @@ const ART = {
   description: "Eye level, above a sofa or bed, art size and gallery wall spacing.",
   image: "/images/guides/hang-art-pin.jpg",
   published: "2026-11-29",
-  modified: "2026-12-23",
+  modified: "2026-12-28",
   sources: SOURCES,
 };
 
@@ -52,6 +55,7 @@ export default function HangArtGuide() {
   return (
     <article className="max-w-3xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(ART)) }} />
+      <Breadcrumbs trail={[["Decorating guides", "/guides/"], ["How high to hang art", ART.path]]} />
       <a href="/guides/" className="text-sm text-muted hover:text-ink transition-colors">
         ← All guides
       </a>
@@ -72,8 +76,10 @@ export default function HangArtGuide() {
         <ArtCalculator />
         <div className="mt-6"><EmailSignup compact /></div>
         <MatchList title="Art and mirrors from our rooms" note="Sizes are on each listing; use the calculator above to place them." items={artMatches()} />
+        <Related path={ART.path} className="mt-4 text-ink-2 leading-relaxed" />
       </div>
 
+      <GuideChart slug="hang-art" />
       <GuidePin path={ART.path} image={ART.image} title={ART.title} description={ART.description} />
       <GuideList
         title="Height"
@@ -120,7 +126,7 @@ export default function HangArtGuide() {
       <GuideFaq items={FAQ} />
       <GuideSources items={SOURCES} />
       <GuideMore current="/guides/hang-art/" />
-      <GuideDisclosure updated="December 23, 2026" />
+      <GuideDisclosure updated="December 28, 2026" />
     </article>
   );
 }

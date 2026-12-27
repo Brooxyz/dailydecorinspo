@@ -7,6 +7,7 @@ import { EmailSignup } from "@/components/EmailSignup";
 import { FixesFilter, type FixCardSlot } from "@/components/FixesFilter";
 import { ROOM_GROUPS } from "@/lib/groups";
 import { ShareRoom } from "@/components/ShareRoom";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const TITLE = "Renter & Small-Space Fixes";
 const DESCRIPTION =
@@ -74,6 +75,7 @@ export default function FixesHub() {
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
+      <Breadcrumbs trail={[["Renter & small-space fixes", "/fixes/"]]} />
       <p className="text-ink-2">Small problems, simple fixes</p>
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink mt-1">{TITLE}</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">

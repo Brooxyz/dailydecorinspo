@@ -8,6 +8,7 @@ import { PrintButton } from "@/components/PrintButton";
 import { GuideFaq } from "@/components/GuideParts";
 import { ShareRoom } from "@/components/ShareRoom";
 import { EmailSignup } from "@/components/EmailSignup";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const article = {
   path: "/fixes/move-out/",
@@ -46,6 +47,7 @@ export default function MoveOutPage() {
   const pageUrl = `${SITE_URL}${article.path}`;
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
+      <Breadcrumbs trail={[["Renter & small-space fixes", "/fixes/"], ["The move-out page", "/fixes/move-out/"]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }} />
       <a href="/fixes/" className="text-sm text-muted hover:text-ink">All renter &amp; small-space fixes</a>
       <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mt-4">The move-out page</h1>

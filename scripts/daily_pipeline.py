@@ -123,6 +123,9 @@ def main() -> int:
         build_rc = run_step("5/5 Next.js Static Build", 'cmd /c "npm run build"', shell=True)
         if build_rc != 0:
             return build_rc
+        # Sitemap: today's date only for the pages whose content changed (src/lib/page-dates.json, commit it with the change)
+        if run_step("5b/5 Page Dates", [py, "scripts/page_dates.py"]) != 0:
+            return 1
 
     if args.check_pinterest:
         run_step("Optional: Pinterest API Check", [py, "-c", "pass"])

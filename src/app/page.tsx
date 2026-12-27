@@ -265,6 +265,10 @@ export default function HomePage() {
             <div>
               <h2 className="font-display text-3xl sm:text-4xl text-ink">Renter &amp; small-space fixes</h2>
               <p className="mt-2 text-ink-2">Small problems, simple fixes: no drill, no remodel, measured to fit.</p>
+              <p className="mt-2 text-ink-2">
+                Stuck with beige carpet or orange oak? <a href="/fixes/ugly-things/" className="text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">Start from the ugly thing</a>.
+                Leaving a rental? <a href="/fixes/move-out/" className="text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">See how each fix comes off the wall</a>.
+              </p>
             </div>
             <a href="/fixes/" className="text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">All fixes</a>
           </div>

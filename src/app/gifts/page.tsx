@@ -3,6 +3,7 @@ import { GiftTile, GiftQuizCard } from "@/components/GiftFinder";
 import { BudgetGifts } from "@/components/GiftsBrowser";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { ChristmasShipCue } from "@/components/ChristmasShipCue";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const BUILD_MS = Date.now();
 
@@ -30,6 +31,7 @@ export default function GiftsIndex() {
 
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
+      <Breadcrumbs trail={[["Gift guides", "/gifts/"]]} />
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Gift guides</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem] leading-relaxed">
         Find a gift in a minute: pick who it&apos;s for, or jump to small gifts and budget finds. Every pick links to

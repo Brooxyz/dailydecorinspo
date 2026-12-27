@@ -20,6 +20,8 @@ import { CHRISTMAS_ROOMS, roomNumber } from "@/lib/season";
 const BUILD_MS = Date.now();
 import { RelatedRooms } from "@/components/RelatedRooms";
 import { RoomFixes } from "@/components/RoomFixes";
+import { Related } from "@/components/Related";
+import { roomLine } from "@/lib/related";
 import { StickyRoomBar } from "@/components/StickyRoomBar";
 import { ShareRoom } from "@/components/ShareRoom";
 import { FollowRow } from "@/components/FollowRow";
@@ -332,6 +334,7 @@ export default async function RoomPage({
             </div>
 
             {hasRug && <RugGripTip />}
+            <Related line={roomLine(room.category, hasRug)} className="mt-8 max-w-2xl text-base text-ink-2 leading-relaxed" />
           </div>
         </div>
       </section>

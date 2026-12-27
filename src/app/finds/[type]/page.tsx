@@ -8,9 +8,41 @@ import { FindsFilter, type FindMeta, type RoomOption } from "@/components/FindsF
 import { CHRISTMAS_ROOMS, roomNumber } from "@/lib/season";
 import { roomsData } from "@/lib/catalog";
 import categories from "@/data/categories.json";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const CATS = categories as Record<string, { label: string }>;
 const roomCat = new Map(roomsData.rooms.map((r) => [r.slug, r.category]));
+
+// Search result texts, one per type (written by SEO, 2026-12-28; about 120-155 characters, no counts)
+const FIND_DESCRIPTIONS: Record<string, string> = {
+  "christmas-decor": "Garlands, stockings, tree skirts, ornaments and bottle-brush trees from our holiday rooms, handy for dressing a mantel or a small apartment.",
+  "curtains": "Linen, blackout and pinch pleat curtains, rods and no-drill brackets for renters and light sleepers, each one shown in a styled room.",
+  "rugs": "Runners, round jute, washable vintage and fluffy rugs for entryways, bedsides and living rooms, with sizes and a photo of each one in a room.",
+  "mirrors": "Arched, round, full-length and vanity mirrors to bounce light around a narrow hall, bathroom or bedroom, each styled in one of our rooms.",
+  "wall-art": "Canvas sets, framed still life, nursery prints and textured pieces for a bare wall over a sofa, crib or coffee bar, shown in real layouts.",
+  "candles": "Tapers, brass holders, flameless pillars and lanterns for a warm table or mantel, including LED picks for homes with pets or small children.",
+  "closet-storage": "Under-bed bags, slim hangers, drawer dividers, shoe boxes and door organizers for anyone living with one small closet and no spare room.",
+  "lighting": "Floor, table and desk lamps, sconces, pendants and string lights, including plug-in and rechargeable picks that need no electrician.",
+  "furniture": "Nightstands, desks, chairs, benches, side tables and racks picked for tight rooms, so you can check how each one fits in a finished space.",
+  "bedding-throws": "Duvet sets, comforters, throw blankets and pillow covers to change how a bed or sofa looks in an afternoon, shown together in styled rooms.",
+  "storage": "Floating shelves, rope baskets, canisters, hampers and rolling carts that clear counters and floors in a kitchen, bathroom or laundry corner.",
+  "plants-vases": "Faux olive trees, eucalyptus, pothos, pampas and vases that need no water or sunlight, for dim apartments and people who forget plants.",
+  "kitchen-coffee": "Mugs, syrup pumps, frothers, canisters, trays and dinnerware for setting up a coffee corner or a tidier counter in a small or rental kitchen.",
+  "bath": "Faucets, towel bars, bath mats, caddies and shower curtains to freshen a tired bathroom, with a few no-drill picks that suit renters.",
+  "bar-entertaining": "Bar carts, coupes, shakers, ice buckets, coasters and movie-night extras for hosting friends at home, even when there is no dining room.",
+  "home-gym": "Yoga mats, bands, dumbbells, a kettlebell and a walking pad for working out in a bedroom or living room and putting it all away after.",
+  "desk-accessories": "Monitor stands, light bars, desk pads, wall grids and cork boards for a calmer desk in a bedroom, dorm or closet office that also looks good."
+};
+
+// The guide that answers the size question for this kind of piece
+const SIZE_GUIDE: Record<string, { ask: string; label: string; href: string }> = {
+  rugs: { ask: "Not sure of the size?", label: "Use the rug size guide", href: "/guides/rug-size/" },
+  curtains: { ask: "Not sure of the length or the rod?", label: "Use the curtain size guide", href: "/guides/curtain-size/" },
+  lighting: { ask: "Not sure how big or how high?", label: "Use the light fixture size guide", href: "/guides/lighting/" },
+  "wall-art": { ask: "Not sure how high it goes?", label: "See how high to hang art", href: "/guides/hang-art/" },
+  mirrors: { ask: "Mirrors hang by the same rules as art:", label: "find the right height", href: "/guides/hang-art/" },
+};
 
 export function generateStaticParams() {
   return liveFindTypes().map((t) => ({ type: t.slug }));
@@ -23,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ type: str
   const items = findsBySlug()[t.slug] || [];
   return {
     title: seoTitle(`${t.title} (${items.length} Picks)`),
-    description: `${t.label}: ${items.length} hand-picked Amazon pieces from our AI-styled rooms, with direct links.`,
+    description: FIND_DESCRIPTIONS[t.slug] ?? `${t.label}: ${items.length} hand-picked Amazon pieces from our AI-styled rooms, with direct links.`,
     alternates: { canonical: `/finds/${t.slug}/` },
   };
 }
@@ -64,6 +96,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Breadcrumbs trail={[["Shop by piece", "/finds/"], [t.label, `/finds/${t.slug}/`]]} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <a href="/finds/" className="hover:text-ink underline-offset-2 hover:underline">Shop by piece</a>
         <span aria-hidden="true"> / </span>
@@ -88,9 +121,9 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
           Start with {starter.length} {starterIsBudget ? "budget " : ""}picks (Amazon cart)
         </a>
       )}
-      {t.slug === "rugs" && (
+      {SIZE_GUIDE[t.slug] && (
         <p className="mt-3 text-sm text-ink-2">
-          Not sure of the size? <a href="/guides/rug-size/" className="text-ink underline underline-offset-4">Use the rug size guide</a>
+          {SIZE_GUIDE[t.slug].ask} <a href={SIZE_GUIDE[t.slug].href} className="text-ink underline underline-offset-4">{SIZE_GUIDE[t.slug].label}</a>
         </p>
       )}
       <h2 className="sr-only">All picks</h2>
@@ -104,6 +137,7 @@ export default async function FindsPage({ params }: { params: Promise<{ type: st
           </div>
         ))}
       </FindsFilter>
+      <Related path={`/finds/${t.slug}/`} />
       <h2 className="font-display text-lg font-medium text-ink mt-10">More ways to shop by piece</h2>
       <nav className="mt-3 flex flex-wrap gap-2" aria-label="Other piece types">
         {liveFindTypes().filter((x) => x.slug !== t.slug).map((x) => (

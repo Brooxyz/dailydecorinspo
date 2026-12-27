@@ -152,6 +152,14 @@ function Header() {
 /* ─── Footer ─── */
 const footLink = "inline-flex items-center min-h-8 py-1 leading-snug text-sm text-ink-2 hover:text-ink hover:underline underline-offset-4";
 
+// /guides/rug-size/ joins this list after the Jan 5, 2027 comparison (no new links to it before that)
+const FOOTER_GUIDES = [
+  ["/guides/curtain-size/", "Curtain size"],
+  ["/guides/hang-art/", "Art height"],
+  ["/guides/lighting/", "Light fixture size"],
+  ["/guides/color-palette/", "Color palette"],
+];
+
 function Footer() {
   return (
     <footer className="bg-surface-2 mt-20">
@@ -176,7 +184,10 @@ function Footer() {
           {/* Long link groups: closed headings on phones, open on wide screens. Native <details>, so every link is in the
               page and opens without JavaScript */}
           <div className="max-lg:border-t max-lg:border-line-strong/40 lg:contents">
-            <FooterGroup title="Shop by piece" list="grid-cols-2" links={liveFindTypes().map((t) => [`/finds/${t.slug}/`, t.label])} />
+            <div className="lg:space-y-6">
+              <FooterGroup title="Shop by piece" list="grid-cols-2" links={liveFindTypes().map((t) => [`/finds/${t.slug}/`, t.label])} />
+              <FooterGroup title="Size & color guides" list="sm:grid-cols-2" links={FOOTER_GUIDES} />
+            </div>
             <FooterGroup title="Renter & small-space fixes" list="sm:grid-cols-2" links={[["/fixes/", "All fixes"], ...FIX_LISTS.map((l) => [`/fixes/${l.slug}/`, l.title.split(":")[0]])]} />
             <FooterGroup title="Budget picks" list="sm:max-lg:grid-cols-2" links={ROUNDUPS.map((r) => [`/picks/${r.slug}/`, r.title])} />
           </div>

@@ -1,5 +1,7 @@
 import { findCover, findsBySlug, liveFindTypes } from "@/lib/finds";
 import { ProductImg } from "@/components/RoomImg";
+import { Related } from "@/components/Related";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata = {
   title: "Shop by Piece: Amazon Rugs, Lamps, Shelves & More",
@@ -13,6 +15,7 @@ export default function FindsIndex() {
   const types = liveFindTypes();
   return (
     <section className="max-w-6xl page-wrap mx-auto px-4 py-10">
+      <Breadcrumbs trail={[["Shop by piece", "/finds/"]]} />
       <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink">Shop by piece</h1>
       <p className="text-ink-2 mt-3 max-w-2xl md:max-w-[34rem]">
         Every rug, lamp and shelf from our styled rooms, grouped into {types.length} types, newest rooms first.
@@ -42,6 +45,7 @@ export default function FindsIndex() {
           );
         })}
       </ul>
+      <Related path="/finds/" />
     </section>
   );
 }

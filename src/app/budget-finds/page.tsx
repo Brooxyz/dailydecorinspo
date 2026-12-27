@@ -4,6 +4,7 @@ import type { Product } from "@/components/ProductCard";
 import { liveFindTypes, typeOf } from "@/lib/finds";
 import { groupOf } from "@/lib/groups";
 import { BudgetFindsGrid, type BudgetFind } from "@/components/BudgetFindsGrid";
+import { Related } from "@/components/Related";
 
 export const metadata: Metadata = {
   title: "Budget Home Decor Finds on Amazon (From Our Styled Rooms)",
@@ -46,6 +47,7 @@ export default function BudgetFindsPage() {
         <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases.
       </p>
       <BudgetFindsGrid items={items} types={liveFindTypes().map(({ slug, label }) => ({ slug, label }))} />
+      <Related path="/budget-finds/" />
       <p className="mt-10 text-xs text-ink-2">
         <strong>#ad</strong> As an Amazon Associate, I earn from qualifying purchases.{" "}
         <a href="/disclosure/" className="underline underline-offset-2">Disclosure</a>

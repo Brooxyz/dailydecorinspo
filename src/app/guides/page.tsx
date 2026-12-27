@@ -5,6 +5,7 @@ import { PrintableCard } from "@/components/GuideParts";
 import { PlannerCard } from "@/components/PlannerCard";
 import { EmailSignup } from "@/components/EmailSignup";
 import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Decorating Guides: Size Calculators & Color Palettes",
@@ -17,6 +18,7 @@ export default function GuidesPage() {
   return (
     <>
       <div className="max-w-3xl mx-auto px-4 py-12">
+        <Breadcrumbs trail={[["Decorating guides", "/guides/"]]} />
         <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight">Decorating guides</h1>
         <p className="text-ink-2 mt-3 text-lg leading-relaxed">
           The measurements and rules of thumb behind our rooms, so you can get the same look to fit your own space.
