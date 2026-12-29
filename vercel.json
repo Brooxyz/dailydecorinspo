@@ -57,6 +57,21 @@
       "permanent": true
     },
     {
+      "source": "/printables/room-planner.pdf",
+      "destination": "/room-planner/",
+      "permanent": true
+    },
+    {
+      "source": "/printables",
+      "destination": "/room-planner/",
+      "permanent": true
+    },
+    {
+      "source": "/printables/",
+      "destination": "/room-planner/",
+      "permanent": true
+    },
+    {
       "source": "/gifts/cozy-gifts-for-her/",
       "destination": "/gifts/cozy-gifts/",
       "permanent": true

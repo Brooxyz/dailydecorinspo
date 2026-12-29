@@ -11,7 +11,6 @@ import { findCover, findsBySlug, liveFindTypes } from "@/lib/finds";
 import type { Product } from "@/components/ProductCard";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
-import { PrintableCard } from "@/components/GuideParts";
 import { PlannerCard } from "@/components/PlannerCard";
 import { GIFT_GUIDES, giftPeople } from "@/lib/gifts";
 import { GiftFinderStrip } from "@/components/GiftFinder";
@@ -114,7 +113,7 @@ export default function HomePage() {
               Shop by piece
             </a>
           </div>
-          <p className="mt-5 text-sm text-muted">AI-styled rooms · each linked piece a real product, hand-matched to its exact listing</p>
+          <p className="mt-5 text-sm text-muted">Each linked piece is a real product, hand-matched to its exact listing.</p>
         </div>
       </section>
 
@@ -321,7 +320,6 @@ export default function HomePage() {
             </a>
           ))}
         </div>
-        <PrintableCard />
       </section>
       <FollowRow />
     </>

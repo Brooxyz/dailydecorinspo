@@ -4,6 +4,8 @@ import { BudgetGifts } from "@/components/GiftsBrowser";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { ChristmasShipCue } from "@/components/ChristmasShipCue";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SeasonalTiles } from "@/components/SeasonalTiles";
+import { giftSeasonOf } from "@/lib/season";
 
 const BUILD_MS = Date.now();
 
@@ -61,7 +63,9 @@ export default function GiftsIndex() {
       <div className={grid}>{person.map((g) => <GiftTile key={g.slug} g={g} />)}</div>
 
       <h2 id="occasion" className="scroll-mt-20 font-display text-2xl text-ink mt-12">Small gifts & occasions</h2>
-      <div className={grid}>{occasion.map((g) => <GiftTile key={g.slug} g={g} />)}</div>
+      <div className={grid}>
+        <SeasonalTiles season={giftSeasonOf(BUILD_MS)} tiles={occasion.map((g) => ({ slug: g.slug, tile: <GiftTile g={g} /> }))} />
+      </div>
 
       <h2 id="budget" className="scroll-mt-20 font-display text-2xl text-ink mt-12">Budget finds</h2>
       <p className="text-sm text-ink-2 mt-1">The lower-priced picks from every guide, in one place.</p>

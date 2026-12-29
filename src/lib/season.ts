@@ -39,3 +39,25 @@ export const shipCueLate = (ms: number) => {
   const d = new Date(ms);
   return d.getMonth() === 11 && d.getDate() >= 20;
 };
+
+// Gift guides (2026-12-29): once Christmas is over its guides go last, and Valentine's Day leads from Dec 26 to Feb 14.
+const CHRISTMAS_GIFTS = ["christmas-decor-gifts", "cozy-stocking-stuffers"];
+const VALENTINE_GIFTS = ["valentines-day-gifts"];
+
+export type GiftSeason = "christmas" | "valentine" | "none";
+
+export function giftSeasonOf(ms: number): GiftSeason {
+  const season = seasonOf(ms);
+  if (season === "christmas") return "christmas";
+  const d = new Date(ms);
+  const valentine = season === "january" || d.getMonth() === 0 || (d.getMonth() === 1 && d.getDate() <= 14);
+  return valentine ? "valentine" : "none";
+}
+
+/** Christmas season: the given order. After it: Christmas guides last; until Feb 14 Valentine's Day first. */
+export function seasonalGifts<T extends { slug: string }>(guides: T[], season: GiftSeason): T[] {
+  if (season === "christmas") return guides;
+  const last = guides.filter((g) => CHRISTMAS_GIFTS.includes(g.slug));
+  const first = season === "valentine" ? guides.filter((g) => VALENTINE_GIFTS.includes(g.slug)) : [];
+  return [...first, ...guides.filter((g) => !first.includes(g) && !last.includes(g)), ...last];
+}

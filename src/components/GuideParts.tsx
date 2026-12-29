@@ -84,48 +84,6 @@ export function GuideFaq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
-/** Free printable (public/printables/room-planner.pdf, made by scripts/make-printable.mjs) */
-export function PrintableCard() {
-  return (
-    <section className="mt-10 panel p-5 sm:p-6" aria-labelledby="printable-title">
-      <div className="grid gap-5 sm:grid-cols-[minmax(0,15rem)_1fr] items-start">
-        <a href="/printables/room-planner.pdf" download className="block" tabIndex={-1} aria-hidden="true">
-          <img
-            src="/printables/room-planner-preview.jpg"
-            alt=""
-            width={616}
-            height={388}
-            loading="lazy"
-            className="w-full h-auto rounded-lg border border-line shadow-sm"
-          />
-        </a>
-        <div>
-          <h2 id="printable-title" className="font-display text-2xl text-ink leading-snug">Free printable room planner</h2>
-          <p className="text-sm text-ink-2 mt-2 leading-relaxed">
-            A two-page sheet to fill in by hand before you shop, so you buy the right sizes the first time.
-            Rather do it on screen? Use the <a href="/room-planner/" className="text-ink underline underline-offset-2">room planner</a>.
-            It is just for you: nothing to send back or upload.
-          </p>
-          <ol className="mt-3 space-y-1.5 text-sm text-ink-2 list-decimal pl-5">
-            <li>Print it (US Letter or A4).</li>
-            <li>Measure your room, windows and furniture and write the numbers in.</li>
-            <li>Tape your paint chip or fabric samples onto the palette card.</li>
-            <li>Take it shopping, or keep it next to you while you use our size calculators.</li>
-          </ol>
-          <a
-            href="/printables/room-planner.pdf"
-            download
-            className="mt-4 inline-flex items-center gap-2 rounded-btn bg-ink px-5 py-2.5 text-sm font-semibold text-canvas hover:bg-ink-2 transition-colors"
-          >
-            Download the PDF (free)
-          </a>
-          <p className="text-xs text-muted mt-2">Page 1: room measuring sheet. Page 2: color palette card.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Outside pages that state the same measurement (checked by opening each page, 2026-12-23). No affiliate links here. */
 export type GuideSource = { title: string; url: string; says: string };
 export function GuideSources({ items }: { items: GuideSource[] }) {
@@ -176,14 +134,11 @@ export function GuideMore({ current }: { current: string }) {
 
 export function GuideDisclosure({ updated }: { updated: string }) {
   return (
-    <>
-    <PrintableCard />
     <p className="mt-12 rounded-2xl border border-line p-5 text-xs text-muted leading-relaxed">
       <strong className="text-ink-2">#ad</strong> As an Amazon Associate, I earn from qualifying purchases. Room photos
       are AI-styled; the products in them are real Amazon listings. The measurements here are common design rules of
       thumb, so measure your own space before you buy. Updated {updated}.
     </p>
-    </>
   );
 }
 

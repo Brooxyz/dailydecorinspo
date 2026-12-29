@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { GUIDES } from "@/lib/guides";
 import { ROUNDUPS } from "@/lib/roundups";
-import { PrintableCard } from "@/components/GuideParts";
 import { PlannerCard } from "@/components/PlannerCard";
 import { EmailSignup } from "@/components/EmailSignup";
 import { AnimatedGuideCard, GuideIcon } from "@/components/GuideAnim";
@@ -10,7 +9,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Decorating Guides: Size Calculators & Color Palettes",
   description:
-    "Rug, curtain, art and lighting size calculators, a color palette checker and a free printable room planner, each linked to styled rooms you can shop.",
+    "Rug, curtain, art and lighting size calculators, a color palette checker and an online room planner, each linked to styled rooms you can shop.",
   alternates: { canonical: "/guides/" },
 };
 
@@ -53,7 +52,6 @@ export default function GuidesPage() {
             </a>
           ))}
         </div>
-        <PrintableCard />
       </div>
       <EmailSignup />
     </>

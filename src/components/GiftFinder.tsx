@@ -2,6 +2,8 @@ import type { GiftGuide } from "@/lib/gifts";
 import { PrimeTrial } from "@/components/PrimeTrial";
 import { ChristmasShipCue } from "@/components/ChristmasShipCue";
 import { ProductImg } from "@/components/RoomImg";
+import { SeasonalTiles } from "@/components/SeasonalTiles";
+import { giftSeasonOf } from "@/lib/season";
 
 // "Who is it for?" tiles: one per gift guide, showing the guide's first packshots. Used on the home page (compact row)
 // and on /gifts/ (bigger cards with a 2x2 collage). Packshots are pure white, on the cream well like the room product cards.
@@ -65,7 +67,7 @@ export function GiftQuizCard({ className = "" }: { className?: string }) {
 }
 
 export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buildMs: number }) {
-  // people first, then occasions (stocking stuffers, housewarming, holiday decor)
+  // people first, then occasions (stocking stuffers, housewarming, holiday decor); SeasonalTiles then moves the seasonal ones
   const ordered = [...guides.filter((g) => g.group === "person"), ...guides.filter((g) => g.group === "type")];
   return (
     <section aria-labelledby="find-a-gift" className="max-w-6xl page-wrap mx-auto px-4 pb-16 sm:pb-24">
@@ -86,11 +88,17 @@ export function GiftFinderStrip({ guides, buildMs }: { guides: GiftGuide[]; buil
       <ChristmasShipCue buildMs={buildMs} className="mt-1" />
       <GiftQuizCard className="mt-5 sm:max-w-md" />
       <div className="scroll-row mt-6 -mx-4 px-4 gap-3 sm:gap-5 scroll-px-4 pb-2 xl:mx-0 xl:px-0 xl:grid xl:grid-cols-9 xl:overflow-visible">
-        {ordered.map((g) => (
-          <div key={g.slug} className="snap-start shrink-0 w-[38%] sm:w-[21%] lg:w-[15%] xl:w-auto">
-            <GiftTile g={g} size="sm" />
-          </div>
-        ))}
+        <SeasonalTiles
+          season={giftSeasonOf(buildMs)}
+          tiles={ordered.map((g) => ({
+            slug: g.slug,
+            tile: (
+              <div className="snap-start shrink-0 w-[38%] sm:w-[21%] lg:w-[15%] xl:w-auto">
+                <GiftTile g={g} size="sm" />
+              </div>
+            ),
+          }))}
+        />
       </div>
     </section>
   );
